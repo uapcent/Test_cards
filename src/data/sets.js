@@ -51,7 +51,14 @@ function buildSet(raw) {
   };
 }
 
-export const sets = (Array.isArray(rawSets) ? rawSets : []).filter(raw => raw?.id).map(buildSet);
+// everything in sets.yaml, for the Register page's "already saved" warning
+export const savedSets = (Array.isArray(rawSets) ? rawSets : []).filter(raw => raw?.id).map(buildSet);
+
+// A figure from a collectible series (col26-10, colmar2-2) has a set number of its own, but
+// the box holds only that figure, so it counts as a figure and is not shown as a set
+const isSeriesFigure = set => /^col/i.test(set.id);
+
+export const sets = savedSets.filter(set => !isSeriesFigure(set));
 
 // The sets each figure appears in, by BrickLink ID, for the details panel
 export const setsByFigure = new Map();

@@ -234,6 +234,11 @@ says how many are owned and wanted and how many of their figures are in the coll
 Filters: All, Owned, Wanted, Missing figures, Replicas; and, when sets span more than one
 theme, a row of theme chips to show just one.
 
+**Collectible series figures are not shown.** BrickLink gives each one a set number
+(`col26-10`, `colmar2-2`), but the box holds only that figure, so it counts as a figure: no
+tile, not counted, and not listed under "In your sets". They stay in `sets.yaml`. A complete
+series (`71047-2`) is still a set.
+
 **A tile is a box.** There are no set pictures, so a tile is the theme's colour with its
 backdrop picture behind, darkened, and the set number on it, plus a row of small tokens for
 its figures and a have/total count. Wanted sets are desaturated. The badge says Complete,

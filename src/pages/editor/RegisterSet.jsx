@@ -2,7 +2,7 @@ import { useState } from "react";
 import { parse } from "yaml";
 import { extractSetId, pictureUrl, setCatalogUrl } from "../../../scripts/lib/bricklink.js";
 import { variants as collectionVariants, themes } from "../../data/collection.js";
-import { sets as savedSets } from "../../data/sets.js";
+import { savedSets } from "../../data/sets.js";
 import { themeText } from "./registerYaml.js";
 import { callDevServer, describeVariants, guessTheme, splitBrickLinkName } from "./registerShared.js";
 
