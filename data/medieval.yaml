@@ -6,7 +6,7 @@
 - name: Goatherd
   variants:
     - label: Series 25
-      image: col25-5
+      image: col428
       owned: true
 - name: Wolfpack Beastmaster
   variants:

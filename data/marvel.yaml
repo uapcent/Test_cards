@@ -319,6 +319,7 @@
       owned: true
 - name: Dr. Octopus (Otto Octavius)
   variants:
+    # TODO: "Black Web Pattern" is Spider-Man's label, not one for Dr. Octopus.
     - label: Black Web Pattern
       image: sh0110
       owned: true

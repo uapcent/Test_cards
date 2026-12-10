@@ -39,6 +39,7 @@
     - label: DX
       image: njo0018
       owned: true
+    # TODO: njo0031 has no picture: nothing in source_images/, cutouts/ or thumbnails/.
     - label: ZX
       image: njo0031
       owned: true
@@ -47,6 +48,8 @@
       owned: true
       year: 2015
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70748-1
+    # TODO: the label of njo0266 has stray brackets around "Honor Robe". njo0306 below
+    # has the same label without them, so the two also need telling apart.
     - label: (Honor Robe) - Day of the Departed
       image: njo0266
       owned: true
@@ -71,6 +74,8 @@
 - name: Lloyd
   glow: '#00ff22ff'
   variants:
+    # TODO: njo0123 is labelled "The Golden Weapons", but it comes from set 70755-1
+    # (Tournament of Elements).
     - label: The Golden Weapons
       image: njo0123
       owned: true
@@ -186,6 +191,11 @@
     - label: Day of the Departed
       image: njo0267
       owned: true
+    - label: Neck Bracket
+      image: njo0268
+      owned: true
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70588-1
 - name: Ghost Archer
   variants:
     - label: Legacy
@@ -247,6 +257,7 @@
       owned: true
 - name: Wildfire
   variants:
+    # TODO: BrickLink spells this character "Wyldfyre", not "Wildfire".
     - label: Dragons Rising Season 3
       image: njo0923
       owned: true
@@ -300,3 +311,17 @@
     - label: The Golden Weapons
       image: gen035
       owned: true
+- name: Cole
+  variants:
+    - label: DX
+      image: njo0015
+      owned: true
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=2170-1
+- name: Skeleton
+  variants:
+    - label: The Lego Ninjago Movie
+      image: gen047
+      owned: true
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1

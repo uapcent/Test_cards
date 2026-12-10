@@ -24,11 +24,21 @@
     - label: Back to the Future
       image: idea001
       owned: true
+    - label: Red Jacket
+      image: btf001
+      owned: true
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=10300-1
 - name: Doc Brown
   variants:
     - label: Back to the Future
       image: dim015
       owned: true
+    - label: Yellow Coat
+      image: btf002
+      owned: true
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=10300-1
 - name: Dr. Peter Venkman
   variants:
     - label: Ghostbusters
@@ -58,3 +68,10 @@
     - label: Toy Story
       image: toy006
       owned: true
+- name: Max
+  variants:
+    - label: Creator
+      image: cre003
+      owned: true
+      year: 2001
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=4173-1

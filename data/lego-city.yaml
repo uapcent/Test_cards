@@ -330,3 +330,96 @@
       owned: true
       year: 1998
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=trn067
+- name: Fireman
+  variants:
+    # TODO: cty0022: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt.
+    - label: White Helmet, Brown Beard
+      image: cty0022
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7241-1
+- name: Fireman
+  variants:
+    # TODO: cty0003: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt.
+    - label: Gray Helmet with Visor
+      image: cty0003
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7238-1
+- name: Fireman
+  variants:
+    # TODO: cty0024: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt.
+    - label: Air Tanks
+      image: cty0024
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7240-1
+- name: Fireman
+  variants:
+    # TODO: cty0023: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt. Bits of the white helmet are missing too.
+    - label: White Helmet, Thin Grin
+      image: cty0023
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7240-1
+- name: Fireman
+  variants:
+    # TODO: cty0004: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt.
+    - label: Silver Helmet, Gray Beard
+      image: cty0004
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7239-1
+- name: Fireman
+  variants:
+    # TODO: cty0020: the cutout keeps grey lines from the photo backdrop. Fix it by hand, then add
+    # the ID to scripts/manual_cutouts.txt.
+    - label: White Helmet, Cheek Lines
+      image: cty0020
+      owned: true
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7239-1
+- name: Tractor Driver
+  variants:
+    - label: 4 Juniors
+      image: 4j006
+      owned: true
+      year: 2004
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=4667-1
+- name: Astronaut
+  variants:
+    # TODO: cty0223: the cutout has bits of the white helmet missing. Fix it by hand, then
+    # add the ID to scripts/manual_cutouts.txt.
+    - label: Space Shuttle
+      image: cty0223
+      owned: true
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=3367-1
+- name: Garbage Man Dan
+  variants:
+    - label: The Lego Movie
+      image: tlm049
+      owned: true
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70805-1
+- name: Garbage Man Grant
+  variants:
+    - label: The Lego Movie
+      image: tlm050
+      owned: true
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70805-1
+- name: Gordon Zola
+  variants:
+    # TODO: tlm051: the cutout has bits of the white hat missing. Fix it by hand, then
+    # add the ID to scripts/manual_cutouts.txt.
+    - label: The Lego Movie
+      image: tlm051
+      owned: true
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70805-1

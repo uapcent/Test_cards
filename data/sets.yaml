@@ -15,4 +15,579 @@
 #   figures   BrickLink IDs of its minifigures: [sh0087, sh0147]
 #
 # Add sets from the Set tab of the Register page (npm run dev, then #/register).
-[]
+- id: 75636-1
+  name: Windmill Village Hut
+  year: 2025
+  theme: one-piece
+  owned: true
+  figures: [op002, op003, op001]
+- id: 3865-1
+  name: City Alarm
+  year: 2012
+  theme: lego-city
+  owned: true
+  figures: [85863pb074, 85863pb073]
+- id: 853373-1
+  name: Chess
+  year: 2012
+  theme: medieval
+  owned: true
+  figures: [cas510, cas509, cas507, cas508, cas493, cas512, cas511, cas514, cas513, cas504]
+- id: 3863-1
+  name: Kokoriko
+  year: 2012
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 3856-1
+  name: Ninjago - The Board Game
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [85863pb050, 85863pb051, 85863pb054, 85863pb056, 85863pb052, 85863pb053, 85863pb055]
+- id: 3866-1
+  name: Star Wars - Battle of Hoth
+  year: 2012
+  theme: star-wars
+  owned: true
+  figures: [85863pb081, 85863pb083, 85863pb079, 85863pb080, 85863pb084, 85863pb078, 85863pb075, 85863pb076, 85863pb077, 85863pb082]
+- id: col26-10
+  name: Alien Beetlezoid, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col446]
+- id: col26-3
+  name: Alien Tourist, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col438]
+- id: col26-12
+  name: Blacktron Mutant, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col448]
+- id: 71047-2
+  name: Dungeons & Dragons Minifigure Series
+  year: 2024
+  theme: dungeons-and-dragons
+  owned: true
+  figures: [coldnd01, coldnd02, coldnd03, coldnd04, coldnd05, coldnd06, coldnd07, coldnd08, coldnd09, coldnd10, coldnd11, coldnd12]
+- id: col25-1
+  name: Film Noir Detective, Series 25
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col424]
+- id: 30213-1
+  name: Gandalf at Dol Guldur polybag
+  year: 2012
+  theme: lord-of-the-rings
+  owned: true
+  figures: [lor001]
+- id: col25-5
+  name: Goatherd, Series 25
+  year: 2024
+  theme: medieval
+  owned: true
+  figures: [col428]
+- id: col26-8
+  name: Ice Planet Explorer, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col444]
+- id: col26-2
+  name: Imposter, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col437]
+- id: colmar2-2
+  name: Moon Knight, Marvel Studios, Series 2
+  year: 2023
+  theme: marvel
+  owned: true
+  figures: [colmar14]
+- id: col26-5
+  name: M-Tron Powerlifter, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col440]
+- id: col26-6
+  name: Nurse Android, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col441, col442]
+- id: col26-11
+  name: Orion, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col447]
+- id: col26-1
+  name: Spacewalking Astronaut, Series 26
+  year: 2024
+  theme: lego-city
+  owned: true
+  figures: [col436]
+- id: colmar2-11
+  name: Storm, Marvel Studios, Series 2
+  year: 2023
+  theme: marvel
+  owned: true
+  figures: [colmar23]
+- id: col25-3
+  name: Vampire Knight, Series 25
+  year: 2024
+  theme: medieval
+  owned: true
+  figures: [col426]
+- id: 7241-1
+  name: Fire Car
+  year: 2005
+  theme: lego-city
+  owned: true
+  figures: [cty0022]
+- id: 7238-1
+  name: Fire Helicopter
+  year: 2005
+  theme: lego-city
+  owned: true
+  figures: [cty0003]
+- id: 7240-1
+  name: Fire Station
+  year: 2005
+  theme: lego-city
+  owned: true
+  figures: [cty0024, cty0022, cty0023]
+- id: 7239-1
+  name: Fire Truck
+  year: 2005
+  theme: lego-city
+  owned: true
+  figures: [cty0004, cty0020]
+- id: 60007-1
+  name: High Speed Chase
+  year: 2013
+  theme: lego-city
+  owned: true
+  figures: [cty0358, cty0356, cty0357]
+- id: 4667-1
+  name: Loadin' Digger
+  year: 2004
+  theme: lego-city
+  owned: true
+  figures: [4j006]
+- id: 3367-1
+  name: Space Shuttle
+  year: 2011
+  theme: lego-city
+  owned: true
+  figures: [cty0223]
+- id: 70819-1
+  name: Bad Cop Car Chase
+  year: 2015
+  theme: lego-city
+  owned: true
+  figures: [tlm098, tlm099, tlm100, tlm046]
+- id: 70817-1
+  name: Batman & Super Angry Kitty Attack
+  year: 2015
+  theme: lego-city
+  owned: true
+  figures: [tlm090, tlm048, tlm091]
+- id: 70812-1
+  name: Creative Ambush
+  year: 2014
+  theme: lego-city
+  owned: true
+  figures: [tlm034, tlm035, tlm037, tlm036]
+- id: 70818-1
+  name: Double-Decker Couch
+  year: 2015
+  theme: lego-city
+  owned: true
+  figures: [tlm094, tlm096, tlm095, tlm093, tlm092]
+- id: 70807-1
+  name: MetalBeard's Duel
+  year: 2014
+  theme: lego-city
+  owned: true
+  figures: [tlm047, tlm048, tlm046]
+- id: 70805-1
+  name: Trash Chomper
+  year: 2014
+  theme: lego-city
+  owned: true
+  figures: [tlm049, tlm050, tlm051]
+- id: 70743-1
+  name: Airjitzu Morro Flyer
+  year: 2015
+  theme: ninjago
+  owned: true
+  figures: [njo0158]
+- id: 2170-1
+  name: Cole DX blister pack
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [njo0015]
+- id: 71821-1
+  name: Cole's Titan Dragon Mech
+  year: 2024
+  theme: ninjago
+  owned: true
+  figures: [njo0900]
+- id: 70754-1
+  name: ElectroMech
+  year: 2015
+  theme: ninjago
+  owned: true
+  figures: [njo0138, njo0137]
+- id: 2260-1
+  name: Ice Dragon Attack
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [njo0017, njo0018]
+- id: 70602-1
+  name: Jay's Elemental Dragon
+  year: 2016
+  theme: ninjago
+  owned: true
+  figures: [njo0211, njo0210]
+- id: 71805-1
+  name: Jay's Mech Battle Pack
+  year: 2024
+  theme: ninjago
+  owned: true
+  figures: [njo0852, njo0853, njo0854, njo0851]
+- id: 70755-1
+  name: Jungle Raider
+  year: 2015
+  theme: ninjago
+  owned: true
+  figures: [njo0122, njo0123]
+- id: 70608-1
+  name: Master Falls
+  year: 2017
+  theme: ninjago
+  owned: true
+  figures: [njo0310, njo0360, njo0354, gen047]
+- id: 2254-1
+  name: Mountain Shrine
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [gen035, njo0009]
+- id: 2258-1
+  name: Ninja Ambush
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [njo0008, njo0007]
+- id: 70589-1
+  name: Rock Roader
+  year: 2016
+  theme: ninjago
+  owned: true
+  figures: [njo0262, njo0263, njo0264, njo0222]
+- id: 9448-1
+  name: Samurai Mech
+  year: 2012
+  theme: ninjago
+  owned: true
+  figures: [njo0062, njo0050, njo0063]
+- id: 2259-1
+  name: Skull Motorbike
+  year: 2011
+  theme: ninjago
+  owned: true
+  figures: [njo0005, njo0004]
+- id: 70601-1
+  name: Sky Shark
+  year: 2016
+  theme: ninjago
+  owned: true
+  figures: [njo0197, njo0209]
+- id: 70748-1
+  name: Titanium Dragon
+  year: 2015
+  theme: ninjago
+  owned: true
+  figures: [njo0113, njo0112, njo0111]
+- id: 70588-1
+  name: Titanium Ninja Tumbler
+  year: 2016
+  theme: ninjago
+  owned: true
+  figures: [njo0267, njo0268, njo0266]
+- id: 71827-1
+  name: Zane's Battle Suit Mech
+  year: 2025
+  theme: ninjago
+  owned: true
+  figures: [njo0924, njo0923, njo0922]
+- id: 75012-1
+  name: BARC Speeder with Sidecar
+  year: 2013
+  theme: star-wars
+  owned: true
+  figures: [sw0450, sw0359, sw0449]
+- id: 75344-1
+  name: Boba Fett's Starship Microfighter
+  year: 2023
+  theme: star-wars
+  owned: true
+  figures: [sw1245]
+- id: 75368-1
+  name: Darth Vader Mech
+  year: 2023
+  theme: star-wars
+  owned: true
+  figures: [sw1273]
+- id: 75042-1
+  name: Droid Gunship
+  year: 2014
+  theme: star-wars
+  owned: true
+  figures: [sw0001c, sw0532, sw0518, sw0092]
+- id: 9488-1
+  name: Elite Clone Trooper & Commando Droid Battle Pack
+  year: 2012
+  theme: star-wars
+  owned: true
+  figures: [sw0377, sw0378, sw0359]
+- id: 75030-1
+  name: Millennium Falcon
+  year: 2014
+  theme: star-wars
+  owned: true
+  figures: [sw0539]
+- id: 75099-1
+  name: Rey's Speeder
+  year: 2015
+  theme: star-wars
+  owned: true
+  figures: [sw0677, sw0655]
+- id: 9493-1
+  name: X-wing Starfighter
+  year: 2012
+  theme: star-wars
+  owned: true
+  figures: [sw0217, sw0373, sw0372, sw0295]
+- id: 76034-1
+  name: The Batboat Harbour Pursuit
+  year: 2015
+  theme: dc
+  owned: true
+  figures: [sh0151, sh0194, sh0195]
+- id: 70902-1
+  name: Catwoman Catcycle Chase
+  year: 2017
+  theme: dc
+  owned: true
+  figures: [sh0305, sh0330, sh0315]
+- id: 76044-1
+  name: Clash of the Heroes
+  year: 2016
+  theme: dc
+  owned: true
+  figures: [sh0217, sh0219]
+- id: 76050-1
+  name: Crossbones' Hazard Heist
+  year: 2016
+  theme: marvel
+  owned: true
+  figures: [sh0186, sh0262, sh0261]
+- id: 76015-1
+  name: Doc Ock Truck Heist
+  year: 2014
+  theme: marvel
+  owned: true
+  figures: [sh0109, sh0110, sh0038]
+- id: 76025-1
+  name: Green Lantern vs. Sinestro
+  year: 2015
+  theme: dc
+  owned: true
+  figures: [sh0145, sh0144, sh0146]
+- id: 76029-1
+  name: Iron Man vs. Ultron
+  year: 2015
+  theme: marvel
+  owned: true
+  figures: [sh0164, sh0166, sh0165]
+- id: 70913-1
+  name: Scarecrow Fearful Face-off
+  year: 2017
+  theme: dc
+  owned: true
+  figures: [sh0402, sh0391]
+- id: 70900-1
+  name: The Joker Balloon Escape
+  year: 2017
+  theme: dc
+  owned: true
+  figures: [sh0329, sh0353]
+- id: 10300-1
+  name: Back to the Future Time Machine
+  year: 2022
+  theme: miscellaneous
+  owned: true
+  figures: [btf002, btf001]
+- id: 8648-1
+  name: Buzz Saw
+  year: 2005
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 7592-1
+  name: Construct-a-Buzz
+  year: 2010
+  theme: miscellaneous
+  owned: true
+  figures: [toy006]
+- id: 8123-1
+  name: Ferrari F1 Racers
+  year: 2009
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 31004-1
+  name: Fierce Flyer
+  year: 2013
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 31019-1
+  name: Forest Animals
+  year: 2014
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 31021-1
+  name: Furry Creatures
+  year: 2014
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 2585-1
+  name: Handcar
+  year: 1998
+  theme: lego-city
+  owned: true
+  figures: [trn102, trn067]
+- id: 4173-1
+  name: Max's Pitstop
+  year: 2001
+  theme: miscellaneous
+  owned: true
+  figures: [cre003]
+- id: 6742-1
+  name: Mini Off-Roader
+  year: 2009
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 31000-1
+  name: Mini Speeder
+  year: 2013
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 6910-1
+  name: Mini Sports Car
+  year: 2012
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 4837-1
+  name: Mini Trains
+  year: 2008
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 8631-1
+  name: "Mission 1: Jetpack Pursuit"
+  year: 2008
+  theme: lego-city
+  owned: true
+  figures: [agt004, agt005]
+- id: 7310-1
+  name: Mono Jet
+  year: 2001
+  theme: lego-city
+  owned: true
+  figures: [lom014]
+- id: 7648-1
+  name: MT-21 Mobile Mining Unit
+  year: 2008
+  theme: lego-city
+  owned: true
+  figures: [mm001, mm007]
+- id: 5866-1
+  name: Rotor Rescue
+  year: 2010
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 5867-1
+  name: Super Speedster
+  year: 2010
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 9464-1
+  name: The Vampyre Hearse
+  year: 2012
+  theme: monster-fighters
+  owned: true
+  figures: [mof005, mof013, mof012]
+- id: 8737-1
+  name: Toa Hordika Nokama
+  year: 2005
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 8741-1
+  name: Toa Hordika Nuju
+  year: 2005
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 8910-1
+  name: Toa Kongu
+  year: 2007
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 8913-1
+  name: Toa Nuparu
+  year: 2007
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 8619-1
+  name: Vahki Keerakh
+  year: 2004
+  theme: miscellaneous
+  owned: true
+  figures: []
+- id: 7597-1
+  name: Western Train Chase
+  year: 2010
+  theme: miscellaneous
+  owned: true
+  figures: [toy004, toy008, toy003]
+- id: 7590-1
+  name: Woody and Buzz to the Rescue
+  year: 2010
+  theme: miscellaneous
+  owned: true
+  figures: [toy004, toy003]

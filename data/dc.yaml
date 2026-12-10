@@ -23,6 +23,11 @@
     - label: The Batman Movie
       image: sh0786
       owned: false
+    - label: The Lego Movie
+      image: tlm090
+      owned: true
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70817-1
 - name: Robin - Dick Grayson
   variants:
     - label: Lego Batman Movie
