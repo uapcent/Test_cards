@@ -17,8 +17,15 @@
       owned: false
 - name: Aragorn
   variants:
+    # TODO: this version has no label, next to the labelled King Elessar.
     - image: lor017
       owned: false
+    - label: King Elessar
+      image: lor163
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
 - name: Gandalf
   variants:
     - label: The Grey
@@ -53,8 +60,15 @@
       owned: false
 - name: Arwen
   variants:
+    # TODO: this version has no label, next to the labelled Yellowish Green Dress.
     - image: lor121
       owned: false
+    - label: Yellowish Green Dress
+      image: lor164
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
 - name: Galadriel
   variants:
     - image: lor103
@@ -92,3 +106,73 @@
       owned: false
     - image: lor070
       owned: false
+- name: Denethor
+  variants:
+    - image: lor158
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Faramir
+  variants:
+    - image: lor160
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Gandalf the White
+  variants:
+    - label: Printed Legs
+      image: lor154
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: King of Gondor Statue
+  variants:
+    - image: lor157
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Peregrin Took (Pippin)
+  variants:
+    # TODO: "Peregrin Took (Pippin)" here, "Pippin Took" (lor123) elsewhere in this file.
+    - label: Black Surcoat, Dark Green Cape
+      image: lor159
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Soldier of Gondor
+  variants:
+    - label: Light Nougat Head, Dark Tan Eyebrows
+      image: lor156
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Soldier of Gondor
+  variants:
+    - label: Light Nougat Head, Reddish Brown Eyebrows
+      image: lor155
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Soldier of Gondor
+  variants:
+    - label: Medium Tan Head, Cheek Lines
+      image: lor161
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1
+- name: Soldier of Gondor
+  variants:
+    - label: Medium Tan Head, Dimples
+      image: lor162
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=11377-1

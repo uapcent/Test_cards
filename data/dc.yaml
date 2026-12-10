@@ -1,3 +1,5 @@
+# TODO: These pictures are in source_images/ but have no entry here: sh1075 to sh1080,
+# sh1082 to sh1091. Register them, or remove them (npm run images:unused lists them).
 - name: Batman
   variants:
     - label: New 52
@@ -28,6 +30,12 @@
       owned: true
       year: 2015
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70817-1
+    # TODO: the label of sh1121 is BrickLink's whole description.
+    - label: Dark Bluish Gray Suit, Cowl with White Eyes, Black Boots
+      image: sh1121
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=76332-1
 - name: Robin - Dick Grayson
   variants:
     - label: Lego Batman Movie
@@ -334,8 +342,14 @@
       owned: false
 - name: Bruce Wayne
   variants:
+    # TODO: this version has no label, next to the labelled sh1114.
     - image: sh0308
       owned: false
+    - label: Black Suit with Dark Blue Tie
+      image: sh1114
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=30726-1
 - name: Dick Grayson
   variants:
     - image: sh0236
@@ -369,3 +383,12 @@
       image: sh0149
       owned: true
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=76026-1
+- name: Batman Batsuit
+  variants:
+    # TODO: the character is named "Batman Batsuit", but "Batman" already exists. The
+    # label is BrickLink's whole description.
+    - label: Black with Yellow Belt with Medium Nougat Details, Cowl with White Eyes, Flexible Rubber Cape, Trans-Light Blue Head
+      image: sh1115
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=30726-1

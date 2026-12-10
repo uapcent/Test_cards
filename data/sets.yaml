@@ -591,3 +591,77 @@
   theme: miscellaneous
   owned: true
   figures: [toy004, toy003]
+- id: 30726-1
+  name: "Batman: Bruce Wayne and the Batsuit paper bag"
+  year: 2026
+  theme: dc
+  owned: true
+  figures: [sh1115, sh1114]
+- id: col29-3
+  name: Bionicle Cosplayer, Series 29 (Complete Set with Stand and Accessories)
+  year: 2026
+  theme: lego-city
+  owned: true
+  figures: [col475]
+- id: 71858-1
+  name: Four Weapons Blacksmith
+  year: 2026
+  theme: ninjago
+  owned: true
+  figures: [njo1008, njo1011, njo1010, njo1007, njo1009, njo0996]
+- id: col29-4
+  name: Monster Hunter, Series 29 (Complete Set with Stand and Accessories)
+  year: 2026
+  theme: lego-city
+  owned: true
+  figures: [col476]
+- id: col29-11
+  name: Mysterious Ronin, Series 29 (Complete Set with Stand and Accessories)
+  year: 2026
+  theme: ninjago
+  owned: true
+  figures: [col483]
+- id: 71866-1
+  name: Ninja Character Display
+  year: 2026
+  theme: ninjago
+  owned: true
+  figures: [njo1004, njo0998, njo0997, njo1005, njo1006, njo1002, njo0996, njo1003]
+- id: 76332-1
+  name: The Batman Batmobile
+  year: 2026
+  theme: dc
+  owned: true
+  figures: [sh1121]
+- id: 11377-1
+  name: Minas Tirith
+  year: 2026
+  theme: lord-of-the-rings
+  owned: false
+  wishlist: true
+  figures: [lor163, lor164, lor158, lor160, lor154, lor157, lor159, lor156, lor155, lor161, lor162]
+- id: 71861-1
+  name: The Old Town
+  year: 2026
+  theme: ninjago
+  owned: false
+  wishlist: true
+  figures: [njo1020, njo1014, njo1027, njo1028, njo1026, njo1021, njo1000, njo1023, njo1017, njo1015, njo1005, njo1016, njo1025, njo1024, njo1012, njo1007, njo1019, njo1013, njo0996, njo1018, njo1001, njo1022, njo0999, njo1003]
+- id: col29-6
+  name: Trash Monster, Series 29 (Complete Set with Stand and Accessories)
+  year: 2026
+  theme: lego-city
+  owned: true
+  figures: [col478]
+- id: col29-1
+  name: Robot T. rex, Series 29 (Complete Set with Stand and Accessories)
+  year: 2026
+  theme: lego-city
+  owned: true
+  figures: [col473]
+- id: 75449-1
+  name: Siege of Mandalore Battle Pack
+  year: 2026
+  theme: star-wars
+  owned: true
+  figures: [sw1278, sw1487, sw1486]

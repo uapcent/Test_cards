@@ -1,3 +1,5 @@
+# TODO: These pictures are in source_images/ but have no entry here: njo0990, njo0991.
+# Register them, or remove them (npm run images:unused lists them).
 - name: Kai
   glow: '#ff0000ff'
   variants:
@@ -15,6 +17,11 @@
     - label: Legacy
       image: njo0492
       owned: true
+    - label: Blacksmith, Dark Orange Apron
+      image: njo1008
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
 - name: Jay
   glow: '#00c3ffff'
   variants:
@@ -99,6 +106,11 @@
       owned: true
       year: 2016
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
+    - label: The Golden Weapons, Legacy
+      image: njo1007
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
 - name: Sensei Wu
   variants:
     - label: Lego Ninjago Movie
@@ -325,3 +337,240 @@
       owned: true
       year: 2017
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: Master of Earth
+  variants:
+    - label: Benton
+      image: njo1011
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Maya
+  variants:
+    - label: Legacy
+      image: njo1010
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Ray
+  variants:
+    - label: Legacy
+      image: njo1009
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Wu Sensei
+  variants:
+    # TODO: "Wu Sensei" here, "Sensei Wu" elsewhere in this file.
+    - label: Golden Weapons Legacy
+      image: njo0996
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Cole ZX
+  variants:
+    # TODO: the character is named "Cole ZX", but "Cole" already exists.
+    - label: Legacy
+      image: njo1004
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: Legacy, Hair
+      image: njo1027
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Jay ZX
+  variants:
+    # TODO: the character is named "Jay ZX", but "Jay" already exists.
+    - label: Legacy
+      image: njo0998
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: Legacy, Aviator Cap, Neck Bracket
+      image: njo1017
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai ZX
+  variants:
+    # TODO: the character is named "Kai ZX", but "Kai" already exists.
+    - label: Legacy, Shoulder Armor, Head Wrap
+      image: njo0997
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: Legacy, Shoulder Armor, Hair
+      image: njo1015
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Lloyd ZX
+  variants:
+    # TODO: the character is named "Lloyd ZX", but "Lloyd" already exists.
+    - label: Legacy
+      image: njo1005
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Master of Lightning
+  variants:
+    - label: Libber
+      image: njo1006
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Samurai X (Nya)
+  variants:
+    - label: Legacy
+      image: njo1002
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Zane ZX
+  variants:
+    # TODO: the character is named "Zane ZX", but "Zane" already exists. Zane already has
+    # a ZX label (njo0031).
+    # TODO: njo1003: the cutout has a small bite out of the white head wrap. Fix it by
+    # hand, then add the ID to scripts/manual_cutouts.txt.
+    - label: Legacy
+      image: njo1003
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Administration Agent
+  variants:
+    - image: njo1020
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Chuck the Carpenter
+  variants:
+    - image: njo1014
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Dr. Julien
+  variants:
+    - image: njo1028
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Dr. Sanders Saunders
+  variants:
+    - label: Krux Disguise
+      image: njo1026
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Faith
+  variants:
+    - label: Legacy
+      image: njo1021
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: First Spinjitzu Master
+  variants:
+    - image: njo1000
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Harumi
+  variants:
+    # TODO: njo1023: the cutout has pieces of the white hair missing. Fix it by hand, then
+    # add the ID to scripts/manual_cutouts.txt.
+    - label: Legacy
+      image: njo1023
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Lord Garmadon
+  variants:
+    # TODO: "Lord Garmadon" here, "Garmadon" elsewhere in this file.
+    - label: Legacy, Pearl Dark Gray Helmet
+      image: njo1016
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Loyalist
+  variants:
+    - image: njo1025
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Loyalist Leader
+  variants:
+    - label: Dr. LaRow
+      image: njo1024
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Mystake
+  variants:
+    - label: Light Bluish Gray Sweater
+      image: njo1012
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Postman (Mailman)
+  variants:
+    - label: Legacy
+      image: njo1019
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Statue
+  variants:
+    - label: Pearl Gold Conical Hat
+      image: njo1013
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Acronix
+  variants:
+    - image: njo1018
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Garmadon
+  variants:
+    - label: Black Master Tunic
+      image: njo1001
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Krux
+  variants:
+    - label: Hair
+      image: njo1022
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Wu
+  variants:
+    - label: Black Master Tunic
+      image: njo0999
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1

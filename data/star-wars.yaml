@@ -1,3 +1,5 @@
+# TODO: These pictures are in source_images/ but have no entry here: sw1419. Register
+# them, or remove them (npm run images:unused lists them).
 - name: Qui-Gon Jinn
   glow: '#4bff27ff'
   variants:
@@ -398,3 +400,26 @@
       owned: true
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1425
+- name: Clone Trooper, 501st Legion, 332nd Company (Phase 2)
+  variants:
+    # TODO: sw1278: the cutout has holes in the white armour and a leftover shadow. Fix it
+    # by hand, then add the ID to scripts/manual_cutouts.txt.
+    - label: Helmet with Holes and Togruta Markings
+      image: sw1278
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=75449-1
+- name: Mandalorian Super Commando
+  variants:
+    - label: Printed Legs, Female
+      image: sw1487
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=75449-1
+- name: Mandalorian Super Commando
+  variants:
+    - label: Printed Legs, Male
+      image: sw1486
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=75449-1

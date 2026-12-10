@@ -1,3 +1,5 @@
+# TODO: These pictures are in source_images/ but have no entry here: twn510 to twn517.
+# Register them, or remove them (npm run images:unused lists them).
 - name: Johnny Thunder
   variants:
     - label: Desert
@@ -281,6 +283,8 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7310-1
 - name: Robot T. rex
   variants:
+    # TODO: col473 is labelled "Minifigure Only without Stand and Accessories"; "Series
+    # 29" (as on col483) would be better.
     - label: Minifigure Only without Stand and Accessories
       image: col473
       owned: true
@@ -288,6 +292,8 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col473
 - name: Bionicle Cosplayer (Toa Tahu)
   variants:
+    # TODO: col475 is labelled "Minifigure Only without Stand and Accessories"; "Series
+    # 29" (as on col483) would be better.
     - label: Minifigure Only without Stand and Accessories
       image: col475
       owned: true
@@ -295,13 +301,17 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col475
 - name: Monster Hunter
   variants:
+    # TODO: col476 is labelled "Minifigure Only without Stand and Accessories"; "Series
+    # 29" (as on col483) would be better.
     - label: Minifigure Only without Stand and Accessories
       image: col476
-      owned: false
+      owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col476
 - name: Trash Monster
   variants:
+    # TODO: col478 is labelled "Minifigure Only without Stand and Accessories"; "Series
+    # 29" (as on col483) would be better.
     - label: Minifigure Only without Stand and Accessories
       image: col478
       owned: true
