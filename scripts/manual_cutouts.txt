@@ -1,0 +1,10 @@
+# Image IDs whose cutout in assets/minifigures_images/cutouts/ was fixed by
+# hand, usually because the figure itself is mostly white and the flood fill
+# in makeCutouts.py can't tell it apart from the BrickLink background.
+#
+# `python scripts/makeCutouts.py` never touches an existing cutout anyway.
+# This list only matters for `--force`, which otherwise redoes every cutout:
+# an ID listed here is left alone instead of being overwritten.
+#
+# One BrickLink ID per line, e.g.:
+# sw0812
