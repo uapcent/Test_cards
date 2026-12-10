@@ -4,7 +4,7 @@ import { extractSetId, pictureUrl, setCatalogUrl } from "../../../scripts/lib/br
 import { variants as collectionVariants, themes } from "../../data/collection.js";
 import { sets as savedSets } from "../../data/sets.js";
 import { themeText } from "./registerYaml.js";
-import { callDevServer, guessTheme, splitBrickLinkName } from "./registerShared.js";
+import { callDevServer, describeVariants, guessTheme, splitBrickLinkName } from "./registerShared.js";
 
 // The Set tab of the Register page: give a set number, and every minifigure in the box is
 // matched by its BrickLink ID against the collection. One you have needs nothing; one that
@@ -71,7 +71,7 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
         owned: true,
         wishlist: false,
         replica: false,
-        figures: rows.map(row => (row.kind === "new" ? { ...row, themeKey } : row))
+        figures: rows
       });
     } catch (problem) {
       setError(problem.message);
@@ -81,6 +81,10 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
   }
 
   const change = fields => setDraft(current => ({ ...current, ...fields }));
+  // moving the set to another theme makes any "variant of this one" choice point at the wrong
+  // file, so those are cleared, as changing a figure's own theme does
+  const changeTheme = themeKey =>
+    setDraft(current => ({ ...current, themeKey, figures: current.figures.map(row => (row.kind === "new" && !row.themeKey ? { ...row, choice: null } : row)) }));
   const changeRow = (id, fields) =>
     setDraft(current => ({ ...current, figures: current.figures.map(row => (row.id === id ? { ...row, ...fields } : row)) }));
 
@@ -91,9 +95,11 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
   // with that name, or start a new one when there are several or none
   const rows = (draft?.figures ?? []).map(row => {
     if (row.kind !== "new") return row;
-    const sameName = sameNameOf(charactersOf(row.themeKey), row.name);
+    // a new figure follows the set's theme until it is given one of its own
+    const themeKey = row.themeKey ?? draft.themeKey;
+    const sameName = sameNameOf(charactersOf(themeKey), row.name);
     const target = row.choice === "new" ? null : (row.choice ?? (sameName.length === 1 ? sameName[0].index : null));
-    return { ...row, sameName, target };
+    return { ...row, themeKey, sameName, target };
   });
 
   const alreadySaved = draft && savedSets.find(set => set.id === draft.id);
@@ -147,7 +153,7 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
           <input id="set-year" type="text" inputMode="numeric" value={draft.year} onChange={event => change({ year: event.target.value })} />
 
           <label htmlFor="set-theme">Theme</label>
-          <select id="set-theme" value={draft.themeKey} onChange={event => change({ themeKey: event.target.value })}>
+          <select id="set-theme" value={draft.themeKey} onChange={event => changeTheme(event.target.value)}>
             {themes.map(theme => (
               <option key={theme.key} value={theme.key}>
                 {theme.name}
@@ -242,15 +248,15 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
                           {row.sameName.length > 0 && (
                             <div className="ed-choice ed-choice--column" role="group" aria-label={`Where ${row.name} goes`}>
                               <p className="ed-hint">
-                                {row.name} is already in {themeName(row.themeKey)}: one of its variants, or a character of its own?
+                                {row.name} is already in {themeName(row.themeKey)}. Add this figure to it as another variant, or make it a character of its own?
                               </p>
                               {row.sameName.map(({ character, index }) => (
                                 <button key={index} type="button" className={row.target === index ? "is-on" : ""} onClick={() => changeRow(row.id, { choice: index })}>
-                                  Variant of this one: {character.variants.map(variant => variant.label || variant.image || "?").join(", ")}
+                                  Add to the existing {character.name}: {describeVariants(character)}
                                 </button>
                               ))}
                               <button type="button" className={row.target === null ? "is-on" : ""} onClick={() => changeRow(row.id, { choice: "new" })}>
-                                A new, separate character
+                                Make {row.sameName.length > 1 ? "another" : "a second"} {row.name}
                               </button>
                             </div>
                           )}

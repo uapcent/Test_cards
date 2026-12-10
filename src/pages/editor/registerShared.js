@@ -55,3 +55,14 @@ export async function savePicture(id) {
     return problem.message;
   }
 }
+
+// An existing character's variants as the same-name choice shows them: the code first, since
+// it says which figure it is (dim015 is Lego Dimensions, sc139 Speed Champions), and the label
+// after it in brackets. "dim015 (Back to the Future), sc139"
+export const describeVariants = character =>
+  character.variants
+    .map(variant => {
+      const code = variant.image ?? "no code";
+      return variant.label ? `${code} (${variant.label})` : code;
+    })
+    .join(", ");

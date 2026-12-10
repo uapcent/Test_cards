@@ -4,7 +4,7 @@ import { catalogUrl, extractId, pictureUrl } from "../../../scripts/lib/bricklin
 import { variants as collectionVariants, themes } from "../../data/collection.js";
 import { docText, themeText } from "./registerYaml.js";
 import RegisterSet from "./RegisterSet.jsx";
-import { callDevServer, guessTheme, savePicture, splitTitle } from "./registerShared.js";
+import { callDevServer, describeVariants, guessTheme, savePicture, splitTitle } from "./registerShared.js";
 import { applyAll, applySets } from "./setsYaml.js";
 import { download } from "./useYamlDoc.js";
 import "./editor.css";
@@ -201,16 +201,16 @@ export default function RegisterPage() {
               {sameName.length > 0 && (
                 <div className="ed-choice ed-choice--column" role="group" aria-label="Where it goes">
                   <p className="ed-hint">
-                    {draft.name} is already in {themeName(draft.themeKey)}. Names repeat on purpose, so say whether this is one of its
-                    variants or a character of its own.
+                    {draft.name} is already in {themeName(draft.themeKey)}. Add this figure to it as another variant, or make it a
+                    character of its own? Names repeat on purpose.
                   </p>
                   {sameName.map(({ character, index }) => (
                     <button key={index} type="button" className={target === index ? "is-on" : ""} onClick={() => change({ choice: index })}>
-                      Variant of this one: {character.variants.map(variant => variant.label || variant.image || "?").join(", ")}
+                      Add to the existing {character.name}: {describeVariants(character)}
                     </button>
                   ))}
                   <button type="button" className={target === null ? "is-on" : ""} onClick={() => change({ choice: "new" })}>
-                    A new, separate character
+                    Make {sameName.length > 1 ? "another" : "a second"} {draft.name}
                   </button>
                 </div>
               )}
