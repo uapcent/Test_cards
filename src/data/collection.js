@@ -40,7 +40,9 @@ function buildVariant(raw, characterId, index) {
       : null,
     owned: !!raw.owned,
     wishlist: !!raw.wishlist,
-    defective: !!raw.defective,
+    // not official LEGO: a lesser copy of a real figure, or a design of its own (see
+    // docs/data-model.md). It used to be called `defective`.
+    replica: !!raw.replica,
     year: raw.year ?? null,
     set: raw.set ?? null,
     // the longer name that does not fit in the label, and the film, comic or game the
@@ -84,7 +86,8 @@ function buildCharacter(raw, themeKey, themeName, index) {
     displayVariant,
     displayIndex: variants.indexOf(displayVariant),
     wishlist: variants.some(variant => variant.wishlist),
-    defective: variants.some(variant => variant.defective),
+    // any of its variants is not official LEGO
+    replica: variants.some(variant => variant.replica),
     state: !withImage
       ? "unknown"
       : ownedCount === 0

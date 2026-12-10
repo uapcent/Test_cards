@@ -202,9 +202,9 @@
   color: var(--gold);
 }
 
-.tile__mark--warning {
+.tile__mark--replica {
   left: 14px;
-  color: var(--red);
+  color: var(--replica);
 }
 
 /* ---------- name, variants, facts ---------- */

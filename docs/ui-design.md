@@ -1,6 +1,6 @@
 # The layouts and why they work this way
 
-The site keeps three ways of looking at the same collection, plus the voting page and the card packs.
+The site keeps three ways of looking at the same collection, plus the voting page, the card packs and the sets.
 They were drawn as wireframes before any of them was built; the boards are in
 [prototypes/](prototypes/) and the decisions taken from them are recorded here.
 
@@ -51,7 +51,7 @@ constant.
 | Some variants owned | gold segment around the ring |
 | Not owned | darkened portrait with a padlock |
 | No picture | black disc |
-| Defective | red ring |
+| Replica (not official LEGO) | dashed lilac ring |
 | Wishlist | gold star |
 | Several variants | small count |
 
@@ -227,6 +227,24 @@ guaranteed-Rare toggles, sound and volume) with presets for Normal, Lucky, All
 Legendary and All Gold. Odds are weights, not percentages; the page shows the
 resulting percentages.
 
+## Sets
+
+The sets in `data/sets.yaml`, as tiles grouped by theme, newest first. A counter at the top
+says how many are owned and wanted and how many of their figures are in the collection.
+Filters: All, Owned, Wanted, Missing figures, Replicas; and, when sets span more than one
+theme, a row of theme chips to show just one.
+
+**A tile is a box.** There are no set pictures, so a tile is the theme's colour with its
+backdrop picture behind, darkened, and the set number on it, plus a row of small tokens for
+its figures and a have/total count. Wanted sets are desaturated. The badge says Complete,
+Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that marks a
+replica everywhere.
+
+**Choosing a set shows its figures** as tokens in the panel on the right, drawn the same way
+as on the Tokens page; a token opens the usual details panel, which in turn lists "In your
+sets" with links back here (`#/sets?set=76026-1`). A figure the collection does not have is
+a black disc that links to BrickLink. On a phone the panel moves below the tiles.
+
 ## Card editor (local only)
 
 `#/card-editor` is a tool for setting up the trading cards' look without editing YAML by
@@ -283,6 +301,17 @@ after the files are in `data/`, since the scripts read the collection from there
 only fills gaps: `--missing` skips thumbnails that exist, because the full
 `npm run thumbnails` redoes all of them and takes about six minutes.
 
+**The Set tab** of `#/register` adds a set. Give a set number or URL; the dev server reads
+the set's catalog page and its inventory tab (`/__dev/bricklink-set`; the older inventory
+page turns scripts away) and lists the minifigures in the box. Each is matched by ID: one you
+own needs nothing, one in a theme file that you do not own can be marked owned, and a new
+one is filled in for registering the way the figure tab would, including the "variant or a
+separate character" question. "I own it" ticks every figure, "I want it" unticks them; a
+new figure can also be left out of the collection, and stays in the set's list. Tick
+*Replica* for a set that is not official LEGO. Both tabs share one list and one export, so
+a theme file touched by both comes out once, and `sets.yaml` is offered next to the theme
+files; a set already in it is replaced where it stands.
+
 **`#/check`** goes through every figure straight from the YAML and lists what is missing.
 Problems: no code, an odd or repeated code, no cutout, no thumbnail, no `owned`. Notes
 (hidden until you tick them): no original in `source_images/`, a web link instead of a
@@ -290,7 +319,7 @@ code, no year, no set. It also lists image files no figure uses, and a full art 
 not named after a code or not yet optimised. The folders are read from the dev server
 each time, so *Check again* sees a fix without a restart.
 
-The endpoints behind both are `/__dev/files`, `/__dev/bricklink` and `/__dev/picture`, in
+The endpoints behind both are `/__dev/files`, `/__dev/bricklink`, `/__dev/bricklink-set` and `/__dev/picture`, in
 `vite.config.js`. They are a dev-server plugin (`apply: "serve"`), so a build has none.
 The parsing of a catalog page is shared with the command-line script in
 `scripts/lib/bricklink.js`.

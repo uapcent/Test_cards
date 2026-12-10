@@ -67,7 +67,7 @@ and the session album. Still open:
 
 - **Sound has never been tuned by ear.** The riser, the impact and the pitch climb were
   written blind; expect to adjust them.
-- **Finishes still to add:** a misprint for `defective: true` figures, an etched or
+- **Finishes still to add:** a misprint for `replica: true` figures, an etched or
   textured finish, and theme-flavoured effects (hyperspace streaks for Star Wars, a
   halftone for Marvel). The foil may be too vivid, the Rare holographic is subtle and
   Gold reads more yellow than metallic.

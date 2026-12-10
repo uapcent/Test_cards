@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import { Icon } from "./icons.jsx";
+import { setsByFigure } from "../data/sets.js";
 
 export default function DetailsDialog({ character, variantIndex, onVariant, onClose }) {
   const closeRef = useRef(null);
   const variant = character.variants[variantIndex] ?? character.displayVariant;
+  const inSets = (variant.brickLinkId && setsByFigure.get(variant.brickLinkId)) || [];
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -108,7 +110,7 @@ export default function DetailsDialog({ character, variantIndex, onVariant, onCl
             <dd>
               {variant.owned ? "Owned" : "Not owned"}
               {variant.wishlist ? " · on the wishlist" : ""}
-              {variant.defective ? " · defective" : ""}
+              {variant.replica ? " · replica, not official LEGO" : ""}
             </dd>
           </div>
           <div>
@@ -125,6 +127,21 @@ export default function DetailsDialog({ character, variantIndex, onVariant, onCl
               )}
             </dd>
           </div>
+          {inSets.length > 0 && (
+            <div className="details__wide">
+              <dt>In your sets</dt>
+              <dd>
+                {inSets.map((set, index) => (
+                  <span key={set.id}>
+                    {index > 0 && ", "}
+                    <a href={`#/sets?set=${encodeURIComponent(set.id)}`} onClick={onClose}>
+                      {set.number} {set.name}
+                    </a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
           <div>
             <dt>BrickLink</dt>
             <dd>

@@ -64,15 +64,15 @@
   background: #222;
 }
 
-.card--defective {
+.card--replica {
   opacity: 0.5;
 }
 
-.card__defective {
+.card__replica {
   position: absolute;
   top: 4px;
   left: 4px;
-  color: var(--red);
+  color: var(--replica);
   pointer-events: none;
 }
 

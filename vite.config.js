@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
-import { ID_PATTERN, fetchCatalogPage, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
+import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
 // Full-art pictures are named after a BrickLink ID like every other image, but
 // the page has to know which figures have one, so the folder is listed once
@@ -49,6 +49,7 @@ const runPython = (script, args = []) =>
 // cannot read BrickLink itself (no CORS), nor see which files are in the folders.
 //   GET  /__dev/files              the image files in each folder, read fresh every time
 //   GET  /__dev/bricklink?id=      what a catalog page says: name, label, year, theme
+//   GET  /__dev/bricklink-set?id=  a set's name, year, theme and minifigures (id 76026-1)
 //   POST /__dev/picture?id=        saves BrickLink's picture into source_images/
 //   POST /__dev/make-images        runs the cutout and thumbnail scripts, as npm run does
 function devTools() {
@@ -87,6 +88,10 @@ ${result.output}
               if (!result.ok) return json(res, 200, { ok: false, output: log });
             }
             return json(res, 200, { ok: true, output: log });
+          }
+          if (url.pathname === "/bricklink-set") {
+            if (!SET_ID_PATTERN.test(id)) return json(res, 400, { error: "That is not a BrickLink set number like 76026-1." });
+            return json(res, 200, await fetchSet(id));
           }
           if (!ID_PATTERN.test(id)) return json(res, 400, { error: "That is not a BrickLink ID." });
           if (url.pathname === "/bricklink") {

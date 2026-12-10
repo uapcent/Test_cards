@@ -8,6 +8,8 @@
   --muted: #a3a9b4;
   --gold: #f2c14e;
   --red: #ef5350;
+  /* replicas: anything not official LEGO */
+  --replica: #c9b8ff;
   --disc: #dcd8cf;
   /* behind a figure's transparent padding: darkest at the centre, so it frames
      the figure instead of clashing with whatever colour the figure itself is */
@@ -83,8 +85,11 @@ kbd {
   background: conic-gradient(var(--gold) 0 var(--owned-share), var(--ring) var(--owned-share) 100%);
 }
 
-.token--defective {
-  background: var(--red);
+/* not official LEGO: a dashed ring in its own colour, so it never passes for the real thing */
+.token--replica {
+  background: var(--bg);
+  outline: 2px dashed var(--replica);
+  outline-offset: -2px;
 }
 
 .token--selected,

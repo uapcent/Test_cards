@@ -98,7 +98,7 @@
     - label: Guy Gardner
       image: tp302
       owned: true
-      defective: true
+      replica: true
 - name: The Flash
   glow: '#ffe600ff'
   variants:
@@ -115,7 +115,7 @@
     - label: Justice Gang
       image: tp301
       owned: true
-      defective: true
+      replica: true
     - label: Classic
       image: sh0461
       owned: false

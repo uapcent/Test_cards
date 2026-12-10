@@ -61,7 +61,7 @@ export default function ClassicPage() {
               return (
                 <div
                   key={character.id}
-                  className={`card ${variant.defective ? "card--defective" : ""}`}
+                  className={`card ${variant.replica ? "card--replica" : ""}`}
                   role="button"
                   style={character.glow ? { "--glow-color": character.glow } : undefined}
                   tabIndex={0}
@@ -93,8 +93,8 @@ export default function ClassicPage() {
                     i
                   </button>
 
-                  {variant.defective && (
-                    <span className="card__defective"><Icon name="warning" size={16} title="Defective" /></span>
+                  {variant.replica && (
+                    <span className="card__replica"><Icon name="warning" size={16} title="Replica, not official LEGO" /></span>
                   )}
 
                   <div className="card__overlay">

@@ -105,8 +105,8 @@ export default function ShowcasePage() {
                   {character.wishlist && (
                     <span className="tile__mark tile__mark--star"><Icon name="star" size={15} /></span>
                   )}
-                  {character.defective && (
-                    <span className="tile__mark tile__mark--warning"><Icon name="warning" size={15} /></span>
+                  {character.replica && (
+                    <span className="tile__mark tile__mark--replica" title="Replica, not official LEGO"><Icon name="warning" size={15} /></span>
                   )}
                 </button>
               );

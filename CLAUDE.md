@@ -17,7 +17,7 @@ npm run preview  # serves dist/
 
 With `npm run dev` running there is one extra page, `#/card-editor`, for setting up the
 trading cards' look (see [docs/ui-design.md](docs/ui-design.md#card-editor-local-only)).
-It does not exist in a build. Likewise `#/register` (add figures from a BrickLink code,
+It does not exist in a build. Likewise `#/register` (add figures, or a whole set, from a BrickLink code,
 export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
 [docs/ui-design.md](docs/ui-design.md#register-and-check-local-only).
 
@@ -44,8 +44,8 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top. |
-| `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings; Packs is a folder of its own. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID. |
+| `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings, Sets; Packs is a folder of its own. |
 | `src/components/` | Pieces shared between layouts: the token, the details dialog, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`. |

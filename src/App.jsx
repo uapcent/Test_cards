@@ -4,6 +4,7 @@ import ShowcasePage from "./pages/ShowcasePage.jsx";
 import ClassicPage from "./pages/ClassicPage.jsx";
 import RankingsPage from "./pages/RankingsPage.jsx";
 import PacksPage from "./pages/packs/PacksPage.jsx";
+import SetsPage from "./pages/SetsPage.jsx";
 
 // Hash routes keep every page reachable on GitHub Pages without server rules
 const PAGES = [
@@ -11,7 +12,8 @@ const PAGES = [
   { route: "showcase", label: "Showcase", Page: ShowcasePage },
   { route: "classic", label: "Classic", Page: ClassicPage },
   { route: "rankings", label: "Rankings", Page: RankingsPage },
-  { route: "packs", label: "Packs", Page: PacksPage }
+  { route: "packs", label: "Packs", Page: PacksPage },
+  { route: "sets", label: "Sets", Page: SetsPage }
 ];
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers
@@ -27,7 +29,8 @@ if (import.meta.env.DEV) {
 }
 
 function useHashRoute() {
-  const read = () => window.location.hash.replace(/^#\/?/, "") || "tokens";
+  // anything after "?" is for the page itself (#/sets?set=76026-1 opens on that set)
+  const read = () => window.location.hash.replace(/^#\/?/, "").split("?")[0] || "tokens";
   const [route, setRoute] = useState(read);
 
   useEffect(() => {

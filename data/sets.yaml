@@ -1,0 +1,18 @@
+# The sets in the collection, shown on the Sets page (#/sets).
+#
+# A set lists its minifigures by BrickLink ID only. Whether you have a figure still comes
+# from the theme files, so nothing about a figure is written twice, and a figure can be in
+# any number of sets.
+#
+#   id        the BrickLink set number, with its -1: 76026-1
+#   name      shown on the tile
+#   year      optional
+#   theme     the key of one of the themes in themes.yaml, for grouping and colour
+#   owned     true when you have the set
+#   wishlist  optional; a set you want but do not have
+#   replica   optional; not an official LEGO set. Its figures carry replica: true in
+#             their theme file.
+#   figures   BrickLink IDs of its minifigures: [sh0087, sh0147]
+#
+# Add sets from the Set tab of the Register page (npm run dev, then #/register).
+[]

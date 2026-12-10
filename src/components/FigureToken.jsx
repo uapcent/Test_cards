@@ -13,7 +13,7 @@ export default function FigureToken({ character, selected, tabIndex, onPreview, 
 
   const classes = ["token", `token--${character.state}`];
   if (selected) classes.push("token--selected");
-  if (character.defective) classes.push("token--defective");
+  if (character.replica) classes.push("token--replica");
 
   return (
     <button
@@ -25,7 +25,7 @@ export default function FigureToken({ character, selected, tabIndex, onPreview, 
       onFocus={() => onPreview(character.id)}
       onBlur={() => onPreview(null)}
       onClick={() => onOpen(character.id)}
-      aria-label={`${character.name}, ${STATE_LABELS[character.state]}${
+      aria-label={`${character.name}, ${STATE_LABELS[character.state]}${character.replica ? ", replica" : ""}${
         character.variants.length > 1 ? `, ${owned} variants` : ""
       }`}
     >

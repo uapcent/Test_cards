@@ -49,3 +49,72 @@ export function parseCatalogPage(html, id) {
 
   return { nameGuess, labelGuess, yearGuess, themeGuess, hasLargeImage };
 }
+
+// ---------- sets ----------
+// A set number as BrickLink writes it: 76026-1, 6864-1, SDCC2015-1. A bare number gets
+// its "-1", the first (and usually only) edition.
+export const SET_ID_PATTERN = /^[a-z0-9]+-[0-9]+$/i;
+
+export const setCatalogUrl = id => `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${id}`;
+
+export function extractSetId(input) {
+  const text = input.trim();
+  const fromUrl = text.match(/[?&]S=([a-z0-9-]+)/i);
+  const id = fromUrl ? fromUrl[1] : text;
+  if (SET_ID_PATTERN.test(id)) return id;
+  return /^[a-z0-9]+$/i.test(id) ? `${id}-1` : null;
+}
+
+const BROWSER = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+};
+
+const decode = text =>
+  text
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+
+// What a set's catalog page says: its name, year, BrickLink theme, and the internal item
+// number its inventory is listed under
+export function parseSetPage(html) {
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
+  const name = decode(title.replace(/\s*:\s*Set\s+\S+\s*\|\s*BrickLink\s*$/i, ""));
+  const year = html.match(/Year Released:\s*<a[^>]*>(\d{4})/i)?.[1] ?? "";
+  const themeGuess = decode(html.match(/catalogTree\.asp\?itemType=S">Sets<\/A>:\s*<A[^>]*>([^<]+)<\/A>/i)?.[1] ?? "");
+  const itemId = html.match(/idItem:\s*(\d+)/)?.[1] ?? null;
+  return { name, year, themeGuess, itemId };
+}
+
+// The minifigures of a set, from the inventory tab of its catalog page. Only the regular
+// items count: extras, counterparts and alternates are not what comes in the box. The old
+// catalogItemInv.asp page would be simpler but turns scripts away.
+export function parseSetInventory(html) {
+  const regular = html.split(/<TR class="pciinvExtraHeader">/i).find(part => /^\s*<TD[^>]*>\s*Regular Items/i.test(part)) ?? html;
+  const figures = [];
+  for (const row of regular.split(/<TR class="pciinvItemRow/i).slice(1)) {
+    const id = row.match(/inventory_add\.asp\?a=M&(?:amp;)?itemId=([a-z0-9-]+)/i)?.[1];
+    if (!id) continue;
+    const quantity = Number(row.match(/<TD>\s*(\d+)\s*<\/TD>/i)?.[1] ?? 1);
+    const name = decode(row.match(/<b>([^<]*)<\/b>/i)?.[1] ?? "");
+    const known = figures.find(figure => figure.id === id);
+    if (known) known.quantity += quantity;
+    else figures.push({ id, name, quantity });
+  }
+  return figures;
+}
+
+export async function fetchSet(id) {
+  const url = setCatalogUrl(id);
+  const page = await fetch(url, { headers: BROWSER });
+  if (!page.ok) throw new Error(`BrickLink returned ${page.status} for ${url}`);
+  const facts = parseSetPage(await page.text());
+  if (!facts.itemId) throw new Error(`BrickLink has no set ${id}.`);
+  const inventoryUrl = `https://www.bricklink.com/v2/catalog/catalogitem_invtab.page?idItem=${facts.itemId}&st=1&show_invid=0&show_matchcolor=1&show_pglink=0&show_pcc=0&show_missingpcc=0`;
+  const inventory = await fetch(inventoryUrl, { headers: BROWSER });
+  if (!inventory.ok) throw new Error(`BrickLink returned ${inventory.status} for the inventory of ${id}`);
+  return { id, url, name: facts.name, year: facts.year, themeGuess: facts.themeGuess, figures: parseSetInventory(await inventory.text()) };
+}

@@ -498,3 +498,67 @@
   font-size: 12px;
   white-space: pre-wrap;
 }
+
+/* ---------- Register: the Set tab ---------- */
+/* a set has no picture of its own here: its number on a box, as on the Sets page */
+.ed-set-box {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  width: 56px;
+  height: 56px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--panel-soft);
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.ed-set-box--large {
+  width: 120px;
+  height: 90px;
+  padding: 8px 10px;
+  font-size: 24px;
+}
+
+.ed-set-figures li {
+  align-items: flex-start;
+}
+
+.ed-set-figures .ed-tags {
+  justify-content: flex-start;
+  max-width: none;
+  margin: 4px 0;
+}
+
+.ed-set-figures .ed-check {
+  margin-top: 6px;
+}
+
+.ed-set-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+
+.ed-set-fields > label:not(.ed-check) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ed-set-fields > .ed-choice,
+.ed-set-fields > .ed-check {
+  grid-column: 1 / -1;
+}
+
+.ed-replica {
+  padding: 8px 12px;
+  border: 1px dashed var(--replica);
+  border-radius: 8px;
+}

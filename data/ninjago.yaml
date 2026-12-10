@@ -224,7 +224,7 @@
     - label: Tournament of Elements
       image: njo0126
       owned: true
-      defective: true
+      replica: true
 - name: Cyren
   variants:
     - label: Skybound

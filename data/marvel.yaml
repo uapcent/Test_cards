@@ -192,12 +192,12 @@
   variants:
     - image: TP285
       owned: true
-      defective: true
+      replica: true
 - name: Invisible Woman
   variants:
     - image: TP286
       owned: true
-      defective: true
+      replica: true
 - name: Human Torch
   variants:
     - image: TP287

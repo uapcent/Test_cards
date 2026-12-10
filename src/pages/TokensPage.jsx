@@ -136,7 +136,7 @@ export default function TokensPage() {
             {shownVariant.set && (
               <li>* <a href={shownVariant.set} target="_blank" rel="noopener noreferrer">Set page</a></li>
             )}
-            {shownVariant.defective && <li>* Defective</li>}
+            {shownVariant.replica && <li>* Replica, not official LEGO</li>}
             {shownVariant.wishlist && <li>* On the wishlist</li>}
           </ul>
         </section>

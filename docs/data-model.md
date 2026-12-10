@@ -58,7 +58,7 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | `label` | The name of this version: `Hoth`, `New 52`, `Legacy`. Optional for single-variant characters. |
 | `owned` | Whether you have it. Always written out. |
 | `wishlist` | Optional; marks it with a star. |
-| `defective` | Optional; marks it in red. |
+| `replica` | Optional. The figure is not official LEGO: either a lesser copy of a real figure (the Dungeons & Dragons and Tudor Corner ones) or a design of its own (the Fantastic Four). Both kinds are one flag, since what matters is that it isn't LEGO. Drawn with a dashed lilac ring and a lilac warning mark. It was called `defective` until the sets work; the 14 figures that had it were renamed. |
 | `year` | Optional release year. |
 | `set` | Optional link to the set or figure on BrickLink. |
 | `description` | Optional. The part of a long name that does not fit in the label: `Hammerhead - Space Suit` next to the label `Mark 45`. Shown on Showcase, on the Tokens page's selected panel and in the details panel. |
@@ -183,6 +183,32 @@ of a theme file:
 The theme files know nothing about cards. It is a second layer joined to the collection
 by name or ID, in `src/data/cardPool.js`; see [architecture.md](architecture.md) and the
 Packs section of [ui-design.md](ui-design.md).
+
+## Sets
+
+`data/sets.yaml` lists sets, shown on the Sets page (`#/sets`):
+
+```yaml
+- id: 76026-1          # the BrickLink set number, with its -1
+  name: Gorilla Grodd Goes Bananas
+  year: 2015
+  theme: dc            # one of the keys in themes.yaml
+  owned: true          # or owned: false with wishlist: true
+  replica: true        # optional: not an official LEGO set
+  figures: [sh0087, sh0147, sh0148, sh0149]
+```
+
+A set names its figures by BrickLink ID and nothing else. Whether you have a figure, its
+picture and its name all come from the theme files, as everywhere else, so a figure can be in
+any number of sets without being written twice. An ID that no theme file has is shown on the
+Sets page as "not in the collection". `src/data/sets.js` does the join.
+
+**Replicas.** A replica set is not official LEGO, and neither are the figures it brings. When
+the Register page adds one, each figure it marks as owned (new, or known but not owned yet)
+gets `replica: true` in its theme file. A figure you already own officially is left alone.
+
+Sets are added from the Set tab of the Register page, under `npm run dev`; see
+[ui-design.md](ui-design.md#register-and-check-local-only).
 
 ## History of the format
 
