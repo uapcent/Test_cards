@@ -97,3 +97,10 @@ and the session album. Still open:
 6. Theme icons are drawn here rather than taken from brand artwork.
 7. Trading cards are session-only: nothing about the packs or the album is ever stored.
 8. A trading card is one variant, and its rarity is fixed per figure; only the pull is random.
+
+## Battle (prototype)
+
+One starter deck (Sensei Wu's ninja) against the Skulkin, in a run of two fights. What is
+planned next, and the icons that still need drawing, are in
+[battle-design.md](battle-design.md#not-built-yet). The balance has only been checked by
+the simulator, never by playing.

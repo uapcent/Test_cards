@@ -66,6 +66,7 @@ reading this model and deciding how to draw it.
 | Classic | `#/classic` | The original page, ported. Cards that cycle their variants. |
 | Rankings | `#/rankings` | Elo voting between two pictures. |
 | Packs | `#/packs` | Trading-card booster packs and an album. See below. |
+| Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 

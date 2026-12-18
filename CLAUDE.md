@@ -31,6 +31,7 @@ npm run images:unused       # lists images no character uses; add -- --delete to
 npm run register            # interactive: add a figure from a BrickLink URL
 npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals go to source_images/full_arts/
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
+npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
 ```
 
 Run `cutouts` before `thumbnails` when adding a figure — thumbnails are built
@@ -44,8 +45,8 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID. |
-| `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings, Sets; Packs is a folder of its own. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks. |
+| `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings, Sets; Packs and Battle are folders of their own. |
 | `src/components/` | Pieces shared between layouts: the token, the details dialog, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`. |
@@ -71,6 +72,7 @@ its cutout, never edited by hand itself.
 - [docs/data-model.md](docs/data-model.md) — the YAML, field by field, and how to add a figure.
 - [docs/images.md](docs/images.md) — the three image sizes and the scripts that make them.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
+- [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.

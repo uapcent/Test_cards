@@ -12,7 +12,8 @@
     "register": "node scripts/registerFigure.js",
     "card-stats": "node scripts/fetchCardStats.js",
     "full-arts": "python scripts/optimizeFullArts.py",
-    "theme-backgrounds": "python scripts/optimizeThemeBackgrounds.py"
+    "theme-backgrounds": "python scripts/optimizeThemeBackgrounds.py",
+    "battle-sim": "node scripts/battleSim.js"
   },
   "dependencies": {
     "react": "^19.3.0",

@@ -1,0 +1,431 @@
+# The battle prototype: cards, decks and encounters. Read by src/data/battle.js; the
+# rules that act on all of this are in src/lib/battleEngine.js, and the reasoning in
+# docs/battle-design.md.
+#
+# A character is a body: health, attack and a counter (how many turns between its
+# attacks; 0 never attacks). Its looks are BrickLink IDs, and each look carries its own
+# ability. For a `disguise` character (the ninja), playing a second look on the one
+# already on the board swaps the ability and keeps everything else: health, attack,
+# statuses, gear. Without `disguise`, every copy is a unit of its own (the skeletons).
+#
+# An ability:
+#   text      what the card says. Written by hand, so keep it in step with the rest.
+#   strike    whom an attack hits: opposite (default), pierce (opposite and the one
+#             behind it), frontRow (the first enemy in every lane), threeLanes (its lane
+#             and both beside it), leader, random
+#   hits      how many times an attack strikes, default 1
+#   bonus     extra attack damage: { vs: burn, amount: 3 } against a status, or
+#             { shield: true } for as much as its own Shield
+#   effects   a list of { on, do, to, amount }:
+#     on      place, attack, hit, death, turn, allyAttack, allyDeath, allyDisguise, equip
+#     do      damage, status (with `status:`), double (a status), heal, attackUp,
+#             counter (adds turns; negative hurries), setCounter, cleanse, leaveBones,
+#             raise (with `card:` and an amount or `all`), revive
+#     to      self, subject (who set it off), attacker, hit (whom the attack hit),
+#             opposite, enemyFront, allEnemies, wetEnemies, randomEnemy, enemyLeader,
+#             adjacentAllies, allAllies, otherAllies, hitNeighbours
+#     ifTag   only when the unit that set it off has this tag
+#     once    only the first time
+
+# The marks shown on cards until the real icons are drawn. See docs/battle-design.md.
+icons:
+  health: "❤"
+  attack: "⚔"
+  counter: "⏳"
+  leader: "♛"
+  shield: "🛡"
+  burn: "🔥"
+  freeze: "❄"
+  wet: "💧"
+  silence: "🔇"
+  gear: "🔧"
+
+statuses:
+  shield: Blocks that much damage before health.
+  burn: Takes that much damage at the start of each turn, then it goes down by 1.
+  freeze: The counter does not go down for that many turns.
+  wet: The next damage it takes, except from Burn, is doubled.
+  silence: Its own ability does nothing for that many turns. Gear still works.
+
+characters:
+  # ---------- Sensei Wu's ninja ----------
+  wu:
+    name: Sensei Wu
+    role: leader
+    tags: [ninja, master]
+    health: 10
+    attack: 2
+    counter: 3
+    looks:
+      njo0064:
+        text: When a ninja changes disguise, it heals 2 and attacks at the end of this turn.
+        effects:
+          - { on: allyDisguise, do: heal, to: subject, amount: 2 }
+          - { on: allyDisguise, do: setCounter, to: subject, amount: 1 }
+
+  kai:
+    name: Kai
+    role: icon
+    disguise: true
+    tags: [ninja, fire]
+    health: 6
+    attack: 2
+    counter: 3
+    looks:
+      njo0007:
+        text: Attacks apply 2 Burn.
+        effects:
+          - { on: attack, do: status, status: burn, to: hit, amount: 2 }
+      njo0009:
+        text: "When placed: 2 Burn to the first enemy in every lane."
+        effects:
+          - { on: place, do: status, status: burn, to: enemyFront, amount: 2 }
+      njo0121:
+        text: Deals 3 more damage to burning enemies.
+        bonus:
+          - { vs: burn, amount: 3 }
+      njo0360:
+        text: Attacks hit the enemy opposite and the one behind it, with 1 Burn each.
+        strike: pierce
+        effects:
+          - { on: attack, do: status, status: burn, to: hit, amount: 1 }
+      njo0492:
+        text: "When placed: doubles the Burn on every enemy."
+        effects:
+          - { on: place, do: double, status: burn, to: allEnemies }
+
+  jay:
+    name: Jay
+    role: icon
+    disguise: true
+    tags: [ninja, lightning]
+    health: 5
+    attack: 2
+    counter: 2
+    looks:
+      njo0004:
+        text: "Attacks shock: 1 damage to the enemies beside the target."
+        effects:
+          - { on: attack, do: damage, to: hitNeighbours, amount: 1 }
+      njo0137:
+        text: "When placed: 2 damage to every Wet enemy."
+        effects:
+          - { on: place, do: damage, to: wetEnemies, amount: 2 }
+      njo0210:
+        text: "Flies: attacks hit the enemy leader, whatever stands in the way."
+        strike: leader
+      njo0986:
+        text: Whenever an ally attacks, Jay's counter drops by 1.
+        effects:
+          - { on: allyAttack, do: counter, to: self, amount: -1 }
+      njo0852:
+        text: "When placed: chain lightning, 3, 2 and 1 damage to random enemies."
+        effects:
+          - { on: place, do: damage, to: randomEnemy, amount: 3 }
+          - { on: place, do: damage, to: randomEnemy, amount: 2 }
+          - { on: place, do: damage, to: randomEnemy, amount: 1 }
+
+  zane:
+    name: Zane
+    role: icon
+    disguise: true
+    tags: [ninja, ice, robot]
+    health: 6
+    attack: 1
+    counter: 3
+    looks:
+      njo0018:
+        text: Attacks Freeze the target for 1 turn.
+        effects:
+          - { on: attack, do: status, status: freeze, to: hit, amount: 1 }
+      njo0111:
+        text: "When placed: Freeze the enemy opposite for 2 turns."
+        effects:
+          - { on: place, do: status, status: freeze, to: opposite, amount: 2 }
+      njo0266:
+        text: "When placed: Freeze the first enemy in every lane for 1 turn."
+        effects:
+          - { on: place, do: status, status: freeze, to: enemyFront, amount: 1 }
+      njo0306:
+        text: "When placed: the enemy opposite loses its ability for 3 turns."
+        effects:
+          - { on: place, do: status, status: silence, to: opposite, amount: 3 }
+      njo0922:
+        text: "When hit: Freeze the attacker for 1 turn."
+        effects:
+          - { on: hit, do: status, status: freeze, to: attacker, amount: 1 }
+
+  cole:
+    name: Cole
+    role: icon
+    disguise: true
+    tags: [ninja, earth]
+    health: 9
+    attack: 2
+    counter: 4
+    looks:
+      njo0015:
+        text: "When placed: 4 Shield."
+        effects:
+          - { on: place, do: status, status: shield, to: self, amount: 4 }
+      njo0262:
+        text: "When placed: 2 Shield to the allies in the lanes beside him."
+        effects:
+          - { on: place, do: status, status: shield, to: adjacentAllies, amount: 2 }
+      njo0575:
+        text: "When hit: gains 1 Shield."
+        effects:
+          - { on: hit, do: status, status: shield, to: self, amount: 1 }
+      njo0900:
+        text: Attacks deal extra damage equal to his Shield.
+        bonus:
+          - { shield: true }
+
+  nya:
+    name: Nya
+    role: icon
+    disguise: true
+    tags: [ninja, water]
+    health: 5
+    attack: 2
+    counter: 3
+    looks:
+      njo0012:
+        text: Attacks make the target Wet.
+        effects:
+          - { on: attack, do: status, status: wet, to: hit, amount: 1 }
+      njo0050:
+        text: "Samurai X: when placed, 3 Shield. Attacks hit the enemy opposite and the one behind it."
+        strike: pierce
+        effects:
+          - { on: place, do: status, status: shield, to: self, amount: 3 }
+      njo0245:
+        text: "When placed: puts out Burn and Freeze on every ally, and makes the first enemy in every lane Wet."
+        effects:
+          - { on: place, do: cleanse, to: allAllies }
+          - { on: place, do: status, status: wet, to: enemyFront, amount: 1 }
+
+  lloyd:
+    name: Lloyd
+    role: icon
+    disguise: true
+    tags: [ninja, energy]
+    health: 7
+    attack: 2
+    counter: 4
+    looks:
+      njo0123:
+        text: "Spinjitzu: attacks hit the first enemy in every lane."
+        strike: frontRow
+      njo0209:
+        text: "When placed: heals every ally 2."
+        effects:
+          - { on: place, do: heal, to: allAllies, amount: 2 }
+      njo0853:
+        text: Whenever an ally changes disguise, Lloyd gains 1 Attack.
+        effects:
+          - { on: allyDisguise, do: attackUp, to: self, amount: 1 }
+
+  dummy:
+    name: Training Dummy
+    role: henchman
+    tags: [object]
+    health: 5
+    attack: 0
+    counter: 0
+    looks:
+      gen035:
+        text: Never attacks. Stands in the way.
+
+  dareth:
+    name: Dareth
+    role: henchman
+    tags: [ninja]
+    health: 3
+    attack: 1
+    counter: 2
+    looks:
+      njo0110:
+        text: The Brown Ninja. No ability, plenty of confidence.
+
+  # ---------- the Skulkin ----------
+  garmadon:
+    name: Garmadon
+    role: leader
+    tags: [villain, master]
+    health: 30
+    attack: 3
+    counter: 2
+    looks:
+      njo0013:
+        text: A fallen Skulkin leaves bones. Each time Garmadon attacks, a Skeleton rises from one pile.
+        effects:
+          - { on: allyDeath, do: leaveBones, ifTag: skulkin }
+          - { on: attack, do: raise, card: gen047, amount: 1 }
+    phase2:
+      text: "Darkness: attacks hit the first enemy in every lane, and every pile of bones rises."
+      strike: frontRow
+      effects:
+        - { on: allyDeath, do: leaveBones, ifTag: skulkin }
+        - { on: attack, do: raise, card: gen047, amount: all }
+
+  samukai:
+    name: Samukai
+    role: leader
+    tags: [skulkin, villain]
+    health: 20
+    attack: 2
+    counter: 3
+    looks:
+      njo0014:
+        text: "Four arms: attacks hit his lane and both lanes beside it."
+        strike: threeLanes
+    phase2:
+      text: "Four blades: attacks hit three lanes, twice."
+      strike: threeLanes
+      hits: 2
+
+  skeleton:
+    name: Skeleton
+    role: henchman
+    tags: [skulkin]
+    health: 3
+    attack: 2
+    counter: 2
+    looks:
+      gen047:
+        text: ""
+
+  bonezai:
+    name: Bonezai
+    role: character
+    tags: [skulkin]
+    health: 3
+    attack: 1
+    counter: 2
+    looks:
+      njo0008:
+        text: The first time he falls, he gets back up with 1 health.
+        effects:
+          - { on: death, do: revive, once: true }
+
+  chopov:
+    name: Chopov
+    role: character
+    tags: [skulkin]
+    health: 4
+    attack: 1
+    counter: 3
+    looks:
+      njo0005:
+        text: "When placed: 2 Shield."
+        effects:
+          - { on: place, do: status, status: shield, to: self, amount: 2 }
+
+  krazi:
+    name: Krazi
+    role: character
+    tags: [skulkin]
+    health: 3
+    attack: 2
+    counter: 3
+    looks:
+      njo0017:
+        text: Attacks a random enemy.
+        strike: random
+
+  frakjaw:
+    name: Frakjaw
+    role: character
+    tags: [skulkin]
+    health: 3
+    attack: 1
+    counter: 2
+    looks:
+      njo0244:
+        text: "When placed: the enemy opposite waits 2 turns longer."
+        effects:
+          - { on: place, do: counter, to: opposite, amount: 2 }
+
+  nuckal:
+    name: Nuckal
+    role: character
+    tags: [skulkin]
+    health: 5
+    attack: 2
+    counter: 3
+    looks:
+      njo0003:
+        text: Attacks twice.
+        hits: 2
+
+  wyplash:
+    name: Wyplash
+    role: character
+    tags: [skulkin]
+    health: 4
+    attack: 1
+    counter: 3
+    looks:
+      njo0028:
+        text: Whenever another Skulkin falls, he gains 1 Attack.
+        effects:
+          - { on: allyDeath, do: attackUp, to: self, amount: 1, ifTag: skulkin }
+
+# Cards that are not figures. Gear stays on the unit it is given to, through every
+# change of disguise, until the unit falls.
+gear:
+  sword-of-fire:
+    name: Sword of Fire
+    icon: "🗡"
+    text: "Gear: attacks apply 1 Burn."
+    grants:
+      effects:
+        - { on: attack, do: status, status: burn, to: hit, amount: 1 }
+  nunchucks-of-lightning:
+    name: Nunchucks of Lightning
+    icon: "⚡"
+    text: "Gear: attacks deal 1 damage to the enemies beside the target."
+    grants:
+      effects:
+        - { on: attack, do: damage, to: hitNeighbours, amount: 1 }
+  shurikens-of-ice:
+    name: Shurikens of Ice
+    icon: "❄"
+    text: "Gear: attacks Freeze the target for 1 turn."
+    grants:
+      effects:
+        - { on: attack, do: status, status: freeze, to: hit, amount: 1 }
+  scythe-of-quakes:
+    name: Scythe of Quakes
+    icon: "⛏"
+    text: "Gear: 3 Shield and 1 more Attack when given."
+    equip:
+      - { do: status, status: shield, to: self, amount: 3 }
+      - { do: attackUp, to: self, amount: 1 }
+
+# The starter pack: one leader known beforehand, and cards of its theme
+starters:
+  ninja:
+    name: Sensei Wu's ninja
+    leader: njo0064
+    cards: [njo0007, njo0009, njo0004, njo0137, njo0018, njo0111, njo0015, njo0262,
+            njo0012, njo0123, gen035, gen035, njo0110, sword-of-fire, scythe-of-quakes]
+
+# A run is these fights in order. Between fights, the reward is a choice of cards.
+run:
+  - key: patrol
+    name: Skeleton patrol
+    leader: njo0014
+    opening: [gen047, gen047]
+    deck: [gen047, gen047, gen047, njo0008, njo0005, njo0017, njo0244]
+  - key: garmadon
+    name: Lord Garmadon
+    leader: njo0013
+    opening: [gen047, njo0005]
+    deck: [gen047, gen047, gen047, gen047, njo0008, njo0017, njo0244, njo0003, njo0028, njo0005]
+
+# What a reward offers: three of these, not counting what is already in the deck twice
+rewards: [njo0121, njo0360, njo0492, njo0210, njo0986, njo0852, njo0266, njo0306, njo0922,
+          njo0575, njo0900, njo0050, njo0245, njo0209, njo0853, nunchucks-of-lightning,
+          shurikens-of-ice, sword-of-fire, scythe-of-quakes]

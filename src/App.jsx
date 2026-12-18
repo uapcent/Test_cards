@@ -6,6 +6,9 @@ import RankingsPage from "./pages/RankingsPage.jsx";
 import PacksPage from "./pages/packs/PacksPage.jsx";
 import SetsPage from "./pages/SetsPage.jsx";
 
+// The battle prototype is loaded only when opened, since nothing else needs its code
+const BattlePage = lazy(() => import("./pages/battle/BattlePage.jsx"));
+
 // Hash routes keep every page reachable on GitHub Pages without server rules
 const PAGES = [
   { route: "tokens", label: "Tokens", Page: TokensPage },
@@ -13,7 +16,8 @@ const PAGES = [
   { route: "classic", label: "Classic", Page: ClassicPage },
   { route: "rankings", label: "Rankings", Page: RankingsPage },
   { route: "packs", label: "Packs", Page: PacksPage },
-  { route: "sets", label: "Sets", Page: SetsPage }
+  { route: "sets", label: "Sets", Page: SetsPage },
+  { route: "battle", label: "Battle", Page: BattlePage }
 ];
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers
