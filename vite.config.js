@@ -26,6 +26,15 @@ const themeArt = (() => {
   }
 })();
 
+// The sets that have a picture, made by `npm run set-images`. Read once, like the full arts.
+const setImages = (() => {
+  try {
+    return readdirSync("assets/set_images").filter(file => /\.webp$/i.test(file));
+  } catch {
+    return [];
+  }
+})();
+
 const IMAGE_FILE = /\.(png|webp|jpe?g|avif)$/i;
 const listImages = folder => {
   try {
@@ -123,6 +132,6 @@ export default defineConfig({
   publicDir: "assets",
   // stale files from an earlier build must not ship
   build: { emptyOutDir: true },
-  define: { __FULL_ARTS__: JSON.stringify(fullArts), __THEME_ART__: JSON.stringify(themeArt) },
+  define: { __FULL_ARTS__: JSON.stringify(fullArts), __THEME_ART__: JSON.stringify(themeArt), __SET_IMAGES__: JSON.stringify(setImages) },
   plugins: [react(), yaml(), devTools()]
 });

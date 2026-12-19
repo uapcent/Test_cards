@@ -98,6 +98,26 @@ every figure now has local files. The code still copes with a remote URL — it
 falls back to the thumbnail and draws the tile with a plain frame instead of a
 silhouette — which is worth keeping for figures that are not on BrickLink at all.
 
+## Set pictures
+
+`assets/set_images/<set id>.webp` (`9493-1.webp`) is the picture on the Sets page, at most
+800 x 600. `npm run set-images` downloads BrickLink's picture of every set in
+`data/sets.yaml` that has none, keeps it as it came in `source_images/sets/`, makes the
+plain background transparent and saves the WebP. Collectible-series entries are left out, since they are
+not shown as sets. Pass set numbers to do only those, `--limit 3` to try a few, `--force`
+to redo one. A set without a picture shows its number on the theme's colour instead. The
+dev server needs a restart to notice a new one, as with full arts.
+
+The background is filled in from outside the picture, then the soft shadows under the model
+and the pure white gaps seen through it are cleared too. A mostly white set can lose bits
+of its own bricks that way; add it to `KEEP_SHADOWS` in the script and run
+`npm run set-images -- --rebuild`, which remakes the WebPs from the kept originals.
+
+Or fix it by hand, as with a figure's cutout: edit `assets/set_images/<set id>.webp`
+(keeping the name and the transparency; the original is in `source_images/sets/`) and add
+the set number to `scripts/manual_cutouts.txt`, so `--rebuild` and `--force` leave it alone. A few
+old pictures are of a scene rather than a plain background, and are left whole.
+
 ## Theme backdrops
 
 ## Full arts

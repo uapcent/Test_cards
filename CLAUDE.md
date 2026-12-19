@@ -19,7 +19,9 @@ With `npm run dev` running there is one extra page, `#/card-editor`, for setting
 trading cards' look (see [docs/ui-design.md](docs/ui-design.md#card-editor-local-only)).
 It does not exist in a build. Likewise `#/register` (add figures, or a whole set, from a BrickLink code,
 export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
-[docs/ui-design.md](docs/ui-design.md#register-and-check-local-only).
+[docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
+the sets and the figures disagree and asks which is true; see
+[docs/ui-design.md](docs/ui-design.md#review-sets-local-only).
 
 Image helpers:
 
@@ -30,6 +32,7 @@ npm run theme-backgrounds   # shrinks assets/theme_backgrounds/*, always redone
 npm run images:unused       # lists images no character uses; add -- --delete to remove
 npm run register            # interactive: add a figure from a BrickLink URL
 npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals go to source_images/full_arts/
+npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
 ```
@@ -49,7 +52,7 @@ its cutout, never edited by hand itself.
 | `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings, Sets; Packs and Battle are folders of their own. |
 | `src/components/` | Pieces shared between layouts: the token, the details dialog, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
-| `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`. |
+| `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`. |
 | `source_images/` | Full-size originals. Not served, only used to make the two sizes above. |
 | `scripts/` | Image tools and the BrickLink scripts; `scripts/lib/collection.js` is how the JS ones read the collection. |
 | `docs/` | Longer explanations, listed below. |
@@ -76,6 +79,7 @@ its cutout, never edited by hand itself.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.
+- [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
 
 ## History in one paragraph
 

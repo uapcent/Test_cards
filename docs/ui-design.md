@@ -239,11 +239,14 @@ theme, a row of theme chips to show just one.
 tile, not counted, and not listed under "In your sets". They stay in `sets.yaml`. A complete
 series (`71047-2`) is still a set.
 
-**A tile is a box.** There are no set pictures, so a tile is the theme's colour with its
-backdrop picture behind, darkened, and the set number on it, plus a row of small tokens for
-its figures and a have/total count. Wanted sets are desaturated. The badge says Complete,
-Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that marks a
-replica everywhere.
+**A tile is a box.** With a picture (`npm run set-images`, see [images.md](images.md#set-pictures))
+the set stands on the theme's colour and backdrop picture, darkened further so the model
+shows, with its number on a tag in the theme's colour; the panel shows the picture large
+above the name, on the same backdrop. Without one, the tile is the backdrop with the set
+number on it. Either way it has a row of small
+tokens for its figures and a have/total count. Wanted sets are desaturated. The badge says
+Complete, Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that
+marks a replica everywhere.
 
 **Choosing a set shows its figures** as tokens in the panel on the right, drawn the same way
 as on the Tokens page; a token opens the usual details panel, which in turn lists "In your
@@ -328,6 +331,35 @@ The endpoints behind both are `/__dev/files`, `/__dev/bricklink`, `/__dev/brickl
 `vite.config.js`. They are a dev-server plugin (`apply: "serve"`), so a build has none.
 The parsing of a catalog page is shared with the command-line script in
 `scripts/lib/bricklink.js`.
+
+## Review sets (local only)
+
+**`#/review-sets`** is the third local page, added and locked like the others. The sets
+came after the figures, so the two disagree in places; this page finds where and asks what
+is true, in four tabs:
+
+- **Do you own the set?** Sets not owned and not wanted that hold a figure you own. *I have
+  this set* marks it owned; *I have a replica* marks it owned and `replica: true`, and its
+  owned figures replicas too; *Came loose / not sure* changes nothing (many figures came
+  from BrickLink on their own, and BrickLink no longer keeps the order history that would
+  say which); *Remove set* deletes it.
+- **Owned sets lacking figures:** an owned set with figures not owned or not in the
+  collection. *I have all its figures* marks the ones in the collection owned; the others
+  have to be registered from the Register page's Set tab first.
+- **Replica mix-ups:** an owned replica set with official figures, or an owned official set
+  with replica figures.
+- **Figures in no set:** owned figures no set lists, each with *Add to a set…* or *Loose
+  figure*.
+
+Each figure in a set shows the other sets that list it, in gold when one of them is owned,
+which is usually the sign that it is in a set it did not come from. *Other set…* moves it
+to a set already in the file, or to a new one given a number and a name; *Remove* takes it
+out. A set you do not own that loses its last figure this way is deleted with it.
+
+Like the card editor it edits in memory and offers `sets.yaml` and any touched theme file
+as downloads. An answer that changes nothing (*came loose*, *that's right*) is remembered in
+the browser's `localStorage`, not in the data, so the question stays away without the
+files carrying a flag for it; *Show answered* brings them back.
 
 ## Details panel
 

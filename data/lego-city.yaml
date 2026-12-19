@@ -283,36 +283,28 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=7310-1
 - name: Robot T. rex
   variants:
-    # TODO: col473 is labelled "Minifigure Only without Stand and Accessories"; "Series
-    # 29" (as on col483) would be better.
-    - label: Minifigure Only without Stand and Accessories
+    - label: Series 29
       image: col473
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col473
 - name: Bionicle Cosplayer (Toa Tahu)
   variants:
-    # TODO: col475 is labelled "Minifigure Only without Stand and Accessories"; "Series
-    # 29" (as on col483) would be better.
-    - label: Minifigure Only without Stand and Accessories
+    - label: Series 29
       image: col475
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col475
 - name: Monster Hunter
   variants:
-    # TODO: col476 is labelled "Minifigure Only without Stand and Accessories"; "Series
-    # 29" (as on col483) would be better.
-    - label: Minifigure Only without Stand and Accessories
+    - label: Series 29
       image: col476
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=col476
 - name: Trash Monster
   variants:
-    # TODO: col478 is labelled "Minifigure Only without Stand and Accessories"; "Series
-    # 29" (as on col483) would be better.
-    - label: Minifigure Only without Stand and Accessories
+    - label: Series 29
       image: col478
       owned: true
       year: 2026

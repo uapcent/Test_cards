@@ -218,6 +218,7 @@
   variants:
     - image: sh1081
       owned: true
+      replica: true
     - image: sh0593
       owned: false
 - name: Sinestro

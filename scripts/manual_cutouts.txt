@@ -6,5 +6,9 @@
 # This list only matters for `--force`, which otherwise redoes every cutout:
 # an ID listed here is left alone instead of being overwritten.
 #
-# One BrickLink ID per line, e.g.:
+# Set pictures in assets/set_images/ go in this list too, by set number, and
+# are then left alone by `npm run set-images -- --rebuild` and `--force`.
+#
+# One BrickLink ID or set number per line, e.g.:
 # sw0812
+# 9493-1

@@ -182,7 +182,8 @@ export default function SetsPage() {
                       onClick={() => choose(set)}
                       style={{ "--theme-accent": set.theme?.accent ?? "#3a404c", ...(set.theme?.art ? { "--theme-art": `url("${set.theme.art}")` } : {}) }}
                     >
-                      <span className="set-tile__box">
+                      <span className={`set-tile__box${set.image ? " has-photo" : ""}`}>
+                        {set.image && <img className="set-tile__photo" src={set.image} alt="" loading="lazy" />}
                         <span className="set-tile__number">{set.number}</span>
                         <span className={`set-badge set-badge--${kind}`}>{badge}</span>
                       </span>
@@ -213,7 +214,8 @@ export default function SetsPage() {
             aria-label={`Set ${current.number}`}
             style={{ "--theme-accent": current.theme?.accent ?? "#3a404c", ...(current.theme?.art ? { "--theme-art": `url("${current.theme.art}")` } : {}) }}
           >
-            <div className="sets-panel__hero">
+            <div className={`sets-panel__hero${current.image ? " has-photo" : ""}`}>
+              {current.image && <img className="sets-panel__photo" src={current.image} alt={`Set ${current.number}, ${current.name}`} />}
               <span className="sets-panel__kicker">
                 {current.theme?.name ?? "No theme"}
                 {current.year ? ` · ${current.year}` : ""}

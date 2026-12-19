@@ -10,6 +10,10 @@ export const setCatalogUrl = id => `https://www.bricklink.com/v2/catalog/catalog
 // "76026-1" is shown as 76026; a second edition (-2) keeps its suffix
 export const setNumber = id => id.replace(/-1$/, "");
 
+// the sets with a picture in assets/set_images/, listed by vite.config.js
+const withImage = new Set(__SET_IMAGES__);
+const setImage = id => (withImage.has(`${id}.webp`) ? `${import.meta.env.BASE_URL}set_images/${id}.webp` : null);
+
 // the first variant with each ID, the same one Register and Check would find
 const byBrickLinkId = new Map();
 for (const entry of variants) {
@@ -47,7 +51,8 @@ function buildSet(raw) {
     have,
     total: figures.length,
     complete: figures.length > 0 && have === figures.length,
-    url: setCatalogUrl(id)
+    url: setCatalogUrl(id),
+    image: setImage(id)
   };
 }
 
