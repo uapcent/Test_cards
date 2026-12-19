@@ -440,6 +440,7 @@
   year: 2022
   theme: miscellaneous
   owned: true
+  replica: true
   figures: [btf002, btf001]
 - id: 8648-1
   name: Buzz Saw
@@ -1104,9 +1105,15 @@
   theme: miscellaneous
   owned: false
   figures: [dim016]
-- id: 21103-1
-  name: The DeLorean Time Machine
-  year: 2013
+- id: 77256-1
+  name: Time Machine from Back to the Future
+  year: 2026
   theme: miscellaneous
-  owned: false
-  figures: [idea001]
+  owned: true
+  figures: [sc138, sc139]
+- id: 40806-1
+  name: Gingerbread AT-AT Walker
+  year: 2025
+  theme: star-wars
+  owned: true
+  figures: [sw1483]

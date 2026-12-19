@@ -27,6 +27,7 @@
     - label: Red Jacket
       image: btf001
       owned: true
+      replica: true
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=10300-1
 - name: Doc Brown
@@ -37,6 +38,7 @@
     - label: Yellow Coat
       image: btf002
       owned: true
+      replica: true
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=10300-1
 - name: Dr. Peter Venkman
