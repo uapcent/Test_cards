@@ -239,11 +239,14 @@ theme, a row of theme chips to show just one.
 tile, not counted, and not listed under "In your sets". They stay in `sets.yaml`. A complete
 series (`71047-2`) is still a set.
 
-**A tile is a box.** There are no set pictures, so a tile is the theme's colour with its
-backdrop picture behind, darkened, and the set number on it, plus a row of small tokens for
-its figures and a have/total count. Wanted sets are desaturated. The badge says Complete,
-Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that marks a
-replica everywhere.
+**A tile is a box.** With a picture (`npm run set-images`, see [images.md](images.md#set-pictures))
+the set stands on the theme's colour and backdrop picture, darkened further so the model
+shows, with its number on a tag in the theme's colour; the panel shows the picture large
+above the name, on the same backdrop. Without one, the tile is the backdrop with the set
+number on it. Either way it has a row of small
+tokens for its figures and a have/total count. Wanted sets are desaturated. The badge says
+Complete, Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that
+marks a replica everywhere.
 
 **Choosing a set shows its figures** as tokens in the panel on the right, drawn the same way
 as on the Tokens page; a token opens the usual details panel, which in turn lists "In your
