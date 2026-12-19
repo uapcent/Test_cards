@@ -115,6 +115,9 @@ function Fight({ deck, encounter, onEnd }) {
   const [inspect, setInspect] = useState(null);
   const [log, setLog] = useState([]);
   const ended = useRef(false);
+  const endTimer = useRef(null);
+  // leaving the page during the pause after the last blow must not end a fight no one sees
+  useEffect(() => () => clearTimeout(endTimer.current), []);
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
   const busy = queue.length > 0;
@@ -135,7 +138,7 @@ function Fight({ deck, encounter, onEnd }) {
   useEffect(() => {
     if (state.over && !busy && !ended.current) {
       ended.current = true;
-      setTimeout(() => onEndRef.current(state.over), 1200);
+      endTimer.current = setTimeout(() => onEndRef.current(state.over), 1200);
     }
   }, [state.over, busy]);
 

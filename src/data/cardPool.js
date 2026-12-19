@@ -40,11 +40,23 @@ function standing(field) {
     .map(entry => entry?.[field])
     .filter(number => typeof number === "number")
     .sort((a, b) => a - b);
+  // how many numbers in the sorted list come before `number` (or, with `orEqual`, also
+  // equal it), by halving the list rather than reading it end to end
+  const countBelow = (number, orEqual = false) => {
+    let low = 0;
+    let high = known.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (known[middle] < number || (orEqual && known[middle] === number)) low = middle + 1;
+      else high = middle;
+    }
+    return low;
+  };
   return id => {
     const number = stats[id]?.[field];
     if (typeof number !== "number" || known.length < 2) return 0.5;
-    const first = known.indexOf(number);
-    const last = known.lastIndexOf(number);
+    const first = countBelow(number);
+    const last = countBelow(number, true) - 1;
     return (first + last) / 2 / (known.length - 1);
   };
 }

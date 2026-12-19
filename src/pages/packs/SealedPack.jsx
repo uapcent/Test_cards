@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeIcon } from "../../components/icons.jsx";
 import { prefersReducedMotion } from "../../lib/hooks.js";
 import { openPack } from "../../lib/packStore.js";
@@ -7,12 +7,15 @@ import { playRip } from "../../lib/sound.js";
 // The unopened pack: click to tear it
 export default function SealedPack({ size, sticker }) {
   const [ripping, setRipping] = useState(false);
+  const timer = useRef(null);
+  // leaving the page mid-tear must not open a pack in the background
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const rip = () => {
     if (ripping) return;
     setRipping(true);
     playRip();
-    setTimeout(() => {
+    timer.current = setTimeout(() => {
       openPack();
       setRipping(false);
     }, prefersReducedMotion() ? 0 : 650);
