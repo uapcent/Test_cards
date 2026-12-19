@@ -5,44 +5,24 @@ import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
-// Full-art pictures are named after a BrickLink ID like every other image, but
-// the page has to know which figures have one, so the folder is listed once
-// here. A new file needs the dev server restarted to be noticed.
-const fullArts = (() => {
+// The image files in a folder, or none if it does not exist
+const listImages = (folder, pattern = /\.(png|webp|jpe?g|avif)$/i) => {
   try {
-    return readdirSync("assets/full_arts").filter(file => /\.(png|webp|jpe?g)$/i.test(file));
-  } catch {
-    return [];
-  }
-})();
-
-// The pictures available as theme backdrops, for the dev-only card editor's picker. Read
-// once at start-up like the full arts.
-const themeArt = (() => {
-  try {
-    return readdirSync("assets/theme_backgrounds").filter(file => /\.(png|webp|jpe?g)$/i.test(file));
-  } catch {
-    return [];
-  }
-})();
-
-// The sets that have a picture, made by `npm run set-images`. Read once, like the full arts.
-const setImages = (() => {
-  try {
-    return readdirSync("assets/set_images").filter(file => /\.webp$/i.test(file));
-  } catch {
-    return [];
-  }
-})();
-
-const IMAGE_FILE = /\.(png|webp|jpe?g|avif)$/i;
-const listImages = folder => {
-  try {
-    return readdirSync(folder).filter(file => IMAGE_FILE.test(file));
+    return readdirSync(folder).filter(file => pattern.test(file));
   } catch {
     return [];
   }
 };
+
+// Pictures are named after a BrickLink ID or set number like every other image, but the
+// page has to know which ones exist, so these folders are listed once at start-up. A new
+// file needs the dev server restarted to be noticed.
+//   full arts: which figures have one
+//   theme backdrops: for the dev-only card editor's picker
+//   set pictures: made by `npm run set-images`
+const fullArts = listImages("assets/full_arts", /\.(png|webp|jpe?g)$/i);
+const themeArt = listImages("assets/theme_backgrounds", /\.(png|webp|jpe?g)$/i);
+const setImages = listImages("assets/set_images", /\.webp$/i);
 
 // Runs a Python script from the project folder and gives back what it printed
 const runPython = (script, args = []) =>
@@ -85,10 +65,10 @@ function devTools() {
             });
           }
           if (url.pathname === "/make-images" && req.method === "POST") {
-            // in this order, since thumbnails are made from the cutouts; the scripts
-            // themselves decide what needs doing (cutouts skips existing ones)
+            // in this order, since thumbnails are made from the cutouts. Cutouts skips the
+            // ones that exist; thumbnails is asked for only the figures that have none, since
+            // redoing all of them takes minutes
             let log = "";
-            // (and thumbnails only for the figures that have none: all of them take minutes)
             for (const [script, args] of [["makeCutouts.py", []], ["optimizeImages.py", ["--missing"]]]) {
               const result = await runPython(`scripts/${script}`, args);
               log += `$ python scripts/${script} ${args.join(" ")}

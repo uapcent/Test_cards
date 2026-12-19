@@ -1,15 +1,11 @@
+import { matchTheme } from "../../../scripts/lib/bricklink.js";
 import { themes } from "../../data/collection.js";
 
 // What the figure and set tabs of the Register page both need.
 
 // The theme BrickLink files a figure under, matched to one of ours by name
 export function guessTheme(name) {
-  const wanted = (name ?? "").toLowerCase();
-  if (!wanted) return themes[0].key;
-  const match =
-    themes.find(theme => theme.name.toLowerCase() === wanted) ??
-    themes.find(theme => theme.name.toLowerCase().includes(wanted) || wanted.includes(theme.name.toLowerCase()));
-  return match?.key ?? themes[0].key;
+  return (matchTheme(themes, name) ?? themes[0]).key;
 }
 
 // BrickLink writes "Iron Man - Mark 1 Armor, Trans-Clear Head" with no brackets, three

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { parse } from "yaml";
 import { extractSetId, pictureUrl, setCatalogUrl } from "../../../scripts/lib/bricklink.js";
-import { variants as collectionVariants, themes } from "../../data/collection.js";
+import { variants as collectionVariants, themeName, themes } from "../../data/collection.js";
 import { savedSets } from "../../data/sets.js";
 import { themeText } from "./registerYaml.js";
 import { callDevServer, describeVariants, guessTheme, splitBrickLinkName } from "./registerShared.js";
@@ -14,7 +14,6 @@ import { callDevServer, describeVariants, guessTheme, splitBrickLinkName } from 
 // Nothing is written here: the set goes into the page's list, and the files come from its
 // downloads. See setsYaml.js for what is written where.
 
-const themeName = key => themes.find(theme => theme.key === key)?.name ?? key;
 const sameNameOf = (characters, name) =>
   characters.map((character, index) => ({ character, index })).filter(({ character }) => character.name.trim().toLowerCase() === name.trim().toLowerCase());
 

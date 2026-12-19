@@ -1,11 +1,12 @@
 import rawSets from "../../data/sets.yaml";
-import { charactersById, themes, variants } from "./collection.js";
+import { setCatalogUrl } from "../../scripts/lib/bricklink.js";
+import { themesByKey, variants } from "./collection.js";
 
 // The sets in data/sets.yaml joined to the collection. A set names its figures by BrickLink
 // ID; everything else about a figure (its picture, whether you have it) comes from the theme
 // files, so this is the only place the two meet. See docs/data-model.md.
 
-export const setCatalogUrl = id => `https://www.bricklink.com/v2/catalog/catalogitem.page?S=${id}`;
+export { setCatalogUrl };
 
 // "76026-1" is shown as 76026; a second edition (-2) keeps its suffix
 export const setNumber = id => id.replace(/-1$/, "");
@@ -23,14 +24,14 @@ for (const entry of variants) {
 
 function buildSet(raw) {
   const id = String(raw.id);
-  const theme = themes.find(each => each.key === raw.theme) ?? null;
+  const theme = themesByKey.get(raw.theme) ?? null;
   const ids = [...new Set((raw.figures ?? []).map(String))];
   const figures = ids.map(figureId => {
     const entry = byBrickLinkId.get(figureId);
     return {
       id: figureId,
       // null for a figure the set names but the collection does not have
-      character: entry ? charactersById.get(entry.character.id) : null,
+      character: entry?.character ?? null,
       variant: entry?.variant ?? null,
       variantIndex: entry ? entry.character.variants.indexOf(entry.variant) : -1,
       owned: !!entry?.variant.owned

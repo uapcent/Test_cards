@@ -18,6 +18,7 @@
 import fs from "fs";
 import path from "path";
 import { dump, load } from "js-yaml";
+import { catalogUrl } from "./lib/bricklink.js";
 import { DATA_DIR, localImageIds } from "./lib/collection.js";
 
 const STATS_FILE = path.join(DATA_DIR, "card-stats.yaml");
@@ -60,7 +61,7 @@ function writeStats(stats) {
 class Blocked extends Error {}
 
 async function fetchPage(id) {
-  const url = `https://www.bricklink.com/v2/catalog/catalogitem.page?M=${id}`;
+  const url = catalogUrl(id);
   const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(30000) });
   if ([403, 429, 503].includes(res.status)) throw new Blocked(`BrickLink answered ${res.status}`);
   if (res.status === 404) return null;

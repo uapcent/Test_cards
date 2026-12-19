@@ -1,6 +1,6 @@
 import config from "../../data/battle.yaml";
 import { cardPool } from "./cardPool.js";
-import { themes } from "./collection.js";
+import { themesByKey } from "./collection.js";
 import { buildDefs } from "../lib/battleCards.js";
 
 // The battle cards, with their pictures and colours taken from the trading cards, so a
@@ -15,4 +15,4 @@ export const battleDefs = buildDefs(config, id => {
 export const battleConfig = config;
 export const battleIcons = config.icons;
 export const statusText = config.statuses;
-export const ninjagoArt = themes.find(theme => theme.key === "ninjago")?.art ?? null;
+export const ninjagoArt = themesByKey.get("ninjago")?.art ?? null;

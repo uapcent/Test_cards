@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { parse } from "yaml";
 import { catalogUrl, extractId, pictureUrl } from "../../../scripts/lib/bricklink.js";
-import { variants as collectionVariants, themes } from "../../data/collection.js";
+import { variants as collectionVariants, themeName, themes } from "../../data/collection.js";
 import { docText, themeText } from "./registerYaml.js";
 import RegisterSet from "./RegisterSet.jsx";
 import { callDevServer, describeVariants, guessTheme, savePicture, splitTitle } from "./registerShared.js";
@@ -118,7 +118,6 @@ export default function RegisterPage() {
     }
   }
 
-  const themeName = key => themes.find(theme => theme.key === key)?.name ?? key;
 
   return (
     <main className="ed">

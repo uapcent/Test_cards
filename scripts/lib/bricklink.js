@@ -118,3 +118,15 @@ export async function fetchSet(id) {
   if (!inventory.ok) throw new Error(`BrickLink returned ${inventory.status} for the inventory of ${id}`);
   return { id, url, name: facts.name, year: facts.year, themeGuess: facts.themeGuess, figures: parseSetInventory(await inventory.text()) };
 }
+
+// The theme BrickLink files an item under ("Super Heroes", "Ninjago"), matched to one of
+// ours by name: the same name first, then one name inside the other. Null if none fits.
+export function matchTheme(themes, brickLinkTheme) {
+  const wanted = (brickLinkTheme ?? "").toLowerCase();
+  if (!wanted) return null;
+  return (
+    themes.find(theme => theme.name.toLowerCase() === wanted) ??
+    themes.find(theme => theme.name.toLowerCase().includes(wanted) || wanted.includes(theme.name.toLowerCase())) ??
+    null
+  );
+}

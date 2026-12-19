@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { themes, characters, collection, charactersById } from "../data/collection.js";
+import { themes, themesByKey, characters, collection, charactersById } from "../data/collection.js";
 import FigureToken from "../components/FigureToken.jsx";
 import DetailsDialog from "../components/DetailsDialog.jsx";
 import { Icon, ThemeIcon } from "../components/icons.jsx";
@@ -46,7 +46,7 @@ export default function TokensPage() {
 
   const shown = charactersById.get(previewId) ?? charactersById.get(pinnedId);
   const shownVariant = shown.variants[variantIndexes[shown.id] ?? shown.displayIndex] ?? shown.displayVariant;
-  const shownTheme = themes.find(theme => theme.key === shown.themeKey);
+  const shownTheme = themesByKey.get(shown.themeKey);
   const details = detailsId ? charactersById.get(detailsId) : null;
   const ownedPercent = Math.round((collection.owned / collection.total) * 100);
 

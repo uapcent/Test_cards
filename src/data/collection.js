@@ -1,7 +1,14 @@
 import themeIndex from "../../data/themes.yaml";
+import { catalogUrl } from "../../scripts/lib/bricklink.js";
 import { resolveScale } from "./figureScale.js";
 
-const themeFiles = import.meta.glob("../../data/*.yaml", { eager: true, import: "default" });
+// One file per theme. The other files in data/ are left out by name, so each is loaded only
+// by the code that needs it: battle.yaml, for one, belongs to the Battle page alone, which is
+// loaded only when opened.
+const themeFiles = import.meta.glob(
+  ["../../data/*.yaml", "!**/themes.yaml", "!**/sets.yaml", "!**/cards.yaml", "!**/card-stats.yaml", "!**/battle.yaml"],
+  { eager: true, import: "default" }
+);
 
 const THUMBNAILS = `${import.meta.env.BASE_URL}minifigures_images/thumbnails/`;
 const CUTOUTS = `${import.meta.env.BASE_URL}minifigures_images/cutouts/`;
@@ -35,9 +42,7 @@ function buildVariant(raw, characterId, index) {
     cutout: localId ? `${CUTOUTS}${localId}.webp` : resolveImage(image),
     hasCutout: !!localId,
     brickLinkId: localId,
-    catalogUrl: localId
-      ? `https://www.bricklink.com/v2/catalog/catalogitem.page?M=${localId}`
-      : null,
+    catalogUrl: localId ? catalogUrl(localId) : null,
     owned: !!raw.owned,
     wishlist: !!raw.wishlist,
     // not official LEGO: a lesser copy of a real figure, or a design of its own (see
@@ -114,6 +119,11 @@ export const themes = themeIndex.map(theme => {
     totalVariants: variants.length
   };
 });
+
+export const themesByKey = new Map(themes.map(theme => [theme.key, theme]));
+
+// A theme's name from its key, or the key itself for one that is not in themes.yaml
+export const themeName = key => themesByKey.get(key)?.name ?? key;
 
 export const characters = themes.flatMap(theme => theme.characters);
 

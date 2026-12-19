@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { load } from "js-yaml";
-import { extractId, fetchCatalogPage, parseCatalogPage, pictureUrl } from "./lib/bricklink.js";
+import { extractId, fetchCatalogPage, matchTheme, parseCatalogPage, pictureUrl } from "./lib/bricklink.js";
 import { ROOT, allVariants, loadThemes, themeFile } from "./lib/collection.js";
 
 const SOURCE_DIR = path.join(ROOT, "source_images");
@@ -43,19 +43,6 @@ function fail(message) {
 // should never legitimately appear as two different variants.
 function findExistingVariantById(id) {
   return allVariants().find(({ variant }) => variant.image === id) ?? null;
-}
-
-function pickTheme(themes, guess) {
-  if (guess) {
-    const normalized = guess.toLowerCase();
-    const exact = themes.find(t => t.name.toLowerCase() === normalized);
-    if (exact) return exact;
-    const partial = themes.find(
-      t => t.name.toLowerCase().includes(normalized) || normalized.includes(t.name.toLowerCase())
-    );
-    if (partial) return partial;
-  }
-  return null;
 }
 
 function yamlString(value) {
@@ -144,7 +131,7 @@ async function main() {
     if (parsed.themeGuess) console.log(`BrickLink theme: ${parsed.themeGuess}`);
   }
 
-  const themeGuessMatch = pickTheme(themes, parsed.themeGuess);
+  const themeGuessMatch = matchTheme(themes, parsed.themeGuess);
 
   console.log("\nThemes:");
   themes.forEach((t, i) => console.log(`  ${i + 1}. ${t.name}${themeGuessMatch === t ? "  <- guessed" : ""}`));

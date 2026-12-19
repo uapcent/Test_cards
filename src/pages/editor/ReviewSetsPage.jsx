@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { isMap, isSeq } from "yaml";
 import { setCatalogUrl, setNumber } from "../../data/sets.js";
-import { themes } from "../../data/collection.js";
+import { themeName, themes } from "../../data/collection.js";
 import { catalogUrl } from "../../../scripts/lib/bricklink.js";
 import { themeText } from "./registerYaml.js";
 import { download, useYamlDoc } from "./useYamlDoc.js";
@@ -11,7 +11,6 @@ import "./editor.css";
 const BASE = import.meta.env.BASE_URL;
 const UNKNOWN = `${BASE}minifigures_images/thumbnails/unknown_character.webp`;
 const thumbnail = id => `${BASE}minifigures_images/thumbnails/${id}.webp`;
-const themeName = key => themes.find(theme => theme.key === key)?.name ?? key;
 
 // What a set or a figure was answered with, kept in the browser (localStorage) and not in
 // the data: "the figures came loose, I can't say" changes nothing in the files, but it
