@@ -19,7 +19,9 @@ With `npm run dev` running there is one extra page, `#/card-editor`, for setting
 trading cards' look (see [docs/ui-design.md](docs/ui-design.md#card-editor-local-only)).
 It does not exist in a build. Likewise `#/register` (add figures, or a whole set, from a BrickLink code,
 export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
-[docs/ui-design.md](docs/ui-design.md#register-and-check-local-only).
+[docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
+the sets and the figures disagree and asks which is true; see
+[docs/ui-design.md](docs/ui-design.md#review-sets-local-only).
 
 Image helpers:
 

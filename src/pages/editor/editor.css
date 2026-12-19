@@ -562,3 +562,139 @@
   border: 1px dashed var(--replica);
   border-radius: 8px;
 }
+
+/* ---------- Review sets ---------- */
+.ed-review {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-review > li {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.ed-review > li.is-answered {
+  opacity: 0.55;
+}
+
+.ed-review__set {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ed-review__set p {
+  margin: 2px 0 0;
+}
+
+.ed-set-box--replica {
+  border: 1px dashed var(--replica);
+}
+
+.ed-review__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-review__figures li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--panel-soft);
+}
+
+.ed-review__who {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.ed-review__who small {
+  color: var(--muted);
+}
+
+.ed-review__also.is-owned {
+  color: var(--gold);
+}
+
+.ed-review__figures .ed-row {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ed-review__picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ed-review__picker input[type="text"] {
+  min-width: 0;
+  width: 9em;
+}
+
+.ed-link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ed-link:hover {
+  color: var(--gold);
+}
+
+/* a figure: gold ring owned, faded not owned, dashed lilac replica, plain when unknown */
+.ed-token {
+  display: inline-flex;
+  flex: none;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ed-token img {
+  display: block;
+  object-fit: contain;
+}
+
+.ed-token--owned {
+  border-color: var(--gold);
+}
+
+.ed-token--missing img {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.ed-token--unknown {
+  background: var(--disc-radial);
+}
+
+.ed-token--replica {
+  border-style: dashed;
+  border-color: var(--replica);
+}
