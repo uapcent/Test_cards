@@ -53,10 +53,18 @@ export default function ClassicPage() {
           <h2>{theme.name}</h2>
           <div className="classic__grid">
             {theme.visible.map(({ character, variants }) => {
-              // starts on the character's own pick, if the filters left it in
-              const start = Math.max(variants.indexOf(character.displayVariant), 0);
-              const index = (indexes[character.id] ?? start) % variants.length;
-              const variant = variants[index];
+              // `indexes` holds a position in the full list of variants, the same one the
+              // details panel uses; the card shows it if the filters left it in, else the
+              // character's own pick, else the first variant left
+              const all = character.variants;
+              const stored = all[indexes[character.id] ?? character.displayIndex];
+              const variant = variants.includes(stored)
+                ? stored
+                : variants.includes(character.displayVariant)
+                  ? character.displayVariant
+                  : variants[0];
+              const choose = each => setIndexes(current => ({ ...current, [character.id]: all.indexOf(each) }));
+              const next = () => choose(variants[(variants.indexOf(variant) + 1) % variants.length]);
 
               return (
                 <div
@@ -65,11 +73,11 @@ export default function ClassicPage() {
                   role="button"
                   style={character.glow ? { "--glow-color": character.glow } : undefined}
                   tabIndex={0}
-                  onClick={() => setIndexes(current => ({ ...current, [character.id]: index + 1 }))}
+                  onClick={next}
                   onKeyDown={event => {
                     if (event.key !== "Enter" && event.key !== " ") return;
                     event.preventDefault();
-                    setIndexes(current => ({ ...current, [character.id]: index + 1 }));
+                    next();
                   }}
                   onMouseMove={tilt}
                   onMouseLeave={event => { event.currentTarget.style.transform = ""; }}
@@ -87,6 +95,8 @@ export default function ClassicPage() {
                     aria-label={`Details for ${character.name}`}
                     onClick={event => {
                       event.stopPropagation();
+                      // the panel opens on the variant the card shows
+                      choose(variant);
                       setDetailsId(character.id);
                     }}
                   >
@@ -111,7 +121,7 @@ export default function ClassicPage() {
       {details && (
         <DetailsDialog
           character={details}
-          variantIndex={(indexes[details.id] ?? details.displayIndex) % details.variants.length}
+          variantIndex={indexes[details.id] ?? details.displayIndex}
           onVariant={index => setIndexes(current => ({ ...current, [details.id]: index }))}
           onClose={() => setDetailsId(null)}
         />
