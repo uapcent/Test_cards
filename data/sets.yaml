@@ -670,7 +670,7 @@
   name: Gorilla Grodd Goes Bananas
   year: 2015
   theme: dc
-  owned: false
+  owned: true
   figures: [sh0087, sh0147, sh0148, sh0149, sh0150]
 - id: 76097-1
   name: Lex Luthor Mech Takedown
@@ -682,50 +682,27 @@
   name: Arkham Asylum
   year: 2025
   theme: dc
-  owned: false
+  owned: true
+  replica: true
   figures: [sh1081]
 - id: 212504-1
   name: Superman metal box
   year: 2025
   theme: dc
-  owned: false
+  owned: true
   figures: [sh1055]
 - id: 71229-1
   name: Joker & Harley Quinn Team Pack
   year: 2016
   theme: dc
-  owned: false
+  owned: true
   figures: [dim017]
 - id: coltlbm-3
   name: Fairy Batman, The LEGO Batman Movie Series 1
   year: 2017
   theme: dc
-  owned: false
+  owned: true
   figures: [coltlbm03]
-- id: 6857-1
-  name: The Dynamic Duo Funhouse Escape
-  year: 2012
-  theme: dc
-  owned: false
-  figures: [sh0024]
-- id: 76005-1
-  name: "Spider-Man: Daily Bugle Showdown"
-  year: 2013
-  theme: marvel
-  owned: false
-  figures: [sh0051]
-- id: 76076-1
-  name: Captain America Jet Pursuit
-  year: 2017
-  theme: marvel
-  owned: false
-  figures: [sh0375]
-- id: 76178-1
-  name: Daily Bugle
-  year: 2021
-  theme: marvel
-  owned: false
-  figures: [sh0710, sh0695, sh0709, sh0685]
 - id: 76266-1
   name: Endgame Final Battle
   year: 2023
@@ -738,84 +715,66 @@
   theme: marvel
   owned: false
   figures: [sh0034]
-- id: 76115-1
-  name: Spider Mech vs. Venom
-  year: 2019
-  theme: marvel
-  owned: false
-  figures: [sh0542]
 - id: colspi-1
   name: Spider-Man - Miles Morales, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi01]
 - id: colspi-2
   name: Spider-Punk - Hobart Brown, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi02]
 - id: colspi-4
   name: Spider-Gwen - Gwen Stacy, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi04]
 - id: colspi-5
   name: Spider-Man 2099 - Miguel O'Hara, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi05]
 - id: colspi-6
   name: Spider-Man India - Pavitr Prabhakar, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi06]
 - id: colspi-10
   name: Peter B. Parker, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi10]
 - id: colspi-11
   name: May 'Mayday' Parker, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi11]
 - id: colspi-12
   name: Web-Slinger - Patrick O'Hara, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi12]
 - id: colspi-13
   name: Werewolf Spider-Man - Peter Parker, Spider-Man Across the Spider-Verse
   year: 2025
   theme: marvel
-  owned: false
+  owned: true
   figures: [colspi13]
 - id: 70592-1
   name: Salvage M.E.C.
   year: 2016
   theme: ninjago
-  owned: false
+  owned: true
   figures: [njo0244, njo0245, njo0246, njo0247]
-- id: 891724-1
-  name: Zane foil pack
-  year: 2017
-  theme: ninjago
-  owned: false
-  figures: [njo0306]
-- id: 5002144-1
-  name: Dareth vs. Nindroid polybag
-  year: 2014
-  theme: ninjago
-  owned: false
-  figures: [njo0110]
 - id: 112323-1
   name: Master Wu vs. Ghost Archer
   year: 2023
@@ -886,7 +845,7 @@
   name: Darth Maul Mech
   year: 2025
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw1415]
 - id: 912305-1
   name: Obi-Wan Kenobi magazine gift
@@ -904,31 +863,31 @@
   name: Clone Trooper Battle Pack
   year: 2011
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw0297, sw0298, sw0299]
 - id: 7929-1
   name: The Battle of Naboo
   year: 2011
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw0301, sw0300, sw0302]
 - id: 75388-1
   name: Jedi Bob's Starfighter
   year: 2024
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw1379, sw1378, sw1380]
 - id: 75381-1
   name: Droideka
   year: 2024
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw1340]
 - id: 75432-1
   name: V-19 Torrent Starfighter
   year: 2025
   theme: star-wars
-  owned: false
+  owned: true
   figures: [sw1426, sw1425]
 - id: 9490-1
   name: Droid Escape
@@ -946,7 +905,7 @@
   name: Harry Potter Team Pack
   year: 2016
   theme: harry-potter
-  owned: false
+  owned: true
   figures: [dim036, dim037]
 - id: 76441-1
   name: "Hogwarts Castle: Dueling Club"
@@ -964,7 +923,7 @@
   name: The Going Merry Pirate Ship
   year: 2025
   theme: one-piece
-  owned: false
+  owned: true
   figures: [op016, op013, op014, op015, op005]
 - id: 9461-1
   name: The Swamp Creature
@@ -982,26 +941,26 @@
   name: Wolfpack Beastmaster, Series 27
   year: 2025
   theme: medieval
-  owned: false
+  owned: true
   figures: [col450]
 - id: 21348-1
   name: "Dungeons & Dragons: Red Dragon's Tale"
   year: 2024
   theme: dungeons-and-dragons
-  owned: false
+  owned: true
   replica: true
   figures: [idea180, idea181, idea182, idea183, idea184, idea185, idea186, idea187, idea188]
 - id: col27-3
   name: Jetpack Racer, Series 27
   year: 2025
   theme: lego-city
-  owned: false
+  owned: true
   figures: [col451]
 - id: col27-12
   name: Steampunk Inventor, Series 27
   year: 2025
   theme: lego-city
-  owned: false
+  owned: true
   figures: [col460]
 - id: coltlm-14
   name: Wiley Fusebot, The LEGO Movie Series
@@ -1019,19 +978,19 @@
   name: Jungle Explorer ATV
   year: 2024
   theme: lego-city
-  owned: false
+  owned: true
   figures: [cty1765]
 - id: 5938-1
   name: Oasis Ambush
   year: 1998
   theme: lego-city
-  owned: false
+  owned: true
   figures: [adv010, adv038]
 - id: 6256-1
   name: Islander Catamaran
   year: 1994
   theme: lego-city
-  owned: false
+  owned: true
   figures: [pi068, pi066]
 - id: 6614-1
   name: Launch Evac 1
@@ -1085,25 +1044,25 @@
   name: Portal 2 Level Pack
   year: 2015
   theme: miscellaneous
-  owned: false
+  owned: true
   figures: [dim006]
 - id: 71238-1
   name: Cyberman Fun Pack
   year: 2016
   theme: miscellaneous
-  owned: false
+  owned: true
   figures: [dim014]
 - id: 71201-1
   name: Back to the Future Level Pack
   year: 2015
   theme: miscellaneous
-  owned: false
+  owned: true
   figures: [dim015]
 - id: 71228-1
   name: Ghostbusters Level Pack
   year: 2016
   theme: miscellaneous
-  owned: false
+  owned: true
   figures: [dim016]
 - id: 77256-1
   name: Time Machine from Back to the Future
