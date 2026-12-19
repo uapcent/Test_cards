@@ -335,6 +335,12 @@
   color: var(--gold);
 }
 
+.set-badge--unowned {
+  border-color: var(--muted);
+  background: var(--bg);
+  color: var(--muted);
+}
+
 .set-badge--replica {
   border: 1px dashed var(--replica);
   background: var(--bg);

@@ -230,8 +230,8 @@ resulting percentages.
 ## Sets
 
 The sets in `data/sets.yaml`, as tiles grouped by theme, newest first. A counter at the top
-says how many are owned and wanted and how many of their figures are in the collection.
-Filters: All, Owned, Wanted, Missing figures, Replicas; and, when sets span more than one
+says how many are owned, wanted (on the wishlist) and neither, and how many of their figures
+are in the collection. Filters: All, Owned, Wanted, Not owned, Missing figures, Replicas; and, when sets span more than one
 theme, a row of theme chips to show just one.
 
 **Collectible series figures are not shown.** BrickLink gives each one a set number
@@ -244,8 +244,10 @@ the set stands on the theme's colour and backdrop picture, darkened further so t
 shows, with its number on a tag in the theme's colour; the panel shows the picture large
 above the name, on the same backdrop. Without one, the tile is the backdrop with the set
 number on it. Either way it has a row of small
-tokens for its figures and a have/total count. Wanted sets are desaturated. The badge says
-Complete, Owned, Wanted or Replica; replicas use their own dashed lilac, the colour that
+tokens for its figures and a have/total count. Sets you do not own are desaturated. The
+badge says Complete, Owned, Wanted, Not owned or Replica. *Wanted* is only a set with
+`wishlist: true`; one that is neither owned nor wanted, usually the set one of your figures
+came in, says *Not owned* in grey. Replicas use their own dashed lilac, the colour that
 marks a replica everywhere.
 
 **Choosing a set shows its figures** as tokens in the panel on the right, drawn the same way

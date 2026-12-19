@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import DetailsDialog from "../components/DetailsDialog.jsx";
 import { Icon, ThemeIcon } from "../components/icons.jsx";
+import { catalogUrl } from "../../scripts/lib/bricklink.js";
 import { themes } from "../data/collection.js";
 import { sets } from "../data/sets.js";
 import "./sets.css";
@@ -12,7 +13,9 @@ import "./sets.css";
 const FILTERS = [
   ["all", "All", () => true],
   ["owned", "Owned", set => set.owned],
-  ["wanted", "Wanted", set => !set.owned],
+  ["wanted", "Wanted", set => set.wishlist],
+  // neither owned nor on the wishlist: usually a set one of your figures came in
+  ["unowned", "Not owned", set => !set.owned && !set.wishlist],
   ["incomplete", "Missing figures", set => set.have < set.total],
   ["replica", "Replicas", set => set.replica]
 ];
@@ -21,7 +24,8 @@ const OTHER = { key: "", name: "Other" };
 
 function badgeOf(set) {
   if (set.replica) return ["Replica", "replica"];
-  if (!set.owned) return ["Wanted", "wanted"];
+  if (set.wishlist) return ["Wanted", "wanted"];
+  if (!set.owned) return ["Not owned", "unowned"];
   return set.complete ? ["Complete", "complete"] : ["Owned", "owned"];
 }
 
@@ -59,7 +63,7 @@ function SetFigure({ figure, size, onOpen }) {
           {disc}
         </button>
       ) : (
-        <a className={classes.join(" ")} href={`https://www.bricklink.com/v2/catalog/catalogitem.page?M=${figure.id}`} target="_blank" rel="noopener noreferrer" aria-label={`${figure.id}, ${status}, on BrickLink`}>
+        <a className={classes.join(" ")} href={catalogUrl(figure.id)} target="_blank" rel="noopener noreferrer" aria-label={`${figure.id}, ${status}, on BrickLink`}>
           {disc}
         </a>
       )}
@@ -105,6 +109,7 @@ export default function SetsPage() {
   };
 
   const owned = sets.filter(set => set.owned).length;
+  const wanted = sets.filter(set => set.wishlist).length;
   const figuresHave = sets.reduce((total, set) => total + set.have, 0);
   const figuresTotal = sets.reduce((total, set) => total + set.total, 0);
   const share = figuresTotal ? Math.round((figuresHave / figuresTotal) * 100) : 0;
@@ -128,7 +133,8 @@ export default function SetsPage() {
           <span className="sets-header__kicker">Sets in the collection</span>
           <div className="sets-header__numbers">
             <b>{owned}</b> <span>owned</span>
-            <b className="is-gold">{sets.length - owned}</b> <span>wanted</span>
+            <b className="is-gold">{wanted}</b> <span>wanted</span>
+            <b>{sets.length - owned - wanted}</b> <span>not owned</span>
           </div>
           <span className="sets-header__figures">
             Their figures: <b>{figuresHave} of {figuresTotal}</b> in the collection ({share}%)
