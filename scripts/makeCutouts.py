@@ -19,10 +19,11 @@ from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 import yaml
 
+from image_sources import find_sources
+
 # ===== CONFIG =====
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-SOURCE_DIR = ROOT / "source_images"
 OUT_DIR = ROOT / "assets/minifigures_images/cutouts"
 MANUAL_LIST = Path(__file__).resolve().parent / "manual_cutouts.txt"
 
@@ -32,13 +33,7 @@ FILL_TOLERANCE = 36     # how far a pixel may differ from the corner and still c
 EDGE_SOFTNESS = 0.7     # blur on the cut edge, in pixels
 # ==================
 
-SUPPORTED_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 MARKER = (255, 0, 255)
-
-
-def clean_stem(stem: str) -> str:
-    """Same rule as optimizeImages.py: "sw0812.original.png" -> "sw0812"."""
-    return re.sub(r"original", "", stem, flags=re.IGNORECASE).rstrip("._-")
 
 
 def used_image_ids() -> list[str]:
@@ -60,18 +55,6 @@ def manual_ids() -> set[str]:
         return set()
     lines = MANUAL_LIST.read_text(encoding="utf-8").splitlines()
     return {line.strip() for line in lines if line.strip() and not line.strip().startswith("#")}
-
-
-def find_sources() -> dict[str, Path]:
-    """The biggest original for each image ID."""
-    sources: dict[str, Path] = {}
-    for path in SOURCE_DIR.iterdir():
-        if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTS:
-            continue
-        key = clean_stem(path.stem)
-        if key not in sources or path.stat().st_size > sources[key].stat().st_size:
-            sources[key] = path
-    return sources
 
 
 def background_mask(image: Image.Image) -> np.ndarray:

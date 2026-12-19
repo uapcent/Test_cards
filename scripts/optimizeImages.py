@@ -18,14 +18,14 @@ without redoing all of them.
 """
 from pathlib import Path
 from PIL import Image
-import re
 import sys
 
 import numpy as np
 
+from image_sources import find_sources
+
 # ===== CONFIG =====
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_DIR = ROOT / "source_images"
 CUTOUT_DIR = ROOT / "assets/minifigures_images/cutouts"
 THUMB_DIR = ROOT / "assets/minifigures_images/thumbnails"
 
@@ -42,27 +42,6 @@ HEAD_SEARCH_FRACTION = 0.5   # only look this far down the figure for where the 
 HEAD_BAND_FRACTION = 0.22    # once found, average the head's centre over this much further down
 # ==================
 
-SUPPORTED_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-
-def clean_stem(stem: str) -> str:
-    # Remove "original" (case-insensitive)
-    cleaned = re.sub(r"original", "", stem, flags=re.IGNORECASE)
-
-    # Remove leftover separators like ".", "_" or "-"
-    cleaned = cleaned.rstrip("._-")
-
-    return cleaned
-
-def find_originals() -> dict[str, Path]:
-    """The biggest original for each image ID, same rule as makeCutouts.py."""
-    originals: dict[str, Path] = {}
-    for path in SOURCE_DIR.iterdir():
-        if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTS:
-            continue
-        key = clean_stem(path.stem)
-        if key not in originals or path.stat().st_size > originals[key].stat().st_size:
-            originals[key] = path
-    return originals
 
 def find_head_center_x(alpha_mask: np.ndarray) -> float | None:
     """Approximate where the head is horizontally, so a raised weapon or an
@@ -160,7 +139,7 @@ def main():
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
 
     only_missing = "--missing" in sys.argv[1:]
-    originals = find_originals()
+    originals = find_sources()
     no_cutout = 0
     for image_id, original in sorted(originals.items()):
         if only_missing and (THUMB_DIR / f"{image_id}.webp").exists():
