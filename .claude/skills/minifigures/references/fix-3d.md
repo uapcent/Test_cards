@@ -1,0 +1,91 @@
+# Fixing a 3D model
+
+A model is built by a script from LDraw parts, so it is never edited itself: you correct what the script reads,
+and build again. `docs/figures-3d.md` explains the whole of it.
+
+**Shapes come only from ldraw.org.** Never from a Stud.io installation or from the shapes inside a `.io` file:
+those are not free to publish. The authors are credited by themselves.
+
+## The loop
+
+1. `docs/figures-3d-gaps.md` says what is known to be missing in a figure and why, and
+   `figures-3d/part-lists/<id>.json` lists its BrickLink parts.
+2. Correct `scripts/figures3d.yaml`. Its comments explain every field. Under `parts` a correction goes for
+   every figure with that part, under `figures` for one only.
+3. `npm run figures-3d -- <id>` takes a few seconds. If you changed something under `parts`, build all that have
+   it: `npm run figures-3d` alone, in the background, since it takes minutes.
+4. Look at it. Start `npm run dev` with the preview tool and open
+   `http://localhost:<port>/Test_cards/#/figures-3d?id=<id>`: the model beside its picture, with buttons for the
+   sides, the poses and the moves. *kick*, *strike* and *cheer* show whether a part follows the right joint.
+   Judge from pictures, not from the numbers.
+5. No better after a few tries? Put it back as it was, and say so. A figure that cannot be made good gets
+   `flat: <why>`, and keeps its picture.
+
+## Placing parts
+
+Units are LDraw's: a stud is 20 wide, a brick 24 high, a plate 8. **y points down**, the face looks to -z, and
+the figure's right hand is at -x. `turn` is applied before `move`. Everything is measured from the joint it is `on`:
+
+| `on` | Where the joint is | Follows |
+| --- | --- | --- |
+| `torso` | the top of the torso | the body |
+| `head` | 24 above the neck | the head |
+| `hips` | 32 below the torso's | the body |
+| `legR`, `legL` | 12 below the hips' | each leg |
+| `handR`, `handL` | in the wrist | each hand |
+
+So something under the feet is at y 40 on the `hips` and y 28 on a leg.
+
+**Something in a hand** goes with `add`, since the part list seldom has it. The hole of the hand is at
+`[0, 0, -10]`, along y, so anything with a bar along y fits:
+
+```yaml
+figures:
+  njo0262:
+    add:
+      - { file: 21459.dat, colour: Flat Silver, on: handR, move: [0, 0, -10] }     # a katana
+```
+
+A lightsaber is two: the hilt `64567a.dat` and the blade `30374.dat`, both with `turn: [180, 0, 0]`.
+A round plate held under the hand, stud up in the hole, like Iron Man's thrusters:
+`{ file: 6141.dat, colour: Trans-Light Blue, on: handR, move: [0, 6, -10] }`.
+
+**A pair that should move with the legs**: `at` puts both on one joint, so use one for each leg:
+
+```yaml
+figures:
+  sh0164:
+    parts:
+      "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }
+```
+
+**Finding a part.** Search library.ldraw.org by BrickLink's number or by name. Often only the letters differ
+(BrickLink's 4073 is LDraw's 6141). Colours are BrickLink's names, as listed at the top of the YAML. If LDraw has only a
+similar one, use it with `standIn: <what differs>`, so that it is reported and not hidden.
+
+## Textures
+
+Prints LDraw lacks are taken from BrickLink's photos, front and back of each part.
+
+1. `npm run figures-3d -- --textures <id>` writes them to `figures-3d/textures/`, as `<part>-1.png` (front) and
+   `-2.png` (back). A side without a print is a blank sheet in the part's colour.
+2. Correct a copy, in the same proportions; twice the size is fine. Simple faults, like a white strip that
+   should have the part's colour, you can paint over with a few lines of Pillow. Do not redraw a print from
+   imagination: the owner prefers to do that by hand, with *Textures* on the same page.
+3. Save it as `source_images/figures_3d/<part>-1.png`. Every build uses it from then on.
+4. Build this figure, and the others that have the part (search `figures-3d/part-lists/` for it).
+
+Arms, hands, hair and prints that LDraw has as shapes cannot be corrected this way.
+
+## A Stud.io file
+
+For a figure made only of bricks, named after its ID:
+
+```bash
+npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
+```
+
+Then delete its `flat` line in `scripts/figures3d.yaml` and build it once more. If it looks away, add `facing: 180`.
+A file with a minifigure's torso or head in it is refused; that is not supported yet.
+In `data/personalities.yaml`, `waddle` suits a droid on short legs: something without joints
+can only move as a whole.

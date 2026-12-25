@@ -17,12 +17,13 @@ npm run preview  # serves dist/
 
 With `npm run dev` running there is one extra page, `#/card-editor`, for setting up the
 trading cards' look (see [docs/ui-design.md](docs/ui-design.md#card-editor-local-only)).
-It does not exist in a build. Likewise `#/register` (add figures, or a whole set, from a BrickLink code,
-export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
+It does not exist in a build. These pages save straight into `data/`. Likewise `#/register` (add figures, or a whole set, from a BrickLink code) and `#/check` (what is missing: codes, cutouts, thumbnails); see
 [docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
 the sets and the figures disagree and asks which is true; see
 [docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the
-3D figures beside their pictures, to look them over; see [docs/figures-3d.md](docs/figures-3d.md).
+3D figures beside their pictures, to look them over and to correct their prints; see [docs/figures-3d.md](docs/figures-3d.md).
+There and in the details of each figure you mark what is wrong with its picture or its model; the marks
+are in `scripts/figure-marks.json`.
 
 Image helpers:
 
@@ -36,7 +37,7 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
-npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars
+npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars, or a Stud.io file of one built from bricks
 ```
 
 Run `cutouts` before `thumbnails` when adding a figure — thumbnails are built
@@ -50,7 +51,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
@@ -58,6 +59,7 @@ its cutout, never edited by hand itself.
 | `source_images/` | Full-size originals. Not served, only used to make the two sizes above. |
 | `scripts/` | Image tools and the BrickLink scripts; `scripts/lib/collection.js` is how the JS ones read the collection. |
 | `figures-3d/` | What the 3D figures are built from: LDraw parts, photos. Ignored by git, filled by `npm run figures-3d`. |
+| `.claude/skills/minifigures/` | The skill for adding figures and sets, and for fixing pictures and 3D models. Start there for either. |
 | `docs/` | Longer explanations, listed below. |
 
 ## Rules worth knowing before changing things
@@ -82,6 +84,7 @@ its cutout, never edited by hand itself.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
 - [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.
 - [docs/figures-3d.md](docs/figures-3d.md) — the 3D figures: how they are built from LDraw parts, how to correct one, what may be shown.
+- [docs/figures-3d-gaps.md](docs/figures-3d-gaps.md) — which 3D figures lack a piece or a model, and which part would solve it; written by `npm run figures-3d`.
 - [docs/frontend-rebuild.md](docs/frontend-rebuild.md) — why the pages were merged into three places, and the measurements behind the unlock show.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.
