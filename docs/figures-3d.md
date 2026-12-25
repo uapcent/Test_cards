@@ -179,6 +179,29 @@ sheets of today, and nothing uses them. The picture is smaller than the photo, s
 
 `npm run figures-3d -- --textures njo0262` writes the same pictures to `figures-3d/textures/`.
 
+## What a figure holds
+
+`data/held-items.yaml` says which item is in each hand, by BrickLink ID: `njo0007: { left: katana }`. *Left* and
+*right* are the figure's own. Changing a line needs no build. The items are models of their own, in
+`assets/figures_3d/items/`, and the browser puts them in the hands (`src/lib/three/grips.js`), so they are wherever the
+figures are: the details, Versus, the battle and the packs.
+
+```bash
+npm run held-items             # builds every item
+npm run held-items -- katana   # only this one
+```
+
+What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour. LDraw does not say where
+a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
+`scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
+things made of several parts together (`goes` in the file). If one is held by the wrong place, `grip`, or `turn` and
+`move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
+
+LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
+well. What it lacks is left out, unless `or` names a similar part. Shields are plain unless LDraw has the print.
+
+Skeletons hold with the clip at the end of their arm, and the droids say where their hands are in `grips.js`.
+
 ## How a figure stands
 
 While nothing happens, a figure stands in its own way. `data/personalities.yaml` says who has
@@ -250,10 +273,4 @@ its line in the corrections file.
 
 ## Tried, not built
 
-**Things in their hands.** The hole of a hand is always in the same place, so an LDraw sword or
-lightsaber fits with `on: handR, move: [0, 0, -10]`, and follows the arm in every move. What it needs:
-
-- Each item as one model of its own (`assets/figures_3d/items/`), put in the hand by the browser. Built
-  into the figures, every change would mean building and pushing them again.
-- Who holds what in which hand. *Holds* in the marks collects that, in words, until there is a chooser.
-- Personalities that know about it: some hand movements (rubbing them, hiding behind them) do not suit a sword.
+**Personalities that know what a figure holds.** Some hand movements (rubbing them, hiding behind them) do not suit a sword.

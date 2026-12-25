@@ -36,19 +36,10 @@ the figure's right hand is at -x. `turn` is applied before `move`. Everything is
 
 So something under the feet is at y 40 on the `hips` and y 28 on a leg.
 
-**Something in a hand** goes with `add`, since the part list seldom has it. The hole of the hand is at
-`[0, 0, -10]`, along y, so anything with a bar along y fits:
-
-```yaml
-figures:
-  njo0262:
-    add:
-      - { file: 21459.dat, colour: Flat Silver, on: handR, move: [0, 0, -10] }     # a katana
-```
-
-A lightsaber is two: the hilt `64567a.dat` and the blade `30374.dat`, both with `turn: [180, 0, 0]`.
-A round plate held under the hand, stud up in the hole, like Iron Man's thrusters:
-`{ file: 6141.dat, colour: Trans-Light Blue, on: handR, move: [0, 6, -10] }`.
+**Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
+`njo0007: { left: katana }`. If there is no such item yet, add its parts to `scripts/held-items.yaml` and run
+`npm run held-items -- <item>`. Its handle is found by itself; if it is held by the wrong place, give the part a `grip`, or
+a `turn` and `move` from the hole of the hand. The comments in that file explain every field.
 
 **A pair that should move with the legs**: `at` puts both on one joint, so use one for each leg:
 

@@ -2,6 +2,7 @@
 
   python scripts/buildFigures3d.py [ids...]
   python scripts/buildFigures3d.py --textures ids...   only writes their prints as pictures
+  python scripts/buildFigures3d.py --items             what they hold, into items/, from held-plan.json
 
 Run through `npm run figures-3d`, which fetches first. Each figure becomes one .glb file:
 a tree of named bones (torso, head, armR, handR, legR...) with loose parts such as hair as nodes of their own (head-1),
@@ -24,6 +25,8 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage, optimize
+
+import holding
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
 OUT = os.path.join(ROOT, "..", "assets", "figures_3d")
@@ -1489,7 +1492,72 @@ def build(job):
         return figure_id, {"error": f"{type(error).__name__}: {error}"}
 
 
+def build_item(job):
+    """A thing to hold, as one piece around the hole of the hand, for the site to put there"""
+    name, item, plan = job
+    path = os.path.join(OUT, "items", f"{name}.glb.gz")
+    figure = Figure(plan, read_colours())
+
+    def load(entry):
+        file = plan["files"].get(entry["part"])
+        if not file:
+            figure.note({"id": entry["part"], "name": item["name"]}, "missing", "LDraw has no model of it")
+            return None
+        corners, colours, missing = figure.load(file, figure.named_colour(entry["colour"], None))
+        if missing:
+            figure.note({"id": entry["part"], "name": item["name"]}, "missing", f"files not on ldraw.org: {', '.join(sorted(missing))}")
+        return corners, colours, smooth_normals(corners) if len(corners) else corners
+
+    try:
+        parts = holding.put_together(item["parts"], load)
+        rows = [
+            (holding.moved(matrix, corners) @ FLIP * SCALE, normals @ matrix[:3, :3].T @ FLIP, colours)
+            for matrix, _, (corners, colours, normals) in parts
+        ]
+        if not rows:
+            if os.path.exists(path):
+                os.remove(path)
+            return name, {"name": item["name"], "error": "LDraw has no model of it"}
+        corners, normals, colours = (np.concatenate(column) for column in zip(*rows))
+        glb, node = Glb(), {"name": "held"}
+        figure.mesh(glb, node, [(corners, normals, colours, np.full(len(corners), -1), None, [])])
+        glb.json["nodes"].append(node)
+        glb.save(path)
+        turn = holding.wrist(parts[0][0])
+        return name, {"name": item["name"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {})}
+    except Exception as error:  # one bad item must not stop the others
+        return name, {"name": item["name"], "error": f"{type(error).__name__}: {error}"}
+
+
+def build_items():
+    with open(os.path.join(ROOT, "held-plan.json"), encoding="utf8") as f:
+        plan = json.load(f)
+    os.makedirs(os.path.join(OUT, "items"), exist_ok=True)
+    index_path = os.path.join(OUT, "items", "index.json")
+    index = {}
+    if os.path.isfile(index_path):
+        with open(index_path, encoding="utf8") as f:
+            index = json.load(f)
+    failed = 0
+    with Pool(min(6, os.cpu_count() or 1)) as pool:
+        for name, result in pool.imap(build_item, [(name, item, plan) for name, item in plan["items"].items()]):
+            index[name] = result
+            failed += "error" in result
+            lacking = [note["part"] for note in result.get("notes", [])]
+            print(f"  {name}: {result.get('error') or ('without ' + ', '.join(lacking) if lacking else 'done')}")
+    with open(index_path, "w", encoding="utf8") as f:
+        # only what is still in the file, a line for each
+        kept = [(name, index[name]) for name in sorted(index) if name in plan["all"]]
+        f.write("{\n" + ",\n".join(json.dumps(name) + ":" + json.dumps(entry, ensure_ascii=False, separators=(",", ":")) for name, entry in kept) + "\n}\n")
+    for path in glob.glob(os.path.join(OUT, "items", "*.glb.gz")):
+        if os.path.basename(path).removesuffix(".glb.gz") not in plan["all"]:
+            os.remove(path)
+    print(f"{len(plan['items']) - failed} of {len(plan['items'])} items done")
+
+
 def main():
+    if sys.argv[1:2] == ["--items"]:
+        return build_items()
     with open(os.path.join(ROOT, "plan.json"), encoding="utf8") as f:
         plan = json.load(f)
     if sys.argv[1:2] == ["--textures"]:

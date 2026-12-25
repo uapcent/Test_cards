@@ -10,6 +10,8 @@
 //                                         Stud.io: keeps its part list and builds it
 //   npm run figures-3d -- --fetch         only collect, and build nothing
 //   npm run figures-3d -- --textures njo0009   only write its prints to figures-3d/textures/
+//   npm run held-items                    what they have in their hands, from scripts/held-items.yaml
+//   npm run held-items -- katana          only these items
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -136,10 +138,15 @@ async function fetchLDraw(names) {
 // A search for 973px11 also finds 973px113, so of several prints the right one is the one whose
 // keywords have BrickLink's number, whole
 async function rightPrint(id, files) {
+  const own = await sameNumber(id, files);
+  return own ? [own] : files;
+}
+
+async function sameNumber(id, files) {
   const number = searchName(id).toLowerCase();
   const own = new RegExp(`bricklink ${number}(c\\d+)?(?!\\w)`, "i");
-  for (const file of files) if (own.test((await readLDraw(file)) ?? "")) return [file];
-  return files;
+  for (const file of files) if (own.test((await readLDraw(file)) ?? "")) return file;
+  return null;
 }
 
 async function fetchPhotos(parts) {
@@ -152,9 +159,79 @@ async function fetchPhotos(parts) {
   }
 }
 
-// ---------- the run ----------
+const numberOf = id => id.replace(/(pb|px|c|p)\d+.*$/, "");
+
+async function fetchColours() {
+  const config = path.join(LDRAW, "LDConfig.ldr");
+  if (fs.existsSync(config)) return;
+  const response = await get(`${LIBRARY}/library/official/LDConfig.ldr`);
+  if (!response.ok) throw new Error(`ldraw.org said ${response.status} to its colour list`);
+  fs.mkdirSync(LDRAW, { recursive: true });
+  fs.writeFileSync(config, await response.text());
+}
+
+function runBuilder(...args) {
+  // the first Python that has what the script needs; several can be installed
+  const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);
+  if (!python) {
+    console.error("No Python with numpy, scipy and Pillow: pip install numpy scipy pillow");
+    process.exit(1);
+  }
+  return spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...args], { stdio: "inherit" });
+}
+
+// ---------- what they hold ----------
 
 const options = process.argv.slice(2);
+if (options.includes("--items")) {
+  const { parts: hints = {}, items } = load(fs.readFileSync(path.join(ROOT, "scripts", "held-items.yaml"), "utf8"));
+  const names = options.filter(option => !option.startsWith("--"));
+  const unknown = names.find(name => !items[name]);
+  if (unknown) {
+    console.error(`There is no item "${unknown}" in scripts/held-items.yaml.`);
+    process.exit(1);
+  }
+  // what is said of a part goes for every item with it, but where one is on another only that counts
+  const withHints = entry => {
+    const { file, or, turn, move, ...rest } = hints[entry.part] ?? {};
+    return { ...rest, ...(entry.goes ? {} : { ...(turn && { turn }), ...(move && { move }) }), ...entry };
+  };
+  const chosenItems = Object.fromEntries((names.length > 0 ? names : Object.keys(items)).map(name => [name, { ...items[name], parts: items[name].parts.map(withHints) }]));
+  for (const [name, item] of Object.entries(chosenItems)) {
+    const strange = item.parts.find(({ colour }) => !colours[colour]);
+    if (strange) throw new Error(`scripts/held-items.yaml: ${name} has the colour "${strange.colour}", which is not in scripts/figures3d.yaml`);
+  }
+  // named in the file, or found by its number, or without its print, or else a similar one. LDraw can
+  // have it under another number altogether, and then only the keywords say that it is the same
+  const fileOf = async id => {
+    const { file, or = [] } = hints[id] ?? {};
+    if (file) return file;
+    for (const number of [id, ...or.map(String)]) {
+      const base = numberOf(number);
+      const known = await search([...new Set([number, base])]);
+      const shapes = [base, base.replace(/[a-z]$/, ""), `${base}a`, `${base}b`, `${base}c`].map(shape => `${shape}.dat`);
+      const best = matching(number, known[number])[0] ?? shapes.find(shape => known[base].includes(shape));
+      if (best) return best;
+      const renamed = await sameNumber(number, known[number].slice(0, 12));
+      if (renamed) return renamed;
+    }
+    return null;
+  };
+  const wanted = [...new Set(Object.values(chosenItems).flatMap(item => item.parts.map(entry => entry.part)))];
+  console.log(`${Object.keys(chosenItems).length} items of ${wanted.length} different parts: looking them up on ldraw.org`);
+  const files = {};
+  for (const id of wanted) files[id] = await fileOf(id);
+  console.log("Models from ldraw.org");
+  const absent = await fetchLDraw(Object.values(files).filter(Boolean));
+  if (absent.length > 0) console.log(`  not there: ${absent.join(", ")}`);
+  await fetchColours();
+  writeJson(path.join(OUT, "held-plan.json"), { colours, items: chosenItems, files, all: Object.keys(items) });
+  console.log("Building the items");
+  process.exit(runBuilder("--items").status ?? 1);
+}
+
+// ---------- the run ----------
+
 const fetchOnly = options.includes("--fetch");
 const texturesOnly = options.includes("--textures");
 const themeAt = options.indexOf("--theme");
@@ -235,7 +312,6 @@ for (const { id } of parts) {
 
 // A hat or a cape LDraw does not have with this print it may have without: the shape, then,
 // and the print from a photo if there is a usable one. Cloth is photographed flat.
-const numberOf = id => id.replace(/(pb|px|c|p)\d+.*$/, "");
 const lacking = parts.filter(({ id }) => !isTorso(id) && !isHead(id) && !isLegs(id) && chosen[id].files.length === 0 && !chosen[id].skip);
 console.log(`${lacking.length} parts not found: looking for them without their print`);
 const bases = await search([...new Set(lacking.map(part => numberOf(part.id)))]);
@@ -283,12 +359,7 @@ const LEGS = ["37365.dat", "37366.dat", "24082.dat", "24083.dat", "2532.dat", "1
 console.log("Models from ldraw.org");
 const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => (note.add ?? []).map(extra => extra.file)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...[part, part.armR ?? {}, part.armL ?? {}].flatMap(each => [each.file, ...(each.also ?? []).map(extra => extra.file)])]).filter(Boolean)]);
 if (missing.length > 0) console.log(`  not there: ${missing.join(", ")}`);
-const config = path.join(LDRAW, "LDConfig.ldr");
-if (!fs.existsSync(config)) {
-  const response = await get(`${LIBRARY}/library/official/LDConfig.ldr`);
-  if (!response.ok) throw new Error(`ldraw.org said ${response.status} to its colour list`);
-  fs.writeFileSync(config, await response.text());
-}
+await fetchColours();
 
 const printed = parts.filter(({ id }) => /p[bx]\d+/.test(id) && (isTorso(id) || isHead(id) || isLegs(id)) && chosen[id].files.length === 0);
 console.log(`${printed.length} prints LDraw does not have: photos from BrickLink`);
@@ -298,13 +369,7 @@ await fetchPhotos([...printed, ...photographed]);
 writeJson(path.join(OUT, "plan.json"), { colours, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
 if (fetchOnly) process.exit(0);
 console.log(texturesOnly ? "Writing the prints" : "Building the models");
-// the first Python that has what the script needs; several can be installed
-const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);
-if (!python) {
-  console.error("No Python with numpy, scipy and Pillow: pip install numpy scipy pillow");
-  process.exit(1);
-}
-const run = spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures)], { stdio: "inherit" });
+const run = runBuilder(...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures));
 // what is still wrong with them, for people: docs/figures-3d-gaps.md
 if (run.status === 0 && !texturesOnly) spawnSync(process.execPath, [path.join(ROOT, "scripts", "listFigureGaps.js")], { stdio: "inherit" });
 process.exit(run.status ?? 1);

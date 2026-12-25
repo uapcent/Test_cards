@@ -1,0 +1,448 @@
+# What each 3D figure has in its hands, by BrickLink ID. Read by src/data/heldItems.js: change a line and
+# the site shows it, without building anything. right and left are the figure's own hands.
+# The items are those of scripts/held-items.yaml, and their models are in assets/figures_3d/items/.
+#
+# Not here, because it is part of their model already: Iron Man's thrusters (sh0164), the candy
+# cane of the gingerbread Darth Vader (sw1483) and the saw that Saw Fist (agt005) has for a hand.
+
+# DC Comics
+colsh03: { right: golden-trident } # Aquaman
+colsh11: { right: crossbow } # Huntress
+coltlbm03: { right: magic-wand } # Batman
+coltlbm07: { right: walkie-talkie } # Commissioner Gordon
+coltlbm36: { right: studded-blaster } # Killer Moth
+coltlbm43: { right: microphone } # Black Canary
+dim017: { right: revolver } # The Joker
+sh0007: { right: black-pistol } # Two Face
+sh0011: { right: black-staff } # Robin - Tim Drake
+sh0012: { right: studded-blaster } # Lex Luthor
+sh0024: { right: large-hammer } # Harley Quinn
+sh0049: { right: freeze-gun } # Mr Freeze
+sh0050: { right: golden-trident } # Aquaman
+sh0063: { right: black-pistol } # Commissioner Gordon
+sh0075: { right: camera } # Lois Lane
+sh0083: { right: sheet-of-paper } # Clark Kent
+sh0144: { right: yellow-energy-flame-on-a-bar-transparent } # Sinestro
+sh0145: { right: green-energy-burst } # Green Lantern
+sh0146: { right: batarang } # Batman
+sh0148: { right: freeze-gun } # Captain Cold
+sh0149: { right: wrench } # Truck Driver
+sh0150: { right: lasso-coiled-whip } # Wonder Woman
+sh0151: { right: batarang } # Batman
+sh0153: { left: green-bow } # Green Arrow
+sh0154: { right: flail } # Hawkman
+sh0155: { right: studded-blaster } # Cyborg
+sh0159: { right: purple-energy-burst } # Brainiac
+sh0194: { right: katana, left: pistol } # Deathstroke
+sh0195: { right: black-staff } # Robin - Tim Drake
+sh0217: { left: launcher-with-green-stud } # Batman
+sh0278: { right: blue-energy-burst } # Blue Beetle
+sh0281: { right: boomerang } # Captain Boomerang
+sh0282: { right: black-pistol, left: black-pistol } # Red Hood
+sh0289: { right: katana } # Robin - Damian Wayne
+sh0290: { right: rapier-silver } # Ra's Al Ghul
+sh0291: { right: katana } # Talia Al Ghul
+sh0305: { right: yellow-batarang } # Batgirl
+sh0313: { right: teapot } # Alfred Pennyworth
+sh0314: { right: umbrella } # The Penguin
+sh0315: { right: black-staff } # Robin - Dick Grayson
+sh0327: { right: plant-stem-with-leaves } # Poison Ivy
+sh0329: { right: studded-blaster } # Batman
+sh0330: { left: whip } # Catwoman
+sh0353: { right: revolver } # The Joker
+sh0391: { right: scythe } # Scarecrow
+sh0402: { right: studded-blaster } # Batman
+sh0456: { right: flat-silver-sword, left: round-shield } # Wonder Woman
+sh0461: { right: flail } # Hawkgirl
+sh0465: { left: green-bow } # Green Arrow
+sh0491: { right: boomerang } # Captain Boomerang
+sh0526: { right: spear-gun } # Black Manta
+sh0586: { right: lightning-bolt } # Shazam
+sh0591: { right: black-pistol } # Commissioner Gordon
+sh0593: { right: cane } # The Riddler
+sh0595: { right: whip } # Catwoman
+sh0658: { right: yellow-batarang } # Batgirl
+sh0659: { right: blue-baton, left: blue-baton } # Nightwing
+sh0786: { right: batarang } # Batman
+sh1007: { right: green-energy-burst } # Lex Luthor
+sh1081: { right: cane } # The Riddler
+sh1121: { right: batarang } # Batman
+tlm090: { right: studded-blaster, left: batarang } # Batman
+tp301: { right: flail } # Hawkgirl
+tp302: { right: green-energy-burst } # Green Lantern
+# Dungeons & Dragons
+coldnd01: { right: torch, left: large-grey-axe-on-a-brown-shaft } # Dwarf Barbarian
+coldnd02: { left: black-staff } # Gith Warlock
+coldnd03: { left: pink-energy-burst } # Tiefling Sorcerer
+coldnd04: { right: shield-with-a-white-dragon-blue, left: blue-and-gold-staff } # Dragonborn Paladin
+coldnd05: { left: staff } # Halfling Druid
+coldnd06: { left: bow } # Aarakocra Ranger
+coldnd08: { right: goblet, left: rapier-silver } # Strahd von Zarovich
+coldnd09: { right: golden-dagger, left: lute } # Elf Bard
+coldnd11: { right: orange-energy-burst, left: red-skull } # Szass Tam
+coldnd12: { left: spell-book } # Tasha the Witch
+idea180: { right: hammer, left: flat-silver-round-shield } # Dwarf Cleric
+idea181: { right: staff, left: spell-book } # Elf Wizard
+idea182: { right: greatsword, left: shield-with-displacer-beast } # Gnome Fighter
+idea183: { right: dark-bluish-gray-knife, left: dark-bluish-gray-knife } # Orc Rogue
+idea184: { right: rapier-silver } # Merry Rumwell
+idea185: { right: tea-cup } # Dragonborn Alax Jadescales
+idea187: { right: flat-silver-curved-sword, left: shield-with-beholder } # Colin the Fighter
+idea188: { right: staff } # Kildar the Wizard
+# Harry Potter
+dim036: { right: wand } # Harry Potter
+dim037: { right: wand } # Voldemort
+hp254: { right: wand } # Draco Malfoy
+hp283: { right: wand } # Ron Weasley
+hp314: { right: wand } # Harry Potter
+# Lego City
+adv010: { right: revolver } # Johnny Thunder
+adv038: { right: rifle } # Slyboots / Sam Sinister
+agt004: { right: black-pistol } # Agent Chase
+col424: { right: magnifying-glass, left: fish } # Film Noir Detective
+col436: { right: wrench } # Spacewalking Astronaut
+col437: { right: knife } # Imposter
+col438: { right: camera } # Alien Tourist
+col440: { right: wrench } # M-Tron Powerlifter
+col441: { right: syringe } # Nurse Android
+col444: { right: ice-saw } # Ice Planet Explorer
+col446: { right: studded-blaster } # Alien Beetlezoid
+col447: { right: orion-club, left: orion-shield } # Orion
+col448: { right: studded-blaster } # Blacktron Mutant
+col460: { right: wrench } # Steampunk Inventor
+col475: { right: elemental-jagged-blade } # Bionicle Cosplayer (Toa Tahu)
+col476: { right: flat-silver-sword } # Monster Hunter
+col483: { right: katana, left: katana } # Mysterious Ronin
+cty0003: { right: fire-axe-grey } # Fireman
+cty0004: { left: hose-nozzle } # Fireman
+cty0020: { left: hose-nozzle } # Fireman
+cty0022: { right: hose-nozzle, left: fire-axe-grey } # Fireman
+cty0023: { right: fire-axe-grey } # Fireman
+cty0024: { right: hose-nozzle } # Fireman
+cty0356: { right: handcuffs } # Chase McCain
+cty0357: { right: walkie-talkie } # Elite Police Motorcycle Officer
+cty0358: { right: crowbar } # City Burglar
+cty1319: { right: trophy } # Rocket Racer
+cty1765: { right: reddish-brown-whip } # Johnny Thunder
+firec011: { right: fire-axe-grey } # Fireman
+lom016: { right: walkie-talkie } # Doc
+mm001: { right: megaphone-blaster } # Alien
+mm007: { right: studded-blaster } # Astronaut
+mm010: { right: megaphone-blaster } # Alien Commander
+pha009: { right: revolver } # Jake Raines
+pi066: { right: spear } # Female Islander
+pi068: { right: spear } # King Kahuka
+pi148: { right: cutlass } # Pirate Captain
+sp039: { right: megaphone-blaster } # Spyrius
+splc001: { right: walkie-talkie } # Launch Command
+tlm014: { right: wrench } # Wiley Fusebot
+tlm021: { right: staff } # Vitruvius
+tlm035: { right: knife } # Kebab Bob
+tlm036: { right: tea-cup } # Sudds Backwash
+tlm037: { right: tea-cup } # Rootbeer Belle
+tlm046: { right: megaphone-blaster } # Robo SWAT
+tlm048: { right: blaster-light-grey } # Robo Skeleton
+tlm049: { right: broom } # Garbage Man Dan
+tlm050: { right: shovel } # Garbage Man Grant
+tlm051: { left: frying-pan } # Gordon Zola
+tlm092: { left: banner-pole } # Vitruvius
+tlm094: { right: sausage-red } # Benny
+tlm096: { right: waffle-tile } # Emmet
+tlm098: { right: stud-shooter-with-red-stud } # Bad Cop
+tlm100: { right: blaster-with-clip } # Robo SWAT - Cap
+wtr001: { right: pearl-gold-goblet } # Waiter with Moustache
+# Lord of the Rings
+dim007: { right: flat-silver-axe } # Gimli
+dim008: { left: reddish-brown-bow } # Legolas
+lor001: { right: staff } # Gandalf
+lor017: { right: flat-silver-sword } # Aragorn
+lor018: { right: sword } # Nazgûl
+lor022: { right: sword-with-angled-tip } # Uruk-hai Warrior
+lor031: { right: the-ring } # Gollum
+lor063: { right: staff } # Gandalf
+lor069: { right: spear-grey } # Soldier of the Dead
+lor070: { right: flat-silver-sword } # Soldier of the Dead
+lor071: { right: flat-silver-sword } # King of the Dead
+lor074: { right: banner-pole } # Saruman the White
+lor112: { right: short-sword-sting } # Frodo Saquet
+lor113: { right: frying-pan } # Samwise Gamgee
+lor121: { right: flat-silver-curved-sword } # Arwen
+lor123: { right: short-sword-sting } # Pippin Took
+lor124: { right: short-sword-sting } # Merry Brandybuck
+lor126: { right: flat-silver-sword } # Boromir
+lor128: { right: flat-silver-curved-sword } # Elrond
+lor139: { right: mace } # Sauron
+lor140: { right: sword } # Mouth of Sauron
+lor144: { right: short-sword-sting } # Bilbo Saquet
+lor154: { left: banner-pole } # Gandalf the White
+lor155: { right: spear-grey, left: gondor-shield-long } # Soldier of Gondor
+lor156: { right: spear-grey, left: gondor-shield-long } # Soldier of Gondor
+lor159: { right: short-sword-sting } # Pippin Took
+lor160: { right: flat-silver-sword } # Faramir
+lor161: { right: spear-grey, left: gondor-shield-long } # Soldier of Gondor
+lor162: { right: spear-grey, left: gondor-shield-long } # Soldier of Gondor
+lor163: { right: flat-silver-sword } # Aragorn
+lor164: { right: banner-pole } # Arwen
+# Marvel
+TP286: { right: energy-burst } # Invisible Woman
+TP287: { right: flame, left: flame } # Human Torch
+colmar06: { right: short-sword-sting } # Loki
+colmar13: { right: purple-energy-burst, left: spell-book } # Agatha Harkness
+colmar14: { right: crescent-blade } # Moon Knight
+colmar17: { right: briefcase } # She-Hulk
+colmar18: { left: black-bow } # Hawkeye
+colmar19: { left: black-bow } # Hawkeye
+colmar23: { right: lightning, left: lightning } # Storm
+colspi02: { right: electric-guitar } # Spider-Punk - Hobart Brown
+colspi06: { right: part-38014 } # Pavitr Prabhakar / Spider-Man India
+colspi12: { right: lasso } # Patrick O'Hara / Web-Slinger
+sh0017: { right: claws, left: claws } # Wolverine
+sh0031: { right: purple-energy-burst } # Magneto
+sh0032: { right: katana, left: katana } # Deadpool
+sh0034: { left: black-bow } # Hawkeye
+sh0038: { right: web, left: web } # Spider-Man
+sh0051: { right: yellow-energy-burst } # Nova
+sh0052: { right: green-energy-burst } # Dr Doom
+sh0084: { right: black-pistol } # War Machine
+sh0127: { right: black-pistol, left: black-pistol } # Star-Lord
+sh0165: { right: repulsor, left: repulsor } # Ultron Sentry
+sh0166: { right: stud-shooter-with-blue-stud, left: repulsor } # Ultron Sentry
+sh0177: { right: captain-america-shield } # Captain America
+sh0186: { right: baton, left: baton } # Black Widow
+sh0213: { right: repulsor, left: repulsor } # Iron Man
+sh0229: { right: repulsor, left: repulsor } # Iron Man
+sh0232: { right: repulsor, left: repulsor } # Iron Man
+sh0257: { right: rifle } # Winter Soldier
+sh0261: { right: pistol-two-barrels, left: pistol-two-barrels } # Falcon
+sh0262: { right: flamethrower } # Crossbones
+sh0303: { right: yellow-energy-burst } # Vision
+sh0380: { right: black-pistol, left: black-pistol } # Star-Lord
+sh0384: { right: long-blaster-rifle } # Rocket Raccoon
+sh0506: { right: flat-silver-curved-sword } # Gamora
+sh0565: { right: repulsor, left: repulsor } # Iron Man
+sh0585a: { right: black-pistol } # Nick Fury
+sh0639: { right: yellow-energy-burst } # Captain Marvel
+sh0695: { right: orange-energy-burst } # Green Goblin
+sh0709: { right: green-energy-burst } # Mysterio
+sh0710: { right: sheet-of-paper } # J. Jonah Jameson
+sh0724: { right: red-baton, left: red-baton } # Daredevil
+sh0734: { right: hammer } # Thor
+sh0802: { right: orange-energy-burst, left: orange-energy-burst } # Dr Strange
+sh0819: { right: black-pistol } # War Machine
+sh0823: { right: repulsor, left: repulsor } # Iron Man
+sh0860: { right: golden-sceptre } # Loki
+sh0861: { right: chain } # Ghost Rider
+sh0877: { right: yellow-energy-burst } # Adam Warlock
+sh0897: { right: red-energy-burst, left: red-energy-burst } # Scarlet Witch
+sh0940: { right: purple-energy-burst } # Magneto
+sh0977: { right: knife, left: knife } # Drax
+sh1009: { right: red-energy-burst } # Ultron
+sh1019: { right: claws, left: claws } # Black Panther
+# Medieval
+cas493: { right: dragon-shield-triangular, left: axe-black-head-on-a-brown-shaft } # Dragon Knight Scale Mail
+cas504: { right: sceptre-with-red-gem } # Chess Queen
+cas507: { right: halberd-with-green-flag, left: dragon-shield-long } # Chess Bishop
+cas508: { right: flail, left: dragon-shield-triangular } # Chess Pawn
+cas509: { right: reddish-brown-staff, left: map-tile-with-dragon } # Green Wizard
+cas510: { right: knife } # Chess Queen
+cas511: { right: golden-sword, left: lion-shield-triangular } # Chess King
+cas512: { left: crossbow } # Jester with Quiver
+cas513: { right: short-sword, left: lion-shield-triangular } # Lion Knight Pawn
+cas514: { right: pike-with-red-flag } # Lion Knight
+col426: { right: double-axe, left: shield } # Vampire Knight
+col428: { right: round-white-item, left: brown-stick } # Goatherd
+col450: { right: staff } # Wolfpack Beastmaster
+# Miscellaneous
+dim006: { right: portal-gun } # Chell
+dim009: { right: sonic-screwdriver-small-bar } # The Doctor
+dim015: { right: wrench } # Doc Brown
+dim016: { right: long-blaster-rifle } # Dr. Peter Venkman
+iaj001: { right: reddish-brown-whip } # Indiana Jones
+idea001: { right: camera } # Marty McFly
+# Monster Fighters
+mof002: { right: crossbow } # Ann Lee
+mof005: { right: rapier-grey } # Doctor Rodney Rathbone
+mof008: { right: pearl-gold-goblet } # Lord Vampyre's Bride
+mof013: { right: black-sword } # Lord Vampyre
+mof014: { right: golden-trident } # Swamp Creature
+# Ninjago
+coltlnm18: { right: wrench } # GPL Tech
+gen047: { right: spike-blade } # Skeleton
+njo0003: { right: axe } # Nuckal
+njo0004: { right: golden-nunchucks, left: golden-nunchucks } # Jay
+njo0005: { right: axe-copper-head-on-a-white-shaft } # Chopov (Skulkin)
+njo0007: { left: katana } # Kai
+njo0008: { right: axe-speckle-black-silver-head-on-a-white-shaft } # Bonezai (Skulkin)
+njo0009: { right: golden-katana-with-dragon-guard-sword-of-fire } # Kai
+njo0012: { right: dagger, left: dagger } # Nya
+njo0013: { right: sword } # Garmadon
+njo0014: { right: knife, left: knife } # Samukai (Skulkin)
+njo0015: { right: golden-scythe } # Cole
+njo0017: { right: shuriken, left: shuriken } # Krazi (Skulkin)
+njo0018: { right: black-katana } # Zane
+njo0028: { right: axe } # Wyplash
+njo0031: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Zane
+njo0050: { right: katana, left: katana } # Nya
+njo0062: { right: curved-sword } # Bytar
+njo0063: { right: flail } # Snike
+njo0064: { right: staff } # Sensei Wu
+njo0110: { right: trophy } # Dareth
+njo0111: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Zane
+njo0112: { right: spell-book } # Clouse
+njo0113: { left: purple-jagged-sword } # Chop'rai
+njo0121: { right: elemental-jagged-blade } # Kai
+njo0122: { left: curved-sword } # Kapau
+njo0123: { right: pearl-gold-katana } # Lloyd
+njo0126: { right: staff } # Chen
+njo0137: { right: golden-staff-with-trans-green-blade } # Jay
+njo0138: { left: white-spear-with-copper-tip } # Chope
+njo0158: { right: halberd } # Morro
+njo0197: { right: jagged-scimitar } # Flintlocke
+njo0209: { left: golden-katana-with-dragon-guard-sword-of-fire } # Lloyd
+njo0210: { left: pearl-gold-katana } # Jay
+njo0211: { right: jagged-scimitar } # Cyren
+njo0222: { right: round-shield-red-and-black, left: scimitar } # Stone Army Swordsman
+njo0244: { right: flail } # Frakjaw (Skulkin)
+njo0245: { right: golden-trident } # Nya
+njo0246: { right: katana } # Ronin
+njo0247: { right: knife, left: knife } # Krazi (Skulkin)
+njo0262: { right: golden-scythe } # Cole
+njo0263: { left: trading-card-tile-with-cole } # Lil' Nelson
+njo0264: { right: crossbow-shooter-black-with-reddish-brown-trigger, left: binoculars } # Stone Army Scout
+njo0266: { right: shuriken, left: shuriken } # Zane
+njo0267: { left: chain-weapon-trans-neon-green-blade } # Nindroid
+njo0268: { left: shoulder-cannon-black-with-red-tip } # Nindroid
+njo0306: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Zane
+njo0310: { right: katana, left: katana } # Garmadon
+njo0354: { right: staff } # Sensei Wu
+njo0358: { right: staff } # Ham
+njo0360: { left: katana } # Kai
+njo0492: { right: katana } # Kai
+njo0523: { right: ice-spear } # General Vex
+njo0575: { right: golden-scythe } # Cole
+njo0742: { right: katana, left: katana } # Pixal
+njo0804: { left: black-bow } # Ghost Archer
+njo0851: { right: claws-light-grey, left: claws-light-grey } # Wolf Mask Claw Warrior
+njo0852: { right: pearl-gold-katana } # Jay
+njo0853: { right: golden-sabre-with-tassel } # Lloyd
+njo0854: { left: bow-dark-grey } # Wolf Mask Guard
+njo0900: { right: golden-scythe } # Cole
+njo0922: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Zane
+njo0923: { right: trans-clear-katana } # Wildfire
+njo0924: { right: sickle-sand-green-hilt-black-curved-blade, left: sickle-sand-green-hilt-black-curved-blade } # Drix
+njo0926: { right: jagged-scimitar } # Dragonian Scout
+njo0983: { right: jagged-scimitar } # Spectral Dragonian Scout
+njo0986: { right: katana } # Jay
+njo0996: { right: tan-staff } # Wu Sensei
+njo0997: { right: golden-katana-with-dragon-guard-sword-of-fire } # Kai ZX
+njo0998: { left: golden-dragon-nunchucks } # Jay ZX
+njo0999: { right: staff } # Young Wu
+njo1000: { right: pearl-gold-katana } # First Spinjitzu Master
+njo1001: { right: katana } # Young Garmadon
+njo1002: { right: black-katana, left: black-katana } # Samurai X (Nya)
+njo1003: { right: shuriken, left: shuriken } # Zane ZX
+njo1004: { right: golden-scythe } # Cole ZX
+njo1005: { left: golden-sabre-with-tassel } # Lloyd ZX
+njo1006: { right: lightning-bolt, left: lightning-bolt } # Master of Lightning
+njo1007: { right: dagger-black-handle-pearl-gold-blade, left: dagger-black-handle-pearl-gold-blade } # Nya
+njo1008: { right: pearl-gold-katana } # Kai
+njo1009: { right: teapot } # Ray
+njo1010: { right: black-hammer } # Maya
+njo1011: { right: dark-bluish-gray-large-hammer } # Master of Earth
+njo1014: { left: crowbar } # Chuck the Carpenter
+njo1015: { left: golden-katana-with-dragon-guard-sword-of-fire } # Kai ZX
+njo1016: { right: katana, left: katana } # Lord Garmadon
+njo1017: { left: golden-dragon-nunchucks } # Jay ZX
+njo1018: { right: blue-energy-burst, left: green-energy-burst } # Young Acronix
+njo1019: { right: sheet-of-paper } # Postman (Mailman)
+njo1020: { right: microphone-grey } # Administration Agent
+njo1021: { right: crossbow } # Faith
+njo1022: { right: orange-energy-burst, left: red-energy-burst } # Young Krux
+njo1023: { right: katana } # Harumi
+njo1024: { right: golden-trident } # Loyalist Leader
+njo1025: { right: sword } # Loyalist
+njo1027: { left: golden-scythe } # Cole ZX
+# One Piece
+op001: { right: cutlass } # Shanks
+op002: { left: mug } # Makino
+op004: { right: knife, left: knife } # Buggy the Clown
+op005: { right: bo-staff } # Nami
+op013: { right: katana, left: katana } # Zoro
+op014: { right: frying-pan } # Sanji
+op015: { right: slingshot } # Usopp
+op017: { right: sword } # Mihawk
+# Star Wars
+"80564": { right: lightsaber-blue-blade } # Anakin Skywalker
+sw0001c: { right: blaster } # Battle Droid
+sw0295: { right: lightsaber-light-blue-blade } # Luke Skywalker
+sw0297: { right: blaster } # Clone ARF Trooper Razor
+sw0298: { right: blaster } # Clone Trooper, Horn Company
+sw0299: { right: blaster } # Clone Bomb Squad Trooper
+sw0300: { right: blaster } # Battle Droid Pilot
+sw0302: { right: electropole, left: trans-light-blue-round-shield } # Gungan Soldier
+sw0321: { right: blaster } # Captain Panaka
+sw0337: { right: blaster } # Princess Leia
+sw0356: { right: blaster } # Han Solo
+sw0359: { right: blaster } # Commando Droid
+sw0362: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
+sw0372: { right: blaster } # Jek Porkins
+sw0377: { right: blaster, left: blaster } # Clone ARC Trooper Hammer
+sw0378: { right: long-blaster-rifle } # Clone ARF Trooper
+sw0407: { right: blaster } # Princess Leia
+sw0422: { right: lightsaber-green-blade } # Kit Fisto
+sw0442: { right: blaster } # Clone
+sw0449: { right: lightsaber-light-blue-blade } # Obi-Wan Kenobi
+sw0450: { right: blaster, left: blaster } # Captain Rex
+sw0472: { right: lightsaber-red-blade } # Count Dooku
+sw0488: { right: lightsaber-blue-blade } # Anakin Skywalker
+sw0490: { right: blaster } # Padmé Amidala
+sw0515: { right: lightsaber-blue-blade, left: lightsaber-green-blade } # General Grievous
+sw0518: { right: blaster } # Clone Scout Trooper
+sw0532: { right: crossbow-bowcaster } # Chewbacca
+sw0539: { right: blaster } # Han Solo
+sw0552: { right: lightsaber-blue-blade } # Ben Kenobi
+sw0644: { right: blaster } # Han Solo
+sw0649: { right: wrench } # Watto
+sw0655: { left: pearl-gold-crowbar } # Unkar's Thug
+sw0677: { right: long-staff } # Rey
+sw0707: { right: lightsaber-green-blade } # Yoda
+sw0709: { right: blaster } # Han Solo
+sw0778: { right: lightsaber-blue-blade } # Luke Skywalker
+sw0812: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
+sw0878: { right: blaster } # Princess Leia
+sw0911: { right: lightsaber-blue-blade } # Ki-Adi-Mundi
+sw0939: { right: lightsaber-blue-blade } # Anakin Skywalker
+sw0971: { right: lightsaber-blue-blade } # Luke Skywalker
+sw0973: { right: blaster } # Lando Calrissian
+sw1199: { right: lightsaber-blue-blade } # Luke Skywalker
+sw1203: { right: blaster } # Luke Skywalker
+sw1204: { right: blaster } # Han Solo
+sw1205: { right: lightsaber-purple-blade } # Mace Windu
+sw1233: { right: blaster } # Commander Cody
+sw1245: { right: long-blaster-rifle } # Boba Fett
+sw1255: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
+sw1262: { right: lightsaber-green-blade } # Luke Skywalker
+sw1273: { right: lightsaber-red-blade } # Darth Vader
+sw1278: { left: long-blaster-rifle } # Clone Trooper, 501st Legion, 332nd Company (Phase 2)
+sw1285: { right: blaster } # Rebel Friend
+sw1303: { right: blaster } # Padmé Amidala
+sw1306: { right: lightsaber-red-blade } # Chancellor Palpatine
+sw1327: { right: blaster } # Imperial Stormtrooper
+sw1328: { right: blaster } # Captain Antilles
+sw1332: { right: wrench } # Anakin Skywalker
+sw1333: { right: double-lightsaber-red } # Darth Maul
+sw1334b: { right: lightsaber-green-blade } # Qui-Gon Jinn
+sw1378: { right: blaster } # Ackbar Trooper
+sw1379: { right: lightsaber-blue-blade } # Jedi Bob
+sw1396: { right: lightsaber-green-blade } # Ahsoka Tano
+sw1404: { right: lightsaber-green-blade } # Qui-Gon Jinn
+sw1406: { right: blaster, left: blaster } # Jango Fett
+sw1414: { right: lightsaber-blue-blade } # Plo Koon
+sw1415: { right: double-lightsaber-red } # Darth Maul
+sw1424: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
+sw1425: { right: blaster } # Clone Trooper Pilot (Phase 1)
+sw1426: { right: lightsaber-red-blade, left: lightsaber-red-blade } # Asajj Ventress
+sw1435: { right: spear } # Wicket
+sw1483: { left: round-cookie-tile } # Darth Vader
+sw1486: { right: blaster, left: small-round-energy-shield } # Mandalorian Super Commando
+sw1487: { right: small-blaster } # Mandalorian Super Commando

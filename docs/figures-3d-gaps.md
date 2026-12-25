@@ -12,7 +12,7 @@ replaced, and 35 have none and keep their picture. A figure can be in more than 
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 144 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 9 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 17 | Correcting it |
+| [Marked by hand](#marked-by-hand) | 14 | Correcting it |
 
 ## When there is a solution
 
@@ -33,21 +33,18 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | --- | --- | --- | --- | --- | --- |
 | Aquaman | colsh03 | DC Comics | Texture out of place |  |  |
 | Huntress | colsh11 | DC Comics | Texture out of place |  | face out of place |
-| Gandalf | lor001 | Lord of the Rings | – | 63965 |  |
-| Legolas | dim008 | Lord of the Rings | – | bow |  |
-| Voldemort | dim037 | Harry Potter | – | wand |  |
-| Goatherd | col428 | Medieval | – | stick |  |
-| Jester with Quiver | cas512 | Medieval | – | crossb |  |
-| Lion Knight | cas514 | Medieval | – | 43899 |  |
-| Lion Knight Pawn | cas513 | Medieval | – | spear & shield (3846pb027) |  |
+| Green Wizard | cas509 | Medieval | – | 3068pb0313 |  |
+| Lion Knight | cas514 | Medieval | Part out of place |  | armor on face instead of torso |
 | Vampire Knight | col426 | Medieval | Texture out of place |  | Missing cape |
 | Dragonborn Paladin | coldnd04 | Dungeons & Dragons | Texture out of place |  |  |
 | Halfling Druid | coldnd05 | Dungeons & Dragons | Part out of place |  | legs in torso |
 | Tiefling Sorcerer | coldnd03 | Dungeons & Dragons | Part out of place |  | tail on the neck instead of the waist |
+| Agent Chase | agt004 | Lego City | – |  | Missing a brick-built jetpack. Suggestion: Remove the "collar" and separate into two figures, with jetpack and without. |
 | Alien Tourist | col438 | Lego City | Part out of place |  | legs inside torso |
-| Film Noir Detective | col424 | Lego City | Texture out of place | red fish |  |
+| Film Noir Detective | col424 | Lego City | Texture out of place |  |  |
+| Ninja | cas048 | Lego City | – | black katana on back |  |
+| Orion | col447 | Lego City | Colour | 92747pb17 |  |
 | Robot T. rex | col473 | Lego City | Texture missing |  | right side of the face |
-| Indiana Jones | iaj001 | Miscellaneous | – | whip |  |
 
 ## No model
 

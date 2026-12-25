@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadFigureIndex } from "../lib/figureIndex.js";
+import { loadFigureIndex, loadItemIndex } from "../lib/figureIndex.js";
 import styles from "./figureCredits.module.css";
 
 // Who drew the parts of the 3D figures. Their licence (CC BY) asks for the authors, the
@@ -8,7 +8,9 @@ export default function FigureCredits() {
   const [authors, setAuthors] = useState([]);
   useEffect(() => {
     let left = false;
-    loadFigureIndex().then(index => !left && setAuthors([...new Set(Object.values(index).flatMap(figure => figure.authors ?? []))].sort()));
+    Promise.all([loadFigureIndex(), loadItemIndex()]).then(
+      indexes => !left && setAuthors([...new Set(indexes.flatMap(index => Object.values(index).flatMap(({ authors }) => authors ?? [])))].sort())
+    );
     return () => {
       left = true;
     };

@@ -1,28 +1,36 @@
 {
-  "cas512": {
+  "agt004": {
     "picture": [],
     "model": [],
-    "holds": "crossb",
+    "holds": "",
+    "note": "Missing a brick-built jetpack. Suggestion: Remove the \"collar\" and separate into two figures, with jetpack and without."
+  },
+  "cas048": {
+    "picture": [],
+    "model": [],
+    "holds": "black katana on back",
     "note": ""
   },
-  "cas513": {
+  "cas509": {
     "picture": [],
     "model": [],
-    "holds": "spear & shield (3846pb027)",
+    "holds": "3068pb0313",
     "note": ""
   },
   "cas514": {
     "picture": [],
-    "model": [],
-    "holds": "43899",
-    "note": ""
+    "model": [
+      "place"
+    ],
+    "holds": "",
+    "note": "armor on face instead of torso"
   },
   "col424": {
     "picture": [],
     "model": [
       "offset"
     ],
-    "holds": "red fish",
+    "holds": "",
     "note": ""
   },
   "col426": {
@@ -33,12 +41,6 @@
     "holds": "",
     "note": "Missing cape"
   },
-  "col428": {
-    "picture": [],
-    "model": [],
-    "holds": "stick",
-    "note": ""
-  },
   "col438": {
     "picture": [],
     "model": [
@@ -46,6 +48,20 @@
     ],
     "holds": "",
     "note": "legs inside torso"
+  },
+  "col447": {
+    "picture": [],
+    "model": [
+      "colour"
+    ],
+    "holds": "92747pb17",
+    "note": ""
+  },
+  "col450": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "Can we change the cape to be more accurate?"
   },
   "col473": {
     "picture": [],
@@ -94,29 +110,5 @@
     ],
     "holds": "",
     "note": "face out of place"
-  },
-  "dim008": {
-    "picture": [],
-    "model": [],
-    "holds": "bow",
-    "note": ""
-  },
-  "dim037": {
-    "picture": [],
-    "model": [],
-    "holds": "wand",
-    "note": ""
-  },
-  "iaj001": {
-    "picture": [],
-    "model": [],
-    "holds": "whip",
-    "note": ""
-  },
-  "lor001": {
-    "picture": [],
-    "model": [],
-    "holds": "63965",
-    "note": ""
   }
 }

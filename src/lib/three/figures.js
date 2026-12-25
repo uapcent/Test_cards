@@ -1,8 +1,10 @@
 // The 3D figures, made by `npm run figures-3d`. See docs/figures-3d.md.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
-import { loadFigureIndex } from "../figureIndex.js";
+import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
+import { gripsOf } from "./grips.js";
 import { FLYING } from "./personalities.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
@@ -41,7 +43,7 @@ async function fetchModel(id) {
 }
 
 // More than a fight needs. Beyond that, whoever has not been asked for the longest goes.
-const KEPT = 48;
+const KEPT = 80;
 
 async function loadModel(id) {
   const loading = models.get(id) ?? fetchModel(id);
@@ -94,11 +96,44 @@ export function frameFor(figure, shape) {
 // It was built again, so the one here is no longer it
 export const forgetModel = id => void models.delete(id);
 
+// The things a figure holds: [{ side, scene, wrist }]. One that is not there or does not load is left out,
+// and the figure stands there without it.
+async function loadHeld(id) {
+  const items = await loadItemIndex();
+  const hands = Object.entries(heldBy(id)).filter(([, name]) => items[name] && !items[name].error);
+  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, scene, wrist: items[name].wrist ?? 0 }), () => null)));
+  return models.filter(Boolean);
+}
+
+const WRIST = new THREE.Vector3(0, 0, 1);
+
+function putInHands(id, { bones, rest }, held) {
+  for (const { side, scene, wrist } of held) {
+    const hand = side === "right" ? "handR" : "handL";
+    if (wrist && bones[hand]) {
+      // the poses start from how it rests, so it stays turned in all of them
+      bones[hand].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(WRIST, THREE.MathUtils.degToRad(wrist)));
+      rest[hand].quaternion.copy(bones[hand].quaternion);
+    }
+    for (const { bone, position, turn } of gripsOf(id, bones, side)) {
+      const item = scene.children[0].clone(true);
+      // a loose piece of that bone, like its armour, but the last of them: see build.js
+      item.name = `${bone.name}-9`;
+      item.position.set(...position);
+      item.quaternion.copy(turn);
+      item.traverse(node => {
+        if (node.isMesh) node.castShadow = node.receiveShadow = true;
+      });
+      bone.add(item);
+    }
+  }
+}
+
 // Has it at hand for later
-export const preloadModel = id => void loadModel(id).catch(() => {});
+export const preloadModel = id => void Promise.allSettled([loadModel(id), loadHeld(id)]);
 
 export async function createModel(id) {
-  const scene = await loadModel(id);
+  const [scene, held] = await Promise.all([loadModel(id), loadHeld(id)]);
   const bones = {};
   scene.traverse(node => {
     if (node.name) bones[node.name] = node;
@@ -106,6 +141,8 @@ export async function createModel(id) {
   const { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL } = bones;
   const joints = { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL };
   const figure = standUp(scene, Object.fromEntries(Object.entries(joints).filter(([, bone]) => bone)));
+  // after it was measured: a staff that reaches the floor should not lift it
+  putInHands(id, figure, held);
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personalityOf(id) ?? (handR || !armR ? "calm" : "rickety");
   if (figure.personality === "flying") figure.height += FLYING;

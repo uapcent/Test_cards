@@ -6,7 +6,7 @@ import { resolveScale } from "./figureScale.js";
 // by the code that needs it: battle.yaml, for one, belongs to the Battle page alone, which is
 // loaded only when opened.
 const themeFiles = import.meta.glob(
-  ["../../data/*.yaml", "!**/themes.yaml", "!**/sets.yaml", "!**/cards.yaml", "!**/card-stats.yaml", "!**/battle.yaml", "!**/personalities.yaml"],
+  ["../../data/*.yaml", "!**/themes.yaml", "!**/sets.yaml", "!**/cards.yaml", "!**/card-stats.yaml", "!**/battle.yaml", "!**/personalities.yaml", "!**/held-items.yaml"],
   { eager: true, import: "default" }
 );
 

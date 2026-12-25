@@ -16,9 +16,19 @@ export function loadFigureIndex() {
   return index;
 }
 
+// The same for what they hold, from the last `npm run held-items`: { katana: { name, authors, ... } }
+let items = null;
+
+export function loadItemIndex() {
+  items ??= fetch(`${import.meta.env.BASE_URL}figures_3d/items/index.json`, { cache: "no-cache" })
+    .then(response => (response.headers.get("content-type")?.includes("json") ? response.json() : {}))
+    .catch(() => ({}));
+  return items;
+}
+
 // After models were built again
 export function readFigureIndexAgain() {
-  index = null;
+  index = items = null;
   return loadFigureIndex();
 }
 

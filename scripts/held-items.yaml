@@ -1,0 +1,906 @@
+# What the things in the hands of the 3D figures are made of. Who holds which is in data/held-items.yaml.
+# After a change here run `npm run held-items -- <item>`; the site never loads this file. How a handle
+# is found and laid in a hand is in scripts/holding.py.
+#
+# To add an item, list its parts by BrickLink number and colour (the colours are those at the top of
+# scripts/figures3d.yaml):
+#   goes     how a part goes on those before it: above, below, clip, side or front
+#   into     how far it goes into them, in LDraw units (8 without this)
+#   back     true: turned round
+#   turn, move   by hand instead: degrees about x, y and z, and a move, from the hole of the hand.
+#            y points down and the front is -z, as in figures3d.yaml
+#   grip     x, y or z: which way the handle runs in LDraw's file, if the wrong bar was taken for it
+#   middle   true: held by its middle and not by its edge or handle
+
+# LDraw's file for a part whose number does not lead to it, or the numbers of similar parts to try if
+# LDraw does not have it, by its name or in its keywords. grip, turn, move and middle can be here as well, for every item with the part
+parts:
+  "4073": { file: 6141.dat, move: [0, 6, 0] }
+  "3062": { file: 3062b.dat }
+  "3068": { file: 3068b.dat }
+  "3069": { file: 3069b.dat }
+  "3069pb0600": { file: 3069b.dat }
+  "3626pb0001": { file: 3626c.dat }
+  "3068pb0313": { file: 3068b.dat }
+  "59": { file: 59.dat }
+  "64567": { file: 64567a.dat }
+  "25375": { file: 25375-f1.dat }
+  "5083": { or: [88001] }
+  "3847": { grip: y }
+  "4740": { middle: true }
+  # guns: their barrel can be as thick as a handle
+  "13591": { grip: y, or: [30088] }
+  "15391": { grip: y }
+  "15445": { grip: y, or: [33440, 58247] }
+  "24144": { grip: y, or: [44709, 58247] }
+  "30132": { grip: y, or: [88419] }
+  "30141": { grip: y }
+  "4349": { grip: y }
+  "44709": { grip: y, or: [58247] }
+  "57899": { grip: y, or: [58247] }
+  "58247": { grip: y }
+  "60849": { grip: y }
+  "62885": { grip: y, or: [30132] }
+  "92738": { grip: y, or: [77098, 58247] }
+  "95199": { grip: y, or: [6018, 30132] }
+  "2570": { grip: y }
+  "30089b": { grip: y, or: [30089, 4724] }
+  # similar parts
+  "19807": { or: [93058] }
+  "20105c02": { or: [2570] }
+  "53020": { or: [87989] }
+  "10050": { or: [18031, 3847] }
+  "18031": { or: [3847] }
+  "18034": { or: [3847] }
+  "2530": { or: [35744] }
+  "25111": { or: [43887, 21459] }
+  "36083f": { or: [27393] }
+  "3757": { or: [98141] }
+  "43887": { or: [60752, 2530] }
+  "4497": { or: [93789] }
+  "59233": { or: [27256] }
+  "60752": { or: [43887, 2530] }
+  "6123": { or: [3848] }
+  "66909": { or: [64567] }
+  "66964": { or: [18031, 3847] }
+  "75904": { or: [4522] }
+  "88704": { or: [75216, 2488] }
+  "91884": { or: [75902, 3876] }
+  "92289": { or: [92290] }
+  "93055": { or: [21459] }
+  "93231": { or: [4499] }
+  "93550": { or: [37846, 3847] }
+  "93789": { or: [4497] }
+  "99253": { or: [61975] }
+
+items:
+  axe:
+    name: "Axe"
+    parts:
+      - { part: "87994", colour: White }
+      - { part: "53454", colour: Flat Silver, goes: clip }
+  axe-black-head-on-a-brown-shaft:
+    name: "Axe: black head on a brown shaft"
+    parts:
+      - { part: "30374", colour: Reddish Brown }
+      - { part: "53454", colour: Black, goes: clip }
+  axe-copper-head-on-a-white-shaft:
+    name: "Axe: copper head on a white shaft"
+    parts:
+      - { part: "87994", colour: White }
+      - { part: "53454", colour: Copper, goes: clip }
+  axe-speckle-black-silver-head-on-a-white-shaft:
+    name: "Axe: Speckle Black-Silver head on a white shaft"
+    parts:
+      - { part: "87994", colour: White }
+      - { part: "53454", colour: Black, goes: clip }
+  banner-pole:
+    name: "Banner pole"
+    parts:
+      - { part: "63965", colour: White }
+  batarang:
+    name: "Batarang"
+    parts:
+      - { part: "98721", colour: Black }
+  baton:
+    name: "Baton"
+    parts:
+      - { part: "64567", colour: Light Bluish Gray, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Light Blue, turn: [180, 0, 0] }
+  binoculars:
+    name: "Binoculars"
+    parts:
+      - { part: "30162", colour: Dark Bluish Gray }
+  black-bow:
+    name: "Bow"
+    parts:
+      - { part: "4499", colour: Black }
+  black-hammer:
+    name: "Hammer"
+    parts:
+      - { part: "4522", colour: Black }
+  black-katana:
+    name: "Katana"
+    parts:
+      - { part: "21459", colour: Black }
+  black-pistol:
+    name: "Pistol"
+    parts:
+      - { part: "62885", colour: Black }
+  black-staff:
+    name: "Black staff"
+    parts:
+      - { part: "63965", colour: Black }
+  black-sword:
+    name: "Sword"
+    parts:
+      - { part: "3847", colour: Black }
+  blaster:
+    name: "Blaster"
+    parts:
+      - { part: "58247", colour: Black }
+  blaster-light-grey:
+    name: "Blaster, light grey"
+    parts:
+      - { part: "15445", colour: Light Bluish Gray }
+  blaster-with-clip:
+    name: "Blaster with clip"
+    parts:
+      - { part: "15445", colour: Dark Bluish Gray }
+  blue-and-gold-staff:
+    name: "Blue and gold staff"
+    parts:
+      - { part: "63965", colour: Blue }
+  blue-baton:
+    name: "Baton"
+    parts:
+      - { part: "87994", colour: Blue }
+  blue-energy-burst:
+    name: "Blue energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Light Blue }
+  bo-staff:
+    name: "Bo staff"
+    parts:
+      - { part: "63965", colour: Medium Blue }
+  boomerang:
+    name: "Boomerang"
+    parts:
+      - { part: "25892", colour: Black }
+  bow:
+    name: "Bow"
+    parts:
+      - { part: "4499", colour: Tan }
+  bow-dark-grey:
+    name: "Bow, dark grey"
+    parts:
+      - { part: "93231", colour: Light Bluish Gray }
+  briefcase:
+    name: "Briefcase"
+    parts:
+      - { part: "4449", colour: Reddish Brown }
+  broom:
+    name: "Broom"
+    parts:
+      - { part: "3836", colour: Reddish Brown }
+  brown-stick:
+    name: "Brown stick"
+    parts:
+      - { part: "30374", colour: Brown }
+  camera:
+    name: "Camera"
+    parts:
+      - { part: 30089b, colour: Black }
+  cane:
+    name: "Cane"
+    parts:
+      - { part: "63965", colour: Dark Purple }
+  captain-america-shield:
+    name: "Captain America shield"
+    parts:
+      - { part: 75902pb13, colour: Blue }
+  chain:
+    name: "Chain"
+    parts:
+      - { part: "92338", colour: Light Bluish Gray }
+  chain-weapon-trans-neon-green-blade:
+    name: "Chain weapon, Trans-Neon Green blade"
+    parts:
+      - { part: "64567", colour: Trans-Neon Green, turn: [180, 0, 0] }
+      # without the chain in between: it is stiff here, and would hold the blade out too far
+      - { part: "11439", colour: Trans-Neon Green, goes: above }
+  claws:
+    name: "Claws"
+    parts:
+      - { part: "10187", colour: Flat Silver }
+  claws-light-grey:
+    name: "Claws, light grey"
+    parts:
+      - { part: "10187", colour: Light Bluish Gray }
+  crescent-blade:
+    name: "Crescent blade"
+    parts:
+      - { part: "3757", colour: Pearl Gold }
+  crossbow:
+    name: "Crossbow"
+    parts:
+      - { part: "2570", colour: Reddish Brown }
+  crossbow-bowcaster:
+    name: "Crossbow (bowcaster)"
+    parts:
+      - { part: "2570", colour: Pearl Dark Gray }
+  crossbow-shooter-black-with-reddish-brown-trigger:
+    name: "Crossbow shooter, Black with Reddish Brown trigger"
+    parts:
+      - { part: 20105c02, colour: Reddish Brown }
+  crowbar:
+    name: "Crowbar"
+    parts:
+      - { part: "92585", colour: Black }
+  curved-sword:
+    name: "Curved sword"
+    parts:
+      - { part: "43887", colour: Flat Silver }
+  cutlass:
+    name: "Cutlass"
+    parts:
+      - { part: "2530", colour: Flat Silver }
+  dagger:
+    name: "Dagger"
+    parts:
+      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "64727", colour: Flat Silver, goes: above }
+  dagger-black-handle-pearl-gold-blade:
+    name: "Dagger: black handle, Pearl Gold blade"
+    parts:
+      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "64727", colour: Pearl Gold, goes: above }
+  dark-bluish-gray-knife:
+    name: "Knife"
+    parts:
+      - { part: "44658", colour: Dark Bluish Gray }
+  dark-bluish-gray-large-hammer:
+    name: "Large hammer"
+    parts:
+      - { part: "75904", colour: Dark Bluish Gray }
+  double-axe:
+    name: "Double axe"
+    parts:
+      - { part: "66909", colour: Black }
+      - { part: "18041", colour: Black, goes: above }
+      - { part: "53454", colour: Trans-Red, goes: clip, into: 24 }
+      - { part: "53454", colour: Trans-Red, goes: clip, into: 24, back: true }
+  double-lightsaber-red:
+    name: "Double lightsaber, red"
+    parts:
+      - { part: "66909", colour: Black }
+      - { part: "30374", colour: Trans-Red, goes: above }
+      - { part: "30374", colour: Trans-Red, goes: below }
+  dragon-shield-long:
+    name: "Dragon shield, long"
+    parts:
+      - { part: 2586p4k, colour: Yellow }
+  dragon-shield-triangular:
+    name: "Dragon shield, triangular"
+    parts:
+      - { part: 3846pb028, colour: Yellow }
+  electric-guitar:
+    name: "Electric guitar"
+    parts:
+      - { part: 11640pb07, colour: Dark Orange }
+  electropole:
+    name: "Electropole"
+    parts:
+      - { part: "63965", colour: Light Bluish Gray }
+  elemental-jagged-blade:
+    name: "Elemental jagged blade"
+    parts:
+      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "11439", colour: Trans-Orange, goes: above }
+  energy-burst:
+    name: "Energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Clear }
+  fire-axe-grey:
+    name: "Fire axe, grey"
+    parts:
+      - { part: "3835", colour: Light Bluish Gray }
+  fish:
+    name: "Fish"
+    parts:
+      - { part: "64648", colour: Red }
+  flail:
+    name: "Flail"
+    parts:
+      - { part: "59232", colour: Flat Silver }
+  flame:
+    name: "Flame"
+    parts:
+      - { part: 6126b, colour: Trans-Neon Orange }
+  flamethrower:
+    name: "Flamethrower"
+    parts:
+      - { part: "24144", colour: Black }
+      - { part: 6126b, colour: Trans-Neon Orange, goes: front }
+  flat-silver-axe:
+    name: "Axe"
+    parts:
+      - { part: "87994", colour: Reddish Brown }
+      - { part: "53454", colour: Flat Silver, goes: clip }
+  flat-silver-curved-sword:
+    name: "Curved sword"
+    parts:
+      - { part: "25111", colour: Flat Silver }
+  flat-silver-round-shield:
+    name: "Round shield"
+    parts:
+      - { part: "91884", colour: Flat Silver }
+  flat-silver-shuriken:
+    name: "Shuriken"
+    parts:
+      - { part: "19807", colour: Flat Silver }
+  flat-silver-sword:
+    name: "Sword"
+    parts:
+      - { part: "18031", colour: Flat Silver }
+  freeze-gun:
+    name: "Freeze gun"
+    parts:
+      - { part: "44709", colour: Light Bluish Gray }
+  frying-pan:
+    name: "Frying pan"
+    parts:
+      - { part: "4528", colour: Black }
+  goblet:
+    name: "Goblet"
+    parts:
+      - { part: "2343", colour: Trans-Clear }
+  golden-dagger:
+    name: "Golden dagger"
+    parts:
+      - { part: "44658", colour: Pearl Gold }
+  golden-dragon-nunchucks:
+    name: "Golden dragon nunchucks"
+    parts:
+      - { part: "36017", colour: Pearl Gold }
+      - { part: "6981", colour: Pearl Gold, goes: above }
+      - { part: "36017", colour: Pearl Gold, goes: above }
+  golden-katana-with-dragon-guard-sword-of-fire:
+    name: "Golden katana with dragon guard (Sword of Fire)"
+    parts:
+      - { part: "93055", colour: Pearl Gold }
+  golden-nunchucks:
+    name: "Golden nunchucks"
+    parts:
+      - { part: "64567", colour: Pearl Gold, turn: [180, 0, 0] }
+      # the chain is stiff: from the end of the one handle forward and down to the other
+      - { part: "92338", colour: Pearl Gold, turn: [-20, 180, 0], move: [0, -30, 0] }
+      - { part: "64567", colour: Pearl Gold, move: [0, 4, -94] }
+  golden-sabre-with-tassel:
+    name: "Golden sabre with tassel"
+    parts:
+      - { part: "25111", colour: Pearl Gold }
+      - { part: "25375", colour: Pearl Gold, goes: below }
+  golden-sceptre:
+    name: "Golden sceptre"
+    parts:
+      - { part: "87994", colour: Pearl Gold }
+      - { part: "27257", colour: Pearl Gold, goes: above }
+  golden-scythe:
+    name: "Golden scythe"
+    parts:
+      - { part: "36017", colour: Pearl Gold }
+      - { part: "87994", colour: Pearl Gold, goes: above }
+      - { part: "92690", colour: Pearl Gold, goes: above }
+      - { part: "64727", colour: Pearl Gold, goes: side }
+  golden-staff-with-trans-green-blade:
+    name: "Golden staff with Trans-Green blade"
+    parts:
+      - { part: "63965", colour: Pearl Gold }
+      - { part: "11439", colour: Trans-Green, goes: above }
+  golden-sword:
+    name: "Golden greatsword"
+    parts:
+      - { part: "59", colour: Chrome Gold }
+  golden-trident:
+    name: "Golden trident"
+    parts:
+      - { part: "92289", colour: Pearl Gold }
+  gondor-shield-long:
+    name: "Gondor shield, long"
+    parts:
+      - { part: "2586", colour: Dark Brown }
+  studded-blaster:
+    name: "Blaster with studs"
+    parts:
+      - { part: "44709", colour: Black }
+  greatsword:
+    name: "Greatsword"
+    parts:
+      - { part: "66964", colour: Flat Silver }
+  green-bow:
+    name: "Bow"
+    parts:
+      - { part: "4499", colour: Green }
+  green-energy-burst:
+    name: "Green energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Green }
+  halberd:
+    name: "Halberd"
+    parts:
+      - { part: "3848", colour: Black }
+  halberd-with-green-flag:
+    name: "Halberd with green flag"
+    parts:
+      - { part: "6123", colour: Light Bluish Gray }
+      - { part: 4495b, colour: Dark Green, goes: clip }
+  hammer:
+    name: "Hammer"
+    parts:
+      - { part: "75904", colour: Light Bluish Gray }
+  handcuffs:
+    name: "Handcuffs"
+    parts:
+      - { part: "61482", colour: Light Bluish Gray }
+  hose-nozzle:
+    name: "Hose nozzle"
+    parts:
+      - { part: "60849", colour: Yellow }
+  ice-saw:
+    name: "Ice saw"
+    parts:
+      # a round plate with a handle, a stud facing forward on it, and the blade in that
+      - { part: "3661", colour: Black, turn: [0, -90, 0], move: [0, -15, -20] }
+      - { part: "3386", colour: White, move: [0, -31, -20] }
+      - { part: "6117", colour: Trans-Neon Orange, turn: [0, 180, 0], move: [0, -33, -46] }
+  ice-spear:
+    name: "Ice spear"
+    parts:
+      - { part: "93789", colour: Trans-Light Blue }
+  jagged-scimitar:
+    name: "Jagged scimitar"
+    parts:
+      - { part: "60752", colour: Flat Silver }
+  katana:
+    name: "Katana"
+    parts:
+      - { part: "21459", colour: Flat Silver }
+  knife:
+    name: "Knife"
+    parts:
+      - { part: "44658", colour: Flat Silver }
+  large-grey-axe-on-a-brown-shaft:
+    name: "Large grey axe on a brown shaft"
+    parts:
+      - { part: "87994", colour: Reddish Brown }
+      - { part: "53454", colour: Dark Bluish Gray, goes: clip }
+  large-hammer:
+    name: "Large hammer"
+    parts:
+      - { part: "75904", colour: Red }
+  lasso:
+    name: "Lasso"
+    parts:
+      - { part: "99253", colour: Medium Nougat }
+  lasso-coiled-whip:
+    name: "Lasso (coiled whip)"
+    parts:
+      - { part: "61975", colour: Pearl Gold }
+  launcher-with-green-stud:
+    name: "Launcher with green stud"
+    parts:
+      - { part: "24144", colour: Black }
+      - { part: "4073", colour: Trans-Green, goes: front }
+  sheet-of-paper:
+    name: "Sheet of paper"
+    parts:
+      - { part: "3069", colour: White }
+  lightning:
+    name: "Lightning"
+    parts:
+      - { part: "59233", colour: Trans-Yellow }
+  lightning-bolt:
+    name: "Lightning bolt"
+    parts:
+      - { part: "27256", colour: Trans-Yellow }
+  lightsaber-blue-blade:
+    name: "Lightsaber, blue blade"
+    parts:
+      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Medium Blue, turn: [180, 0, 0] }
+  lightsaber-green-blade:
+    name: "Lightsaber, green blade"
+    parts:
+      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Bright Green, turn: [180, 0, 0] }
+  lightsaber-light-blue-blade:
+    name: "Lightsaber, light blue blade"
+    parts:
+      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Light Blue, turn: [180, 0, 0] }
+  lightsaber-purple-blade:
+    name: "Lightsaber, purple blade"
+    parts:
+      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Purple, turn: [180, 0, 0] }
+  lightsaber-red-blade:
+    name: "Lightsaber, red blade"
+    parts:
+      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Red, turn: [180, 0, 0] }
+  lion-shield-triangular:
+    name: "Lion shield, triangular"
+    parts:
+      - { part: 3846pb027, colour: Red }
+  long-blaster-rifle:
+    name: "Long blaster rifle"
+    parts:
+      - { part: "57899", colour: Black }
+  long-staff:
+    name: "Long staff"
+    parts:
+      - { part: "87994", colour: Black }
+      - { part: "64567", colour: Black, goes: above }
+      - { part: "64567", colour: Black, goes: below }
+  lute:
+    name: "Lute"
+    parts:
+      - { part: 80503pb01, colour: Medium Nougat }
+  mace:
+    name: "Mace"
+    parts:
+      - { part: "59232", colour: Black }
+  magic-wand:
+    name: "Magic wand"
+    parts:
+      - { part: "6124", colour: White }
+  magnifying-glass:
+    name: "Magnifying glass"
+    parts:
+      - { part: 38648c01, colour: Black }
+  map-tile-with-dragon:
+    name: "Map tile with dragon"
+    parts:
+      - { part: 3068pb0313, colour: Tan }
+  megaphone-blaster:
+    name: "Megaphone blaster"
+    parts:
+      - { part: "4349", colour: Dark Bluish Gray }
+  microphone:
+    name: "Microphone"
+    parts:
+      - { part: "90370", colour: Black }
+  microphone-grey:
+    name: "Microphone, grey"
+    parts:
+      - { part: "90370", colour: Light Bluish Gray }
+  mug:
+    name: "Mug"
+    parts:
+      - { part: "3899", colour: Trans-Clear }
+  orion-club:
+    name: "Club of stars"
+    parts:
+      - { part: "5083", colour: Trans-Purple }
+  orion-shield:
+    name: "Shield with Orion"
+    parts:
+      - { part: 92747pb17, colour: Trans-Purple }
+  orange-energy-burst:
+    name: "Orange energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Orange }
+  part-38014:
+    name: "Part 38014"
+    parts:
+      - { part: "38014", colour: White }
+  pearl-gold-crowbar:
+    name: "Crowbar"
+    parts:
+      - { part: "92585", colour: Pearl Gold }
+  pearl-gold-goblet:
+    name: "Goblet"
+    parts:
+      - { part: "2343", colour: Pearl Gold }
+  pearl-gold-katana:
+    name: "Katana"
+    parts:
+      - { part: "21459", colour: Pearl Gold }
+  pike-with-red-flag:
+    name: "Pike with red flag"
+    parts:
+      - { part: "43899", colour: Light Bluish Gray }
+      - { part: 4495b, colour: Red, goes: clip }
+  pink-energy-burst:
+    name: "Pink energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Dark Pink }
+  pistol:
+    name: "Pistol"
+    parts:
+      - { part: "62885", colour: Flat Silver }
+  pistol-two-barrels:
+    name: "Pistol, two barrels"
+    parts:
+      - { part: "95199", colour: Black }
+  plant-stem-with-leaves:
+    name: "Plant stem with leaves"
+    parts:
+      - { part: "37695", colour: Bright Green }
+  portal-gun:
+    name: "Portal gun"
+    parts:
+      - { part: "44709", colour: White }
+  purple-energy-burst:
+    name: "Purple energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Purple }
+  rapier-grey:
+    name: "Rapier, grey"
+    parts:
+      - { part: "93550", colour: Light Bluish Gray }
+  rapier-silver:
+    name: "Rapier, silver"
+    parts:
+      - { part: "93550", colour: Flat Silver }
+  red-baton:
+    name: "Baton"
+    parts:
+      - { part: "87994", colour: Red }
+  red-energy-burst:
+    name: "Red energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Red }
+  red-skull:
+    name: "Red skull"
+    parts:
+      - { part: 3626pb0001, colour: Trans-Red }
+  reddish-brown-bow:
+    name: "Bow"
+    parts:
+      - { part: "4499", colour: Reddish Brown }
+  reddish-brown-staff:
+    name: "Staff"
+    parts:
+      - { part: "30374", colour: Reddish Brown }
+  reddish-brown-whip:
+    name: "Whip"
+    parts:
+      - { part: "88704", colour: Reddish Brown }
+  repulsor:
+    name: "Repulsor"
+    parts:
+      - { part: "4073", colour: Trans-Light Blue }
+  revolver:
+    name: "Revolver"
+    parts:
+      - { part: "30132", colour: Pearl Dark Gray }
+  rifle:
+    name: "Rifle"
+    parts:
+      - { part: "30141", colour: Black }
+  round-cookie-tile:
+    name: "Round cookie tile"
+    parts:
+      - { part: "98138", colour: Tan }
+  round-shield:
+    name: "Round shield"
+    parts:
+      - { part: "75902", colour: Pearl Gold }
+  round-shield-red-and-black:
+    name: "Round shield, red and black"
+    parts:
+      - { part: "75902", colour: Red }
+  round-white-item:
+    name: "Round white item"
+    parts:
+      - { part: "3062", colour: White }
+  sausage-red:
+    name: "Sausage, red"
+    parts:
+      - { part: "33078", colour: Red }
+  sceptre-with-red-gem:
+    name: "Sceptre with red gem"
+    parts:
+      - { part: "64567", colour: Chrome Gold, turn: [180, 0, 0] }
+      - { part: "30153", colour: Trans-Red, goes: above }
+  scimitar:
+    name: "Scimitar"
+    parts:
+      - { part: "43887", colour: Black }
+  scythe:
+    name: "Scythe"
+    parts:
+      - { part: "63965", colour: Reddish Brown }
+      - { part: "11089", colour: Light Bluish Gray, goes: side }
+  shield:
+    name: "Shield"
+    parts:
+      - { part: 2586pb011, colour: Light Bluish Gray }
+  shield-with-a-white-dragon-blue:
+    name: "Shield with a white dragon, blue"
+    parts:
+      - { part: "2586", colour: Blue }
+  shield-with-beholder:
+    name: "Shield with Beholder"
+    parts:
+      - { part: 75902pb31, colour: Dark Bluish Gray }
+  shield-with-displacer-beast:
+    name: "Shield with Displacer Beast"
+    parts:
+      - { part: 3846pb070, colour: Reddish Brown }
+  short-sword:
+    name: "Short sword"
+    parts:
+      - { part: "3847", colour: Light Bluish Gray }
+  short-sword-sting:
+    name: "Short sword (Sting)"
+    parts:
+      - { part: "18034", colour: Flat Silver }
+  shoulder-cannon-black-with-red-tip:
+    name: "Shoulder cannon, Black with red tip"
+    parts:
+      - { part: "24144", colour: Black }
+  shovel:
+    name: "Shovel"
+    parts:
+      - { part: "3837", colour: Light Bluish Gray }
+  shuriken:
+    name: "Shuriken"
+    parts:
+      - { part: "19807", colour: Pearl Gold }
+  sickle-sand-green-hilt-black-curved-blade:
+    name: "Sickle: Sand Green hilt, black curved blade"
+    parts:
+      - { part: "64567", colour: Sand Green, turn: [180, 0, 0] }
+      - { part: "11089", colour: Black, goes: clip }
+  slingshot:
+    name: "Slingshot"
+    parts:
+      - { part: "19900", colour: Bright Green }
+  small-blaster:
+    name: "Small blaster"
+    parts:
+      - { part: "92738", colour: Black }
+  small-round-energy-shield:
+    name: "Small round energy shield"
+    parts:
+      - { part: "4740", colour: Trans-Light Blue }
+  sonic-screwdriver-small-bar:
+    name: "Sonic screwdriver (small bar)"
+    parts:
+      - { part: "87994", colour: Light Bluish Gray }
+  spear:
+    name: "Spear"
+    parts:
+      - { part: "4497", colour: Reddish Brown }
+  spear-grey:
+    name: "Spear, grey"
+    parts:
+      - { part: "93789", colour: Light Bluish Gray }
+  spear-gun:
+    name: "Spear gun"
+    parts:
+      - { part: "13591", colour: Black }
+  spell-book:
+    name: "Spell book"
+    parts:
+      - { part: "24093", colour: Reddish Brown }
+  spike-blade:
+    name: "Spike blade"
+    parts:
+      - { part: "64727", colour: Light Bluish Gray }
+  staff:
+    name: "Staff"
+    parts:
+      - { part: "63965", colour: Reddish Brown }
+  stud-shooter-with-blue-stud:
+    name: "Stud shooter with blue stud"
+    parts:
+      - { part: "15391", colour: Light Bluish Gray }
+      - { part: "4073", colour: Trans-Light Blue, goes: front }
+  stud-shooter-with-red-stud:
+    name: "Stud shooter with red stud"
+    parts:
+      - { part: "15391", colour: Light Bluish Gray }
+      - { part: "4073", colour: Trans-Red, goes: front }
+  sword:
+    name: "Sword"
+    parts:
+      - { part: "18031", colour: Black }
+  sword-with-angled-tip:
+    name: "Sword with angled tip"
+    parts:
+      - { part: "10050", colour: Pearl Dark Gray }
+  syringe:
+    name: "Syringe"
+    parts:
+      - { part: "53020", colour: White }
+  purple-jagged-sword:
+    name: "Purple jagged sword"
+    parts:
+      - { part: "64567", colour: Tan, turn: [180, 0, 0] }
+      - { part: "11439", colour: Trans-Purple, goes: above }
+  tan-staff:
+    name: "Staff"
+    parts:
+      - { part: "63965", colour: Tan }
+  tea-cup:
+    name: "Tea cup"
+    parts:
+      - { part: "3899", colour: White }
+  teapot:
+    name: "Teapot"
+    parts:
+      - { part: "23986", colour: White }
+  the-ring:
+    name: "The Ring"
+    parts:
+      - { part: "11010", colour: Chrome Gold }
+  torch:
+    name: "Torch"
+    parts:
+      - { part: "3959", colour: Reddish Brown }
+  trading-card-tile-with-cole:
+    name: "Trading card tile with Cole"
+    parts:
+      - { part: 3069pb0600, colour: Pearl Gold }
+  trans-clear-katana:
+    name: "Katana"
+    parts:
+      - { part: "21459", colour: Trans-Clear }
+  trans-light-blue-round-shield:
+    name: "Round shield"
+    parts:
+      - { part: "75902", colour: Trans-Light Blue }
+  trophy:
+    name: "Trophy"
+    parts:
+      - { part: "10172", colour: Pearl Gold }
+  umbrella:
+    name: "Umbrella"
+    parts:
+      - { part: "27150", colour: Black }
+  waffle-tile:
+    name: "Waffle tile"
+    parts:
+      - { part: "14769", colour: Medium Nougat }
+  walkie-talkie:
+    name: "Walkie-talkie"
+    parts:
+      - { part: "19220", colour: Black }
+  wand:
+    name: "Wand"
+    parts:
+      - { part: 36752a, colour: Reddish Brown }
+  web:
+    name: "Web"
+    parts:
+      - { part: 36083f, colour: White }
+  whip:
+    name: "Whip"
+    parts:
+      - { part: "88704", colour: Black }
+  white-spear-with-copper-tip:
+    name: "White spear with copper tip"
+    parts:
+      - { part: "63965", colour: White }
+      - { part: "27257", colour: Copper, goes: above }
+  wrench:
+    name: "Wrench"
+    parts:
+      - { part: "4006", colour: Flat Silver }
+  yellow-batarang:
+    name: "Batarang"
+    parts:
+      - { part: "98721", colour: Yellow }
+  yellow-energy-burst:
+    name: "Yellow energy burst"
+    parts:
+      - { part: "27393", colour: Trans-Yellow }
+  yellow-energy-flame-on-a-bar-transparent:
+    name: "Yellow energy flame on a bar, transparent"
+    parts:
+      - { part: "87994", colour: Trans-Yellow }
+      - { part: 6126b, colour: Trans-Yellow, goes: above }
