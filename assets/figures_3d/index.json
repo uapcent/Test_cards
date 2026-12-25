@@ -1,0 +1,1628 @@
+{
+ "njo0064": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0186",
+    "name": "White Hips and Legs with Robe Ends and Light Bluish Gray Sash Belt Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.9
+   },
+   {
+    "part": "3626pb0522",
+    "name": "Yellow Minifigure, Head White Bushy Eyebrows, Moustache and Soul Patch, Upper Eyelids, Medium Nougat Cheek Lines and Wrinkles, Neutral Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 8445,
+  "size": 272960
+ },
+ "njo0007": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0091",
+    "name": "Red Hips and Legs with Dark Red Belt Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   },
+   {
+    "part": "973pb0832c01",
+    "name": "Red Torso Ninjago Brown Rope, Gold Medallion and Dark Red Undershirt Pattern / Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front only"
+   },
+   {
+    "part": "3626pb0526",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Dark Orange Scar Across Left Eye, Nougat Cheek Line and Chin Dimple, Scowl Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.95
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4964,
+  "size": 179388
+ },
+ "njo0009": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0089",
+    "name": "Red Hips and Legs with Red Belt and Black Markings and Gold Dragon Tail Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   },
+   {
+    "part": "973pb0833c01",
+    "name": "Red Torso Ninjago Gold Dragon Head and Flames Front and 'KAI' Back Pattern / Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb0526",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Dark Orange Scar Across Left Eye, Nougat Cheek Line and Chin Dimple, Scowl Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.95
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4964,
+  "size": 217584
+ },
+ "njo0121": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Nils Schmidt",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Stan Isachenko",
+   "Steffen",
+   "Steve Bliss",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 10064,
+  "size": 310992
+ },
+ "njo0360": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0689",
+    "name": "Black Hips and Legs with Armor with Dark Red Diamonds and Belt Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.91
+   },
+   {
+    "part": "25411",
+    "name": "Dark Brown Minifigure, Hair Tousled and Spiked Up Very High",
+    "kind": "standIn",
+    "text": "other spiked hair"
+   },
+   {
+    "part": "23983",
+    "name": "Pearl Dark Gray Minifigure Armor Shoulder Pad with Grille / Fluted Profile and Scabbard for 2 Katanas",
+    "kind": "standIn",
+    "text": "other shoulder armour with two scabbards"
+   },
+   {
+    "part": "973pb2783c01",
+    "name": "Red Torso Ninjago Robe with Ninjago Logogram 'FIRE', Black Sash and Gold Emblem Pattern / Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "Gerald Lasser",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 7428,
+  "size": 278604
+ },
+ "njo0492": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0905",
+    "name": "Red Hips and Legs with Gold Dragon Section, Dark Red Sash, Knee Wrappings, Zori Sandals Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.88
+   },
+   {
+    "part": "40925pb05",
+    "name": "Red Minifigure, Headgear Ninjago Wrap Type 4 with Molded Dark Red Headband  Pattern",
+    "kind": "standIn",
+    "text": "older ninja wrap"
+   },
+   {
+    "part": "973pb3400c01",
+    "name": "Red Torso Ninjago Robe with Black Hem and Gold Dragon Pattern / Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Santeri Piippo",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5210,
+  "size": 204928
+ },
+ "njo0004": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0088",
+    "name": "Blue Hips and Legs with Dark Blue Sash Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   },
+   {
+    "part": "973pb0830c01",
+    "name": "Blue Torso Ninjago Brown Rope, Gold Medallion and Dark Blue Undershirt Pattern / Blue Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5216,
+  "size": 194168
+ },
+ "njo0137": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0391",
+    "name": "Blue Hips and Legs with Black and Medium Azure Sash and Knee Stripes Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.96
+   },
+   {
+    "part": "973pb1907c01",
+    "name": "Blue Torso Ninjago Robe with Gold Asian Characters on Black Sash and Jay Power Emblem Pattern / Yellow Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5072,
+  "size": 193164
+ },
+ "njo0210": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0425",
+    "name": "Black Hips and Legs with Blue and Gold Sash Ends and Knotted Knee Straps Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb2351c01",
+    "name": "Black Torso Ninjago Robe with Gold Clasps, Jay Power Symbol, Blue Sash and Emblem and Wings on Back Pattern / Blue Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "23983",
+    "name": "Pearl Gold Minifigure Armor Shoulder Pad with Grille / Fluted Profile and Scabbard for 2 Katanas",
+    "kind": "standIn",
+    "text": "other shoulder armour with two scabbards"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Jeff Jones",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 6018,
+  "size": 219248
+ },
+ "njo0986": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb1728",
+    "name": "Dark Blue Hips and Legs with Dark Red Waist Sash, Gold Clouds, Sand Blue Knee Wrappings, Black Shoe Tips Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.9
+   },
+   {
+    "part": "973pb5976c01",
+    "name": "Dark Blue Torso Tunic with Gold Trim, Charms and Lightning, Dark Tan Wrap, Dark Red Ninjago Logogram 'J' Pattern / Dark Blue Arm Left / Sand Blue Arm Right / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb3795",
+    "name": "Yellow Minifigure, Head Reddish Brown Eyebrows, Nougat Freckles, Angry Scowl Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.96
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 6658,
+  "size": 274104
+ },
+ "njo0852": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "973pb5547c01",
+    "name": "Blue Torso Armor Plates over Dark Blue Tunic, Gold Trim and Ninjago Logogram Letter J, 'JAY' on Back Pattern / Blue Arms / Pearl Gold Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "970c00pb1598",
+    "name": "Dark Blue Hips and Legs with Bright Light Yellow Sash, Blue Armor Plates, Knee Pads, Toes, Gold Trim Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   },
+   {
+    "part": "4910pb06",
+    "name": "Dark Blue Minifigure, Headgear Ninjago Wrap Type 9 with Molded Blue Wraps and Knot Pattern",
+    "kind": "standIn",
+    "text": "older ninja wrap"
+   },
+   {
+    "part": "3626pb3403",
+    "name": "Yellow Minifigure, Head Dual Sided Reddish Brown Eyebrows, Medium Nougat Freckles, Scowl / Black and Bright Light Blue Mask with Bright Light Yellow Eyes Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.95
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Jeff Jones",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4506,
+  "size": 252676
+ },
+ "njo0018": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0090",
+    "name": "White Hips and Legs with Gray Belt above Left Leg and Black Markings and Gold Dragon Tail Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.83
+   },
+   {
+    "part": "973pb0831c01",
+    "name": "White Torso Ninjago Gold Dragon Front and Gold Lion and 'ZANE' Back Pattern / White Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb0521",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Medium Nougat Chin Dimple, Stern Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4964,
+  "size": 216168
+ },
+ "njo0111": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Nils Schmidt",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 11197,
+  "size": 345872
+ },
+ "njo0266": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0589",
+    "name": "White Hips and Legs with Silver Sash and Knee Straps Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb2518c01",
+    "name": "White Torso Ninjago Brown Rope, Gold Medallion and Silver Undershirt Front, Scabbards on Back Pattern / Flat Silver Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 6238,
+  "size": 238188
+ },
+ "njo0306": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "3626pb1809",
+    "name": "Flat Silver Minifigure, Head Alien with Robot Silver with Blue Eyes, Gray Eyebrows and Crack, Circles on Back Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.95
+   },
+   {
+    "part": "970c00pb0589",
+    "name": "White Hips and Legs with Silver Sash and Knee Straps Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb2518c01",
+    "name": "White Torso Ninjago Brown Rope, Gold Medallion and Silver Undershirt Front, Scabbards on Back Pattern / Flat Silver Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5776,
+  "size": 256004
+ },
+ "njo0922": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "25379",
+    "name": "Flat Silver Minifigure, Hair Flat Top with Straight Even Sections",
+    "kind": "standIn",
+    "text": "older flat-top hair"
+   },
+   {
+    "part": "3626pb2029",
+    "name": "Flat Silver Minifigure, Head Alien Robot with Black Eyebrows, Metallic Light Blue Eyes, Cheek Lines, Angry Bared Teeth, Vents and Silver Circle on Back Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.95
+   },
+   {
+    "part": "973pb5951c01",
+    "name": "Flat Silver Torso Silver Chest and Dark Silver Abdomen Armor Plates, White Markings, Medium Azure Crystal, Hoses and Trim Pattern / Flat Silver Arms / Medium Azure Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "970c00pb1721",
+    "name": "White Hips and Legs with Medium Azure Belt with Gold Buckle, Light Bluish Gray Armor Panels with Trim and Rivets, Knee Pads, Shoe Tips Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4516,
+  "size": 232620
+ },
+ "njo0015": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0104",
+    "name": "Black Hips and Legs with Dark Bluish Gray Sash with Knot and Gold Dragon Tail Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.89
+   },
+   {
+    "part": "973pb0863c01",
+    "name": "Black Torso Ninjago Gold Dragon Front and Gold Lion and 'COLE' Back Pattern / Black Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Chittenden",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5368,
+  "size": 196412
+ },
+ "njo0262": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0578",
+    "name": "Black Hips and Legs with Dark Bluish Gray Sash and Dark Brown Belts with Gold Buckles and Dark Brown Rope Knee Wrappings Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb2490c01",
+    "name": "Black Torso Ninjago Robe with Brown Rope, Gold Medallion and Lava Pattern / Trans-Brown Arms with Orange and Yellow Flames Pattern / Orange Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb1667",
+    "name": "Yellow Minifigure, Head Dual Sided Black Bushy Eyebrows, Chin Dimple, Lightning Bolt, Scowl / Open Mouth with Teeth Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.95
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Jeff Jones",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Vincent Messenet",
+   "Willy Tschager"
+  ],
+  "triangles": 4506,
+  "size": 186068
+ },
+ "njo0575": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb1062",
+    "name": "Black Hips and Legs with Dark Tan Sash and Knee Wrappings Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.9
+   },
+   {
+    "part": "973pb3790c01",
+    "name": "Black Torso Tunic, Dark Bluish Gray Shirt, Orange Hem, Copper and Gold Ninjago Logogram 'MANTER' and Gorilla Pattern / Yellow Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Gerald Lasser",
+   "James Jessiman",
+   "Lisa Winter",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5852,
+  "size": 256624
+ },
+ "njo0900": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "4910pb07",
+    "name": "Orange Minifigure, Headgear Ninjago Wrap Type 9 with Molded Black Wraps and Knot Pattern",
+    "kind": "standIn",
+    "text": "older ninja wrap"
+   },
+   {
+    "part": "970c00pb1653",
+    "name": "White Hips and Legs with Orange Belt and Trim, Armor Plates with Black Outlines and Light Bluish Gray Panel Lines Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.91
+   },
+   {
+    "part": "973pb5722c01",
+    "name": "White Torso Armor, Dark Bluish Gray Plates, Orange and Yellow Trim Pattern / White Arms / Orange Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb3387",
+    "name": "Yellow Minifigure, Head Dual Sided Thick Black Eyebrows, Open Mouth Smile with Top Teeth and Tongue / Black and Dark Red Mask, Frown Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.97
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Jeff Jones",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5058,
+  "size": 241848
+ },
+ "njo0012": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0124",
+    "name": "Red Hips and Legs with Ninja Robes and Gold Fireball Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb0942c01",
+    "name": "Red Torso Female Ninjago Robe with Dark Red Sash and Gold Phoenix Pattern / Yellow Arms / Yellow Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb0592",
+    "name": "Yellow Minifigure, Head Dual Sided Female Black Eyebrows, Eyelashes, Red Eye Shadow and Lips, Smirk with Medium Nougat Dimple / Veil over Mouth Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.94
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4736,
+  "size": 180420
+ },
+ "njo0050": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0145",
+    "name": "Red Hips and Legs with Dark Red Armor with Gold Stripes and Belt with Gold Buckle Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "973pb1066c01",
+    "name": "Red Torso Ninjago Brown Armor with Belts and Flames Pattern / Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb0681",
+    "name": "Yellow Minifigure, Head Dual Sided Female Black Thin Eyebrows, Eyelashes, Smirk and Red Lips / Angry Bared Teeth and Medium Nougat Chin Dimple Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.93
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "Franklin W. Cain",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 7634,
+  "size": 299992
+ },
+ "njo0245": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0513",
+    "name": "Black Hips and Legs with Dark Red and Gold Sash Ends and Knotted Knee Straps Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   },
+   {
+    "part": "973pb2304c01",
+    "name": "Black Torso Ninjago Female Robe with Gold Clasps, Bird, Dark Red Sash and Emblem and Wings on Back Pattern / Dark Red Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "23983",
+    "name": "Pearl Gold Minifigure Armor Shoulder Pad with Grille / Fluted Profile and Scabbard for 2 Katanas",
+    "kind": "standIn",
+    "text": "other shoulder armour with two scabbards"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Evert-Jan Boer",
+   "Howard Lande",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 6494,
+  "size": 229224
+ },
+ "njo0123": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0378",
+    "name": "Green Hips and Legs with Black and Olive Green Sash and Knee Stripes Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   },
+   {
+    "part": "973pb1913c01",
+    "name": "Green Torso Ninjago Robe with Gold Asian Characters on Black Sash and Lloyd Power Emblem Pattern / Yellow Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb1035",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Medium Nougat Chin Dimple, Angry Scowl Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5184,
+  "size": 194728
+ },
+ "njo0209": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0429",
+    "name": "Black Hips and Legs with Green and Gold Sash and Green Knotted Knee Straps Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   },
+   {
+    "part": "973pb2300c01",
+    "name": "Black Torso Ninjago Robe with Gold Dragon, Green Sash and Ninjago Logogram 'Energy' and Wings on Reverse Pattern / Green Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb1035",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Medium Nougat Chin Dimple, Angry Scowl Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Jeff Jones",
+   "Magnus Forsberg",
+   "Marc Klein",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Vincent Messenet",
+   "Willy Tschager"
+  ],
+  "triangles": 4506,
+  "size": 176164
+ },
+ "njo0853": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "69562pb02",
+    "name": "Tan Minifigure, Hair Swept Back Tousled with Molded Bright Green Bandana Headband Pattern",
+    "kind": "standIn",
+    "text": "the same hair without its headband"
+   },
+   {
+    "part": "970c00pb1599",
+    "name": "White Hips and Legs with Bright Green Sash, Robe Ends with Dark Green and Gold Trim, Dark Orange Knee Wrappings Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   },
+   {
+    "part": "973pb5548c01",
+    "name": "White Torso Robe with Dark Green and Dark Orange Trim, Tan Shirt, Gold Chain with Tags with Ninjago Logogram Letter L Pattern / White Arms / Yellow Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Gerald Lasser",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5602,
+  "size": 235068
+ },
+ "gen035": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Dennis Osborn",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Philippe Hurbain",
+   "Steve Bliss",
+   "Takeshi Takahashi",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 7366,
+  "size": 199860
+ },
+ "njo0110": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "970c00pb0353",
+    "name": "Reddish Brown Hips and Legs with Ornate Gold Scrolls, Band, and Fleur-de-lis Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.91
+   },
+   {
+    "part": "973pb1829c01",
+    "name": "Reddish Brown Torso Ninjago Robe with Open Shirt Collar, Belt, Gold Chain with Star Pendant and Gold Star on Back Pattern / Reddish Brown Arms / Yellow Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   },
+   {
+    "part": "3626pb1221",
+    "name": "Yellow Minifigure, Head Black Eyebrows, Upper Eyelids, Medium Nougat Chin Dimple, Open Mouth Smile with Teeth and Dimples Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.95
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 5074,
+  "size": 189888
+ },
+ "njo0013": {
+  "rig": "minifigure",
+  "flat": false,
+  "notes": [
+   {
+    "part": "3626pb0591",
+    "name": "Black Minifigure, Head Alien with Silver Thick Bushy Eyebrows, Cheek Lines and Chin Swirls, Red Eyes, Furrowed Brow, Angry Open Mouth with Sharp Teeth Parted Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.92
+   },
+   {
+    "part": "973pb0912c01",
+    "name": "Black Torso Ninjago Skeleton Ribs Gray and Purple Waist Sash Pattern / Black Arms / Black Hands",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Willy Tschager"
+  ],
+  "triangles": 4984,
+  "size": 183868
+ },
+ "njo0014": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "93539pb01",
+    "name": "White Minifigure, Head, Modified Skull, Jaw Lower with Black Armor and Dark Red Cracks Pattern",
+    "kind": "missing",
+    "text": "the lower jaw has no LDraw model"
+   },
+   {
+    "part": "93068pb01",
+    "name": "White Minifigure, Head, Modified Skull, Jaw Upper with Red Eyes and Forehead Nails Pattern",
+    "kind": "standIn",
+    "text": "Wyplash's skull"
+   },
+   {
+    "part": "93066pb01",
+    "name": "White Minifigure, Head, Modified Skull, Jaw Upper with Red Eyes and Forehead Nails Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.74
+   },
+   {
+    "part": "93060pb04",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and Red Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 5806,
+  "size": 178072
+ },
+ "gen047": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Michael Heidemann",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Steve Bliss",
+   "Tim Gould",
+   "Tore Eriksson",
+   "Willy Tschager"
+  ],
+  "triangles": 4550,
+  "size": 135380
+ },
+ "njo0008": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "3626pb0527",
+    "name": "White Minifigure, Head Skull Black Eyebrows and Cracks, Red Eyes, Light Bluish Gray Cheek Lines, Grin Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.91
+   },
+   {
+    "part": "93060pb03",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and White Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 4172,
+  "size": 130612
+ },
+ "njo0005": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "93056pb01",
+    "name": "Black Minifigure Armor Breastplate with Shoulder Spikes Dark Bluish Gray and Red Cracked Skull in Circle Pattern",
+    "kind": "standIn",
+    "text": "other spiked shoulder armour"
+   },
+   {
+    "part": "3626pb0523",
+    "name": "White Minifigure, Head Skull Cracked with Holes, Red Eyes Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.93
+   },
+   {
+    "part": "93060pb02",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and Dark Bluish Gray Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 5452,
+  "size": 167212
+ },
+ "njo0017": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "3626pb0525",
+    "name": "White Minifigure, Head Skull Red Eyes and Mouth Outline, Light Bluish Gray Cheek Lines, Furrowed Brow, Evil Grin Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.94
+   },
+   {
+    "part": "93060pb01",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and Blue Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Vincent Messenet",
+   "Willy Tschager"
+  ],
+  "triangles": 5304,
+  "size": 168464
+ },
+ "njo0244": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "3626pb1677",
+    "name": "White Minifigure, Head Skull Red Eyes, Black Cracks, Silver Metal Plates, Light Bluish Gray Cheek Lines, Evil Grin Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front and back",
+    "match": 0.94
+   },
+   {
+    "part": "93060pb05",
+    "name": "White Torso Skeleton, Angular Rib Cage with Black Holes and Cracks and Red Loincloth with Cracked White Skull Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 6017,
+  "size": 189684
+ },
+ "njo0003": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "93056pb02",
+    "name": "Black Minifigure Armor Breastplate with Shoulder Spikes Blue and Red Cracked Skull in Circle Pattern",
+    "kind": "standIn",
+    "text": "other spiked shoulder armour"
+   },
+   {
+    "part": "93064pb01",
+    "name": "White Minifigure, Head, Modified Skull with Tan Spikes and Metal Eye Patch Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.84
+   },
+   {
+    "part": "93060pb01",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and Blue Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Orion Pobursky",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 5774,
+  "size": 191328
+ },
+ "njo0028": {
+  "rig": "skeleton",
+  "flat": false,
+  "notes": [
+   {
+    "part": "93057pb02",
+    "name": "Black Minifigure Armor Breastplate with Shoulder Spikes White Up and Ninjago Cracked Red Skull Pattern",
+    "kind": "standIn",
+    "text": "other spiked shoulder armour"
+   },
+   {
+    "part": "93066pb01",
+    "name": "White Minifigure, Head, Modified Skull with Red Eyes, Cracks, and Worm Pattern",
+    "kind": "photo",
+    "text": "print taken from a photo, front only",
+    "match": 0.74
+   },
+   {
+    "part": "93060pb03",
+    "name": "White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and White Loincloth Pattern",
+    "kind": "standIn",
+    "text": "older rib cage without the print"
+   }
+  ],
+  "authors": [
+   "Alex Taylor",
+   "Andy Westrate",
+   "Chris Dee",
+   "Donald Sutter",
+   "Franklin W. Cain",
+   "Gerald Lasser",
+   "J.C. Tchang",
+   "James Jessiman",
+   "Magnus Forsberg",
+   "Mark Kennedy",
+   "Massimo Maso",
+   "Max Martin Richter",
+   "Mikkel Bech Jensen",
+   "Niels Karsdorp",
+   "Orion Pobursky",
+   "Paul Easter",
+   "Philippe Hurbain",
+   "Steffen",
+   "Tim Gould",
+   "Willy Tschager"
+  ],
+  "triangles": 7208,
+  "size": 223600
+ }
+}
