@@ -40,7 +40,7 @@ export function readBuild(file) {
 const times = (a, b) => a.map(row => b[0].map((_, column) => row.reduce((sum, value, k) => sum + value * b[k][column], 0)));
 
 // Every part in it: { file, colour, matrix }, submodels taken apart. 16 is "the colour of
-// whatever it is in"
+// whatever it is in". `group` is the submodel of the main model it is in, in lower case, if any
 export function partsOf(text) {
   const models = new Map();
   // without a FILE line it is all one model
@@ -64,7 +64,7 @@ export function partsOf(text) {
       const inside = models.get(part.file);
       // a part Stud.io made itself has BrickLink's number behind bl_, and LDraw may have it too
       if (!inside || depth > 20) return [{ ...part, file: part.file.replace(/^bl_/, "") }];
-      return flat(inside, depth + 1).map(each => ({ ...each, colour: each.colour === 16 ? part.colour : each.colour, matrix: times(part.matrix, each.matrix) }));
+      return flat(inside, depth + 1).map(each => ({ ...each, colour: each.colour === 16 ? part.colour : each.colour, matrix: times(part.matrix, each.matrix), group: part.file }));
     });
   return flat(unnamed.length ? unnamed : ([...models.values()][0] ?? []));
 }

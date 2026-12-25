@@ -4,7 +4,7 @@ import { cardPool } from "../../data/cardPool.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
 import { buildUp } from "../../lib/three/build.js";
 import { loadFigureIndex, readFigureIndexAgain } from "../../lib/figureIndex.js";
-import { createModel, forgetModel } from "../../lib/three/figures.js";
+import { createModel, forgetModel, timesFurther } from "../../lib/three/figures.js";
 import { PERSONALITIES } from "../../lib/three/personalities.js";
 import { MOVES, POSES } from "../../lib/three/poses.js";
 import { createStage } from "../../lib/three/stage.js";
@@ -149,7 +149,14 @@ function Viewer({ figure, builds, onRebuilt }) {
     hold.current = null;
     if (actor.current) Object.assign(actor.current, { idle: PERSONALITIES[name], since: null, hold: null });
   };
+  const further = useRef(1);
+  const lookFrom = view => stage.current.look(VIEWS[view].map(at => at * further.current), [0, 1.6 * further.current, 0]);
   const stand = model => {
+    // only for another size, or each correction would undo how the owner turned it
+    if (further.current !== timesFurther(model)) {
+      further.current = timesFurther(model);
+      lookFrom("front");
+    }
     actor.current = stage.current.add(model);
     actor.current.hold = hold.current;
     setIdle(model.personality);
@@ -203,7 +210,7 @@ function Viewer({ figure, builds, onRebuilt }) {
         </div>
         {figure.image && <img src={figure.image} alt={`The real ${figure.name}`} />}
       </div>
-      <Choices label="Look from" options={Object.keys(VIEWS)} onPick={view => stage.current.look(VIEWS[view])} />
+      <Choices label="Look from" options={Object.keys(VIEWS)} onPick={lookFrom} />
       <Choices label="Idle" options={Object.keys(PERSONALITIES)} value={pose ? null : idle} onPick={chooseIdle} />
       <Choices label="Pose" options={Object.keys(POSES)} value={pose} onPick={choosePose} />
       <Choices

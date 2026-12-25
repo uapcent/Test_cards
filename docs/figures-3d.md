@@ -22,7 +22,8 @@ minutes. It needs Python with numpy, scipy and Pillow; the script tries
 
 ## What may be shown
 
-- **Parts come from [ldraw.org](https://library.ldraw.org) and nowhere else.** That library is
+- **Parts come from [ldraw.org](https://library.ldraw.org), or we draw them ourselves**
+  ([when LDraw lacks one](#a-part-ldraw-lacks)). That library is
   free to use with credit (CC BY). *About the 3D figures*, under the board and in the pack
   settings, names every author, taken from the files themselves, so it has to stay
   (`src/components/FigureCredits.jsx`). Do not take parts from a Stud.io installation,
@@ -114,8 +115,30 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
   ```
 - It is one block without joints, so only movements of the whole body show; `waddle` is made for that.
   It is built and falls apart brick by brick.
-- Something worn by an ordinary minifigure, such as wings of bricks, cannot be brought in this way yet: a
-  file with a torso or a head in it is refused.
+- A file with a minifigure's torso or head in it is refused, unless the figure's notes say what hangs from
+  that minifigure:
+
+### A minifigure with something built on it
+
+Lord Business (`tlm029`) stands on stilts of bricks. In his build each stilt is a submodel, and his notes
+say which bone it moves with:
+
+```yaml
+tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mirrored: { on: legL, move: [0, 336, -21.25] } } }
+```
+
+- The minifigure itself is made from BrickLink's part list like all others, with its prints and its
+  joints. The one in the file is only there to build on, and is not used.
+- `move` (and `turn`, if needed) takes the submodel from its place in Stud.io to its place on the figure, in LDraw's units:
+  y points down, the front looks to -z, the torso is at 0, 0, 0 and the hips at 0, 32, 0.
+- The cameras move back by themselves for a figure this tall (`timesFurther` in `src/lib/three/figures.js`).
+
+### A part LDraw lacks
+
+A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
+with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. So far it holds one, Lord Business's
+long cape (`16494.dat`), drawn from the outline in a photo. It must be our own drawing, never a shape from Stud.io.
+Delete it once ldraw.org has the part.
 
 ### Correcting a print
 

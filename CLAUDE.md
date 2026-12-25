@@ -69,7 +69,8 @@ its cutout, never edited by hand itself.
   [docs/data-model.md](docs/data-model.md).
 - **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
   is ignored by git and never part of a build; the site makes its sounds in code.
-- **3D parts come only from ldraw.org,** never from Stud.io, and their authors have to be named
+- **3D parts come only from ldraw.org,** never from Stud.io (the few it lacks we draw ourselves,
+  in `scripts/figures3d-parts/`), and their authors have to be named
   where the figures are shown. See [docs/figures-3d.md](docs/figures-3d.md).
 - **Images are never referenced by hand.** A variant carries a BrickLink ID like
   `sw0812`, and the code builds every path from it.

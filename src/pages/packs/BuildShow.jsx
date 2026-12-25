@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { TIER_INFO } from "../../data/tiers.js";
 import { hasModel, loadFigureIndex } from "../../lib/figureIndex.js";
 import { buildUp } from "../../lib/three/build.js";
-import { createModel } from "../../lib/three/figures.js";
+import { createModel, timesFurther } from "../../lib/three/figures.js";
 import { createStage } from "../../lib/three/stage.js";
 import { cut, play } from "../../lib/unlockSound.js";
 import "./build.css";
@@ -58,6 +58,13 @@ export default function BuildShow({ card, tier, onDone }) {
 
     createModel(card.id).then(figure => {
       if (left) return;
+      const further = timesFurther(figure);
+      if (further > 1) {
+        far.multiplyScalar(further);
+        // a little more room the taller it is, or a cheer takes its head out of the picture
+        near.multiplyScalar(further ** 1.17);
+        stage.look(far.toArray(), CAMERA.target.map(at => at * further));
+      }
       stop = buildUp(stage, figure, {
         onDrop: () => play("deal"),
         onPlace: (number, isLast) => {

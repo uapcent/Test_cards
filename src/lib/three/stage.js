@@ -52,7 +52,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableDamping = !calm;
   controls.maxPolarAngle = Math.PI / 2 - 0.04;
   controls.minDistance = 4;
-  controls.maxDistance = 34;
+  controls.maxDistance = 60;
   // the wheel is for scrolling the page
   controls.enableZoom = false;
 

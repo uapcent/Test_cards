@@ -3,7 +3,7 @@
 A model is built by a script from LDraw parts, so it is never edited itself: you correct what the script reads,
 and build again. `docs/figures-3d.md` explains the whole of it.
 
-**Shapes come only from ldraw.org.** Never from a Stud.io installation or from the shapes inside a `.io` file:
+**Shapes come only from ldraw.org,** or are drawn by us in `scripts/figures3d-parts/` when it lacks one. Never from a Stud.io installation or from the shapes inside a `.io` file:
 those are not free to publish. The authors are credited by themselves.
 
 ## The loop
@@ -88,6 +88,8 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
 Then delete its `flat` line in `scripts/figures3d.yaml` and build it once more. If it looks away, add `facing: 180`.
 Compare it with BrickLink's part list too: Stud.io lacks many prints, so a brick may be plain or have a similar print.
 Correct that with `bricks` in the figure's notes, as `docs/figures-3d.md` explains.
-A file with a minifigure's torso or head in it is refused; that is not supported yet.
+A file with a minifigure's torso or head in it is refused until the figure's notes have `limbs`, which hang submodels of
+the build, such as stilts, on the minifigure's bones: see *A minifigure with something built on it* there.
+Count the bricks against the set's inventory on BrickLink too; a build can lack a few.
 In `data/personalities.yaml`, `waddle` suits a droid on short legs: something without joints
 can only move as a whole.

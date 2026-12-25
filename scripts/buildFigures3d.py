@@ -28,6 +28,8 @@ OUT = os.path.join(ROOT, "..", "assets", "figures_3d")
 SHEETS = os.path.join(ROOT, "textures")
 # prints corrected by hand: 973pb1234c01-1.png is the front of that torso, -2 its back
 FIXED = os.path.join(ROOT, "..", "source_images", "figures_3d")
+# parts LDraw lacks, drawn by us
+DRAWN = os.path.join(ROOT, "..", "scripts", "figures3d-parts")
 SCALE = 1 / 40
 FLIP = np.diag([1.0, -1.0, -1.0])  # LDraw's axes to glTF's
 
@@ -104,8 +106,8 @@ def read(name):
     name = name.replace("\\", "/").lower()
     if name not in FILES:
         FILES[name] = None
-        for folder in ("parts", "p"):
-            path = os.path.join(ROOT, "ldraw", folder, name)
+        for folder in (DRAWN, os.path.join(ROOT, "ldraw", "parts"), os.path.join(ROOT, "ldraw", "p")):
+            path = os.path.join(folder, name)
             if os.path.isfile(path):
                 with open(path, encoding="utf8", errors="ignore") as f:
                     FILES[name] = f.read().splitlines()
@@ -828,10 +830,13 @@ class Figure:
         return SKELETON if skeleton else MINIFIGURE
 
     def assemble(self, figure_id):
-        """The whole figure, from its part list or from the bricks of its own build"""
+        """The whole figure, from its part list, from the bricks of its own build, or from both"""
         own = self.plan["notes"].get(figure_id) or {}
         bricks = self.plan.get("builds", {}).get(figure_id)
-        bones = self.bricks(bricks, own.get("facing", 0)) if bricks else self.build(self.plan["figures"][figure_id], own.get("parts"))
+        limbs = own.get("limbs")
+        bones = self.bricks(bricks, own.get("facing", 0)) if bricks and not limbs else self.build(self.plan["figures"][figure_id], own.get("parts"))
+        if limbs:
+            self.limbs(bricks or [], limbs, bones)
         for extra in own.get("add", []):
             self.add(extra.get("on", "torso"), extra["file"], self.named_colour(extra["colour"], None), placing(extra), loose=True)
         return bones
@@ -858,21 +863,7 @@ class Figure:
 
     def bricks(self, bricks, facing):
         """Bricks where Stud.io has them, moved to the middle and with their front to the front"""
-        placed_bricks = []
-        for brick in bricks:
-            colour = self.palette.get(brick["colour"])
-            if colour is None:
-                raise ValueError(f"LDraw has no colour {brick['colour']}")
-            if brick.get("plain"):
-                self.note({"id": brick["plain"][:-4], "name": brick["file"]}, "plain", "LDraw has it without this print only")
-            matrix = turn("y", facing) @ np.array(brick["matrix"], float)
-            corners, _, _ = self.load(brick["file"], colour)
-            points = corners.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
-            if len(points):
-                prints = self.brick_print(brick["print"], brick["file"], colour) if brick.get("print") else None
-                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix, prints))
-            else:
-                self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
+        placed_bricks = self.place_bricks(bricks, turn("y", facing))
         low = np.min([each[0] for each in placed_bricks], 0)
         high = np.max([each[1] for each in placed_bricks], 0)
         middle = (low + high) / 2
@@ -880,6 +871,37 @@ class Figure:
         for _, _, file, colour, matrix, prints in sorted(placed_bricks, key=lambda each: -each[1][1]):
             self.add("torso", file, colour, move(-middle[0], 0, -middle[2]) @ matrix, prints=prints, loose=True)
         return BRICKS
+
+    def limbs(self, bricks, limbs, bones):
+        """Submodels of a build, each hung from a bone of the minifigure. The notes say how to
+        move them from where Stud.io has them to where they are when its torso is at 0, 0, 0"""
+        for name, place in limbs.items():
+            bone, whole = place["on"], np.eye(4)
+            while bone:
+                parent, matrix = bones[bone]
+                bone, whole = parent, matrix @ whole
+            inside = self.place_bricks([brick for brick in bricks if brick["group"] == name], np.linalg.inv(whole) @ placing(place))
+            for _, _, file, colour, matrix, prints in sorted(inside, key=lambda each: -each[1][1]):
+                self.add(place["on"], file, colour, matrix, prints=prints, loose=True)
+
+    def place_bricks(self, bricks, where):
+        """Each brick's lowest and highest corner, file, colour, matrix and prints"""
+        placed_bricks = []
+        for brick in bricks:
+            colour = self.palette.get(brick["colour"])
+            if colour is None:
+                raise ValueError(f"LDraw has no colour {brick['colour']}")
+            if brick.get("plain"):
+                self.note({"id": brick["plain"][:-4], "name": brick["file"]}, "plain", "LDraw has it without this print only")
+            matrix = where @ np.array(brick["matrix"], float)
+            corners, _, _ = self.load(brick["file"], colour)
+            points = corners.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
+            if len(points):
+                prints = self.brick_print(brick["print"], brick["file"], colour) if brick.get("print") else None
+                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix, prints))
+            else:
+                self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
+        return placed_bricks
 
     def write(self, path, bones):
         glb = Glb()

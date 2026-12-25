@@ -90,7 +90,9 @@ async function search(ids) {
 
 const LDRAW = path.join(OUT, "ldraw");
 const cleanName = name => name.replaceAll("\\", "/").toLowerCase();
-const localLDraw = file => ["parts", "p"].map(folder => path.join(LDRAW, folder, file)).find(fs.existsSync);
+// the few that LDraw lacks and we drew ourselves
+const DRAWN = path.join(ROOT, "scripts", "figures3d-parts");
+const localLDraw = file => [DRAWN, path.join(LDRAW, "parts"), path.join(LDRAW, "p")].map(folder => path.join(folder, file)).find(fs.existsSync);
 
 // Official files are preferred, but new parts wait for months as unofficial ones. Shared
 // shapes ("4-4cyli.dat", "48/1-4edge.dat", "stud.dat") are in p/, and looking there first
@@ -160,8 +162,9 @@ for (const [at, file] of asked.entries()) {
   }
   try {
     const text = readBuild(file);
-    // it would take the place of the figure we have, prints, joints and all
-    if (partsOf(text).some(part => /^(973|3814|3626)/.test(part.file))) throw new Error("it has a minifigure's torso or head in it, and only figures all of bricks can be built from a file so far");
+    // it would take the place of the figure we have, prints, joints and all, unless the notes
+    // say which submodels hang from that figure
+    if (!figureNotes[id]?.limbs && partsOf(text).some(part => /^(973|3814|3626)/.test(part.file))) throw new Error("it has a minifigure's torso or head in it; say in scripts/figures3d.yaml which submodels are its limbs (see docs/figures-3d.md)");
     fs.mkdirSync(BUILDS, { recursive: true });
     fs.writeFileSync(path.join(BUILDS, `${id}.ldr`), text);
     console.log(`${id}: ${partsOf(text).length} parts from ${path.basename(file)}`);
@@ -190,7 +193,7 @@ console.log(`${ids.length} figures: part lists from BrickLink`);
 const figures = {};
 for (const id of ids) {
   // these need no part list from BrickLink
-  if (figureNotes[id]?.flat || builds[id]) {
+  if (figureNotes[id]?.flat || (builds[id] && !figureNotes[id]?.limbs)) {
     figures[id] = [];
     continue;
   }
@@ -244,9 +247,12 @@ const corrected = (part, { file = part.file, colour, print } = {}) => {
   if (colour && !colours[colour]) throw new Error(`${part.id}: no colour "${colour}" in scripts/figures3d.yaml`);
   return { ...part, file, colour: colour ? colours[colour][1] : part.colour, print };
 };
-const built = ids.flatMap(id => (builds[id] ?? []).map(part => corrected({ ...part, id }, figureNotes[id]?.bricks?.[part.file])));
+// Of a build with a minifigure in it only the limbs are used; the minifigure is made like all others
+const bricksOf = id => (builds[id] ?? []).filter(part => !figureNotes[id]?.limbs || figureNotes[id].limbs[part.group]);
+const built = ids.flatMap(id => bricksOf(id).map(part => corrected({ ...part, id }, figureNotes[id]?.bricks?.[part.file])));
 for (const id of ids) {
-  const unknown = Object.keys(figureNotes[id]?.bricks ?? {}).filter(file => builds[id] && !builds[id].some(part => part.file === file));
+  const unknown = Object.keys(figureNotes[id]?.bricks ?? {}).filter(file => builds[id] && !bricksOf(id).some(part => part.file === file));
+  for (const limb of Object.keys(figureNotes[id]?.limbs ?? {})) if (!builds[id]?.some(part => part.group === limb)) console.log(`  ${id}: there is no submodel "${limb}" in its build`);
   if (unknown.length > 0) console.log(`  ${id}: there is no ${unknown.join(" or ")} in its build to correct`);
 }
 const printOf = file => file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/);

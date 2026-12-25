@@ -11,6 +11,8 @@ const PRESS = 0.09;
 // from one piece to the next: it picks up speed, but the last one is waited for
 const GAP = [0.3, 0.17];
 const BEFORE_LAST = 0.3;
+// with more pieces than this, as in something built from bricks, they follow each other faster
+const MANY = 40;
 
 const STUDS = 30;
 const GRAVITY = 14;
@@ -19,10 +21,15 @@ const ORDER = ["legR", "legL", "hips", "torso", "armR", "armL", "armR2", "armL2"
 // where a piece comes from on its last stretch: arms from their side, hands from the front
 const APPROACH = { armR: [-1, 0, 0], armR2: [-1, 0, 0], armL: [1, 0, 0], armL2: [1, 0, 0], handR: [0, 0, 1], handL: [0, 0, 1] };
 
-// "torso-1" is armour on the torso: after the arms, before the head
+const isPiece = name => ORDER.includes(name.split("-")[0]);
+
+// "torso-1" is armour on the torso: after the arms, before the head. What is under a leg, such as
+// the bricks of a stilt, comes before that leg. However many there are, they stay in their bone's place
 function rankOf(name) {
   const [bone, loose] = name.split("-");
-  return bone === "torso" && loose ? ORDER.indexOf("head") - 0.5 + 0.005 * loose : ORDER.indexOf(bone) + (loose ? 0.1 * loose : 0);
+  if (bone === "torso" && loose) return ORDER.indexOf("head") - 0.5 + 0.005 * loose;
+  const among = loose ? loose / (Number(loose) + 10) : 0;
+  return ORDER.indexOf(bone) + among - (loose && bone.startsWith("leg") ? 1 : 0);
 }
 
 const ease = t => t * t * (3 - 2 * t);
@@ -50,7 +57,7 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
   figure.root.traverse(node => {
     // A mesh of several materials is loaded as a group of meshes. A bone without any shape of
     // its own, as when all of it is bricks, is no piece
-    if (rankOf(node.name) >= 0 && (node.isMesh || node.children.some(child => child.isMesh && rankOf(child.name) < 0))) nodes.push(node);
+    if (isPiece(node.name) && (node.isMesh || node.children.some(child => child.isMesh && !isPiece(child.name)))) nodes.push(node);
   });
   const homes = nodes.map(node => ({ node, parent: node.parent, position: node.position.clone(), quaternion: node.quaternion.clone() }));
 
@@ -70,12 +77,13 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
   });
   pieces.sort((a, b) => rankOf(a.name) - rankOf(b.name));
 
+  const pace = Math.min(1, MANY / pieces.length);
   let start = FIRST;
   pieces.forEach((piece, index) => {
     const share = pieces.length > 1 ? index / (pieces.length - 1) : 1;
     const isLast = index === pieces.length - 1;
     piece.start = start + (isLast ? BEFORE_LAST : 0);
-    start = piece.start + GAP[0] + (GAP[1] - GAP[0]) * share;
+    start = piece.start + (GAP[0] + (GAP[1] - GAP[0]) * share) * pace;
     // spread round the middle, a little in front, by the golden angle so none lie on another
     const angle = index * 2.4 + 0.6;
     const reach = 1.5 + 1.5 * Math.sqrt((index + 0.5) / pieces.length);
@@ -84,7 +92,7 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
     piece.floor = new THREE.Vector3(Math.cos(angle) * reach, (flat ? piece.size.z : piece.size.y) / 2, Math.sin(angle) * reach * 0.8 + 0.4);
     piece.lying = new THREE.Quaternion().setFromEuler(new THREE.Euler(flat ? -Math.PI / 2 : 0, Math.random() * 6.3, 0, "YXZ"));
     piece.tumbling = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
-    piece.dropAt = index * DROP_GAP;
+    piece.dropAt = index * DROP_GAP * pace;
     piece.away = new THREE.Vector3(...(APPROACH[piece.name] ?? [0, 1, 0])).multiplyScalar(0.55);
     piece.pose = null;
   });

@@ -399,6 +399,8 @@ parts:
   # Darth Vader's jaw and the fireman's hose go around the neck, and Lloyd's scarf over the mouth
   "19917": { file: 19917.dat, move: [0, 24, 0] }
   "6158": { file: 6158.dat, move: [0, 24, 0] }
+  "15864c01pb01": { file: 15864p01.dat }
+  "16494": { file: 16494.dat }                  # drawn by us, in scripts/figures3d-parts/
   "15619": { file: 15619.dat, move: [0, 20, 0] }
   # the dragon's two horns
   "53451": { file: 53451.dat, on: head, turn: [60, 0, 0], at: [[-9, 3, 2], [9, 3, 2]] }
@@ -419,6 +421,9 @@ parts:
 #   bricks   for one built from bricks: by the file it has in the build, what to put there instead,
 #            file or colour, and print, for one LDraw lacks: <print>-1.png to -4.png (front, back,
 #            right, left) in source_images/figures_3d/, each the whole side of the brick
+#   limbs    for a minifigure with something built from bricks on it: by the name of the submodel in
+#            its build, in lower case, the bone it moves with (on), and turn and move from its
+#            place there to its place on the figure, whose torso is at 0, 0, 0
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 figures:
   # Garmadon has a second torso, with two more arms, under the first
@@ -459,6 +464,22 @@ figures:
   tlm077: { bricks: { "3623p05.dat": { file: 3623.dat } } }
   tlm093: { bricks: { "3622pb049.dat": { file: 3622.dat, print: 3622pb061 }, "3623p05.dat": { file: 3623.dat, print: 3623pb005 } } }
   sw1340: { bricks: { "16770.dat": { colour: Light Bluish Gray } } }
+  # Lord Business: a minifigure with the shoes that make him taller, on the stilts of his own build
+  tlm029:
+    limbs:
+      right leg: { on: legR, move: [0, 336, -21.25] }
+      right leg_mirrored: { on: legL, move: [0, 336, -21.25] }
+    parts:
+      "3899": { on: head, turn: [0, 90, 0], move: [-50, -66, -14], also: [{ file: 3899.dat, on: head, turn: [0, -90, 0], move: [50, -66, -14] }] }
+      "4073": { on: head, turn: [90, 0, 0], move: [0, -22, -25] }
+    add:
+      # each stilt has seven of these plates, and the build only five
+      - { file: 3023b.dat, colour: Trans-Brown, on: legR, turn: [0, 90, 0], move: [-10, 108, -1.25] }
+      - { file: 3023b.dat, colour: Trans-Orange, on: legR, turn: [0, 90, 0], move: [-10, 100, -1.25] }
+      - { file: 3023b.dat, colour: Trans-Brown, on: legL, turn: [0, 90, 0], move: [10, 108, -1.25] }
+      - { file: 3023b.dat, colour: Trans-Orange, on: legL, turn: [0, 90, 0], move: [10, 100, -1.25] }
+      - { file: 15447.dat, colour: Black, on: legR, move: [-10, 28, -1.25] }
+      - { file: 15447.dat, colour: Black, on: legL, move: [10, 28, -1.25] }
   tlm091: { flat: it is built from small bricks }
   tlm092: { flat: LDraw lacks the ghost's shroud }
   # BrickLink's part list forgets their capes

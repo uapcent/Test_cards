@@ -67,6 +67,11 @@ function forget(scene) {
   });
 }
 
+// How many times further away a camera set for an ordinary figure has to be for this one: 1, or
+// more for someone on stilts. Its place and what it looks at both go by it, since the floor is at 0
+const ORDINARY = 4.1;
+export const timesFurther = figure => Math.max(1, figure.height / ORDINARY);
+
 // Where a stage's camera has to be to see all of a figure, whichever way it is turned, on a
 // canvas of this shape (width / height). The figure takes most of the height, and its feet
 // are a little above the bottom.
