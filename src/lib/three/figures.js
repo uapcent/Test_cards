@@ -99,19 +99,19 @@ export function frameFor(figure, shape) {
 export const forgetModel = id => void models.delete(id);
 
 // The things a figure holds: [{ side, use, scene, wrist }]. One that is not there or does not load is left out,
-// and the figure stands there without it.
+// and the figure stands there without it. One with sides is turned over in the left hand.
 async function loadHeld(id) {
   const items = await loadItemIndex();
   const { right, left } = heldBy(id);
   const hands = Object.entries({ right, left }).filter(([, name]) => items[name] && !items[name].error);
-  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, use: items[name].use, scene, wrist: items[name].wrist ?? 0 }), () => null)));
+  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, use: items[name].use, scene, wrist: items[name].wrist ?? 0, sides: items[name].sides }), () => null)));
   return models.filter(Boolean);
 }
 
 const WRIST = new THREE.Vector3(0, 0, 1);
 
 function putInHands(id, { bones, rest }, held) {
-  for (const { side, scene, wrist } of held) {
+  for (const { side, scene, wrist, sides } of held) {
     const hand = side === "right" ? "handR" : "handL";
     if (wrist && bones[hand]) {
       // the poses start from how it rests, so it stays turned in all of them
@@ -124,6 +124,7 @@ function putInHands(id, { bones, rest }, held) {
       item.name = `${bone.name}-9`;
       item.position.set(...position);
       item.quaternion.copy(turn);
+      if (sides && side === "left") item.rotateZ(Math.PI);
       item.traverse(node => {
         if (node.isMesh) node.castShadow = node.receiveShadow = true;
       });

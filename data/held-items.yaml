@@ -20,7 +20,7 @@ dim017: { right: revolver } # The Joker
 sh0007: { right: black-pistol } # Two Face
 sh0011: { right: black-staff } # Robin - Tim Drake
 sh0012: { right: studded-blaster } # Lex Luthor
-sh0024: { right: large-hammer } # Harley Quinn
+sh0024: { right: brick-hammer } # Harley Quinn
 sh0049: { right: freeze-gun } # Mr Freeze
 sh0050: { right: golden-trident } # Aquaman
 sh0063: { right: black-pistol } # Commissioner Gordon
@@ -30,7 +30,7 @@ sh0144: { right: yellow-energy-flame-on-a-bar-transparent } # Sinestro
 sh0145: { right: green-energy-burst } # Green Lantern
 sh0146: { right: batarang } # Batman
 sh0148: { right: freeze-gun } # Captain Cold
-sh0149: { right: wrench } # Truck Driver
+sh0149: { right: banana } # Truck Driver
 sh0150: { right: lasso-coiled-whip } # Wonder Woman
 sh0151: { right: batarang } # Batman
 sh0153: { left: green-bow } # Green Arrow
@@ -105,7 +105,6 @@ adv038: { right: rifle } # Slyboots / Sam Sinister
 agt004: { right: black-pistol } # Agent Chase
 col424: { right: magnifying-glass, left: fish } # Film Noir Detective
 col436: { right: wrench } # Spacewalking Astronaut
-col437: { right: knife } # Imposter
 col438: { right: camera } # Alien Tourist
 col440: { right: wrench } # M-Tron Powerlifter
 col441: { right: syringe } # Nurse Android
@@ -166,12 +165,12 @@ lor069: { right: spear-grey } # Soldier of the Dead
 lor070: { right: flat-silver-sword } # Soldier of the Dead
 lor071: { right: flat-silver-sword } # King of the Dead
 lor074: { right: banner-pole } # Saruman the White
-lor112: { right: short-sword-sting } # Frodo Saquet
+lor112: { right: short-sword-sting, left: the-ring } # Frodo Saquet
 lor113: { right: frying-pan } # Samwise Gamgee
 lor121: { right: flat-silver-curved-sword } # Arwen
 lor123: { right: short-sword-sting } # Pippin Took
 lor124: { right: short-sword-sting } # Merry Brandybuck
-lor126: { right: flat-silver-sword } # Boromir
+lor126: { right: flat-silver-sword, left: flat-silver-round-shield } # Boromir
 lor128: { right: flat-silver-curved-sword } # Elrond
 lor139: { right: mace } # Sauron
 lor140: { right: sword } # Mouth of Sauron
@@ -188,7 +187,6 @@ lor164: { right: banner-pole } # Arwen
 # Marvel
 TP286: { right: energy-burst } # Invisible Woman
 TP287: { right: flame, left: flame } # Human Torch
-colmar06: { right: short-sword-sting } # Loki
 colmar13: { right: purple-energy-burst, left: spell-book } # Agatha Harkness
 colmar14: { right: crescent-blade } # Moon Knight
 colmar17: { right: briefcase } # She-Hulk
@@ -200,7 +198,7 @@ colspi06: { right: part-38014 } # Pavitr Prabhakar / Spider-Man India
 colspi12: { right: lasso } # Patrick O'Hara / Web-Slinger
 sh0017: { right: claws, left: claws } # Wolverine
 sh0031: { right: purple-energy-burst } # Magneto
-sh0032: { right: katana, left: katana } # Deadpool
+sh0032: { right: black-pistol, left: black-pistol } # Deadpool
 sh0034: { left: black-bow } # Hawkeye
 sh0038: { right: web, left: web } # Spider-Man
 sh0051: { right: yellow-energy-burst } # Nova
@@ -260,7 +258,7 @@ dim009: { right: sonic-screwdriver-small-bar } # The Doctor
 dim015: { right: wrench } # Doc Brown
 dim016: { right: long-blaster-rifle } # Dr. Peter Venkman
 iaj001: { right: reddish-brown-whip } # Indiana Jones
-idea001: { right: camera } # Marty McFly
+idea001: { right: hoverboard } # Marty McFly
 # Monster Fighters
 mof002: { right: crossbow } # Ann Lee
 mof005: { right: rapier-grey } # Doctor Rodney Rathbone
@@ -271,7 +269,7 @@ mof014: { right: golden-trident } # Swamp Creature
 coltlnm18: { right: wrench } # GPL Tech
 gen047: { right: spike-blade } # Skeleton
 njo0003: { right: axe } # Nuckal
-njo0004: { right: golden-nunchucks, left: golden-nunchucks } # Jay
+njo0004: { right: golden-nunchucks } # Jay
 njo0005: { right: axe-copper-head-on-a-white-shaft } # Chopov (Skulkin)
 njo0007: { left: katana } # Kai
 njo0008: { right: axe-speckle-black-silver-head-on-a-white-shaft } # Bonezai (Skulkin)
@@ -280,8 +278,8 @@ njo0012: { right: dagger, left: dagger } # Nya
 njo0013: { right: sword } # Garmadon
 njo0014: { right: knife, left: knife } # Samukai (Skulkin)
 njo0015: { right: golden-scythe } # Cole
-njo0017: { right: shuriken, left: shuriken } # Krazi (Skulkin)
-njo0018: { right: black-katana } # Zane
+njo0017: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Krazi (Skulkin)
+njo0018: { right: shuriken, left: shuriken, idle: personality } # Zane
 njo0028: { right: axe } # Wyplash
 njo0031: { right: flat-silver-shuriken, left: flat-silver-shuriken } # Zane
 njo0050: { right: katana, left: katana } # Nya

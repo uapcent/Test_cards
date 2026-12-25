@@ -152,9 +152,15 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 ### A part LDraw lacks
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
-with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds two capes, the Joker's
-coattails, Alfred's collar, a jet pack, Hawkgirl's wings, Reverse Flash's mask, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
+coattails, Alfred's collar, a jet pack, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
+
+### Two torsos, and metal
+
+- `secondTorso: true` on a part puts a short torso on top of the ordinary one, as Jungle Garmadon has. Its arms hold
+  things, and those of the torso below follow them (`armR2` and `armL2`). The figure also needs `raise: 24`, and a cape a `move` as far up.
+- `metallic: [Flat Silver]` on a figure makes what has those colours look like metal paint, prints and all, as Zane's.
 
 ### Correcting a print
 
@@ -210,6 +216,7 @@ a sword is held, but every LEGO handle is a bar of the same thickness, and every
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
 `move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
+What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top.
 
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
 well. What it lacks is left out, unless `or` names a similar part. Shields are plain unless LDraw has the print.

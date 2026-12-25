@@ -17,7 +17,7 @@ const ARMS = [
 
 // Droids are all one piece, so each says itself where its hands are
 const DROIDS = {
-  sw0001c: { right: { position: [-0.4, -0.805, 0.301], turn: outwards("right") }, left: { position: [0.4, -0.85, 0], turn: about([1, 0, 0], 90) } },
+  sw0001c: { right: { position: [-0.4, 0.15, 1], turn: AS_IT_IS }, left: { position: [0.4, -0.85, 0], turn: about([1, 0, 0], 90) } },
   sw0300: { right: { position: [-0.4, -0.805, 0.301], turn: outwards("right") }, left: { position: [0.4, -0.805, 0.301], turn: outwards("left") } },
   sw0515: { right: { position: [-0.6, 0.145, 1], turn: AS_IT_IS }, left: { position: [0.6, 0.145, 1], turn: AS_IT_IS } }
 };

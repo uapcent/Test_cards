@@ -99,6 +99,17 @@ SKELETON = {
     "legL": ("hips", move(10, 12, 0)),
 }
 
+# a second torso on top of the first, with arms of its own: those have the hands that hold things, and
+# the pair of the lower torso follows them
+HIGHER = 24
+TWO_TORSOS = {
+    **MINIFIGURE,
+    "armR": ("torso", move(0, -HIGHER, 0) @ ARM_R),
+    "armL": ("torso", move(0, -HIGHER, 0) @ ARM_L),
+    "armR2": ("torso", ARM_R),
+    "armL2": ("torso", ARM_L),
+}
+
 # built from bricks: one block, that comes apart brick by brick
 BRICKS = {"torso": (None, np.eye(4))}
 
@@ -127,6 +138,10 @@ def author(name):
     return None
 
 
+# the colours that shine like a mirror, once read_colours has been there
+CHROME = set()
+
+
 def read_colours():
     """LDraw's colour numbers -> (r, g, b, alpha)"""
     colours = {}
@@ -137,6 +152,8 @@ def read_colours():
                 alpha = re.search(r"ALPHA\s+(\d+)", line)
                 rgb = [int(m[2][i : i + 2], 16) / 255 for i in (0, 2, 4)]
                 colours[int(m[1])] = (*rgb, int(alpha[1]) / 255 if alpha else 1.0)
+                if re.search(r"\bCHROME\b", line):
+                    CHROME.add(tuple(np.round(rgb, 4)))
     return colours
 
 
@@ -978,6 +995,10 @@ def brick_side(corners, side):
 
 
 # ---------- writing a .glb ----------
+# what is not plain plastic: a mirror, or metal paint, which is what "metallic" in a figure's notes gives
+SHINES = {"chrome": {"metallicFactor": 1, "roughnessFactor": 0.18}, "metal": {"metallicFactor": 0.85, "roughnessFactor": 0.32}}
+
+
 class Glb:
     """Just enough of the format: a tree of nodes, and meshes with colours and textures.
     Everything but the positions is stored in fewer bits than usual, which halves the file"""
@@ -1022,10 +1043,12 @@ class Glb:
         self.json["accessors"].append(entry)
         return len(self.json["accessors"]) - 1
 
-    def material(self, alpha=1.0, texture=None):
-        key = (round(alpha, 2), id(texture) if texture is not None else None)
+    def material(self, alpha=1.0, texture=None, shine=None):
+        key = (round(alpha, 2), id(texture) if texture is not None else None, shine)
         if key not in self.materials:
             entry = {"pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.35}, "doubleSided": True}
+            if shine:
+                entry["pbrMetallicRoughness"] = dict(SHINES[shine])
             if alpha < 1:
                 entry["alphaMode"] = "BLEND"
                 entry["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, max(0.45, alpha)]
@@ -1107,6 +1130,8 @@ class Figure:
         self.notes = []
         self.authors = set()
         self.triangles = 0
+        # the colours that are metal on this figure, and the prints on parts of those colours
+        self.metal, self.metal_prints = set(), []
         # every side of a part that has or could have a print: name, part, side, picture
         self.sheets = []
 
@@ -1175,6 +1200,8 @@ class Figure:
         elif prints:
             shot_of, places = print_part(corners @ prints.get("turned", np.eye(3)).T, prints["kind"], prints["shots"], prints["cameras"], prints.get("offset", 0))
             textures = prints["textures"]
+        if tuple(np.round(colour[:3], 4)) in self.metal:
+            self.metal_prints += textures
         if matrix is not None:
             corners = corners @ matrix[:3, :3].T + matrix[:3, 3]
             normals = normals @ matrix[:3, :3].T
@@ -1306,6 +1333,22 @@ class Figure:
             found.append((np.concatenate([self.load(file, colour)[0], hand @ own[:3, :3].T + own[:3, 3]]), hangs))
         return found
 
+    def second_torso(self, part, colour, file):
+        """A short torso on top of the ordinary one, whose arms become the lower pair, hands and all"""
+        for side, hangs, place in (("R", ARM_R, HAND_R), ("L", ARM_L, HAND_L)):
+            own = np.linalg.inv(hangs) @ place
+            hands = [(loose, (corners @ FLIP @ own[:3, :3].T @ FLIP + FLIP @ own[:3, 3] * SCALE, normals @ FLIP @ own[:3, :3].T @ FLIP, *rest)) for loose, (corners, normals, *rest) in self.pieces.pop(f"hand{side}", [])]
+            self.pieces[f"arm{side}2"] = self.pieces.pop(f"arm{side}", []) + hands
+        # LDraw draws it with its back to the front
+        matrix = move(0, -HIGHER, 0) @ turn("y", 180)
+        prints = self.photo_print(part, "head", colour, self.load(file, colour)[0] @ matrix[:3, :3].T, [0], [0])
+        if prints:
+            prints["turned"] = matrix[:3, :3]
+        self.add("torso", file, colour, matrix, prints, loose=True)
+        for side, arm in (("R", "3818.dat"), ("L", "3819.dat")):
+            self.add(f"arm{side}", arm, colour)
+            self.add(f"hand{side}", "3820.dat", colour)
+
     def torso(self, part, colour, file):
         name = part["name"]
         prints = None
@@ -1371,6 +1414,9 @@ class Figure:
         for bone, file in names.items():
             piece = {**prints, "offset": np.array([0, 0 if bone == "hips" else 12, 0])} if prints else None
             boot = self.boot(part) if bone != "hips" else None
+            if boot is None and bone != "hips" and self.plan["parts"][part["id"]].get("boots"):
+                # printed on, but all the way round
+                boot = self.named_colour(self.plan["parts"][part["id"]]["boots"], None)
             self.add(bone, file, colours[bone], prints=piece, below=(BOOT, boot) if boot is not None else None)
 
     def boot(self, part):
@@ -1432,6 +1478,7 @@ class Figure:
 
     def build(self, parts, own=None):
         skeleton = any(re.match(r"(93060|60115|6260)", part["id"]) for part in parts)
+        second = None
         for part in parts:
             fix = {**self.plan["parts"][part["id"]], **(own or {}).get(part["id"], {})}
             files = fix["files"]
@@ -1442,8 +1489,14 @@ class Figure:
                 self.head(part, colour, files[0] if files else None)
             elif part["id"].startswith("970"):
                 self.legs(part, colour, files)
+            elif fix.get("secondTorso"):
+                second = part, colour, files[0]
             else:
                 self.other(part, colour, fix, files, skeleton)
+        if second:
+            # once the first has its arms
+            self.second_torso(*second)
+            return TWO_TORSOS
         return SKELETON if skeleton else MINIFIGURE
 
     def assemble(self, figure_id):
@@ -1452,6 +1505,7 @@ class Figure:
         bricks = self.plan.get("builds", {}).get(figure_id)
         limbs = own.get("limbs")
         self.raised = own.get("raise", 0)
+        self.metal = {tuple(np.round(self.named_colour(name, None)[:3], 4)) for name in own.get("metallic", [])}
         bones = self.bricks(bricks, own.get("facing", 0)) if bricks and not limbs else self.build(self.plan["figures"][figure_id], own.get("parts"))
         if limbs:
             self.limbs(bricks or [], limbs, bones)
@@ -1554,21 +1608,23 @@ class Figure:
             glb.json["meshes"].append({"primitives": primitives})
             node["mesh"] = len(glb.json["meshes"]) - 1
 
-    @staticmethod
-    def primitives(glb, pieces):
+    def primitives(self, glb, pieces):
         primitives, plain = [], []
         for corners, normals, colours, shot_of, places, textures in pieces:
             for index, texture in enumerate(textures):
                 on = shot_of == index
                 if on.any():
-                    primitives.append(glb.primitive(corners[on], normals[on], uv=places[on], texture=texture))
+                    primitives.append(glb.primitive(corners[on], normals[on], uv=places[on], texture=texture, shine="metal" if any(texture is each for each in self.metal_prints) else None))
             on = shot_of < 0
             plain.append((corners[on], normals[on], colours[on]))
         if plain:
             corners, normals, colours = (np.concatenate(column) for column in zip(*plain))
-            for alpha in np.unique(colours[:, 3]):
-                on = colours[:, 3] == alpha
-                primitives.append(glb.primitive(corners[on], normals[on], linear(colours[on, :3]), alpha=float(alpha)))
+            shades, which = np.unique(np.round(colours[:, :3], 4), axis=0, return_inverse=True)
+            kinds = [None, "chrome", "metal"]
+            shiny = np.array([1 if tuple(shade) in CHROME else 2 if tuple(shade) in self.metal else 0 for shade in shades])[which.ravel()]
+            for alpha, kind in np.unique(np.stack([colours[:, 3], shiny], 1), axis=0):
+                on = (colours[:, 3] == alpha) & (shiny == kind)
+                primitives.append(glb.primitive(corners[on], normals[on], linear(colours[on, :3]), alpha=float(alpha), shine=kinds[int(kind)]))
         return primitives
 
 
@@ -1640,6 +1696,12 @@ def build_item(job):
     def flat_print(name, corners):
         """The print on the top of a tile that is held: which triangles have it, where, and the picture"""
         texture = fixed_print(f"{name}-1")
+        if item["use"] == "shield":
+            # drawn upright, with its flat side to the front
+            front = (corners[..., 2] < corners[..., 2].min() + 0.05).all(1)
+            across = corners[..., :2]
+            low, high = across[front].reshape(-1, 2).min(0), across[front].reshape(-1, 2).max(0)
+            return np.where(front, 0, -1), np.where(front[:, None, None], (across - low) / (high - low), 0), [texture]
         top = (corners[..., 1] < corners[..., 1].min() + 0.05).all(1)
         across = corners[..., [0, 2]]
         low, high = across[top].reshape(-1, 2).min(0), across[top].reshape(-1, 2).max(0)
@@ -1666,8 +1728,8 @@ def build_item(job):
             figure.mesh(glb, node, [(corners, normals, colours, np.full(len(corners), -1), None, [])])
         glb.json["nodes"].append(node)
         glb.save(path)
-        turn = holding.wrist(parts[0][0])
-        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {})}
+        turn = 0 if item.get("wrist") is False else holding.wrist(parts[0][0])
+        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
     except Exception as error:  # one bad item must not stop the others
         return name, {"name": item["name"], "use": item["use"], "error": f"{type(error).__name__}: {error}"}
 

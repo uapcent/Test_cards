@@ -16,6 +16,8 @@
 #              shield    with a weapon in the other hand it only covers; alone it is what they fight with
 #              none      no weapon, like a cup: they move as if the hands were empty
 #
+# wrist: false leaves the hand as it is; without it, it turns for what has its handle across, like a shield
+#
 # The parts go by BrickLink number and colour (the colours are those at the top of scripts/figures3d.yaml):
 #   goes     how a part goes on those before it: above, below, clip, side or front
 #   into     how far it goes into them, in LDraw units (8 without this)
@@ -25,6 +27,7 @@
 #   grip     x, y or z: which way the handle runs in LDraw's file, if the wrong bar was taken for it
 #   print    the print on top of a tile: <print>-1.png in source_images/figures_3d/, seen straight on
 #   middle   true: held by its middle and not by its edge or handle
+#   sides    true: turned over in the left hand, because it is different on the outside of the arm
 
 # LDraw's file for a part whose number does not lead to it, or the numbers of similar parts to try if
 # LDraw does not have it, by its name or in its keywords. grip, turn, move and middle can be here as well, for every item with the part
@@ -61,7 +64,13 @@ parts:
   "92738": { grip: y, or: [77098, 58247] }
   "95199": { grip: y, or: [6018, 30132] }
   "2570": { grip: y }
-  "30089b": { grip: y, or: [30089, 4724] }
+  "30089b": { move: [18, 2, 0], or: [30089, 4724] }     # by the handle at its side, looking to the front
+  # held by another place than its bar, or by a handle that is not round
+  "44658": { move: [0, 0.5, 0] }
+  "38014": { move: [0, 10.7, -16] }                           # a cup, the right way up
+  "11010": { turn: [0, 0, 90], move: [-4, 0, -7.5] }          # a ring, by its rim
+  "11640pb07": { turn: [0, 0, 60], move: [0, 0, -9] }         # the peg on its back in the hand, its neck up to the left
+  "27393": { turn: [180, -177, 0], move: [0, 0, 0], sides: true }   # round the front of the fist and back along the arm
   # similar parts
   "19807": { or: [93058] }
   "20105c02": { or: [2570] }
@@ -72,13 +81,13 @@ parts:
   "2530": { or: [35744] }
   # their edge is at the front, and they curve back
   "21459": { back: true }
-  "25111": { or: [43887, 21459], back: true }
+  "25111": { move: [0, -14, 0], or: [43887, 21459] }          # its handle is ribbed, and the round bar is on its blade
   "36083f": { or: [27393] }
   "3757": { or: [98141] }
-  "43887": { or: [60752, 2530], back: true }
+  "43887": { move: [0, -20, 0], or: [60752, 2530] }
   "4497": { or: [93789] }
   "59233": { or: [27256] }
-  "60752": { or: [43887, 2530] }
+  "60752": { or: [43887, 2530], back: true }
   "6123": { or: [3848] }
   "66909": { or: [64567] }
   "66964": { or: [18031, 3847] }
@@ -87,7 +96,7 @@ parts:
   "91884": { or: [75902, 3876] }
   "92289": { or: [92290] }
   "93055": { or: [21459], back: true }
-  "93231": { or: [4499] }
+  "93231": { move: [0, -6, 0], or: [4499] }
   "93550": { or: [37846, 3847] }
   "93789": { or: [4497] }
   "99253": { or: [61975] }
@@ -117,6 +126,11 @@ items:
     parts:
       - { part: "87994", colour: White }
       - { part: "53454", colour: Black, goes: clip }
+  banana:
+    name: "Banana"
+    use: throw
+    parts:
+      - { part: "33085", colour: Yellow }
   banner-pole:
     name: "Banner pole"
     use: polearm
@@ -217,6 +231,19 @@ items:
     use: bow
     parts:
       - { part: "93231", colour: Light Bluish Gray }
+  brick-hammer:
+    name: "Hammer built from bricks"
+    use: heavy
+    wrist: false
+    parts:
+      - { part: "32209", colour: Dark Bluish Gray, turn: [0, 0, 90], move: [0, -37, 0] }
+      - { part: "6233", colour: White, turn: [90, 0, 180], move: [0, -62, -58] }
+      - { part: "4150", colour: Red, turn: [90, 0, 180], move: [0, -62, -66] }
+      - { part: "3022", colour: Black, turn: [90, 0, 180], move: [0, -62, -10] }
+      - { part: "6233", colour: White, turn: [90, 180, 180], move: [0, -62, 58] }
+      - { part: "4150", colour: Red, turn: [90, 180, 180], move: [0, -62, 66] }
+      - { part: "3022", colour: Black, turn: [90, 180, 180], move: [0, -62, 10] }
+      - { part: "4265c", colour: Yellow, turn: [90, 0, 0], move: [0, 11, 0] }
   briefcase:
     name: "Briefcase"
     use: none
@@ -541,7 +568,7 @@ items:
     use: polearm
     parts:
       - { part: "6123", colour: Light Bluish Gray }
-      - { part: 4495b, colour: Dark Green, goes: clip }
+      - { part: 4495b, colour: Dark Green, goes: clip, into: 59 }     # under the axe
   hammer:
     name: "Hammer"
     use: heavy
@@ -552,6 +579,12 @@ items:
     use: none
     parts:
       - { part: "61482", colour: Light Bluish Gray }
+  hoverboard:
+    name: "Hoverboard"
+    use: none
+    wrist: false
+    parts:
+      - { part: "21271", colour: Dark Pink, turn: [180.0, 44.3, 90.0], move: [-4.0, 12.2, -11.9] }
   hose-nozzle:
     name: "Hose nozzle"
     use: gun
@@ -897,7 +930,7 @@ items:
     name: "Shield"
     use: shield
     parts:
-      - { part: 2586pb011, colour: Light Bluish Gray }
+      - { part: 2586pb011, colour: Light Bluish Gray, print: 2586pb011 }
   shield-with-a-white-dragon-blue:
     name: "Shield with a white dragon, blue"
     use: shield
