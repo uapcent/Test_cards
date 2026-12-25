@@ -5,8 +5,8 @@ Every picture exists in three forms, all named after the same BrickLink ID.
 | Form | Where | Size | Used by |
 | --- | --- | --- | --- |
 | Original | `source_images/sw0812.png` | whatever BrickLink had, 300–1000 px | nothing on the site; only the input for the cutout and, as a fallback, the thumbnail |
-| Cutout | `assets/minifigures_images/cutouts/sw0812.webp` | up to 600 px tall, background removed | Showcase tiles and its large figure, the Rankings vote screen; the input for the thumbnail |
-| Thumbnail | `assets/minifigures_images/thumbnails/sw0812.webp` | 200 × 200, padded, transparent | Tokens, Classic, the Rankings leaderboard |
+| Cutout | `assets/minifigures_images/cutouts/sw0812.webp` | up to 600 px tall, background removed | the Showcase tiles, the large figure, Versus, the cards; the input for the thumbnail |
+| Thumbnail | `assets/minifigures_images/thumbnails/sw0812.webp` | 200 × 200, padded, transparent | the tokens, the roster, the Versus leaderboard |
 
 Counts today: 443 originals, 442 cutouts, 443 thumbnails (442 built from a cutout,
 one — `unknown_character`, not a real BrickLink figure — from its original).

@@ -49,8 +49,8 @@ its cutout, never edited by hand itself.
 | Path | What |
 | --- | --- |
 | `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks. |
-| `src/pages/` | One file per layout: Tokens, Showcase, Classic, Rankings, Sets; Packs and Battle are folders of their own. |
-| `src/components/` | Pieces shared between layouts: the token, the details dialog, the icons. |
+| `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). Tokens, Showcase and Classic are the old pages, shown only under `npm run dev` until the Collection is approved. |
+| `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`. |
 | `source_images/` | Full-size originals. Not served, only used to make the two sizes above. |
@@ -63,7 +63,9 @@ its cutout, never edited by hand itself.
   figure are separate characters, and repeated names are intentional. See
   [docs/data-model.md](docs/data-model.md).
 - **`glow` is optional on purpose.** Characters without one do not glow on the
-  Classic page. It is not a bug.
+  old Classic page. It is not a bug.
+- **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
+  is ignored by git and never part of a build; the site makes its sounds in code.
 - **Images are never referenced by hand.** A variant carries a BrickLink ID like
   `sw0812`, and the code builds every path from it.
 - **Pushes to this repo fail if they are large.** Keep commits small; see
@@ -76,6 +78,7 @@ its cutout, never edited by hand itself.
 - [docs/images.md](docs/images.md) — the three image sizes and the scripts that make them.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
 - [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.
+- [docs/frontend-rebuild.md](docs/frontend-rebuild.md) — why the pages were merged into three places, and the measurements behind the unlock show.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.
@@ -85,6 +88,7 @@ its cutout, never edited by hand itself.
 
 It began as a static page of HTML, CSS and vanilla JavaScript with the collection
 hard-coded in five `.js` files. That version was cleaned up, then moved to Vite and
-React with the data in YAML, keeping the original page as the Classic layout. The
-Tokens and Showcase layouts came from wireframes drawn before any code. Work that
+React with the data in YAML. Seven pages grew one at a time and were then rebuilt as three
+places with one look, sounds and an unlock show
+([docs/frontend-rebuild.md](docs/frontend-rebuild.md)). Work that
 is still open is in [docs/open-items.md](docs/open-items.md).

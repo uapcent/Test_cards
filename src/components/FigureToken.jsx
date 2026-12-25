@@ -7,7 +7,7 @@ const STATE_LABELS = {
   unknown: "no picture yet"
 };
 
-export default function FigureToken({ character, selected, tabIndex, onPreview, onOpen }) {
+export default function FigureToken({ character, selected, tabIndex, index = 0, onPreview, onOpen }) {
   const variant = character.displayVariant;
   const owned = `${character.ownedCount} of ${character.variants.length}`;
 
@@ -21,7 +21,10 @@ export default function FigureToken({ character, selected, tabIndex, onPreview, 
       className={classes.join(" ")}
       tabIndex={tabIndex}
       data-token={character.id}
-      style={{ "--owned-share": `${(character.ownedCount / character.variants.length) * 100}%` }}
+      data-tick
+      data-sound="none"
+      aria-pressed={selected}
+      style={{ "--i": Math.min(index, 60), "--owned-share": `${(character.ownedCount / character.variants.length) * 100}%` }}
       onFocus={() => onPreview(character.id)}
       onBlur={() => onPreview(null)}
       onClick={() => onOpen(character.id)}

@@ -3,9 +3,18 @@
   --slot-w: 112px;
   --slot-h: 148px;
   position: relative;
-  min-height: calc(100vh - 60px);
-  padding: 16px 24px 32px;
+  min-height: calc(100dvh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px var(--side) 32px;
   isolation: isolate;
+}
+
+.battle > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 /* the theme's backdrop, dimmed far enough that the cards stay readable */
@@ -19,7 +28,7 @@
     var(--art) center / cover no-repeat;
 }
 
-.battle h1 {
+.battle h2 {
   margin: 0;
   font-family: var(--display);
   font-size: 26px;
@@ -31,6 +40,7 @@
   flex-direction: column;
   align-items: center;
   gap: 18px;
+  width: 100%;
   max-width: 1100px;
   margin: 24px auto;
   text-align: center;
@@ -41,34 +51,6 @@
   margin: 0;
   color: var(--muted);
   line-height: 1.5;
-}
-
-.battle__btn {
-  padding: 9px 18px;
-  border: 1px solid var(--ring);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--text);
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-}
-
-.battle__btn:hover:not(:disabled) {
-  border-color: var(--gold);
-}
-
-.battle__btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.battle__btn--primary {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #1a1408;
 }
 
 /* the sealed starter pack */
@@ -232,7 +214,7 @@ button.bcard:not(:disabled):hover {
   gap: 20px;
 }
 
-.fight__bar h1 {
+.fight__bar h2 {
   font-size: 22px;
 }
 
@@ -623,7 +605,7 @@ button.bcard:not(:disabled):hover {
   .battle {
     --slot-w: 96px;
     --slot-h: 132px;
-    padding: 12px;
+    padding: 12px var(--side);
   }
 
   /* on a phone the hand sits right under the board, and the side panel goes last */

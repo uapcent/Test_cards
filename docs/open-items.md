@@ -2,7 +2,7 @@
 
 ## Known issues
 
-**Figures look different sizes on the Showcase.** The large figure is drawn at a
+**Figures look different sizes on the stage.** The large figure is drawn at a
 fixed height, but each cutout was trimmed to its own content, so a figure with a
 raised weapon, a cape or wide wings fills its box differently and reads as smaller
 or larger. Aspect ratios across the cutouts run from 0.41 to 2.13. A manual
@@ -19,8 +19,12 @@ detached. Cropping to the main shape would fix this and the sizing issue togethe
 link, because most were typed in by hand before `npm run register` existed (see
 below). New entries added through it carry both.
 
-**Rankings votes are per browser.** They live in `localStorage`, so they do not
-follow you to another device and cannot be shared.
+**Versus votes and pack progress are per browser.** They live in `localStorage`, so they do
+not follow you to another device, cannot be shared, and go when the browser's data is cleared.
+
+**`njo0031` (Zane ZX) has no picture** in any size, so his card, his seat in the roster and
+his stage are empty. It needs an original in `source_images/`, then `npm run cutouts` and
+`npm run thumbnails`.
 
 **Twenty-five "Add figure cutouts, part N" commits** clutter the history, from
 working around the push problem. Squashing them would need a large push, so they
@@ -56,17 +60,29 @@ here — a shield, a bat, a ninja band, a laser sword — chosen over brand logo
 which are trademarked. They are easy to replace one at a time.
 
 **Theme backdrops.** Five exist so far: Ninjago, Marvel, DC Comics, Star Wars and
-Lego City. It's also now used behind the selected figure on the Tokens page, not
-just Showcase. The rest fall back to their accent colour, which is a perfectly
+Lego City. The rest fall back to their accent colour, which is a perfectly
 good end state if no picture is added.
+
+## The rebuilt frontend
+
+Built on 25 December 2026 from [frontend-rebuild.md](frontend-rebuild.md). Still open:
+
+- **Approve the new Collection**, then delete the old Tokens, Showcase and Classic pages, their
+  stylesheets, `DetailsDialog.jsx`, their lines in `src/App.jsx`, and the parts of `app.css`
+  only they use (`.details*`).
+- **The pace of the unlock and where the music starts** are to be judged by eye and ear.
+- **None of the sounds the site itself plays has been tuned by ear.** They were written and
+  measured, never heard. If the brick snap disappoints, a few CC0 files are the alternative.
+- **Not tried on a real phone**, only at a phone's size.
+- **Playing the unlock for a real figure**, when one is added to the YAML, is an idea for later.
 
 ## Trading cards (Packs)
 
-Built: the packs, the six card looks, sub-themes, synthesised sound, the settings panel
-and the session album. Still open:
+Built: the packs, the six card looks, sub-themes, synthesised sound, the settings panel,
+the unlock show, the roster and the album. Still open:
 
-- **Sound has never been tuned by ear.** The riser, the impact and the pitch climb were
-  written blind; expect to adjust them.
+- **The end of the roster is a long grind:** half takes about 54 packs and all of it about 556.
+  Trading repeats for someone missing would help.
 - **Finishes still to add:** a misprint for `replica: true` figures, an etched or
   textured finish, and theme-flavoured effects (hyperspace streaks for Star Wars, a
   halftone for Marvel). The foil may be too vivid, the Rare holographic is subtle and
@@ -81,8 +97,7 @@ and the session album. Still open:
 - **Rarity has no BrickLink price**, only lots, sets and year: the price guide answers
   a plain request with a bot challenge. The script (`npm run card-stats`) is meant to be
   rerun now and then, since lots for sale drift.
-- **Album:** no filter by theme, no silhouettes for figures not yet pulled, and the
-  pool is always the whole collection.
+- **Album:** no filter by theme.
 - **Touch:** tilt follows a finger drag; device-orientation tilt would suit a phone.
 
 ## Decisions already made, so they do not get relitigated
@@ -90,13 +105,15 @@ and the session album. Still open:
 1. One token or tile per character; variants live inside it.
 2. Characters that look clearly different stay separate, and repeated names are
    expected.
-3. Tokens is the page that opens first.
-4. On Tokens, hovering previews and clicking keeps. On Showcase, only a click
-   changes the figure.
+3. The Collection opens first. Tokens and Showcase are two ways of viewing it, not pages.
+4. Hovering only names a figure; a click or Enter puts it on the stage.
 5. `glow` is optional; characters without one do not glow.
 6. Theme icons are drawn here rather than taken from brand artwork.
-7. Trading cards are session-only: nothing about the packs or the album is ever stored.
+7. The cards pulled are saved in the browser. (They were session-only until the roster.)
 8. A trading card is one variant, and its rarity is fixed per figure; only the pull is random.
+   Rarity is ranked within each booster.
+9. Boosters are by theme, and a mixed one holds at most three themes.
+10. The game's own recordings never leave this computer.
 
 ## Battle (prototype)
 

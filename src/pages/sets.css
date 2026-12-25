@@ -1,180 +1,47 @@
 /* ---------- Sets page ---------- */
-.sets {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 24px 24px 48px;
+.sets-choices {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.sets--empty {
-  max-width: 640px;
-  padding-top: 80px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.sets--empty h1 {
-  color: var(--text);
-  font-family: var(--display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.sets--empty code {
-  color: var(--text);
-}
-
-/* the counter and the filters */
-.sets-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+  gap: 12px 24px;
 }
 
-.sets-header__count {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 260px;
-}
-
-.sets-header__kicker,
-.sets-panel__label {
+.sets-score {
+  display: grid;
+  flex: none;
+  gap: 5px;
   color: var(--muted);
-  font-family: var(--display);
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: var(--t-2);
 }
 
-.sets-header__numbers {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--display);
-}
-
-.sets-header__numbers b {
-  font-size: 40px;
-}
-
-.sets-header__numbers span {
-  margin-right: 8px;
-  color: var(--muted);
+.sets-score b {
+  color: var(--gold);
 }
 
 .sets .is-gold {
   color: var(--gold);
 }
 
-.sets-header__figures {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.sets-header__figures b {
-  color: var(--text);
-}
-
-.sets-header__bar {
-  display: block;
-  width: 260px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--line);
-}
-
-.sets-header__bar span {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--gold);
-}
-
-.sets-header__filters {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.sets-filters,
-.sets-themes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.sets-filters button,
-.sets-themes button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.sets-filters button {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 4px;
-  background: var(--panel-soft);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.sets-filters button small {
-  opacity: 0.7;
-}
-
-.sets-filters button[aria-pressed="true"] {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--bg);
-}
-
-.sets-themes button {
-  min-height: 36px;
-  padding: 0 12px;
-  border-color: var(--ring);
-  border-radius: 18px;
-  background: none;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.sets-themes button[aria-pressed="true"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
 /* the tiles on the left, the chosen set on the right */
 .sets-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
   gap: 20px;
+  min-height: 0;
 }
 
 .sets-groups {
-  flex: 999 1 560px;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 22px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px 24px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: rgb(22 25 32 / 0.75);
+  scrollbar-color: var(--ring) transparent;
 }
 
 .sets-group {
@@ -185,8 +52,7 @@
 
 .sets-group h2 {
   margin: 0;
-  font-family: var(--display);
-  font-size: 18px;
+  font: 600 var(--t-3) var(--display);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -194,18 +60,26 @@
 .sets-group h2 small {
   margin-left: 8px;
   color: var(--muted);
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font: 400 var(--t-2) var(--body);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .sets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 14px;
 }
 
 .sets-none {
   color: var(--muted);
+}
+
+.sets-panel__label {
+  color: var(--muted);
+  font: 600 var(--t-2) var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .set-tile {
@@ -220,16 +94,23 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.12s ease, transform 0.12s ease;
+  transition: border-color var(--quick), transform var(--quick) var(--spring);
+  animation: pop-in 0.32s var(--settle) backwards;
 }
 
 .set-tile:hover,
 .set-tile:focus-visible {
-  border-color: var(--gold);
-  transform: translateY(-2px);
+  border-color: var(--text);
+  outline: none;
+  transform: translateY(-4px);
 }
 
-.set-tile.is-current {
+.set-tile:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+.set-tile.is-current,
+.set-tile.is-current:hover {
   border-color: var(--gold);
 }
 
@@ -409,12 +290,15 @@
 
 /* the chosen set */
 .sets-panel {
-  flex: 1 1 380px;
-  max-width: 460px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden auto;
+  border-radius: 10px;
   background: var(--panel);
+  scrollbar-width: thin;
+}
+
+dialog .sets-panel {
+  border-radius: 0;
 }
 
 .sets-panel__hero {
@@ -514,19 +398,37 @@
   margin: 0;
 }
 
-@media (max-width: 720px) {
-  .sets {
-    padding: 16px 12px 40px;
+@media (max-width: 1000px) {
+  .sets-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .sets-choices {
+    display: grid;
   }
 
-  .sets-header__filters,
-  .sets-filters,
-  .sets-themes {
-    align-items: flex-start;
-    justify-content: flex-start;
+  .sets-choices > * {
+    min-width: 0;
+  }
+
+  .sets-groups {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .sets-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .set-tile__foot {
+    flex-wrap: wrap;
   }
 
   .sets-panel {
-    max-width: none;
+    overflow: visible;
   }
 }

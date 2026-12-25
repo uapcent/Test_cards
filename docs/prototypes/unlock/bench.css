@@ -1,0 +1,10 @@
+/* ---------- the bench's own controls ---------- */
+body { padding: 0; }
+.proto { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; }
+/* the show covers the page; keep the controls above it */
+.proto__bar { position: relative; z-index: 40; display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.proto .show { top: var(--proto-bar, 70px); }
+.choice { display: grid; gap: 4px; color: var(--muted); font-size: var(--t-1); }
+.choice select { min-height: 38px; padding: 0 8px; border: 1px solid var(--ring); border-radius: 6px; background: var(--panel-soft); color: var(--text); font: inherit; font-size: var(--t-2); }
+.proto__note { margin: 0; color: var(--muted); font-size: var(--t-2); }
+.proto__idle { display: grid; place-content: center; justify-items: center; gap: 24px; padding: 24px 16px 60px; color: var(--muted); text-align: center; }

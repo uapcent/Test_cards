@@ -1,73 +1,68 @@
-import { useSyncExternalStore } from "react";
+import { MIXED, boosters, shelf } from "../data/boosters.js";
+import { cardsById } from "../data/cardPool.js";
 import { DEFAULT_SETTINGS, rollPack } from "./packs.js";
-import { setMuted, setVolume } from "./sound.js";
+import { createStore } from "./store.js";
+import { unlockedFrom } from "./unlock.js";
 
-// Session state for the Packs page, kept outside React so it survives switching
-// pages. It lives only as long as the tab: nothing is written anywhere, so a
-// reload is a fresh start.
-let state = {
-  settings: DEFAULT_SETTINGS,
-  // { cards, revealed } while a pack is open, null otherwise
-  pack: null,
-  // "<figure id>|<tier>" -> { card, tier, count }
-  album: {},
-  packsOpened: 0,
-  sound: { muted: false, volume: 0.7 }
-};
+// What the packs remember. The cards pulled, the number of packs opened and the booster last
+// chosen are saved in the browser; the settings and the pack being opened live only as long
+// as the tab.
+//
+// counts is "<card id>|<tier>" -> how many. The roster is worked out from it, so there is
+// only one thing to keep. A saved card that has since left the collection is left alone and
+// simply not shown.
+const store = createStore(
+  { settings: DEFAULT_SETTINGS, booster: boosters[0].key, pack: null, counts: {}, packsOpened: 0 },
+  { key: "packs", save: ({ booster, counts, packsOpened }) => ({ booster, counts, packsOpened }) }
+);
 
-const listeners = new Set();
+export const usePackStore = store.use;
 
-function set(next) {
-  state = { ...state, ...next };
-  listeners.forEach(listener => listener());
-}
+export const boosterByKey = key => shelf.find(booster => booster.key === key) ?? MIXED;
 
-export function usePackStore() {
-  return useSyncExternalStore(
-    listener => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    () => state
-  );
-}
+export const chooseBooster = key => store.set({ booster: key });
 
-export function updateSettings(patch) {
-  set({ settings: { ...state.settings, ...patch } });
-}
+export const updateSettings = patch => store.set(({ settings }) => ({ settings: { ...settings, ...patch } }));
 
-export function replaceSettings(settings) {
-  set({ settings: { ...settings, odds: { ...settings.odds } } });
-}
+export const replaceSettings = settings => store.set({ settings: { ...settings, odds: { ...settings.odds } } });
 
+const keyOf = ({ card, tier }) => `${card.id}|${tier}`;
+
+// The cards are saved here, before any is shown, so closing the tab halfway loses nothing
 export function openPack() {
-  set({ pack: { cards: rollPack(state.settings), revealed: 0 }, packsOpened: state.packsOpened + 1 });
+  store.set(({ settings, booster, counts, packsOpened }) => {
+    const cards = rollPack(settings, boosterByKey(booster));
+    const next = { ...counts };
+    for (const item of cards) next[keyOf(item)] = (next[keyOf(item)] ?? 0) + 1;
+    return { pack: { cards, revealed: 0, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
+  });
 }
 
-export function closePack() {
-  set({ pack: null });
-}
+export const closePack = () => store.set({ pack: null });
 
-// Reveal cards up to `upTo` (exclusive) and add each one to the album
-export function revealTo(upTo) {
-  const { pack } = state;
-  if (!pack || upTo <= pack.revealed) return;
-  const end = Math.min(upTo, pack.cards.length);
-  const album = { ...state.album };
-  for (const { card, tier } of pack.cards.slice(pack.revealed, end)) {
-    const key = `${card.id}|${tier}`;
-    album[key] = { card, tier, count: (album[key]?.count ?? 0) + 1 };
+// Cards up to `upTo` (exclusive) have been turned over
+export const revealTo = upTo =>
+  store.set(({ pack }) => (pack && upTo > pack.revealed ? { pack: { ...pack, revealed: Math.min(upTo, pack.cards.length) } } : {}));
+
+// The counts without the cards still face down in an open pack, so the album and the roster
+// do not give them away
+export function shownCounts({ counts, pack }) {
+  if (!pack || pack.revealed >= pack.cards.length) return counts;
+  const shown = { ...counts };
+  for (const item of pack.cards.slice(pack.revealed)) {
+    const key = keyOf(item);
+    if (shown[key] > 1) shown[key] -= 1;
+    else delete shown[key];
   }
-  set({ pack: { ...pack, revealed: end }, album });
+  return shown;
 }
 
-export function clearAlbum() {
-  set({ album: {}, packsOpened: 0, pack: null });
-}
+// [{ card, tier, count }] for the album
+export const albumFrom = counts =>
+  Object.entries(counts).flatMap(([key, count]) => {
+    const at = key.lastIndexOf("|");
+    const card = cardsById.get(key.slice(0, at));
+    return card ? [{ card, tier: key.slice(at + 1), count }] : [];
+  });
 
-export function updateSound(patch) {
-  const sound = { ...state.sound, ...patch };
-  setMuted(sound.muted);
-  setVolume(sound.volume);
-  set({ sound });
-}
+export const startOver = () => store.set({ counts: {}, packsOpened: 0, pack: null });

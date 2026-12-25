@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  height: calc(100vh - 60px);
+  height: calc(100dvh - var(--bar));
   padding: 8px 40px 16px;
 }
 

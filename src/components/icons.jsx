@@ -253,7 +253,53 @@ const UI_PATHS = {
       <rect x="3" y="7" width="18" height="11" rx="2" />
     </g>
   ),
-  chevron: <path d="M6 9l6 6 6-6" {...stroke} strokeWidth="2.2" />
+  chevron: <path d="M6 9l6 6 6-6" {...stroke} strokeWidth="2.2" />,
+  // a minifigure's head and shoulders
+  collection: (
+    <g {...stroke}>
+      <path d="M10 4.5V3h4v1.5" />
+      <rect x="7.5" y="4.5" width="9" height="8" rx="2.5" />
+      <path d="M4.5 20.5 6.5 15h11l2 5.5z" />
+    </g>
+  ),
+  // a booster with its crimped top
+  pack: (
+    <g {...stroke}>
+      <path d="M5.5 6 7 3.5 9 6l2-2.5L13 6l2-2.5L17 6l1.5-2v16.500h-13z" />
+      <path d="m12 10 1.300 2.700 2.900.4-2.100 2 .5 2.900-2.600-1.400L9.400 18l.5-2.900-2.100-2 2.900-.4z" />
+    </g>
+  ),
+  // two blades crossed
+  play: (
+    <g {...stroke}>
+      <path d="M4 4l11.5 11.5M20 4 8.5 15.5" />
+      <path d="m13.5 18 4.5-4.5M10.500 18 6 13.5M16 16l3.5 3.5M8 16l-3.5 3.5" />
+    </g>
+  ),
+  sound: (
+    <g {...stroke}>
+      <path d="M4 9.5h3.5l4.500-4v13l-4.500-4H4z" />
+      <path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" />
+    </g>
+  ),
+  muted: (
+    <g {...stroke}>
+      <path d="M4 9.5h3.5l4.500-4v13l-4.500-4H4z" />
+      <path d="m16 9.500 5 5M21 9.500l-5 5" />
+    </g>
+  ),
+  // a spanner
+  tools: <path d="M14.500 6.500a4.500 4.500 0 0 1 5.700-1.200L17 8.500l.5 2 2 .5 3-3.200a4.500 4.500 0 0 1-6.200 5.400L8.500 21 5 17.500l7.800-7.800a4.500 4.500 0 0 1 1.700-3.200z" {...stroke} transform="translate(-1.500 -.5)" />,
+  // the two ways of seeing the collection
+  heads: (
+    <g {...stroke}>
+      <circle cx="7" cy="7" r="3.2" />
+      <circle cx="17" cy="7" r="3.2" />
+      <circle cx="7" cy="17" r="3.2" />
+      <circle cx="17" cy="17" r="3.2" />
+    </g>
+  ),
+  tiles: <path d="M6 4h5.500L9 20H3.500zM15 4h5.500L18 20h-5.500z" {...stroke} />
 };
 
 export function Icon({ name, size = 18, title }) {

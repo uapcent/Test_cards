@@ -6,3 +6,6 @@ __pycache__/
 
 # editor backup files
 *~
+
+# sounds and music from the LEGO games: copyrighted, for local use only, never pushed
+game-audio/

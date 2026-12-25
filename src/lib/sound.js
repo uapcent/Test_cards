@@ -1,6 +1,7 @@
-// Every sound on the Packs page is synthesised here with the Web Audio API, so there
-// are no audio files to ship. Nothing plays until the first click (a browser rule), and
-// the audio context is only created then.
+// Every sound of the site is synthesised with the Web Audio API, so there are no audio
+// files to ship. Nothing plays until the first click (a browser rule), and the audio context
+// is only created then. The unlock show has its own voices, in unlockSound.js, which play
+// through the same output; uiSound.js decides which everyday sound goes with what.
 //
 // The aim is the sound of real cards, not of a game awarding points: tearing a foil
 // wrapper, paper sliding, a card being laid on a table. Only the rewards carry a note,
@@ -44,6 +45,9 @@ function context() {
   return ctx;
 }
 
+// The shared output, for sounds made elsewhere
+export const audio = () => context() && { ctx, out: master };
+
 export function setMuted(value) {
   muted = value;
   if (master) master.gain.value = muted ? 0 : volume;
@@ -84,7 +88,7 @@ function tone({ freq, at = 0, length = 0.4, type = "sine", gain = 0.2, glideTo, 
 }
 
 // Filtered noise, optionally sweeping between two cut-off frequencies
-function noise({ at = 0, length = 0.3, from = 2000, to = from, gain = 0.2, type = "bandpass", q = 1, rise = false }) {
+function noise({ at = 0, length = 0.3, from = 2000, to = from, gain = 0.2, type = "bandpass", q = 1, rise = false, pan = 0, panTo = pan }) {
   const start = ctx.currentTime + at;
   const source = ctx.createBufferSource();
   source.buffer = noiseBuffer(length + 0.05);
@@ -97,7 +101,13 @@ function noise({ at = 0, length = 0.3, from = 2000, to = from, gain = 0.2, type 
   amp.gain.setValueAtTime(rise ? 0.0001 : gain, start);
   if (rise) amp.gain.exponentialRampToValueAtTime(gain, start + length * 0.95);
   amp.gain.exponentialRampToValueAtTime(0.0001, start + length);
-  source.connect(filter).connect(amp).connect(master);
+  source.connect(filter).connect(amp);
+  if (pan || panTo) {
+    const panner = ctx.createStereoPanner();
+    panner.pan.setValueAtTime(pan, start);
+    panner.pan.linearRampToValueAtTime(panTo, start + length);
+    amp.connect(panner).connect(master);
+  } else amp.connect(master);
   source.start(start);
 }
 
@@ -262,9 +272,73 @@ export function playReveal(tier) {
   buzz(tier === "gold" ? [120, 40, 120, 40, 200] : big ? [90, 30, 90] : 60);
 }
 
-// A soft tap for a UI control
-export function playTick() {
-  if (!context()) return;
-  noise({ length: 0.04, from: 2600, to: 1400, gain: 0.12, q: 0.9 });
-  thud({ at: 0.02, gain: 0.08, low: 220 });
+// A brick snapping onto another: a dry tick, then a sharper one with a little body
+function snap({ at = 0, gain = 0.2, pitch = 1300 } = {}) {
+  noise({ at, length: 0.018, from: pitch * 2.2, gain, q: 0.9 });
+  tone({ freq: pitch, at, length: 0.045, gain: gain * 0.35, attack: 0.001 });
+  tone({ freq: pitch * 0.16, glideTo: pitch * 0.09, at, length: 0.06, gain: gain * 0.7, attack: 0.001 });
+}
+
+// One sound per meaning, the same on every page
+const UI = {
+  // moving over a figure: barely there
+  tick: () => tone({ freq: 2100, glideTo: 1700, length: 0.022, gain: 0.028, attack: 0.001 }),
+  // pressing something
+  click: () => snap(),
+  // closing, going back
+  back: () => snap({ pitch: 760, gain: 0.17 }),
+  // changing theme or place; `side` is where it goes, -1 left or 1 right
+  slide: ({ side = 1 } = {}) => {
+    noise({ length: 0.2, from: 500, to: 2200, gain: 0.08, q: 0.7, pan: -0.5 * side, panTo: 0.5 * side });
+    snap({ at: 0.13, gain: 0.12 });
+  },
+  // a figure you do not have
+  locked: () => {
+    noise({ length: 0.05, from: 700, to: 250, gain: 0.16, type: "lowpass" });
+    thud({ gain: 0.2, low: 125 });
+    thud({ at: 0.09, gain: 0.12, low: 110 });
+  },
+  // a figure coming down onto the stage
+  drop: () => {
+    noise({ length: 0.12, from: 2600, to: 900, gain: 0.05, q: 0.8 });
+    snap({ at: 0.15, gain: 0.24, pitch: 1150 });
+    thud({ at: 0.15, gain: 0.2, low: 120 });
+  },
+  // Versus: the winner strikes
+  strike: ({ side = 1 } = {}) => {
+    noise({ length: 0.1, from: 900, to: 3200, gain: 0.12, q: 0.7, pan: -0.5 * side, panTo: 0.5 * side });
+    noise({ at: 0.09, length: 0.14, from: 2400, to: 300, gain: 0.3, type: "lowpass" });
+    thud({ at: 0.09, gain: 0.42, low: 135 });
+    crinkle({ at: 0.1, count: 7, span: 0.16, gain: 0.07, low: 1800, high: 5200 });
+  },
+  // Battle
+  act: () => noise({ length: 0.12, from: 700, to: 2800, gain: 0.09, q: 0.7 }),
+  hit: () => {
+    noise({ length: 0.1, from: 2200, to: 300, gain: 0.24, type: "lowpass" });
+    thud({ gain: 0.34, low: 140 });
+  },
+  block: () => {
+    bell({ freq: 1180, length: 0.35, gain: 0.07, wet: 0.2 });
+    thud({ gain: 0.16, low: 200 });
+  },
+  heal: () => [523.25, 659.25, 783.99].forEach((freq, i) => bell({ freq, at: i * 0.06, length: 0.7, gain: 0.06 })),
+  status: () => bell({ freq: 440, length: 0.5, gain: 0.06 }),
+  place: () => snap({ gain: 0.28, pitch: 1000 }),
+  victory: () => {
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => bell({ freq, at: i * 0.11, length: 1.4, gain: 0.12 }));
+    glitter(6, 0.4, 1);
+  },
+  defeat: () => [392, 329.63, 261.63].forEach((freq, i) => tone({ freq, at: i * 0.2, length: 0.7, gain: 0.1, wet: 0.4, attack: 0.02 }))
+};
+
+let lastTick = 0;
+
+export function playUi(name, options) {
+  if (name === "tick") {
+    // before the first press the browser would refuse it, and a sweep across the grid must
+    // not become a buzz
+    if (!ctx || performance.now() - lastTick < 50) return;
+    lastTick = performance.now();
+  }
+  if (UI[name] && context()) UI[name](options);
 }

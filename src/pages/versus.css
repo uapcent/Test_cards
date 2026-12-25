@@ -1,52 +1,12 @@
-.rankings {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  height: calc(100vh - 60px);
-  min-height: 620px;
-  padding: 8px 40px 16px;
-}
+.versus { min-height: 620px; }
 
-.rankings__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.rankings h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
-.rankings__counter {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0;
-}
-
-.rankings__votes {
-  color: var(--gold);
-  font-family: var(--display);
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.rankings__muted {
-  color: var(--muted);
-  font-size: 15px;
-}
+.versus__counter { margin: 0; color: var(--muted); font-size: var(--t-2); }
+.versus__counter b { color: var(--gold); font: 700 var(--t-4) var(--display); }
+.versus__up { color: var(--gold); }
 
 /* the arena shares its rows with this grid, so the leaderboard starts level
    with the panels rather than with the question above them */
-.rankings__body {
+.versus__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   grid-template-rows: auto minmax(0, 1fr);
@@ -104,28 +64,6 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   transform: skewX(-8deg);
-}
-
-.arena__skip {
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--ring);
-  border-radius: 22px;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.arena__skip:hover,
-.arena__skip:focus-visible {
-  border-color: var(--text);
-  color: var(--text);
-  outline: none;
 }
 
 /* Slanted like the Showcase tiles, only larger. The panel is skewed and the
@@ -535,78 +473,47 @@
   line-height: 1.5;
 }
 
-/* ---------- last round and key prompts ---------- */
-.rankings__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 30px;
-  font-size: 14px;
+/* ---------- the blow ---------- */
+/* the winner lunges across, and the loser is knocked back and falls */
+.contender--won { z-index: 3; border-color: var(--gold); animation: panel-hit 0.3s 0.1s; }
+.contender--won .contender__figure { animation: lunge 0.52s var(--settle); }
+.contender--right.contender--won .contender__figure { --side: -1; }
+.contender--won .contender__stage { overflow: visible; }
+.contender--lost .contender__figure { animation: knocked 0.5s 0.09s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+.contender--left.contender--lost .contender__figure { --side: -1; }
+.contender--lost .contender__backdrop { opacity: 0.2; transition: opacity 0.3s; }
+.contender--won .contender__reflection-clip, .contender--lost .contender__reflection-clip { visibility: hidden; }
+@keyframes lunge {
+  18% { translate: calc(var(--side, 1) * 70px) -8px; rotate: calc(var(--side, 1) * 10deg); scale: 1.12; }
 }
-
-.rankings__last {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 18px;
-  margin: 0;
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+@keyframes knocked {
+  25% { filter: brightness(2.6); }
+  100% { opacity: 0; translate: calc(var(--side, 1) * 120px) 30px; rotate: calc(var(--side, 1) * 38deg); filter: brightness(0.4); }
 }
-
-.rankings__last .rankings__muted {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.rankings__last-label {
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rankings__last .is-up {
+@keyframes panel-hit { 30% { translate: 5px 2px; } 60% { translate: -4px -1px; } }
+.contender__change {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  align-self: center;
   color: var(--gold);
+  font: 700 var(--t-6) var(--display);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
+  animation: change-up 0.6s var(--settle) both;
 }
-
-.rankings__last .is-down {
-  color: var(--muted);
-}
-
-.rankings__hints {
-  display: flex;
-  flex-shrink: 0;
-  gap: 24px;
-}
-
-.rankings__hints kbd + kbd {
-  margin-left: -4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contender__inner {
-    animation: none;
-  }
-
-  .contender__figure {
-    transition: none;
-  }
-}
+.contender--lost .contender__change { color: var(--red); }
+@keyframes change-up { from { opacity: 0; translate: 0 40px; scale: 0.5; } }
+.leaderboard__row.is-recent { animation: row-in 0.5s var(--settle); }
+@keyframes row-in { from { translate: 24px 0; background: rgb(242 193 78 / 0.5); } }
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1100px) {
-  .rankings {
+  .versus {
     height: auto;
     min-height: 0;
   }
 
-  .rankings__body {
+  .versus__body {
     display: flex;
     flex-direction: column;
   }
@@ -627,24 +534,6 @@
 }
 
 @media (max-width: 820px) {
-  .rankings {
-    gap: 14px;
-    padding: 8px 16px 20px;
-  }
-
-  .rankings h1 {
-    font-size: 24px;
-    letter-spacing: 0.2em;
-  }
-
-  .rankings__votes {
-    font-size: 26px;
-  }
-
-  .rankings__muted {
-    font-size: 14px;
-  }
-
   .arena {
     grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
     grid-template-rows: auto 380px;
@@ -668,10 +557,8 @@
   }
 
   .arena__skip {
-    width: 48px;
-    padding: 0;
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    padding: 0 8px;
+    font-size: var(--t-1);
   }
 
   .contender__inner {
@@ -705,8 +592,7 @@
     letter-spacing: 0.08em;
   }
 
-  .contender__plate kbd,
-  .rankings__hints {
+  .contender__plate kbd {
     display: none;
   }
 

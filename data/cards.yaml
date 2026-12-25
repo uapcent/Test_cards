@@ -39,6 +39,20 @@ iconic:
   - Sauron
   - Luffy
 
+# Every theme is a booster of its own, except these, which are too small to fill one: they
+# share it. Rarity is ranked among the figures of a booster, so each has its own best cards.
+shared_booster:
+  name: Odds & Ends
+  icon: brick
+  accent: "#7a5cc4"
+  themes:
+    - medieval
+    - miscellaneous
+    - one-piece
+    - monster-fighters
+    - harry-potter
+
+
 # Sub-themes: a faction, a hero family, an episode, a season. Each card belongs to
 # at most one, inside its own theme, and takes from it an icon, a colour and a
 # background, falling back to its theme's for whatever a sub-theme leaves out.

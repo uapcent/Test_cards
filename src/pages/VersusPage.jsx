@@ -1,11 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { variants } from "../data/collection.js";
 import { Icon, ThemeIcon } from "../components/icons.jsx";
-import "./rankings.css";
+import { Button, KeyHints, PageHeader } from "../components/ui/ui.jsx";
+import { prefersReducedMotion } from "../lib/hooks.js";
+import { playUi } from "../lib/sound.js";
+import "./versus.css";
 
 const STORAGE_KEY = "ratings";
 const K = 32;
 const LEADERBOARD_SIZE = 15;
+// how long the winner's blow takes before the next pair comes in
+const STRIKE = 620;
 
 // One entry per picture, keyed the same way the old page keyed them,
 // so votes saved earlier still count
@@ -57,11 +62,33 @@ function pickPair(entries, ratings) {
   return [a, pool[Math.floor(Math.random() * pool.length)]];
 }
 
-// One side of the versus screen. The whole panel is the button.
-function Contender({ entry, side, rank, rating, onPick }) {
+// A number that runs to its new value
+function Counting({ value }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    const start = from.current;
+    if (start === value) return;
+    from.current = value;
+    if (prefersReducedMotion()) return setShown(value);
+    const began = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - began) / 400);
+      setShown(start + (value - start) * (1 - (1 - t) ** 3));
+      if (t < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return Math.round(shown);
+}
+
+// One side of the versus screen. The whole panel is the button. `outcome` is "won" or "lost"
+// while the blow lands, with `change` the points it was worth.
+function Contender({ entry, side, rank, rating, outcome, change, onPick }) {
   const details = [entry.label || "Standard", entry.year].filter(Boolean).join(" · ");
   const classes = ["contender", `contender--${side}`];
   if (!entry.hasCutout) classes.push("contender--photo");
+  if (outcome) classes.push(`contender--${outcome}`);
 
   return (
     <button
@@ -72,6 +99,8 @@ function Contender({ entry, side, rank, rating, onPick }) {
         ...(entry.art ? { "--theme-art": `url("${entry.art}")` } : {})
       }}
       aria-label={`${entry.name}, ${details}, ${entry.themeName}${rank ? `, ranked ${rank}` : ""}`}
+      data-tick
+      data-sound="none"
       onClick={onPick}
     >
       <span className="contender__backdrop" aria-hidden="true" />
@@ -86,7 +115,7 @@ function Contender({ entry, side, rank, rating, onPick }) {
           <span className="contender__standing">
             {rank ? (
               <>
-                <strong>#{rank}</strong> {Math.round(rating)}
+                <strong>#{rank}</strong> <Counting value={rating} />
               </>
             ) : (
               "Unrated"
@@ -95,6 +124,7 @@ function Contender({ entry, side, rank, rating, onPick }) {
         </span>
 
         <span className="contender__stage">
+          {outcome && <span className="contender__change">{outcome === "won" ? "+" : "−"}{change}</span>}
           <img className="contender__figure" src={entry.cutout} alt="" />
           <span className="contender__reflection-clip">
             <img className="contender__reflection" src={entry.cutout} alt="" />
@@ -120,11 +150,18 @@ function Contender({ entry, side, rank, rating, onPick }) {
   );
 }
 
-export default function RankingsPage() {
+// Two figures, one question. Every vote moves both ratings, chess style, and the leaderboard
+// follows. The vote counts at once; the blow and the next pair are only for show, and
+// choosing again meanwhile does nothing.
+export default function VersusPage() {
   const entries = useMemo(buildEntries, []);
   const [ratings, setRatings] = useState(() => loadRatings(entries));
   const [pair, setPair] = useState(() => pickPair(entries, ratings));
   const [lastRound, setLastRound] = useState(null);
+  // the round being shown: who won, until the next pair is in
+  const [striking, setStriking] = useState(null);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const leaderboard = useMemo(
     () =>
@@ -137,6 +174,7 @@ export default function RankingsPage() {
   const votes = Math.round(entries.reduce((total, entry) => total + ratings[entry.id].games, 0) / 2);
 
   const vote = winner => {
+    if (striking) return;
     const loser = pair.find(entry => entry.id !== winner.id);
     const expected = 1 / (1 + Math.pow(10, (ratings[loser.id].rating - ratings[winner.id].rating) / 400));
     const change = K * (1 - expected);
@@ -155,10 +193,25 @@ export default function RankingsPage() {
 
     setRatings(next);
     setLastRound({ winner, loser, change: Math.round(change) });
-    setPair(pickPair(entries, next));
+    setStriking(winner.id);
+    playUi("strike", { side: winner === pair[0] ? 1 : -1 });
+    const following = pickPair(entries, next);
+    // already on their way while the blow lands
+    for (const entry of following) new Image().src = entry.cutout;
+    timer.current = setTimeout(
+      () => {
+        setPair(following);
+        setStriking(null);
+      },
+      prefersReducedMotion() ? 0 : STRIKE
+    );
   };
 
-  const skip = () => setPair(pickPair(entries, ratings));
+  const skip = () => {
+    if (striking) return;
+    playUi("slide");
+    setPair(pickPair(entries, ratings));
+  };
 
   useEffect(() => {
     const onKeyDown = event => {
@@ -181,18 +234,14 @@ export default function RankingsPage() {
   const winnerRank = lastRound && rankOf.get(lastRound.winner.id);
 
   return (
-    <div className="rankings">
-      <header className="rankings__bar">
-        <h1>Rankings</h1>
-        <p className="rankings__counter">
-          <span className="rankings__votes">{votes}</span>
-          <span className="rankings__muted">
-            {votes === 1 ? "vote" : "votes"} · {leaderboard.length} / {entries.length} figures rated
-          </span>
+    <main className="page page--screen versus">
+      <PageHeader route="versus">
+        <p className="versus__counter">
+          <b>{votes}</b> {votes === 1 ? "vote" : "votes"} · {leaderboard.length} of {entries.length} figures rated
         </p>
-      </header>
+      </PageHeader>
 
-      <div className="rankings__body">
+      <div className="versus__body">
         <section className="arena" aria-labelledby="arena-title">
           <h2 id="arena-title" className="arena__prompt">Which one is better?</h2>
 
@@ -201,12 +250,14 @@ export default function RankingsPage() {
             side="left"
             rank={rankOf.get(pair[0].id)}
             rating={ratings[pair[0].id].rating}
+            outcome={striking && (striking === pair[0].id ? "won" : "lost")}
+            change={lastRound?.change}
             onPick={() => vote(pair[0])}
           />
 
           <div className="arena__middle">
             <span className="arena__vs" aria-hidden="true">VS</span>
-            <button type="button" className="arena__skip" onClick={skip}>Skip</button>
+            <Button small className="arena__skip" data-sound="none" onClick={skip}>Skip</Button>
           </div>
 
           <Contender
@@ -214,6 +265,8 @@ export default function RankingsPage() {
             side="right"
             rank={rankOf.get(pair[1].id)}
             rating={ratings[pair[1].id].rating}
+            outcome={striking && (striking === pair[1].id ? "won" : "lost")}
+            change={lastRound?.change}
             onPick={() => vote(pair[1])}
           />
         </section>
@@ -257,27 +310,16 @@ export default function RankingsPage() {
         </aside>
       </div>
 
-      <footer className="rankings__footer">
-        <p className="rankings__last" aria-live="polite">
-          {lastRound ? (
-            <>
-              <span className="rankings__last-label">Last round</span>
-              <span className="is-up">
-                ▲ {lastRound.winner.name} +{lastRound.change}
-                {winnerRank && <span className="rankings__muted"> · now #{winnerRank}</span>}
-              </span>
-              <span className="is-down">▼ {lastRound.loser.name} −{lastRound.change}</span>
-            </>
-          ) : (
-            <span className="rankings__muted">Pairs are drawn from figures rated close to each other.</span>
-          )}
-        </p>
-
-        <div className="rankings__hints">
-          <span><kbd>←</kbd><kbd>→</kbd> Pick</span>
-          <span><kbd>S</kbd> Skip</span>
-        </div>
-      </footer>
-    </div>
+      <KeyHints hints={[["← →", "Pick"], ["S", "Skip"]]}>
+        {lastRound ? (
+          <>
+            <b className="versus__up">▲ {lastRound.winner.name} +{lastRound.change}</b>
+            {winnerRank && `, now #${winnerRank}`} · ▼ {lastRound.loser.name} −{lastRound.change}
+          </>
+        ) : (
+          "Pairs are drawn from figures rated close to each other."
+        )}
+      </KeyHints>
+    </main>
   );
 }

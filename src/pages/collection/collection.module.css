@@ -1,0 +1,66 @@
+.page { gap: 12px; }
+
+.body { display: grid; flex: 1; grid-template-columns: minmax(0, 1.35fr) minmax(460px, 1fr); gap: 20px; min-height: 0; }
+
+.picker { min-height: 0; padding: 14px 18px 24px; overflow-y: auto; border-radius: 10px; background: rgb(22 25 32 / 0.75); scrollbar-color: var(--ring) transparent; }
+.stage { min-width: 0; min-height: 0; overflow: hidden; border-radius: 10px; background: var(--panel); }
+
+.group { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+.group + .group { margin-top: 20px; }
+.group h2 { margin: 0 0 8px; font: 600 var(--t-3) var(--display); }
+.group h2 button { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--text); font: inherit; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.group h2 button:hover { color: var(--gold); }
+.group h2 button:focus-visible { outline: 2px solid var(--text); }
+.group h2 small { color: var(--muted); font: 400 var(--t-2) var(--body); letter-spacing: 0; text-transform: none; }
+.group h2 svg { rotate: -90deg; color: var(--muted); }
+
+.tokens { display: grid; grid-template-columns: repeat(auto-fill, 58px); gap: 10px; justify-content: space-between; padding: 4px; }
+.tokens > * { width: 58px; height: 58px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 12px 10px; padding: 4px 12px; }
+.tokens > *, .tile { animation: pop 0.3s calc(var(--i, 0) * 9ms) var(--settle) backwards; }
+@keyframes pop { from { opacity: 0; scale: 0.5; } }
+.none { color: var(--muted); }
+
+/* ---------- a tile ---------- */
+.tile {
+  position: relative;
+  height: 150px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: linear-gradient(#2a2f3a, #20242d);
+  cursor: pointer;
+  transform: skewX(-8deg);
+  transition: transform var(--quick) var(--spring), border-color var(--quick);
+}
+.tile:hover, .tile:focus-visible { z-index: 1; border-color: var(--text); outline: none; transform: skewX(-8deg) translateY(-4px); }
+.tile:active { transform: skewX(-8deg) translateY(2px) scale(0.97); }
+.current, .current:hover { border-color: var(--gold); background: linear-gradient(#56502f, #2b2a22); }
+.tileInner { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; transform: skewX(8deg); }
+/* always the full height, whatever the cutout's own shape: a wide one (a spread cloak) runs
+   past the sides and is trimmed, instead of being shrunk to a smaller figure than the rest */
+.tileInner img { width: auto; height: 100%; transition: transform var(--quick) var(--spring); transform-origin: 50% 100%; }
+.tile:hover img { transform: scale(1.06); }
+.photo .tileInner { padding: 10px; }
+.photo .tileInner img { max-width: 100%; border-radius: 6px; }
+.missing { background: #39404e; }
+.missing:not(.photo) .tileInner img { filter: brightness(0) opacity(0.82); }
+.missing.photo .tileInner img { filter: grayscale(1) brightness(0.5); }
+.unknown { background: #14171d; }
+.unknown .tileInner { align-items: center; color: var(--muted); font: 700 34px var(--display); }
+.mark { position: absolute; top: 8px; display: flex; transform: skewX(8deg); }
+.star { right: 12px; color: var(--gold); }
+.replica { left: 14px; color: var(--replica); }
+
+@media (max-width: 1100px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .picker { padding: 0; overflow: visible; background: none; }
+  .tokens { grid-template-columns: repeat(auto-fill, 54px); }
+  .tokens > * { width: 54px; height: 54px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .tile { height: 132px; }
+}

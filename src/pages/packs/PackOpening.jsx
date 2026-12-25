@@ -1,42 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import TradingCard, { CARD_HEIGHT, CARD_WIDTH, CardBack } from "../../components/TradingCard.jsx";
 import { Icon } from "../../components/icons.jsx";
+import { Button } from "../../components/ui/ui.jsx";
 import { TIER_INFO } from "../../data/tiers.js";
 import { prefersReducedMotion, useNarrow } from "../../lib/hooks.js";
 import { bestOf } from "../../lib/packs.js";
-import { closePack, openPack, revealTo } from "../../lib/packStore.js";
+import { closePack, revealTo } from "../../lib/packStore.js";
 import { anticipation, playReveal } from "../../lib/sound.js";
 import Burst from "./Burst.jsx";
+import UnlockShow from "./unlock/UnlockShow.jsx";
 
 // how many waiting cards are drawn behind the current one
 const MAX_STACK = 5;
-
-// The summary that follows a pack: every card, and what to do next
-function Summary({ cards, narrow }) {
-  const best = bestOf(cards);
-
-  return (
-    <div className="summary">
-      <h2>Pack opened</h2>
-      <p className="summary__best">
-        Best pull: <b style={{ color: TIER_INFO[best.tier].color }}>{best.card.name}</b> ({TIER_INFO[best.tier].label})
-      </p>
-      <div className="summary__grid">
-        {cards.map(item => (
-          <TradingCard key={item.uid} card={item.card} tier={item.tier} scale={narrow ? 0.5 : 0.62} />
-        ))}
-      </div>
-      <div className="actions">
-        <button type="button" className="btn btn--primary" onClick={() => { closePack(); openPack(); }}>
-          Open another pack
-        </button>
-        <button type="button" className="btn" onClick={closePack}>
-          Done
-        </button>
-      </div>
-    </div>
-  );
-}
 
 // A pack being opened, one card at a time, with the rest fanned out behind it
 export default function PackOpening({ pack }) {
@@ -49,7 +24,7 @@ export default function PackOpening({ pack }) {
   const [cursor, setCursor] = useState(pack.revealed <= last ? pack.revealed : last);
   const [up, setUp] = useState(pack.revealed > last);
   const [busy, setBusy] = useState(false);
-  // The summary only replaces the stage once the last card has been looked at and
+  // The unlock show only follows once the last card has been looked at and
   // dismissed, or when everything was revealed at once.
   const [done, setDone] = useState(pack.revealed >= cards.length);
   const timer = useRef(null);
@@ -102,7 +77,14 @@ export default function PackOpening({ pack }) {
     setDone(true);
   };
 
-  if (done) return <Summary cards={cards} narrow={narrow} />;
+  if (done) {
+    return (
+      <UnlockShow pack={cards} before={pack.before}>
+        <Button primary autoFocus onClick={closePack}>Another pack</Button>
+        <Button onClick={() => { closePack(); window.location.hash = "#/roster"; }}>See the roster</Button>
+      </UnlockShow>
+    );
+  }
 
   const showFx = up && current.tier !== "common";
   const big = up && ["epic", "legendary", "gold"].includes(current.tier);
@@ -125,7 +107,8 @@ export default function PackOpening({ pack }) {
         type="button"
         className={`stage__card${busy ? " stage__card--charging" : ""}`}
         onClick={advance}
-        aria-label={up ? (onLastCard ? "See the summary" : "Next card") : "Reveal card"}
+        data-sound="none"
+        aria-label={up ? (onLastCard ? "Unlock the characters" : "Next card") : "Reveal card"}
         autoFocus
       >
         <span className="deck" style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}>
@@ -177,14 +160,14 @@ export default function PackOpening({ pack }) {
         )}
       </div>
 
-      <div className="actions">
-        <button type="button" className="btn btn--primary" onClick={advance} disabled={busy}>
-          {!up ? "Reveal" : onLastCard ? "Finish" : "Next card"}
-        </button>
+      <div className="actions" data-sound="none">
+        <Button primary onClick={advance} disabled={busy}>
+          {!up ? "Reveal" : onLastCard ? "Unlock them" : "Next card"}
+        </Button>
         {cards.length > 1 && !onLastCard && (
-          <button type="button" className="btn" onClick={revealAll} disabled={busy}>
+          <Button onClick={revealAll} disabled={busy}>
             Reveal all
-          </button>
+          </Button>
         )}
       </div>
     </div>

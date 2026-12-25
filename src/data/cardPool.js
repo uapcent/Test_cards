@@ -1,8 +1,9 @@
 import cardConfig from "../../data/cards.yaml";
+import { boosterOfTheme, boosters } from "./boosters.js";
 import { characters, variants } from "./collection.js";
 import { TIERS } from "./tiers.js";
 
-// What share of the collection lands in each base tier, best first. Gold is not
+// What share of a booster lands in each base tier, best first. Gold is not
 // a base tier: it is a rare upgrade of an Epic or Legendary figure, rolled per pull.
 const BASE_SHARES = [
   ["legendary", 0.05],
@@ -154,21 +155,28 @@ function buildPool() {
     });
   }
 
-  // Rank by score and cut into tiers by share, so the mix is always the same
-  // however the collection grows. An override in cards.yaml wins over the rank.
-  const ranked = [...cards].sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  let cursor = 0;
-  for (const [tier, share] of BASE_SHARES) {
-    const end = cursor + Math.round(ranked.length * share);
-    for (; cursor < end; cursor++) ranked[cursor].tier = tier;
+  // Rank by score and cut into tiers by share, one booster at a time, so that each has its
+  // own best cards and the mix stays the same however the collection grows. An override in
+  // cards.yaml wins over the rank.
+  for (const booster of boosters) {
+    const ranked = cards
+      .filter(card => boosterOfTheme(card.themeKey) === booster)
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    let cursor = 0;
+    for (const [tier, share] of BASE_SHARES) {
+      const end = cursor + Math.round(ranked.length * share);
+      for (; cursor < end; cursor++) ranked[cursor].tier = tier;
+    }
+    for (; cursor < ranked.length; cursor++) ranked[cursor].tier = "common";
   }
-  for (; cursor < ranked.length; cursor++) ranked[cursor].tier = "common";
   for (const card of cards) card.tier = overrides[card.id]?.rarity ?? card.tier;
 
   return cards;
 }
 
 export const cardPool = buildPool();
+
+export const cardsById = new Map(cardPool.map(card => [card.id, card]));
 
 // Figures grouped by their base tier; a Gold pull is drawn from the top two
 export const poolByTier = Object.fromEntries(

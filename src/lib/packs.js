@@ -1,5 +1,6 @@
 import { cardPool, poolByTier } from "../data/cardPool.js";
 import { TIERS, tierRank } from "../data/tiers.js";
+import { MAX_THEMES } from "../data/boosters.js";
 
 // Everything a player can change about how packs are rolled. Odds are weights,
 // not percentages, so they do not need to add up to anything.
@@ -24,14 +25,14 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 
 // Tiers that have someone to draw. A tier with weight but an empty pool (say no
 // figure is Legendary) is skipped instead of failing.
-function usableOdds(odds, only = TIERS) {
-  return only.map(tier => [tier, poolByTier[tier].length ? Math.max(0, Number(odds[tier]) || 0) : 0]);
+function usableOdds(odds, pools, only = TIERS) {
+  return only.map(tier => [tier, pools[tier].length ? Math.max(0, Number(odds[tier]) || 0) : 0]);
 }
 
-function rollTier(odds, only) {
-  const weights = usableOdds(odds, only);
+function rollTier(odds, pools, only) {
+  const weights = usableOdds(odds, pools, only);
   const total = weights.reduce((sum, [, weight]) => sum + weight, 0);
-  if (total <= 0) return "common";
+  if (total <= 0) return TIERS.find(tier => pools[tier].length);
   let roll = Math.random() * total;
   for (const [tier, weight] of weights) {
     roll -= weight;
@@ -43,27 +44,48 @@ function rollTier(odds, only) {
 let serial = 0;
 const entry = (card, tier) => ({ uid: ++serial, card, tier });
 
-// One pack: the sticker first, then the cards worst to best, so the best card
-// is the last thing revealed
-export function rollPack(settings) {
+// The themes a mixed pack draws from. A theme's chance follows how many cards it has, so the
+// big ones come up more often, as they would if every card were drawn from everything.
+function mixedThemes() {
+  const picked = new Set();
+  while (picked.size < MAX_THEMES) picked.add(pick(cardPool).themeKey);
+  return picked;
+}
+
+// One pack of a booster: the sticker first, then the cards worst to best, so the best card
+// is the last thing revealed. No card comes twice while there are others of its rarity.
+export function rollPack(settings, booster) {
+  const themes = booster.mixed ? mixedThemes() : new Set(booster.themes);
+  const inPack = card => themes.has(card.themeKey);
+  const pools = Object.fromEntries(TIERS.map(tier => [tier, poolByTier[tier].filter(inPack)]));
+
+  const used = new Set();
+  const pickNew = list => {
+    const left = list.filter(card => !used.has(card.id));
+    const card = pick(left.length ? left : list);
+    used.add(card.id);
+    return card;
+  };
+
+  const sticker = settings.sticker ? [entry(pickNew(cardPool.filter(inPack)), "sticker")] : [];
   const size = Math.max(1, Math.min(MAX_PACK_SIZE, Math.round(settings.size) || 1));
   const cards = [];
 
   for (let i = 0; i < size; i++) {
-    const tier = rollTier(settings.odds);
-    cards.push(entry(pick(poolByTier[tier]), tier));
+    const tier = rollTier(settings.odds, pools);
+    cards.push(entry(pickNew(pools[tier]), tier));
   }
 
   if (settings.guarantee && size >= 3 && !cards.some(item => item.tier !== "common")) {
     const better = TIERS.slice(1);
-    if (usableOdds(settings.odds, better).some(([, weight]) => weight > 0)) {
-      const tier = rollTier(settings.odds, better);
-      cards[Math.floor(Math.random() * cards.length)] = entry(pick(poolByTier[tier]), tier);
+    if (usableOdds(settings.odds, pools, better).some(([, weight]) => weight > 0)) {
+      const tier = rollTier(settings.odds, pools, better);
+      cards[Math.floor(Math.random() * cards.length)] = entry(pickNew(pools[tier]), tier);
     }
   }
 
   cards.sort((a, b) => tierRank(a.tier) - tierRank(b.tier));
-  return settings.sticker ? [entry(pick(cardPool), "sticker"), ...cards] : cards;
+  return [...sticker, ...cards];
 }
 
 // The best card of a pack (or of part of one); the first wins a tie

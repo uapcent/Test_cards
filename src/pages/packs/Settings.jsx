@@ -1,11 +1,14 @@
 import { poolByTier } from "../../data/cardPool.js";
 import { TIERS, TIER_INFO } from "../../data/tiers.js";
 import { DEFAULT_SETTINGS, MAX_PACK_SIZE, PRESETS } from "../../lib/packs.js";
-import { replaceSettings, updateSettings, updateSound } from "../../lib/packStore.js";
-import { playTick } from "../../lib/sound.js";
+import { replaceSettings, startOver, updateSettings, usePackStore } from "../../lib/packStore.js";
+import { Button } from "../../components/ui/ui.jsx";
+import { useState } from "react";
 
-// Pack size, odds, sticker and guarantee toggles, and sound
-export default function Settings({ settings, sound }) {
+// Pack size, odds, the sticker and the guarantee, and starting over
+export default function Settings({ settings }) {
+  const { packsOpened } = usePackStore();
+  const [sure, setSure] = useState(false);
   const total = TIERS.reduce((sum, tier) => sum + (poolByTier[tier].length ? Math.max(0, Number(settings.odds[tier]) || 0) : 0), 0);
 
   return (
@@ -14,7 +17,7 @@ export default function Settings({ settings, sound }) {
 
       <div className="presets" role="group" aria-label="Presets">
         {Object.entries(PRESETS).map(([name, preset]) => (
-          <button key={name} type="button" className="chip" onClick={() => { playTick(); replaceSettings(preset); }}>
+          <button key={name} type="button" className="chip" onClick={() => replaceSettings(preset)}>
             {name}
           </button>
         ))}
@@ -68,30 +71,24 @@ export default function Settings({ settings, sound }) {
         Guarantee a Rare or better
       </label>
 
-      <fieldset className="odds">
-        <legend>Sound</legend>
-        <label className="check">
-          <input type="checkbox" checked={!sound.muted} onChange={event => updateSound({ muted: !event.target.checked })} />
-          Sound effects
-        </label>
-        <label className="field">
-          <span>Volume</span>
-          <span className="field__row">
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              value={sound.volume}
-              onChange={event => updateSound({ volume: Number(event.target.value) })}
-            />
-          </span>
-        </label>
-      </fieldset>
-
-      <button type="button" className="btn btn--small" onClick={() => replaceSettings(DEFAULT_SETTINGS)}>
+      <Button small onClick={() => replaceSettings(DEFAULT_SETTINGS)}>
         Reset to defaults
-      </button>
+      </Button>
+
+      {packsOpened > 0 && (
+        <div className="settings__over">
+          <p>Your cards and roster are saved in this browser.</p>
+          {sure ? (
+            <>
+              <p><b>This erases everything from {packsOpened} {packsOpened === 1 ? "pack" : "packs"}, for good.</b></p>
+              <Button small onClick={() => { startOver(); setSure(false); }}>Erase it all</Button>
+              <Button small onClick={() => setSure(false)}>Keep it</Button>
+            </>
+          ) : (
+            <Button small onClick={() => setSure(true)}>Start over…</Button>
+          )}
+        </div>
+      )}
     </aside>
   );
 }

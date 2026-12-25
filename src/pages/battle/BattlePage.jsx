@@ -3,10 +3,20 @@ import { battleConfig as config, battleDefs as defs, battleIcons as ICONS, ninja
 import { rewardChoices } from "../../lib/battleCards.js";
 import { LANES, createBattle, pileSizes, playCard, validTargets, wait } from "../../lib/battleEngine.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
+import { playUi } from "../../lib/sound.js";
+import { Button, PageHeader } from "../../components/ui/ui.jsx";
 import { HandCard, UnitTile } from "./BattleCard.jsx";
 import "./battle.css";
 
 const STARTER = config.starters.ninja;
+
+// Several things can happen in one frame. Only the weightiest is heard, so that a blow that
+// also poisons does not turn into a chord.
+const LOUDEST = ["hit", "block", "heal", "place", "status", "act"];
+function playFrame(fx) {
+  const kind = LOUDEST.find(name => fx.some(entry => entry.kind === name));
+  if (kind) playUi(kind);
+}
 
 // The battle prototype: open the starter pack, fight the run's encounters in order, pick
 // a card after each win. Nothing is saved, like the packs.
@@ -15,6 +25,7 @@ export default function BattlePage() {
 
   const startFight = (deck, fight) => setRun({ phase: "fight", deck, fight, choices: [] });
   const onFightEnd = result => {
+    playUi(result === "lost" ? "defeat" : "victory");
     if (result === "lost") setRun(current => ({ ...current, phase: "lost" }));
     else if (run.fight === config.run.length - 1) setRun(current => ({ ...current, phase: "won" }));
     else setRun(current => ({ ...current, phase: "reward", choices: rewardChoices(config, current.deck) }));
@@ -22,6 +33,8 @@ export default function BattlePage() {
 
   return (
     <main className="battle" style={{ "--art": ninjagoArt ? `url("${ninjagoArt}")` : "none" }}>
+      {/* a fight needs the height: the hand has to stay in sight */}
+      {run.phase !== "fight" && <PageHeader route="battle" />}
       {run.phase === "intro" && <Intro onStart={() => startFight(STARTER.cards, 0)} />}
       {run.phase === "fight" && (
         <Fight key={run.fight} deck={run.deck} encounter={config.run[run.fight]} onEnd={onFightEnd} />
@@ -35,15 +48,15 @@ export default function BattlePage() {
       )}
       {(run.phase === "won" || run.phase === "lost") && (
         <div className="battle__panel battle__end">
-          <h1>{run.phase === "won" ? "Garmadon is defeated" : "Sensei Wu has fallen"}</h1>
+          <h2>{run.phase === "won" ? "Garmadon is defeated" : "Sensei Wu has fallen"}</h2>
           <p>
             {run.phase === "won"
               ? `The run is over, with a deck of ${run.deck.length} cards.`
               : `You fell in fight ${run.fight + 1} of ${config.run.length}: ${config.run[run.fight].name}.`}
           </p>
-          <button type="button" className="battle__btn battle__btn--primary" onClick={() => setRun({ phase: "intro", deck: STARTER.cards, fight: 0, choices: [] })}>
+          <Button primary onClick={() => setRun({ phase: "intro", deck: STARTER.cards, fight: 0, choices: [] })}>
             New run
-          </button>
+          </Button>
         </div>
       )}
     </main>
@@ -56,14 +69,14 @@ function Intro({ onStart }) {
   const leader = defs[STARTER.leader];
   return (
     <div className="battle__panel battle__intro">
-      <h1>Battle</h1>
+      <h2>Lead the ninja</h2>
       <p className="battle__lede">
         A prototype. Lead {leader.name}'s ninja through {config.run.length} fights: {config.run.map(fight => fight.name).join(", then ")}. Play one card
         a turn; every figure attacks when its {ICONS.counter} reaches zero. Play a ninja on the same ninja to change disguise: the
         health and attack stay, the ability changes.
       </p>
       {!open ? (
-        <button type="button" className="battle__pack" onClick={() => setOpen(true)}>
+        <button type="button" className="battle__pack" data-sound="none" onClick={() => { playUi("victory"); setOpen(true); }}>
           <span>{STARTER.name}</span>
           <small>Starter pack · {STARTER.cards.length} cards · tap to open</small>
         </button>
@@ -79,9 +92,9 @@ function Intro({ onStart }) {
               </div>
             ))}
           </div>
-          <button type="button" className="battle__btn battle__btn--primary" onClick={onStart}>
+          <Button primary onClick={onStart}>
             Fight: {config.run[0].name}
-          </button>
+          </Button>
         </>
       )}
     </div>
@@ -91,16 +104,16 @@ function Intro({ onStart }) {
 function Reward({ choices, onPick, next }) {
   return (
     <div className="battle__panel">
-      <h1>Victory</h1>
+      <h2>Victory</h2>
       <p className="battle__lede">Choose a card for your deck. Next: {next.name}.</p>
       <div className="battle__choices">
         {choices.map(id => (
           <HandCard key={id} def={defs[id]} onClick={() => onPick(id)} />
         ))}
       </div>
-      <button type="button" className="battle__btn" onClick={() => onPick(null)}>
+      <Button onClick={() => onPick(null)}>
         Skip
-      </button>
+      </Button>
     </div>
   );
 }
@@ -127,6 +140,7 @@ function Fight({ deck, encounter, onEnd }) {
     const delay = prefersReducedMotion() ? 120 : queue[0].fx.length ? 520 : 260;
     const timer = setTimeout(() => {
       const [next, ...rest] = queue;
+      playFrame(next.fx);
       setState(next.state);
       setFrame(current => ({ n: current.n + 1, fx: next.fx, text: next.text }));
       setLog(current => [next.text, ...current].slice(0, 30));
@@ -170,6 +184,7 @@ function Fight({ deck, encounter, onEnd }) {
                   key={lane}
                   className={`slot${target ? " slot--target" : ""}${disguise ? " slot--disguise" : ""}`}
                   onClick={target ? () => play({ row, lane }) : undefined}
+                  data-sound="none"
                   role={target ? "button" : undefined}
                   aria-label={target ? `Play on ${row === 0 ? "front" : "back"} row, lane ${lane + 1}` : undefined}
                 >
@@ -200,7 +215,7 @@ function Fight({ deck, encounter, onEnd }) {
     <div className="fight">
       <header className="fight__bar">
         <div>
-          <h1>{encounter.name}</h1>
+          <h2>{encounter.name}</h2>
           <span className="fight__meta">
             Turn {state.turn} · enemy deck {piles.enemyDeck} · your draw pile {piles.draw} · discard {piles.discard}
           </span>
@@ -208,9 +223,9 @@ function Fight({ deck, encounter, onEnd }) {
         <p className="fight__text" aria-live="polite">
           {frame.text}
         </p>
-        <button type="button" className="battle__btn" disabled={busy || !!state.over} onClick={() => setQueue(wait(state, defs).frames)}>
+        <Button disabled={busy || !!state.over} onClick={() => setQueue(wait(state, defs).frames)}>
           Wait
-        </button>
+        </Button>
       </header>
 
       <div className="fight__main">

@@ -1,47 +1,64 @@
 # The layouts and why they work this way
 
-The site keeps three ways of looking at the same collection, plus the voting page, the card packs and the sets.
-They were drawn as wireframes before any of them was built; the boards are in
-[prototypes/](prototypes/) and the decisions taken from them are recorded here.
+The site has three places, each with a few pages:
+
+| Place | Pages |
+| --- | --- |
+| **Collection** | Figures, Sets |
+| **Packs** | Open, Roster, Album |
+| **Play** | Versus, Battle |
+
+It used to be seven separate pages that had grown one at a time, three of them showing the
+same figures. Why and how they were merged is in [frontend-rebuild.md](frontend-rebuild.md).
 
 The look comes from the LEGO game character-select screens: a dark ground, a gold
-accent, wide-tracked display type, key prompts along the bottom. Nothing copies
-artwork from those games — the icons and shapes are drawn here.
+accent, wide-tracked display type, slanted shapes, key prompts along the bottom. Nothing
+copies artwork from those games: the icons and shapes are drawn here.
 
-## Tokens — the home page
+## What every page shares
 
-Round portraits, one per character, grouped by theme with the owned count beside
-each heading. A counter at the top shows the whole collection, with a percentage
-and a thin progress bar under it, and each filter button shows how many
-characters it currently matches.
+**The bar.** How far the collection is, the three places, and the sound. On a phone the
+places move to the bottom, within reach of a thumb. Under `npm run dev` there is also a
+spanner, the Workshop, with the local tools and the old pages. Old addresses (`#/tokens`,
+`#/showcase`, `#/classic`, `#/rankings`) open the page that replaced them.
 
-**The counter, filters and selected figure stay on screen.** That block is
-sticky, so it never scrolls out of view while the grid below it does — on a
-collection this size you'd otherwise lose sight of what's selected a few
-themes down. Each theme heading is also a button that collapses its grid, for
-jumping past a theme you're not looking at right now. Both only apply above the
-720px breakpoint: stacked on a phone, the selected figure is too tall to pin
-without hiding most of the grid, so there it scrolls away normally instead.
+**One set of parts**, in `src/components/ui/`: the button, the page header (its pages are the
+tabs and the open one is the title), the filter bar, the theme tabs, the sheet, the key
+hints. A page should not need a button of its own.
 
-**The selected figure gets the theme's own backdrop**, the same picture-behind-
-a-colour-wash treatment as the Showcase page below, dimmed and blurred so it
-reads as atmosphere rather than another figure.
+**Motion has three speeds**, set in `app.css`: 0.12 s for everyday things, 0.24 s for a
+change of screen, 0.6 s and up for a show. Pages slide in from the side their tab is on,
+tiles pop in one after another, and anything pressed dips like a stud. With reduced motion
+turned on in the system, all of it is off.
 
-**One token per character, not per variant.** Variants live inside the details
-menu, the way the games let you pick a character and then a costume.
+**Sound means the same everywhere**: a tick for moving over a figure, a click for pressing,
+a lower one for closing, air for changing theme or place, a dull knock for someone you do not
+have, and a drop for someone you do. They are played in one place (`src/lib/uiSound.js`), so a
+new button has its click without asking. Sound is on from the start; browsers keep it silent
+until the first press.
 
-**Hovering previews, clicking keeps.** Moving the pointer over a token shows that
-figure in the header, like moving the cursor in the game. Clicking pins it and
-opens the details; when the pointer is elsewhere, the pinned figure is the one on
-show. Arrow keys move between tokens and preview as they go, Enter opens the
-details, Tab jumps to the next theme, Escape closes.
+## Collection: Figures
 
-**The header has a fixed height.** This matters more than it looks. It used to grow
-when a name wrapped onto a second line, which pushed the grid down, moved the token
-out from under the pointer, restored the short name, and flickered between two
-figures forever. Both the name and the fact list now have reserved space, so
-nothing below them can move. Any change to that block should keep its height
-constant.
+Themes and filters over a grid on the left, the chosen figure standing large on the right with
+everything there is to know about it.
+
+**Tokens and Showcase are two ways of drawing the same grid.** Tokens is the dense one: round
+heads, about ten to a row. Showcase has the whole figure on a slanted tile. The theme, the
+filter, the chosen figure and the keys stay the same when you switch, and the browser
+remembers which one you use.
+
+**"All" is the first theme**, with every theme under its own heading; a heading opens that
+theme. Q and E step through them, as the shoulder buttons do in the games. Choosing a theme
+puts someone from it on the stage, the first one you own.
+
+**Moving names, choosing shows.** Moving over a figure, or to it with the arrow keys, ticks
+and names it at the bottom. Only a click or Enter puts it on the stage: the large figure is a
+big thing to swap, and having it flick about while the pointer crosses the grid was not
+wanted. The bottom line has a fixed height, so a name can never move the grid under the
+pointer.
+
+**One token or tile per character, not per variant.** The variants are on the stage, the way
+the games let you pick a character and then a costume.
 
 **Token states**, all readable at 52 px:
 
@@ -55,58 +72,21 @@ constant.
 | Wishlist | gold star |
 | Several variants | small count |
 
-On a phone there is no hover, so a tap opens the details as a bottom sheet.
+**On a tile, a figure you do not own is a silhouette.** A black shape reads as "not collected
+yet" immediately, and it works because the cutouts have no background.
 
-## Showcase — the big one
+**The figure drops onto the stage**, bends its knees and straightens up. The reflection is the
+same picture at the same size, flipped and clipped to a strip, so it mirrors the figure exactly
+and greys out with it.
 
-Theme tabs across the top, a grid of slanted tiles, the variant list, and the
-chosen figure shown large with a reflection.
+**Below 1100 px there is no room for the stage**, so a press brings the same thing up in a
+sheet.
 
-**Only a click changes the figure.** Hovering does nothing and arrow keys move
-focus without changing the panel. The large figure is a big thing to swap, and
-having it flick about while the pointer crosses the grid was not wanted.
-
-**Not-owned figures are silhouettes.** A black shape reads as "not collected yet"
-immediately, and it works because the cutouts have no background.
-
-**Q and E switch themes**, matching the shoulder-button feel of the games; the
-tabs are also ordinary buttons. Theme switching steps from the current index
-rather than a captured one, so holding the key does not stall on one theme.
-
-**The reflection is the same picture at the same size**, flipped and clipped to a
-strip, so it mirrors the figure exactly and greys out with it. It was originally a
-smaller copy squeezed into a fixed box, which looked wrong and stayed in colour
-when the figure went grey.
-
-**The backdrop** is per theme, spanning the right side of the page: strongest
-behind the figure, invisible on the left, faded top and bottom, dimmed and blurred
-so it never competes with the figure.
-
-On a phone the figure moves to the top, the variants become chips and the tiles
-drop to three columns.
-
-## Classic — the original page
-
-The page as it existed before any of this, ported unchanged: a dark grid of cards,
-hover tilts them, clicking cycles through a character's variants, the "i" button
-opens the details, two checkboxes filter. It was kept because it is dense and
-familiar, and because the new layouts should be judged against it.
-
-The only deliberate change is the layout switcher replacing the old "Super Secret"
-link. Drag-to-reorder was dropped in the port; it never saved anything.
-
-Cards glow on hover in the character's `glow` colour, and characters without one
-do not glow. That is intentional, not an oversight.
-
-## Rankings
+## Play: Versus
 
 Two pictures, pick the better one, Elo ratings with K = 32 stored in the browser.
 Pairs are drawn from figures within 150 rating points of each other so the
-comparisons stay interesting. Reached from the layout switcher.
-
-It is drawn as the versus screen of a fighting game, built from the pieces the
-other layouts already use, because the first version (white photo cards and a
-plain list) looked like a different site.
+comparisons stay interesting.
 
 **Two slanted panels, one per figure.** They are the Showcase tiles made large:
 the same slant, the same gold border on hover, the cutout standing on a
@@ -116,11 +96,14 @@ around its own middle rather than the whole block at once, so the theme line
 follows the slant at the top and the name follows it at the bottom; skewing the
 block as one cut text off the corners.
 
+**The winner strikes.** It lunges, the other is knocked over, and the points each won or lost
+come up. That takes 0.6 s. The vote is saved before it starts, and pressing again meanwhile
+does nothing, so a fast hand cannot vote on a pair it has not seen.
+
 **The figure fits whatever height is left.** The stage is a size container and
 the figure's height is worked out from it, leaving room for the reflection and
 for the lift on hover, so the name plate is never pushed out and a raised weapon
-never runs into the theme line. The page fits a 700 px tall laptop screen
-without scrolling.
+never runs into the theme line.
 
 **Standing on show.** Each panel carries its rank and rating, or "Unrated". The
 leaderboard lists only figures that have had at least one vote, since everyone
@@ -131,17 +114,46 @@ bottom reports the last round, and is announced to screen readers.
 anything. Held keys are ignored so one press is one vote, and nothing fires with
 Alt, Ctrl or Cmd held, because Alt+Left is the browser's Back.
 
-**Not-owned figures are shown in full colour**, unlike the Showcase silhouettes,
+**Not-owned figures are shown in full colour**, unlike the silhouettes of the Collection,
 because you cannot judge a black shape. A padlock and "Not owned" mark them.
 
 On a phone the panels stay side by side, since comparing is the point; the theme
 name shrinks to its icon and the leaderboard moves below.
 
+Battle, the other page here, has a document of its own: [battle-design.md](battle-design.md).
+
 ## Packs
 
-Booster packs of trading cards, one card per variant with a picture (443 today).
-Tear the pack, turn the cards over one at a time, keep them in an album. Nothing is
-saved: closing the tab empties the album, on purpose.
+Booster packs of trading cards, one card per variant with a picture. Choose a booster, tear
+it, turn the cards over one at a time, watch the characters join their roster, and keep the
+cards in an album.
+
+**One booster per theme**, so that every character lands in the same roster and the roster
+visibly fills. Medieval, Miscellaneous, One Piece, Monster Fighters and Harry Potter are too
+small to fill one (one pack nearly finished the smallest) and share "Odds & Ends"; the list is
+`shared_booster` in `data/cards.yaml`. The Mixed pack holds at most three themes: six fully
+random cards come from 4.3 themes on average, and most rosters would come up for a single
+character.
+
+**The unlock.** After the last card, the roster rises with a "?" for everyone not yet
+unlocked, and each character of the pack is held up and flown to their seat, the best one
+last. It copies the character unlock of LEGO Star Wars: The Complete Saga; what the game does,
+and what makes it satisfying, was measured and is in
+[frontend-rebuild.md](frontend-rebuild.md#the-unlock-animation). Another look of someone
+unlocked flies too, and fills more of the ring round the seat; a repeat only hops. Finishing a
+roster gets a wave of light and a fanfare. In a pack of more than ten, the best five fly and
+the rest fill in as a wave. A press skips to the end. How long each part takes is `PACE` in
+`src/pages/packs/unlock/UnlockShow.jsx`, and there is a bench to tune it on in
+[prototypes/unlock/](prototypes/unlock/).
+
+**Unlocked is not owned.** The roster is what came out of packs, not what is on the shelf, so
+it has its own name, its own counter and "?" discs in place of padlocks. A gold star marks the
+unlocked characters that you also own.
+
+**Progress is saved in the browser**, when the pack is opened and before any card is shown, so
+closing the tab halfway loses nothing. Filling half the roster takes about 54 packs, which
+nobody does in one sitting. The album and the roster leave out the cards still face down, so
+they do not give a pack away. "Start over" is at the end of the settings and asks twice.
 
 **Rarity ladder.** Each tier is a template, an effect and a border:
 
@@ -160,7 +172,9 @@ get an effect, and are not a tier that can be rolled.
 
 **A figure's tier is fixed, a pull is random.** Each variant has a base tier, worked
 out in `src/data/cardPool.js` from a score and cut into shares (5% Legendary, 10% Epic,
-25% Rare, the rest Common). A pull first rolls a tier from the odds, then draws a figure
+25% Rare, the rest Common). The shares are cut within each booster, so every one has its own
+best cards; ranked across the whole collection, seven themes had no Legendary and Dungeons &
+Dragons nothing but Commons. A pull first rolls a tier from the odds, then draws a figure
 of that tier, so Darth Vader is always Legendary and Jar Jar always is not. The score
 is fame plus scarcity:
 
@@ -223,16 +237,16 @@ good pulls raises the chime's pitch. Reveal all skips ahead and plays only the b
 card's sound. Reduced motion turns off tilt, shake and the flash.
 
 **Settings are on the page** (pack size up to 100, the odds of each tier, sticker and
-guaranteed-Rare toggles, sound and volume) with presets for Normal, Lucky, All
+guaranteed-Rare toggles) with presets for Normal, Lucky, All
 Legendary and All Gold. Odds are weights, not percentages; the page shows the
 resulting percentages.
 
 ## Sets
 
-The sets in `data/sets.yaml`, as tiles grouped by theme, newest first. A counter at the top
-says how many are owned, wanted (on the wishlist) and neither, and how many of their figures
-are in the collection. Filters: All, Owned, Wanted, Not owned, Missing figures, Replicas; and, when sets span more than one
-theme, a row of theme chips to show just one.
+The other page of the Collection: the sets in `data/sets.yaml`, as tiles grouped by theme,
+newest first, with the same theme tabs and filter bar as Figures. Each filter says how many
+sets it has: All, Owned, Wanted, Not owned, Missing figures, Replicas. A line beside the themes
+says how many of their figures are in the collection.
 
 **Collectible series figures are not shown.** BrickLink gives each one a set number
 (`col26-10`, `colmar2-2`), but the box holds only that figure, so it counts as a figure: no
@@ -250,10 +264,10 @@ badge says Complete, Owned, Wanted, Not owned or Replica. *Wanted* is only a set
 came in, says *Not owned* in grey. Replicas use their own dashed lilac, the colour that
 marks a replica everywhere.
 
-**Choosing a set shows its figures** as tokens in the panel on the right, drawn the same way
-as on the Tokens page; a token opens the usual details panel, which in turn lists "In your
-sets" with links back here (`#/sets?set=76026-1`). A figure the collection does not have is
-a black disc that links to BrickLink. On a phone the panel moves below the tiles.
+**Choosing a set shows its figures** as tokens in the panel on the right, into which its
+picture grows out of the tile. They are drawn the same way as in Figures; a token opens the
+same details in a sheet, which in turn lists "In your sets" with links back here (`#/sets?set=76026-1`). A figure the collection does not have is
+a black disc that links to BrickLink. Below 1000 px the panel comes up in a sheet.
 
 ## Card editor (local only)
 
@@ -363,23 +377,20 @@ as downloads. An answer that changes nothing (*came loose*, *that's right*) is r
 the browser's `localStorage`, not in the data, so the question stays away without the
 files carrying a flag for it; *Show answered* brings them back.
 
-## Details panel
+## Figure details
 
-Shared by Tokens and Classic: portrait, name, a bar per variant showing what is
-owned, the variant strip, and the facts — status, year, set link, BrickLink ID.
-Rows with nothing to show print a dash rather than disappearing, so the panel does
-not change shape as you move between variants. The two exceptions are About
-(`description`) and Inspired by (`source`): few variants have them yet, so they appear
-only when there is something to say. The same two show on Showcase (under the variant
-list and in the facts) and on the Tokens page, in the left column of the selected panel,
-whose height is fixed so that they cannot move the layout.
+One component, `FigureDetails`, on the Collection's stage and in the sheet used on phones and
+from Sets: the figure large in front of its theme, a bar per variant showing what is owned, the
+variants, and the facts. Only facts that exist are listed (few variants have a description, a
+source or a year), and since they come last, nothing moves when they change. In a sheet, the
+left and right arrow keys step through the variants.
 
 ## Accessibility
 
 Everything clickable is a real `button` or `a`. Icon-only controls carry
 `aria-label`, tokens announce their state ("Batman, some variants owned, 6 of 7
-variants"), the dialog is a labelled `role="dialog"` that takes focus and closes on
-Escape, and every layout is reachable with the keyboard alone. Touch targets are at
+variants"), a sheet is a labelled `<dialog>` that keeps the focus and closes on
+Escape, and every page is reachable with the keyboard alone. Touch targets are at
 least 44 px.
 
 ## The wireframes

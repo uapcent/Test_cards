@@ -1,77 +1,78 @@
-import { useState } from "react";
-import { cardPool, poolByTier } from "../../data/cardPool.js";
-import { TIERS, TIER_INFO } from "../../data/tiers.js";
-import { updateSound, usePackStore } from "../../lib/packStore.js";
-import Album from "./Album.jsx";
+import { useEffect, useMemo, useState } from "react";
+import { Button, PageHeader, Progress } from "../../components/ui/ui.jsx";
+import { ThemeIcon } from "../../components/icons.jsx";
+import { shelf } from "../../data/boosters.js";
+import { boosterByKey, chooseBooster, shownCounts, usePackStore } from "../../lib/packStore.js";
+import { rosterSize, rostersOf, unlockedFrom, unlockedIn } from "../../lib/unlock.js";
+import { loadRecordings } from "../../lib/unlockSound.js";
 import PackOpening from "./PackOpening.jsx";
 import SealedPack from "./SealedPack.jsx";
 import Settings from "./Settings.jsx";
 import "./packs.css";
 
-// How many figures each base tier holds; Gold is an upgrade of the top two, not a pool
-const pools =
-  TIERS.filter(tier => tier !== "gold")
-    .map(tier => `${TIER_INFO[tier].label} ${poolByTier[tier].length}`)
-    .join(" · ") + " · Gold: upgraded Epic or Legendary";
+const total = booster => rostersOf(booster).reduce((sum, roster) => sum + roster.characters.length, 0);
 
-// Booster packs of trading cards: the header, and whichever of the sealed pack, the
-// pack being opened or the album is showing. All state is in packStore, so it
-// survives switching to another page.
+// Booster packs of trading cards: choose one from the shelf, tear it open, turn its cards
+// over, and watch the characters in it join their roster. All state is in packStore, so a
+// pack left half open is still there on coming back.
 export default function PacksPage() {
-  const { settings, pack, album, packsOpened, sound } = usePackStore();
-  const [view, setView] = useState("open");
+  const state = usePackStore();
+  const { settings, pack, packsOpened, counts } = state;
   const [showSettings, setShowSettings] = useState(false);
+  const booster = boosterByKey(state.booster);
+  const unlocked = useMemo(() => unlockedFrom(shownCounts({ counts, pack })), [counts, pack]);
+
+  useEffect(() => {
+    loadRecordings();
+  }, []);
 
   return (
-    <main className="packs">
-      <header className="packs__header">
-        <div>
-          <h1>Packs</h1>
-          <p>Open booster packs of {cardPool.length} figures. Nothing is saved: close the tab and the album is gone.</p>
-        </div>
-        <div className="packs__tools">
-          <div className="tabs" role="tablist" aria-label="View">
-            <button type="button" role="tab" aria-selected={view === "open"} onClick={() => setView("open")}>
-              Open
-            </button>
-            <button type="button" role="tab" aria-selected={view === "album"} onClick={() => setView("album")}>
-              Album {Object.keys(album).length > 0 && <span className="tabs__count">{Object.keys(album).length}</span>}
-            </button>
-          </div>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={sound.muted ? "Turn sound on" : "Turn sound off"}
-            aria-pressed={!sound.muted}
-            onClick={() => updateSound({ muted: !sound.muted })}
-          >
-            {sound.muted ? "🔇" : "🔊"}
-          </button>
-          <button
-            type="button"
-            className={`btn btn--small${showSettings ? " btn--on" : ""}`}
-            aria-expanded={showSettings}
-            onClick={() => setShowSettings(value => !value)}
-          >
-            Settings
-          </button>
-        </div>
-      </header>
+    <main className="page packs">
+      <PageHeader route="packs">
+        <span className="packs__score">
+          <b>{unlocked.size}</b> of {rosterSize} characters · <b>{packsOpened}</b> {packsOpened === 1 ? "pack" : "packs"} opened
+        </span>
+        <Button small on={showSettings} aria-expanded={showSettings} onClick={() => setShowSettings(value => !value)}>
+          Settings
+        </Button>
+      </PageHeader>
 
       <div className={`packs__body${showSettings ? " packs__body--with-settings" : ""}`}>
         <section className="packs__main">
-          {view === "album" ? (
-            <Album album={album} packsOpened={packsOpened} />
-          ) : pack ? (
+          {pack ? (
             <PackOpening key={packsOpened} pack={pack} />
           ) : (
             <div className="idle">
-              <SealedPack size={settings.size} sticker={settings.sticker} />
-              <p className="idle__pools">{pools}</p>
+              <SealedPack key={booster.key} booster={booster} size={settings.size} sticker={settings.sticker} />
+              <p className="idle__pools">
+                {booster.mixed
+                  ? "Up to three themes at random, each with its own roster."
+                  : booster.themes.length > 1
+                    ? rostersOf(booster).map(roster => roster.name).join(", ")
+                    : `${unlockedIn(rostersOf(booster), unlocked)} of ${total(booster)} characters unlocked`}
+              </p>
+              <div className="shelf" role="group" aria-label="Choose a booster">
+                {shelf.map(entry => (
+                  <button
+                    key={entry.key}
+                    type="button"
+                    className="shelf__pack"
+                    aria-pressed={entry === booster}
+                    data-tick
+                    data-sound="slide"
+                    style={{ "--theme-accent": entry.accent }}
+                    onClick={() => chooseBooster(entry.key)}
+                  >
+                    <span className="shelf__art"><ThemeIcon name={entry.icon} size={28} /></span>
+                    <span className="shelf__name">{entry.name}</span>
+                    {!entry.mixed && <Progress have={unlockedIn(rostersOf(entry), unlocked)} total={total(entry)} />}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </section>
-        {showSettings && <Settings settings={settings} sound={sound} />}
+        {showSettings && <Settings settings={settings} />}
       </div>
     </main>
   );

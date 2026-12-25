@@ -1,0 +1,237 @@
+/* ---------- the show ---------- */
+/* over everything, top bar included: nothing else matters while it plays */
+.show {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 46%);
+  gap: 8px;
+  overflow: hidden;
+  padding: 14px 16px 16px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.show__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 40%, color-mix(in oklab, var(--theme-accent), transparent 45%), transparent),
+    linear-gradient(rgba(17, 19, 24, 0.7), rgba(17, 19, 24, 0.94)),
+    var(--theme-art, none) center / cover;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+.show__backdrop.is-current { opacity: 1; }
+
+.show__cards {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 14px);
+}
+
+.show__card {
+  position: relative;
+  display: block;
+  opacity: 0;
+}
+
+.show__card > .tcard-box { transition: opacity 0.35s, filter 0.35s, transform 0.25s; }
+.show__card.is-current > .tcard-box { transform: translateY(6px) scale(1.06); }
+.show__card.is-used:not(.is-current) > .tcard-box,
+.show__card.is-repeat:not(.is-current) > .tcard-box { filter: brightness(0.45) saturate(0.6); }
+
+.show__card small {
+  position: absolute;
+  inset: 38% 0 auto;
+  padding: 3px 0;
+  background: rgba(17, 19, 24, 0.85);
+  color: var(--text);
+  font: 600 13px var(--display);
+  text-align: center;
+}
+
+.show__middle {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 72px;
+  justify-items: center;
+  gap: 6px;
+  min-height: 0;
+}
+
+.show__hero { height: 100%; max-height: 210px; align-self: center; aspect-ratio: 1; }
+
+.show__caption { text-align: center; }
+.show__caption p { margin: 0; }
+.show__caption > div { animation: caption-in 0.25s ease-out; }
+.show__caption > .is-leaving { opacity: 0; transition: opacity 0.35s; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } }
+
+.show__name {
+  font: 700 clamp(22px, 3vw, 34px) / 1.1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.show__name--complete { color: var(--gold); animation: pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.show__sub { font: 600 16px / 1.5 var(--display); }
+
+.show__end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  cursor: default;
+}
+
+.show__end p { font: 600 20px var(--display); }
+
+.show__skip {
+  position: absolute;
+  right: 16px;
+  bottom: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- the rosters ---------- */
+.show__rosters { position: relative; min-height: 0; }
+
+.show .roster {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.roster h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 0 0 8px;
+  font: 600 18px var(--display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.roster__count { color: var(--muted); letter-spacing: 0.02em; }
+.roster__count b { display: inline-block; color: var(--gold); font-size: 24px; animation: pop 0.25s cubic-bezier(0.2, 1.8, 0.4, 1); }
+
+.roster ul {
+  display: grid;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seat {
+  display: block;
+  width: calc(var(--pitch) * 0.88);
+  height: calc(var(--pitch) * 0.88);
+  margin: calc(var(--pitch) * 0.06);
+  padding: max(1px, calc(var(--pitch) * 0.05));
+  border-radius: 50%;
+  background: #2f343f;
+}
+
+.seat--on { background: conic-gradient(var(--gold) var(--share), #6b5a34 0); }
+
+.seat--fresh { animation: fresh 1.6s ease-in-out infinite alternate; }
+@keyframes fresh {
+  from { box-shadow: 0 0 0 1px var(--gold); }
+  to { box-shadow: 0 0 0 2px #fff, 0 0 calc(var(--pitch) * 0.4) 3px var(--gold); }
+}
+
+.seat__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #12141a;
+  color: #59606f;
+  font: 700 calc(var(--pitch, 60px) * 0.42) / 1 var(--display);
+}
+
+.seat--on .seat__disc, .flyer .seat__disc { background: var(--disc-radial); }
+
+.seat__disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(2.15);
+  transform-origin: 50% 0;
+}
+
+/* ---------- what flies ---------- */
+.show__layer { position: fixed; z-index: 10; inset: 0; pointer-events: none; }
+.show__layer > * { position: fixed; }
+
+.flyer {
+  display: block;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  will-change: transform;
+}
+
+.flyer__glow {
+  position: absolute;
+  z-index: -1;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tier) 45%, transparent 70%);
+  opacity: 0.4;
+}
+
+.flyer--common .flyer__glow, .flyer--sticker .flyer__glow { inset: -10%; }
+
+.flyer--epic .flyer__glow, .flyer--legendary .flyer__glow, .flyer--gold .flyer__glow {
+  inset: -55%;
+  background:
+    repeating-conic-gradient(var(--tier) 0 9deg, transparent 9deg 24deg);
+  mask: radial-gradient(circle, #000 40%, transparent 70%);
+  animation: rays 9s linear infinite;
+}
+@keyframes rays { to { rotate: 1turn; } }
+
+.fx-ring { border: 3px solid; border-radius: 50%; }
+.fx-spark { width: 7px; height: 7px; border-radius: 50%; }
+
+@media (max-width: 720px) {
+  .show { padding: 10px 8px calc(22px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat--fresh, .flyer__glow, .show__caption > div, .show__name--complete, .roster__count b { animation: none; }
+}
+
+/* on the Roster page, a star marks who you own for real, and a seat can be pressed */
+.seat__star { position: absolute; right: -2px; bottom: -3px; display: flex; padding: 2px; border-radius: 50%; background: var(--bg); color: var(--gold); }
+.roster--live .seat { position: relative; }
+button.seat__press {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.roster--live .seat { transition: transform var(--quick) var(--spring); }
+.roster--live .seat:hover, .roster--live .seat:focus-within { transform: scale(1.12); }
+.roster--live .seat:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.roster--live .seat.is-refused { animation: refuse 0.3s; }
+@keyframes refuse { 25% { translate: -4px 0; } 50% { translate: 4px 0; } 75% { translate: -2px 0; } }
