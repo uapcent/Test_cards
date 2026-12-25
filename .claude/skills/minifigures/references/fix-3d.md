@@ -86,6 +86,8 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
 ```
 
 Then delete its `flat` line in `scripts/figures3d.yaml` and build it once more. If it looks away, add `facing: 180`.
+Compare it with BrickLink's part list too: Stud.io lacks many prints, so a brick may be plain or have a similar print.
+Correct that with `bricks` in the figure's notes, as `docs/figures-3d.md` explains.
 A file with a minifigure's torso or head in it is refused; that is not supported yet.
 In `data/personalities.yaml`, `waddle` suits a droid on short legs: something without joints
 can only move as a whole.

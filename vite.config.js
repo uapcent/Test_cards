@@ -90,7 +90,7 @@ function saveData(files) {
 // The prints of the 3D figures: as they are now in SHEETS, and the ones corrected by hand
 const SHEETS = "figures-3d/textures";
 const FIXED = "source_images/figures_3d";
-const SHEET_NAME = /^[A-Za-z0-9]+-[12]$/;
+const SHEET_NAME = /^[A-Za-z0-9]+-[1-4]$/;
 async function buildFigures(...args) {
   const { ok, output } = await runScript(process.execPath, "scripts/fetchFigures3d.js", args);
   if (!ok) throw new Error(output.split("\n").slice(-3).join(" "));

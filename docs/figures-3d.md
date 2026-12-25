@@ -104,6 +104,14 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
   `facing: 180` in the figure's notes turns it.
 - Stud.io has BrickLink's numbers for prints (`3070bpb174`), which are looked up on ldraw.org. A print it
   does not have is left out and noted in [the gaps](figures-3d-gaps.md).
+- What the file has wrong, or cannot have, goes in the figure's notes under `bricks`, by the file it is in
+  the build: another `file`, another `colour`, or a `print` that LDraw lacks. A print is a
+  picture of each whole side of the brick, `<print>-1.png` to `-4.png` (front, back, right, left), in
+  `source_images/figures_3d/`; *Textures* on `#/figures-3d` shows them like the others.
+
+  ```yaml
+  tlm093: { bricks: { "3622pb049.dat": { file: 3622.dat, print: 3622pb061 } } }
+  ```
 - It is one block without joints, so only movements of the whole body show; `waddle` is made for that.
   It is built and falls apart brick by brick.
 - Something worn by an ordinary minifigure, such as wings of bricks, cannot be brought in this way yet: a

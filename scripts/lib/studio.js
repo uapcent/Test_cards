@@ -62,7 +62,8 @@ export function partsOf(text) {
   const flat = (parts, depth = 0) =>
     parts.flatMap(part => {
       const inside = models.get(part.file);
-      if (!inside || depth > 20) return [part];
+      // a part Stud.io made itself has BrickLink's number behind bl_, and LDraw may have it too
+      if (!inside || depth > 20) return [{ ...part, file: part.file.replace(/^bl_/, "") }];
       return flat(inside, depth + 1).map(each => ({ ...each, colour: each.colour === 16 ? part.colour : each.colour, matrix: times(part.matrix, each.matrix) }));
     });
   return flat(unnamed.length ? unnamed : ([...models.values()][0] ?? []));

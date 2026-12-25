@@ -461,6 +461,22 @@ def print_part(corners, kind, shots, cameras, offset):
     return shot_of, places
 
 
+# Which way each side of a brick looks, and which way is right on it: front, back, right, left
+BRICK_SIDES = {1: ("front", (0, 0, -1), (1, 0, 0)), 2: ("back", (0, 0, 1), (-1, 0, 0)), 3: ("right", (1, 0, 0), (0, 0, 1)), 4: ("left", (-1, 0, 0), (0, 0, -1))}
+
+
+def brick_side(corners, side):
+    """The triangles of a brick's flat side, where each corner is on it from 0 to 1, and its size"""
+    _, outwards, right = BRICK_SIDES[side]
+    away, across = corners @ np.array(outwards, float), corners @ np.array(right, float)
+    # y points down, and what is above 0 are the studs
+    height = corners[..., 1].max()
+    on = (away > away.max() - 0.05).all(1)
+    left, width = across[on].min(), np.ptp(across[on])
+    places = np.stack([(across - left) / width, corners[..., 1] / height], -1)
+    return on, np.clip(places, 0, 1), (width, height)
+
+
 # ---------- writing a .glb ----------
 class Glb:
     """Just enough of the format: a tree of nodes, and meshes with colours and textures.
@@ -624,7 +640,13 @@ class Figure:
             return
         normals = smooth_normals(corners)
         shot_of, places, textures = np.full(len(corners), -1), None, []
-        if prints:
+        if prints and "sides" in prints:
+            places = np.zeros((len(corners), 3, 2))
+            for index, (side, texture) in enumerate(prints["sides"]):
+                on, where, _ = brick_side(corners, side)
+                shot_of[on], places[on] = index, where[on]
+                textures.append(texture)
+        elif prints:
             shot_of, places = print_part(corners @ prints.get("turned", np.eye(3)).T, prints["kind"], prints["shots"], prints["cameras"], prints.get("offset", 0))
             textures = prints["textures"]
         if matrix is not None:
@@ -814,6 +836,26 @@ class Figure:
             self.add(extra.get("on", "torso"), extra["file"], self.named_colour(extra["colour"], None), placing(extra), loose=True)
         return bones
 
+    def brick_print(self, name, file, colour):
+        """The print of a brick that LDraw lacks: a picture of each side, drawn by hand or None"""
+        part = {"id": name, "name": f"{file[:-4]} with the print {name}"}
+        corners, _, _ = self.load(file, colour)
+        sides = []
+        for side, (words, _, _) in BRICK_SIDES.items():
+            texture = fixed_print(f"{name}-{side}")
+            if texture is not None:
+                sides.append((side, texture))
+            elif side > 1:
+                continue
+            _, _, (width, height) = brick_side(corners, side)
+            blank = np.ones((round(height * 20), round(width * 20), 3)) * np.array(colour[:3])
+            self.sheets.append({"name": f"{name}-{side}", "part": part["name"], "side": words, "source": "blank" if texture is None else "fixed", "picture": blank if texture is None else texture})
+        if sides:
+            self.note(part, "photo", "print drawn by hand")
+        else:
+            self.note(part, "plain", "nobody has drawn its print yet, so it is plain")
+        return {"sides": sides}
+
     def bricks(self, bricks, facing):
         """Bricks where Stud.io has them, moved to the middle and with their front to the front"""
         placed_bricks = []
@@ -827,15 +869,16 @@ class Figure:
             corners, _, _ = self.load(brick["file"], colour)
             points = corners.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
             if len(points):
-                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix))
+                prints = self.brick_print(brick["print"], brick["file"], colour) if brick.get("print") else None
+                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix, prints))
             else:
                 self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
         low = np.min([each[0] for each in placed_bricks], 0)
         high = np.max([each[1] for each in placed_bricks], 0)
         middle = (low + high) / 2
         # from the floor up, which is the order it is put together in; y points down
-        for _, _, file, colour, matrix in sorted(placed_bricks, key=lambda each: -each[1][1]):
-            self.add("torso", file, colour, move(-middle[0], 0, -middle[2]) @ matrix, loose=True)
+        for _, _, file, colour, matrix, prints in sorted(placed_bricks, key=lambda each: -each[1][1]):
+            self.add("torso", file, colour, move(-middle[0], 0, -middle[2]) @ matrix, prints=prints, loose=True)
         return BRICKS
 
     def write(self, path, bones):

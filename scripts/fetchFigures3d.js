@@ -239,7 +239,16 @@ for (const { id, name } of lacking) {
 
 // Stud.io gives a print BrickLink's number, 3070bpb174, and ldraw.org one of its own, 3070bpc4,
 // which its search finds by the number without the shape's letter
-const built = ids.flatMap(id => (builds[id] ?? []).map(part => ({ ...part, id })));
+// The figure's notes can put another brick or colour in the place of one in the file, or a print on it
+const corrected = (part, { file = part.file, colour, print } = {}) => {
+  if (colour && !colours[colour]) throw new Error(`${part.id}: no colour "${colour}" in scripts/figures3d.yaml`);
+  return { ...part, file, colour: colour ? colours[colour][1] : part.colour, print };
+};
+const built = ids.flatMap(id => (builds[id] ?? []).map(part => corrected({ ...part, id }, figureNotes[id]?.bricks?.[part.file])));
+for (const id of ids) {
+  const unknown = Object.keys(figureNotes[id]?.bricks ?? {}).filter(file => builds[id] && !builds[id].some(part => part.file === file));
+  if (unknown.length > 0) console.log(`  ${id}: there is no ${unknown.join(" or ")} in its build to correct`);
+}
 const printOf = file => file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/);
 const prints = await search([...new Set(built.map(part => printOf(part.file)).filter(Boolean).map(([, number, , print]) => number + print))]);
 for (const part of built) {
