@@ -2,12 +2,12 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 522 figures with a card, 314 have a complete 3D model, 169 have one with something missing or
-replaced, and 39 have none and keep their picture. A figure can be in more than one list.
+Of the 525 figures with a card, 321 have a complete 3D model, 169 have one with something missing or
+replaced, and 35 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 39 | A new LDraw part, or a part list |
+| [No model](#no-model) | 35 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 21 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 144 | A new LDraw part |
@@ -46,9 +46,7 @@ replaced, and 39 have none and keep their picture. A figure can be in more than 
 | Snike | njo0063 | Ninjago | LDraw lacks the head |
 | Anakin Skywalker | 80564 | Star Wars | BrickLink has no part list of it |
 | Commando Droid | sw0359 | Star Wars | LDraw lacks the head |
-| Droideka | sw1340 | Star Wars | It is built from small bricks |
 | Ki-Adi-Mundi | sw0911 | Star Wars | LDraw lacks the tall head |
-| PK Droid | sw0591 | Star Wars | It is built from small bricks |
 | Plo Koon | sw1414 | Star Wars | LDraw lacks the head |
 | Aarakocra Ranger | coldnd06 | Dungeons & Dragons | LDraw lacks the head |
 | Mind Flayer | coldnd07 | Dungeons & Dragons | LDraw lacks the head |
@@ -59,10 +57,8 @@ replaced, and 39 have none and keep their picture. A figure can be in more than 
 | LEGO Loco Station Master | trn102a | Lego City | BrickLink has no part list of it |
 | Tractor Driver | 4j006 | Lego City | BrickLink has no part list of it |
 | Unikitty | tlm091 | Lego City | It is built from small bricks |
-| Unikitty | tlm093 | Lego City | It is built from small bricks |
 | Vitruvius | tlm092 | Lego City | LDraw lacks the ghost's shroud |
 | Buzz Lightyear | toy004 | Miscellaneous | LDraw lacks the head and the suit |
-| Dalek | dim014b | Miscellaneous | BrickLink has no part list of it |
 | Jessie | toy008 | Miscellaneous | LDraw lacks the head |
 | Max | cre003 | Miscellaneous | BrickLink has no part list of it |
 | Woody | toy003 | Miscellaneous | LDraw lacks the head |

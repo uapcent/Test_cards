@@ -416,6 +416,9 @@ parts:
 #   flat     keep the picture and build no model, and why
 #   parts    corrections for this figure only, written as above
 #   facing   for one built from bricks (figures3d-builds/): degrees to turn it to the front
+#   bricks   for one built from bricks: by the file it has in the build, what to put there instead,
+#            file or colour, and print, for one LDraw lacks: <print>-1.png to -4.png (front, back,
+#            right, left) in source_images/figures_3d/, each the whole side of the brick
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 figures:
   # Garmadon has a second torso, with two more arms, under the first
@@ -452,11 +455,20 @@ figures:
   sh0685: { flat: LDraw lacks the swirling sand he stands on }
   sh0504: { flat: LDraw lacks the body }
   sh0526: { flat: LDraw lacks the head }
+  tlm073: { bricks: { "3622.dat": { print: 3622pb054 }, "4490.dat": { print: 4490pb03 } } }
+  tlm077: { bricks: { "3623p05.dat": { file: 3623.dat } } }
+  tlm093: { bricks: { "3622pb049.dat": { file: 3622.dat, print: 3622pb061 }, "3623p05.dat": { file: 3623.dat, print: 3623pb005 } } }
+  sw1340: { bricks: { "16770.dat": { colour: Light Bluish Gray } } }
   tlm091: { flat: it is built from small bricks }
-  tlm093: { flat: it is built from small bricks }
   tlm092: { flat: LDraw lacks the ghost's shroud }
-  # BrickLink's part list forgets his cape
+  # BrickLink's part list forgets their capes
   idea188: { add: [{ file: 50231c01.dat, colour: Dark Purple }] }
+  # gingerbread outside, without its icing, and white inside
+  sw1483:
+    add:
+      - { file: 50231c01.dat, colour: White }
+      - { file: 50231c01.dat, colour: Medium Nougat, move: [0, -0.5, 1] }
+      - { file: 1621p01.dat, colour: White, on: handR, turn: [0, 180, 0], move: [0, 26, -10] }     # the candy cane
   mm001: { flat: LDraw lacks the body }
   mm010: { flat: LDraw lacks the body }
   idea186: { flat: LDraw lacks the body }
@@ -471,8 +483,6 @@ figures:
   sw1414: { flat: LDraw lacks the head }
   sw0911: { flat: LDraw lacks the tall head }
   sw0001c: { parts: { "30377": { also: [] } } }
-  sw1340: { flat: it is built from small bricks }
-  sw0591: { flat: it is built from small bricks }
   # Iron Man's thrusters are the training dummy's round brick
   sh0229: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }, "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
   sh0232: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
