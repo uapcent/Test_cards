@@ -133,9 +133,16 @@ colours:
 #   at       where it goes, once for each time it is used, as a list of moves
 #   also     more LDraw files for the same part: file, colour (a name from above), on, turn, move
 #   photo    the BrickLink part whose photo has the print, for a skull that is not a plain head
-#   photoAt  for a torso that cannot be told from its background: the middle, the top of the
-#            neck and the bottom edge in the photo, in pixels, of the front and of the back
+#   photoCorners  for a torso photographed from above, below or the side: the corners of its flat
+#            front in the photo (top left, top right, bottom right, bottom left), then of its back.
+#            The top ones are where the edges would meet if they were not rounded. null for a side that is fine
+#   armR, armL  another arm for a torso, hand included: file, turn, move, and also (measured from the arm)
+#   fromPicture  for a torso whose photo is no good: the front comes from the picture of a figure
+#            instead, which is straight on. The corners are as in photoCorners, in the original in
+#            source_images/. The back still comes from the photo (back: false if it is not there)
 #   photoBottom  the row of the photo where the part ends, if a shadow hides its edge
+#   straight  true: the photo is too slanted to use. The print is <part>-1.png in
+#            source_images/figures_3d/, seen straight on, often from the figure's own picture
 parts:
   # LDraw has no model of these, so the closest one stands in
   "23983": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
@@ -163,8 +170,6 @@ parts:
   # the training dummy: a round brick for a head, and a plate to stand on
   "3062": { file: 3062b.dat, on: head }
   "4032": { file: 4032a.dat, on: hips, move: [0, 44, 0], turn: [0, 45, 0] }
-  "973pb1866c01": { photoAt: [[138, 24, 184], [384, 27, 183]] }
-  "973pb2848c01": { photoAt: [[146, 13, 188], [411, 13, 187]] }
   # Ninjago, the parts LDraw lacks
   "7554pb01": { file: 98133p02.dat, standIn: older ninja wrap }
   "4919pb01": { file: 24496.dat, standIn: ninja wrap instead of the wolf mask }
@@ -224,7 +229,7 @@ parts:
   "27145": { file: 27145.dat, move: [0, 32, 0] }
   "26697": { skip: LDraw has the cloth tails flat only }
   "20606pb03": { file: 20606.dat, colour: Reddish Brown }
-  "973pb2200c01": { photoAt: [[91, 14, 129], [214, 14, 127]] }
+  "973pb2200c01": { fromPicture: { figure: sh0219, corners: [[172.8, 219.0], [331.5, 219.0], [362.9, 392.0], [141.4, 392.0]] }, photoCorners: [null, [[207.5, 40.5], [281, 40.5], [295.5, 120.8], [197.3, 122]]] }
   "27325": { file: 26066.dat, standIn: other fur collar }
   "29249": { skip: the cloth coattails have no LDraw model }
   "33426": { skip: the cloth skirt has no LDraw model }
@@ -258,7 +263,6 @@ parts:
   "113920": { skip: the cloth serape has no LDraw model }
   "116330": { file: 50231c02.dat, standIn: plain cape }
   "10908pb04": { file: 10908p04.dat, move: [0, -9, -5] }
-  "973pb1178c01": { photoAt: [[132, 20, 196], [396, 18, 198]] }
   "10908pb05": { file: 10908p02.dat, move: [0, -9, -5] }
   "10908pb08": { file: 10908.dat, photo: 10908pb08, move: [0, -9, -5] }
   "80430pb04": { file: 10908.dat, photo: 80430pb04, move: [0, -9, -5], standIn: older Iron Man visor }
@@ -375,12 +379,48 @@ parts:
   "522c": { file: 50231c01.dat }
   "99464": { file: 99464c01.dat }
   "25514": { file: 56630c01.dat }
+  "970c00pb1387": { straight: true }
+  "970c00pb0090": { straight: true }
+  "970c00pb0589": { straight: true }
+  "970c03pb28": { straight: true }
+  "973pb1924c01": { photoCorners: [[[86, 71], [186, 71], [205.5, 184.5], [66, 184.5]], [[337.5, 69], [437.5, 69], [457, 180], [318, 180]]] }
+  "973pb1438c01": { photoCorners: [[[53, 82], [122, 82], [133, 161], [42, 161]], [[206, 82], [275, 82], [288, 161], [194.5, 161]]] }
+  "973pb1126c01": { fromPicture: { figure: sw0385, corners: [[80.4, 116.9], [152.2, 116.9], [166.2, 193.3], [66.5, 193.3]] } }
+  "973pb0942c01": { fromPicture: { figure: njo0012, corners: [[108.0, 187.0], [258.9, 187.0], [287.1, 357.0], [79.8, 357.0]] } }
+  "973pb4710c01": { fromPicture: { back: false, figure: sw1205, corners: [[152.0, 204.0], [332.0, 204.0], [366.4, 409.0], [117.6, 409.0]] } }
+  "973pb4851c01": { fromPicture: { back: false, figure: sw1233, corners: [[71.6, 153.0], [173.3, 153.0], [189.9, 253.0], [55.0, 253.0]] } }
+  "973pb3146c01": { fromPicture: { back: false, figure: sw0844, corners: [[118, 182], [256, 182], [282, 347], [94, 347]] } }
+  "973pb0416c01": { photoCorners: [[[116.5, 76], [248.5, 76], [272.5, 220], [92.5, 220]]] }
+  "973pb0959c01": { photoCorners: [[[85.4, 80.7], [170.9, 80.0], [189.0, 174.1], [68.0, 177.6]], [[316.4, 82.2], [401.9, 82.2], [417.7, 175.7], [300.6, 175.7]]] }
+  "973pb1051c01": { photoCorners: [[[110.0, 79.2], [219.2, 79.2], [238.0, 204.0], [90.0, 204.0]]] }
+  "973pb1178c01": { fromPicture: { figure: sh0034, corners: [[57.8, 93.0], [128.6, 93.0], [141.3, 173.2], [45.1, 173.2]] }, photoCorners: [null, [[335.8, 75.8], [451.7, 75.8], [467.1, 200.0], [316.7, 200.0]]] }
+  "973pb1419c01": { fromPicture: { figure: sh0078, corners: [[93.5, 161.0], [210.9, 161.0], [234.8, 299.0], [69.7, 299.0]] } }
+  "973pb1420c01": { photoCorners: [[[51.2, 53.2], [117.9, 53.2], [128.5, 119.9], [39.5, 117.2]], null] }
+  "973pb1561c01": { photoCorners: [null, [[345.3, 76], [461.8, 73.9], [482.4, 197.4], [330, 203.6]]] }
+  "973pb1866c01": { fromPicture: { figure: sh0146, corners: [[266.9, 132.4], [344.9, 132.4], [358.1, 215.6], [253.7, 215.6]] }, photoCorners: [null, [[335.1, 75.4], [428.0, 75.4], [443.6, 180.7], [317.6, 180.7]]] }
+  "973pb1870c01": { fromPicture: { figure: sh0149, corners: [[75.7, 137.0], [180.6, 137.0], [198.6, 250.0], [57.8, 250.0]] }, photoCorners: [null, [[347.0, 65.5], [446.2, 65.5], [466.9, 179.2], [327.5, 181.2]]] }
+  "973pb1871c01": { fromPicture: { figure: sh0150, corners: [[79.0, 105.0], [162.4, 105.0], [177.9, 198.0], [63.5, 198.0]] }, photoCorners: [null, [[339.4, 69.2], [439.4, 69.2], [456.8, 179.3], [317.6, 179.3]]] }
+  "973pb2411c01": { photoCorners: [null, [[372.0, 51.3], [484.2, 56.0], [501.9, 166.1], [359.3, 156.3]]] }
+  "973pb2572c01": { photoCorners: [null, [[301.7, 124.9], [398.3, 123.4], [418.6, 222.3], [288.3, 225.3]]] }
+  "973pb2848c01": { fromPicture: { figure: sw0878, corners: [[94.5, 163.8], [200.5, 163.8], [221.2, 282.0], [73.8, 282.0]] }, photoCorners: [null, [[355.8, 68.3], [464.2, 68.3], [484.2, 187.5], [337.5, 187.5]]] }
+  "973pb3735c01": { photoCorners: [[[105.5, 126.9], [221.5, 131.7], [237.5, 270.9], [69.8, 263.2]], null] }
+  "973pb3790c01": { photoCorners: [null, [[377.7, 159.2], [508.3, 159.2], [538.7, 302.9], [354.3, 302.9]]] }
+  "973pb4769c01": { photoCorners: [[[97, 128], [233, 128], [253, 271.5], [79.5, 271.5]], [[412, 128], [548, 128], [570, 272], [390, 272]]] }
+  "973pb0912c01": { fromPicture: { figure: njo0013, corners: [[84.9, 121.0], [162.7, 121.0], [175.9, 203.0], [71.7, 203.0]] } }
+  "973pb0971c01": { fromPicture: { figure: sw0356, corners: [[62.9, 114.9], [141.8, 114.9], [155.6, 200.1], [49.0, 200.1]] } }
+  "973pb1518c01": { fromPicture: { figure: sw0490, corners: [[81.1, 103.0], [163.9, 103.0], [177.9, 194.3], [67.0, 194.3]] }, photoCorners: [null, [[338, 66], [436, 66], [455, 175], [321, 176]]] }
+  "973pb5638c01": { fromPicture: { back: false, figure: sw1333, corners: [[151.5, 262.0], [369.0, 262.0], [404.4, 491.0], [116.1, 491.0]] } }
+  "973pb1933c01": { fromPicture: { back: false, figure: pi148, corners: [[71.3, 165.0], [128.1, 165.0], [137.8, 230.0], [61.6, 230.0]] } }
+  # Saw Fist's right arm has a hole for the chainsaw instead of a hand
+  "973pb0487c01":
+    photoCorners: [[[110, 43], [183, 43], [200, 120.5], [92.5, 121]], [[331, 33], [402, 37], [416, 112], [311, 109]]]
+    armR: { file: 62691.dat, turn: [42, 0, 0], also: [{ file: 6117.dat, turn: [0, 180, 45], move: [-0.59, -5.66, -30] }] }
   # Iron Man's helmets
   "10907pb01": { file: 10907.dat }
   "10908pb09": { file: 10908p02.dat, move: [0, -9, -5] }
   "10908pb10": { file: 10908p03.dat, move: [0, -9, -5] }
   "80429": { file: 10907.dat, standIn: older Iron Man helmet }
-  "80430pb03": { file: 10908.dat, photo: 80430pb03, move: [0, -9, -5], standIn: older Iron Man visor }
+  "80430pb03": { file: 10908.dat, photo: 80430pb03, straight: true, move: [0, -9, -5], standIn: older Iron Man visor }
   "28631pb08": { file: 10907.dat, standIn: Iron Man helmet without the plates, also: [{ file: 10908p03.dat, move: [0, -9, -5] }] }
   "11097pb01": { file: 8035.dat, standIn: other shoulder pads }
   "3070pb094": { skip: the armour tile has nothing to sit on }

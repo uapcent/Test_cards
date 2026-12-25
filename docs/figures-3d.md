@@ -62,10 +62,26 @@ it still has to unpack one: some servers, `npm run dev` among them, let the brow
 pack holds someone to build, or Versus or a figure's details show one with a model.
 
 **Prints.** If LDraw has the printed part, its print is real geometry. If not, the print is
-taken from BrickLink's photo of the part: the script finds the camera the photo was taken
-from by matching outlines, and projects the photo onto the shape. That gives the front, and
-the back only when the photo shows it. The camera is assumed to be level or above, because
-from below the outline looks nearly the same.
+taken from BrickLink's photo of the part. That gives the front, and the back only when the photo shows it.
+
+- **Legs** are mostly photographed from the side and above. The script looks for the camera, angles and distance
+  and all, that makes the model's outline cover the one in the photo, and never stretches it to fit: a stretched
+  outline fits a wrong angle almost as well as the right one, and that put the feet of most figures crooked. The front
+  is then laid flat on a sheet seen straight on. What the camera could not see, such as the top of the legs under the hips, gets
+  what is beside it. Cameras found are kept in `figures-3d/cameras/`; delete one to have it looked for again.
+- **Heads, hats and the like** are matched by their outline too, with the camera level or above, because from below the
+  outline looks nearly the same.
+- **Torsos** get a camera too, one for the front and one for the back. The photos have the arms on, so these are part of
+  the outline, and how far they swing is looked for as well. The outline alone does not say well whether a torso is seen from
+  above or below, so the edges of its flat side also have to be on edges in the photo. The four corners then lay it flat. Some
+  lie on a table and show their hollow underside; its far edge looks just like the lower edge of the front, so there the
+  print ends at the line just above. If no camera fits, the torso is taken to be photographed straight on.
+  `photoCorners` in `scripts/figures3d.yaml` gives the corners by hand, and `fromPicture` takes the front from
+  a figure's own picture, which is always straight on: for photos that are bad, or have a hand in front of the print.
+  Many older photos show the front only. Then the back stays plain, and the notes of the figure say "front only".
+
+ldraw.org's search for `973px11` also finds `973px113`, so of several printed parts the one with
+BrickLink's whole number in its keywords is used.
 
 **Bones.** A model is a tree of named parts that turn at the real joints: torso, head, arms,
 hands, hips and legs. Skeletons have another set of arms, no separate hands, and Samukai has
@@ -153,6 +169,13 @@ than it was, for a sharper print, but has to keep its shape. *Undo* deletes the 
   (`973pb2490c01-1.png` is the front, `-2` the back), and every build uses them before the photo.
 - Prints that LDraw has are shapes and not pictures, so they are not there. Nor are arms, hands
   and hair.
+
+**A photo too slanted to use.** Photos of loose legs and helmets are often taken from the side, and then the print
+lands crooked. `straight: true` on the part leaves its photo alone: the front becomes a sheet seen straight on, like a
+side without a print, and the print on it can come from the figure's own picture, which is taken from the front. Iron Man
+Mk 25 (`sh0823`) has his helmet and legs that way. Three pairs of legs whose photo has a bad background have it too. The
+two leg prints corrected before the legs were laid flat are in `source_images/figures_3d/slanted/`; they do not fit the
+sheets of today, and nothing uses them. The picture is smaller than the photo, so it is less sharp.
 
 `npm run figures-3d -- --textures njo0262` writes the same pictures to `figures-3d/textures/`.
 

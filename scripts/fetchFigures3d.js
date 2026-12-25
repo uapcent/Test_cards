@@ -65,7 +65,7 @@ function matching(id, found) {
   if (isTorso(id)) return found.filter(file => /^973p/.test(file));
   if (/^3626[abc]?$/.test(id)) return ["3626c.dat"];
   if (isHead(id)) return found.filter(file => /^3626[bc]p/.test(file)).sort((a, b) => b.localeCompare(a));
-  if (isLegs(id)) return found.filter(file => /^381[567][bc]p/.test(file));
+  if (isLegs(id)) return !/p[bx]?\d/.test(id) ? [] : found.filter(file => /^381[567][bc]p/.test(file));
   const base = id.replace(/(pb|c)\d+$/, "").toLowerCase();
   const exact = `${id.toLowerCase()}.dat`;
   return found.includes(exact) ? [exact] : found.filter(file => new RegExp(`^${base}p\\w+\\.dat$`).test(file));
@@ -131,6 +131,15 @@ async function fetchLDraw(names) {
     }
   }
   return missing;
+}
+
+// A search for 973px11 also finds 973px113, so of several prints the right one is the one whose
+// keywords have BrickLink's number, whole
+async function rightPrint(id, files) {
+  const number = searchName(id).toLowerCase();
+  const own = new RegExp(`bricklink ${number}(c\\d+)?(?!\\w)`, "i");
+  for (const file of files) if (own.test((await readLDraw(file)) ?? "")) return [file];
+  return files;
 }
 
 async function fetchPhotos(parts) {
@@ -219,7 +228,8 @@ const found = await search(parts.map(part => part.id).filter(id => !plain(id) &&
 const chosen = {};
 for (const { id } of parts) {
   const fix = corrections[id] ?? {};
-  const files = fix.file ? [fix.file] : fix.skip ? [] : matching(id, found[id] ?? []);
+  let files = fix.file ? [fix.file] : fix.skip ? [] : matching(id, found[id] ?? []);
+  if (files.length > 1 && (isTorso(id) || isHead(id))) files = await rightPrint(id, files);
   chosen[id] = { files: isLegs(id) ? files : files.slice(0, 1), ...fix };
 }
 
@@ -271,7 +281,7 @@ const BODY = ["973.dat", "3818.dat", "3819.dat", "3820.dat", "3626c.dat", "3815.
 // and the other legs there are, chosen by name in buildFigures3d.py
 const LEGS = ["37365.dat", "37366.dat", "24082.dat", "24083.dat", "2532.dat", "10177b.dat"];
 console.log("Models from ldraw.org");
-const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => (note.add ?? []).map(extra => extra.file)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...(part.also ?? []).map(extra => extra.file)])]);
+const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => (note.add ?? []).map(extra => extra.file)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...[part, part.armR ?? {}, part.armL ?? {}].flatMap(each => [each.file, ...(each.also ?? []).map(extra => extra.file)])]).filter(Boolean)]);
 if (missing.length > 0) console.log(`  not there: ${missing.join(", ")}`);
 const config = path.join(LDRAW, "LDConfig.ldr");
 if (!fs.existsSync(config)) {

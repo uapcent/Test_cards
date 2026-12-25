@@ -1,1 +1,122 @@
-{}
+{
+  "cas512": {
+    "picture": [],
+    "model": [],
+    "holds": "crossb",
+    "note": ""
+  },
+  "cas513": {
+    "picture": [],
+    "model": [],
+    "holds": "spear & shield (3846pb027)",
+    "note": ""
+  },
+  "cas514": {
+    "picture": [],
+    "model": [],
+    "holds": "43899",
+    "note": ""
+  },
+  "col424": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "red fish",
+    "note": ""
+  },
+  "col426": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "Missing cape"
+  },
+  "col428": {
+    "picture": [],
+    "model": [],
+    "holds": "stick",
+    "note": ""
+  },
+  "col438": {
+    "picture": [],
+    "model": [
+      "place"
+    ],
+    "holds": "",
+    "note": "legs inside torso"
+  },
+  "col473": {
+    "picture": [],
+    "model": [
+      "missing"
+    ],
+    "holds": "",
+    "note": "right side of the face"
+  },
+  "coldnd03": {
+    "picture": [],
+    "model": [
+      "place"
+    ],
+    "holds": "",
+    "note": "tail on the neck instead of the waist"
+  },
+  "coldnd04": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": ""
+  },
+  "coldnd05": {
+    "picture": [],
+    "model": [
+      "place"
+    ],
+    "holds": "",
+    "note": "legs in torso"
+  },
+  "colsh03": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": ""
+  },
+  "colsh11": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "face out of place"
+  },
+  "dim008": {
+    "picture": [],
+    "model": [],
+    "holds": "bow",
+    "note": ""
+  },
+  "dim037": {
+    "picture": [],
+    "model": [],
+    "holds": "wand",
+    "note": ""
+  },
+  "iaj001": {
+    "picture": [],
+    "model": [],
+    "holds": "whip",
+    "note": ""
+  },
+  "lor001": {
+    "picture": [],
+    "model": [],
+    "holds": "63965",
+    "note": ""
+  }
+}

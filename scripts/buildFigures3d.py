@@ -10,6 +10,8 @@ measures in units of 0.4 mm with y pointing down and the face looking to -z; a .
 up and the face to +z, and here 40 LDraw units are 1. See docs/figures-3d.md.
 """
 import gzip
+import glob
+import hashlib
 import io
 import json
 import math
@@ -21,7 +23,7 @@ from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy import ndimage
+from scipy import ndimage, optimize
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
 OUT = os.path.join(ROOT, "..", "assets", "figures_3d")
@@ -239,6 +241,25 @@ def by_rows(rgb, colour):
     return ndimage.binary_opening(np.abs(rgb - ends).max(2) > 0.06, iterations=2)
 
 
+def by_shade(limit):
+    """What has another colour than the background, or is much darker: a shadow is neither"""
+
+    def separate(rgb, colour):
+        height, width = rgb.shape[:2]
+        down, across = np.mgrid[0:height, 0:width]
+        around = np.zeros((height, width), bool)
+        around[:6] = around[-6:] = around[:, :6] = around[:, -6:] = True
+        # the light is seldom even: a background that changes slowly from side to side
+        terms = np.stack([np.ones((height, width)), across / width, down / height, (across / width) ** 2, (down / height) ** 2], -1)
+        light = np.clip(terms @ np.linalg.lstsq(terms[around], rgb[around], rcond=None)[0], 0.1, 1)
+        share = rgb / light
+        tint = np.abs(share - share.mean(2, keepdims=True)).max(2)
+        solid = ndimage.binary_closing((tint > 0.09) | (share.mean(2) < limit), iterations=2)
+        return ndimage.binary_opening(solid, iterations=2)
+
+    return separate
+
+
 # No one way of telling a part from its background suits every photo: some have shadows,
 # some show a white part on white, one a head on a baseplate
 SEPARATORS = [by_white(0.93), by_edges, by_white(0.97), by_white(0.85), by_white(0.985), by_colour, by_rows]
@@ -251,6 +272,16 @@ def open_photo(part):
     with Image.open(path) as picture:
         rgba = np.asarray(picture.convert("RGBA"), float) / 255
     return rgba[..., :3] * rgba[..., 3:] + 1 - rgba[..., 3:]
+
+
+def open_picture(figure_id):
+    """The original of a figure's picture"""
+    for name in (f"{figure_id}.original", figure_id):
+        for path in sorted(glob.glob(os.path.join(ROOT, "..", "source_images", f"{name}.*"))):
+            with Image.open(path) as picture:
+                rgba = np.asarray(picture.convert("RGBA"), float) / 255
+            return rgba[..., :3] * rgba[..., 3:] + 1 - rgba[..., 3:]
+    raise FileNotFoundError(f"no picture of {figure_id}")
 
 
 def find_shots(rgb, kind, colour, separate, bottom=None):
@@ -324,8 +355,9 @@ def fill_columns(shape):
 def outline(points, size):
     picture = Image.new("L", size)
     draw = ImageDraw.Draw(picture)
-    for triangle in points.reshape(-1, 6):
-        draw.polygon(list(triangle), fill=1)
+    # its own polygon() does the same with more checks, and this is done a million times
+    for triangle in points.reshape(-1, 6).tolist():
+        draw.draw.draw_polygon(triangle, 1, 1)
     return np.asarray(picture) > 0
 
 
@@ -376,7 +408,17 @@ def find_camera(shot, corners, yaws, pitches, least=0.8):
     return best if best and best["match"] > least else None
 
 
-def print_texture(shot, colour, camera=None):
+def to_part_colour(rgb, plain, base, near=False):
+    """Shifts the photo's colours so that its plain areas have the part's own. With `near`, only
+    colours close to the plain one, so that black stays black and other colours stay theirs"""
+    middle = np.median(plain, 0)
+    shift = np.clip(base - middle, -0.2, 0.2)
+    if near:
+        shift = shift * np.exp(-((np.linalg.norm(rgb - middle, axis=2, keepdims=True) / 0.3) ** 2))
+    return np.clip(rgb + shift, 0, 1)
+
+
+def print_texture(shot, colour, camera=None, near=False):
     """The photo with its background replaced by the part's colour, and its light evened out so
     that plain areas match the rest of the part"""
     outside, _ = ndimage.label(~(shot["solid"] & camera["shape"] if camera else shot["solid"]))
@@ -387,7 +429,7 @@ def print_texture(shot, colour, camera=None):
     area[shot["top"] : shot["bottom"], shot["left"] : shot["right"]] = True
     plain = rgb[inside & area & (np.abs(rgb - base).max(2) < 0.28)]
     if len(plain) > 200:
-        rgb = np.clip(rgb + np.clip(base - np.median(plain, 0), -0.2, 0.2), 0, 1)
+        rgb = to_part_colour(rgb, plain, base, near)
     soft = ndimage.gaussian_filter(inside.astype(float), 0.8)[..., None]
     return rgb * soft + base * (1 - soft)
 
@@ -403,6 +445,382 @@ def own_side(corners, index, colour, size=480, edge=20):
     shape = ndimage.binary_dilation(outline(edge + (seen - low) * scale, (width, height)), iterations=3)
     sheet = np.where(shape[..., None], 1, 0.8) * np.array(colour[:3])
     return {"solid": shape}, {"rotation": rotation, "low": low, "scale": np.array([scale, scale]), "at": (edge, edge)}, sheet
+
+
+def project(camera, points):
+    """Where points of a part are in its photo, and how far away: with perspective"""
+    seen = (points - camera["centre"]) @ camera["rotation"].T
+    nearer = 1 / (1 + seen[..., 2:] * camera["closeness"])
+    return seen[..., :2] * nearer * camera["zoom"] + camera["shift"], seen[..., 2]
+
+
+def fit_camera(solid, corners):
+    """The camera a pair of legs was photographed with: the angles, the distance and the place
+    with which the outline of the model covers the one in the photo best. Never stretched, as
+    then a wrong angle fits almost as well as the right one."""
+    rows, columns = np.where(solid.sum(1) > 3)[0], np.where(solid.sum(0) > 3)[0]
+    if len(rows) < 20 or len(columns) < 20:
+        return None
+    y0, y1, x0, x1 = rows[0], rows[-1] + 1, columns[0], columns[-1] + 1
+    height, edge = 150, 8
+    shrink = height / (y1 - y0)
+    width = int((x1 - x0) * shrink)
+    if not 0.3 < width / height < 1.6:
+        return None
+    wanted = np.zeros((height + 2 * edge, width + 2 * edge), bool)
+    small = Image.fromarray((solid[y0:y1, x0:x1] * 255).astype("uint8")).resize((width, height), Image.BOX)
+    wanted[edge:-edge, edge:-edge] = np.asarray(small) > 127
+    points = corners.reshape(-1, 3)
+    centre = (points.min(0) + points.max(0)) / 2
+
+    def camera(values):
+        yaw, pitch, roll, closeness, zoom, right, down = values
+        rotation = (turn("z", roll) @ turn("x", pitch) @ turn("y", yaw))[:3, :3]
+        found = {"centre": centre, "rotation": rotation, "closeness": closeness / 1000, "zoom": 1, "shift": np.zeros(2)}
+        seen, _ = project(found, points)
+        low, high = seen.min(0), seen.max(0)
+        found["zoom"] = height / (high[1] - low[1]) * (1 + zoom / 100)
+        found["shift"] = np.array([width / 2 + right, height / 2 + down]) + edge - (low + high) / 2 * found["zoom"]
+        return found
+
+    def miss(values):
+        if abs(values[0]) > 60 or not -10 < values[1] < 60 or not 0 <= values[3] < 8:
+            return 1
+        seen, _ = project(camera(values), points)
+        seen = seen.reshape(-1, 3, 2)
+        one, two = seen[:, 1] - seen[:, 0], seen[:, 2] - seen[:, 0]
+        # one side of a closed shape has the whole outline
+        towards = one[:, 0] * two[:, 1] - one[:, 1] * two[:, 0] > 0
+        shape = outline(seen[towards], wanted.shape[::-1])
+        return 1 - (shape & wanted).sum() / (shape | wanted).sum()
+
+    starts = [(yaw, pitch, 0, 2.5, 0, 0, 0) for yaw in (-30, -15, 0, 15, 30) for pitch in (5, 18, 32)]
+    steps = np.array([8, 8, 2, 1.5, 2, 2, 2])
+    best = None
+    for start in sorted(starts, key=miss)[:3]:
+        simplex = np.array([start] + [np.array(start) + steps * (np.arange(7) == k) for k in range(7)])
+        end = optimize.minimize(miss, start, method="Nelder-Mead", options={"initial_simplex": simplex, "maxfev": 260, "xatol": 0.05, "fatol": 0.0003})
+        if best is None or end.fun < best.fun:
+            best = end
+    found = camera(best.x)
+    found["shift"] = (found["shift"] - edge) / shrink + (x0, y0)
+    found["zoom"] /= shrink
+    return found | {"match": 1 - best.fun, "angles": tuple(best.x[:2].round(1).tolist())}
+
+
+def known_camera(part, rgb, corners, outlines):
+    """The best camera for a photo, and which outline it was for. It takes seconds to find, so
+    it is kept in figures-3d/cameras/ for as long as the photo and the outlines are the same"""
+    path = os.path.join(ROOT, "cameras", f"{part}.json")
+    about = hashlib.sha1(b"1" + rgb.tobytes() + corners.tobytes() + b"".join(np.packbits(each).tobytes() for each in outlines)).hexdigest()
+    if os.path.isfile(path):
+        with open(path, encoding="utf8") as f:
+            kept = json.load(f)
+        if kept["about"] == about:
+            return kept["camera"] and {key: np.array(value) if isinstance(value, list) else value for key, value in kept["camera"].items()}, kept["outline"]
+    fits = [(camera, at) for at, solid in enumerate(outlines) if (camera := fit_camera(solid, corners))]
+    camera, at = max(fits, key=lambda fit: fit[0]["match"], default=(None, 0))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf8") as f:
+        json.dump({"about": about, "outline": at, "camera": camera and {key: np.asarray(value).tolist() for key, value in camera.items()}}, f)
+    return camera, at
+
+
+def nearest(places, depth, size):
+    """For each pixel the triangle in front there, and where in it; -1 where there is none"""
+    width, height = size
+    in_front, far = np.full((height, width), -1), np.full((height, width), np.inf)
+    shares = np.zeros((height, width, 3))
+    for number, (corner, away) in enumerate(zip(places, depth)):
+        x0, y0 = np.maximum(np.floor(corner.min(0)).astype(int), 0)
+        x1, y1 = np.minimum(np.ceil(corner.max(0)).astype(int) + 1, size)
+        (ax, ay), (bx, by), (cx, cy) = corner
+        area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+        if x1 <= x0 or y1 <= y0 or abs(area) < 1e-9:
+            continue
+        x, y = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1))
+        second = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / area
+        third = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / area
+        share = np.stack([1 - second - third, second, third], -1)
+        distance = share @ away
+        here = (share > -1e-6).all(-1) & (distance < far[y0:y1, x0:x1])
+        far[y0:y1, x0:x1][here] = distance[here]
+        in_front[y0:y1, x0:x1][here] = number
+        shares[y0:y1, x0:x1][here] = share[here]
+    return in_front, shares, far
+
+
+def straight_front(rgb, solid, camera, body, colour, near):
+    """The front of a part as a sheet seen straight on, each spot taken from where the camera saw
+    it. What it did not see, such as the top of the legs under the hips, gets what is beside it."""
+    shot, straight, _ = own_side(body, 0, colour)
+    height, width = shot["solid"].shape
+    seen = np.array(straight["at"]) + (body[..., :2] - straight["low"]) * straight["scale"]
+    triangle, share, _ = nearest(seen, body[..., 2], (width, height))
+    on = triangle >= 0
+    spots = np.einsum("nk,nkc->nc", share[on], body[triangle[on]])
+    places, away = project(camera, spots)
+    _, _, front = nearest(*project(camera, body), rgb.shape[1::-1])
+    columns, rows = np.clip(places.round().astype(int), 0, np.array(rgb.shape[1::-1]) - 1).T
+    # how near the front is around it, as an edge can be a pixel off
+    front = ndimage.maximum_filter(np.where(np.isfinite(front), front, -np.inf), 3)
+    # without the background that shows at the edge where the outline is not exact
+    light = rgb.min(2) > 0.72
+    pale, _ = ndimage.label(~solid | light)
+    # on white legs it cannot be told apart, and does not show either
+    rim = ~ndimage.binary_erosion(solid, iterations=max(2, round(solid.any(0).sum() * (0.08 if light[solid].mean() < 0.35 else 0.01))))
+    inside = ndimage.binary_erosion(solid & ~(rim & np.isin(pale, border(pale))), iterations=2)
+    base = np.array(colour[:3])
+    photo = rgb
+    plain = rgb[inside & (np.abs(rgb - base).max(2) < 0.28)]
+    if len(plain) > 200:
+        photo = to_part_colour(rgb, plain, base, near)
+    sheet = np.full((height, width, 3), base)
+    sheet[on] = np.stack([ndimage.map_coordinates(photo[..., k], places.T[::-1], order=1, mode="nearest") for k in range(3)], -1)
+    known = np.zeros((height, width), bool)
+    known[on] = inside[rows, columns] & (away < front[rows, columns] + 1)
+    if not known.any():
+        return None
+    _, (row, column) = ndimage.distance_transform_edt(~known, return_indices=True)
+    around = ndimage.binary_dilation(on, iterations=4)
+    return shot, straight, np.where(around[..., None], sheet[row, column], base)
+
+
+# the edges of the flat front of a torso, and points along them
+TORSO_EDGES = [((-12, 0), (12, 0)), ((14.3, 2), (19, 29)), ((-14.3, 2), (-19, 29)), ((-19, 32), (19, 32))]
+TORSO_FAR = {1: np.linspace((-12, 0, 10), (12, 0, 10), 40), -1: np.linspace((-19, 32, 10), (19, 32, 10), 40)}
+TORSO_LINES = np.concatenate([np.linspace((*start, -10), (*end, -10), 40) for start, end in TORSO_EDGES])
+
+
+def coarse(corners, step):
+    """The same shape with far fewer triangles, for its outline only"""
+    grid = (corners / step).round()
+    whole = np.abs(np.cross(grid[:, 1] - grid[:, 0], grid[:, 2] - grid[:, 0])).sum(1) > 0
+    return np.unique(grid[whole].reshape(-1, 9), axis=0).reshape(-1, 3, 3) * step
+
+
+def fit_torso(rgb, solid, body, arms, index, quick=False):
+    """The camera a torso was photographed with (0 its front, 1 its back). Its arms are in the
+    outline and swing as they like, so they are looked for as well: `arms` has each with its hand
+    and where it hangs. The outline says little about how much from above it is seen, but the
+    edges of its flat side do: they are to be on edges in the photo. With `quick`, only how well
+    the outline fits before anything is adjusted."""
+    rows, columns = np.where(solid.sum(1) > 3)[0], np.where(solid.sum(0) > 3)[0]
+    if len(rows) < 20 or len(columns) < 20:
+        return None
+    y0, y1, x0, x1 = rows[0], rows[-1] + 1, columns[0], columns[-1] + 1
+    height, edge = 130, 8
+    shrink = height / (y1 - y0)
+    width = int((x1 - x0) * shrink)
+    if not 0.6 < width / height < 2:
+        return None
+    wanted = np.zeros((height + 2 * edge, width + 2 * edge), bool)
+    small = Image.fromarray((solid[y0:y1, x0:x1] * 255).astype("uint8")).resize((width, height), Image.BOX)
+    wanted[edge:-edge, edge:-edge] = np.asarray(small) > 127
+    small = Image.fromarray((rgb[y0:y1, x0:x1] * 255).astype("uint8")).resize((width * 2, height * 2), Image.BOX)
+    small = np.asarray(small, float) / 255
+    lines = np.sqrt(sum(ndimage.gaussian_gradient_magnitude(small[..., k], 1.2) ** 2 for k in range(3)))
+    lines = np.pad(np.minimum(lines / 0.1, 1), 2 * edge)
+    around = turn("y", 180 * index)[:3, :3]
+    lying = on_table(rgb)
+
+    def shape(values):
+        pieces = [body]
+        for (arm, hangs), swing in zip(arms, values[7:]):
+            place = hangs @ turn("x", swing)
+            pieces.append(arm @ place[:3, :3].T + place[:3, 3])
+        return np.concatenate(pieces) @ around.T
+
+    def camera(values, corners):
+        yaw, pitch, roll, closeness, zoom, right, down = values[:7]
+        rotation = (turn("z", roll) @ turn("x", pitch) @ turn("y", yaw))[:3, :3]
+        found = {"centre": np.array([0, 10.0, 0]), "rotation": rotation, "closeness": closeness / 1000, "zoom": 1, "shift": np.zeros(2)}
+        seen, _ = project(found, corners.reshape(-1, 3))
+        low, high = seen.min(0), seen.max(0)
+        found["zoom"] = height / (high[1] - low[1]) * (1 + zoom / 100)
+        found["shift"] = np.array([width / 2 + right, height / 2 + down]) + edge - (low + high) / 2 * found["zoom"]
+        return found
+
+    def miss(values, edges=0.0):
+        if abs(values[0]) > 40 or not -30 < values[1] < 45 or not 0 <= values[3] < 9 or max(abs(values[7]), abs(values[8])) > 70:
+            return 1
+        corners = shape(values)
+        view = camera(values, corners)
+        seen, _ = project(view, corners)
+        one, two = seen[:, 1] - seen[:, 0], seen[:, 2] - seen[:, 0]
+        own = outline(seen[one[:, 0] * two[:, 1] - one[:, 1] * two[:, 0] > 0], wanted.shape[::-1])
+        value = 1 - (own & wanted).sum() / (own | wanted).sum()
+        if edges:
+            places, _ = project(view, TORSO_LINES)
+            on_edge = ndimage.map_coordinates(lines, places.T[::-1] * 2, order=1).reshape(4, 40).mean(1)
+            if lying and values[1] < 0:
+                # the hollow underside shows: its far edge looks just like the lower edge of the
+                # front, so both have to be there, some way apart
+                far, _ = project(view, TORSO_FAR[-1])
+                apart = np.abs(far[:, 1] - places[120:, 1]).mean() / (height / 44)
+                there = ndimage.map_coordinates(lines, far.T[::-1] * 2, order=1).mean()
+                on_edge = np.append(on_edge * 0.8, (there + on_edge[3]) * 0.5 * min(apart / 2, 1) * 1.5)
+                value -= edges * on_edge.sum() / 4
+            else:
+                value -= edges * on_edge.mean()
+        return value
+
+    if quick:
+        return 1 - min(miss([yaw, pitch, 0, 2.5, 0, 0, 0, swing, swing]) for yaw in (-6, 6) for pitch in (0, 14) for swing in (-10, 15))
+    steps = np.array([5, 6, 2, 1.5, 2, 2, 2, 12, 12])
+    ends = []
+    # most are seen a little from above, some that lie on a table a little from below
+    for pitches in ((4, 12, 22), (-6, -14)):
+        best = min((np.array([yaw, pitch, 0, 2.5, 0, 0, 0, swing, swing]) for yaw in (-10, 0, 10) for pitch in pitches for swing in (-15, 0, 20)), key=miss)
+        for size, edges in ((1, 0), (0.6, 0.2 if lying else 0.12)):
+            simplex = np.array([best] + [best + size * steps * (np.arange(9) == k) for k in range(9)])
+            end = optimize.minimize(miss, best, args=(edges,), method="Nelder-Mead", options={"initial_simplex": simplex, "maxfev": 420, "xatol": 0.05, "fatol": 0.0003})
+            best = end.x
+        ends.append(end)
+    best = min(ends, key=lambda end: end.fun).x
+    found = camera(best, shape(best))
+    found["shift"] = (found["shift"] - edge) / shrink + (x0, y0)
+    found["zoom"] /= shrink
+    return found | {"match": 1 - miss(best), "score": -miss(best, 0.12), "angles": tuple(best[:2].round(1).tolist())}
+
+
+def one_torso(shots):
+    """Whether the shots of a torso's photo are one torso cut in two halfway: there is one large
+    thing in the photo, and it is no wider than a torso with its arms"""
+    if len(shots) != 2 or shots[0]["right"] != shots[1]["left"]:
+        return False
+    areas, count = ndimage.label(ndimage.binary_fill_holes(shots[0]["solid"]))
+    sizes = ndimage.sum(areas > 0, areas, range(1, count + 1))
+    large = np.where(sizes > sizes.max() * 0.3)[0]
+    down, across = ndimage.find_objects(areas)[large[0]]
+    return len(large) == 1 and across.stop - across.start < 1.5 * (down.stop - down.start)
+
+
+def torso_sides(part, rgb, colour, body, arms, separators):
+    """The front of a torso in its photo, and its back if that is there too: for each the camera
+    it was seen with, or None. Only the front if the photo shows nothing else."""
+    outlines = [[], []]
+    alone = []
+    for separate in separators:
+        shots = list(enumerate(find_shots(rgb, "torso", colour, separate) or []))
+        if one_torso([shot for _, shot in shots]):
+            shots.append((0, {**shots[0][1], "right": shots[1][1]["right"], "alone": True}))
+        for index, shot in shots:
+            solid = ndimage.binary_fill_holes(shot["solid"])
+            solid[:, : max(0, shot["left"] - 2)] = solid[:, shot["right"] + 2 :] = False
+            areas, count = ndimage.label(solid)
+            if count:
+                solid = areas == 1 + np.argmax(ndimage.sum(solid, areas, range(1, count + 1)))
+            if not any((solid ^ other).sum() < solid.sum() * 0.02 for other in outlines[index]):
+                outlines[index].append(solid)
+                if "alone" in shot:
+                    alone.append(solid)
+    body, arms = coarse(body, 0.5), [(coarse(arm, 1), hangs) for arm, hangs in arms]
+    found = []
+    for index, name in enumerate(("front", "back")):
+        found.append(kept(f"{part}-{name}", [rgb, body, *(np.packbits(each) for each in outlines[index])], lambda: best_torso(rgb, outlines[index], body, arms, index, alone)))
+        if found[0] and found[0].get("alone"):
+            break
+    return found
+
+
+def best_torso(rgb, outlines, body, arms, index, alone):
+    best = None
+    # the outlines that look most like a torso, as to fit one takes seconds
+    likely = [(fit_torso(rgb, solid, body, arms, index, True) or 0, -at) for at, solid in enumerate(outlines)]
+    for _, at in sorted(likely, reverse=True)[:3]:
+        solid = outlines[-at]
+        camera = fit_torso(rgb, solid, body, arms, index)
+        if camera and (best is None or camera["score"] > best["score"]):
+            best = camera | ({"alone": True} if any(solid is one for one in alone) else {})
+        if best and best["match"] > 0.93:
+            break
+    return best
+
+
+def kept(name, about, find):
+    """What `find` gives, a camera or None. It takes seconds, so it is kept in figures-3d/cameras/
+    for as long as what it is about is the same"""
+    path = os.path.join(ROOT, "cameras", f"{name}.json")
+    about = hashlib.sha1(b"t4" + b"".join(np.ascontiguousarray(each).tobytes() for each in about)).hexdigest()
+    if os.path.isfile(path):
+        with open(path, encoding="utf8") as f:
+            saved = json.load(f)
+        if saved["about"] == about:
+            return saved["camera"] and {key: np.array(value) if isinstance(value, list) else value for key, value in saved["camera"].items()}
+    camera = find()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf8") as f:
+        json.dump({"about": about, "camera": camera and {key: np.asarray(value).tolist() for key, value in camera.items()}}, f)
+    return camera
+
+
+def torso_corners(camera, low, wide):
+    """Where the corners of a torso's flat side are in its photo"""
+    return project(camera, np.array([(-14, 0, -10), (14, 0, -10), (wide, low, -10), (-wide, low, -10)], float))[0]
+
+
+def plane(points, places):
+    """The matrix that takes four points of a flat side to where they are in a photo"""
+    rows, wanted = [], []
+    for (x, y), (u, v) in zip(points, places):
+        rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        wanted += [u, v]
+    return np.append(np.linalg.solve(np.array(rows, float), np.array(wanted, float)), 1).reshape(3, 3)
+
+
+def on_table(rgb):
+    """Whether a photo has a real background: the others are cut out, on white"""
+    return np.median(np.concatenate([rgb[0], rgb[:, 0], rgb[:, -1]]), 0).min() < 0.99
+
+
+def without_underside(rgb, photo):
+    """The corners of a torso's flat side, with the lower ones moved up to its edge if some of
+    its hollow underside is between them: then a line goes all the way across just above"""
+    there = plane([(0, 0), (1, 0), (1, 1), (0, 1)], photo)
+    down = np.linspace(0.8, 1.02, 72)
+    lower, across = np.meshgrid(down, np.linspace(0.06, 0.94, 120), indexing="ij")
+    u, v, w = there @ np.stack([across.ravel(), lower.ravel(), np.ones(lower.size)])
+    seen = np.stack([ndimage.map_coordinates(rgb[..., k], [v / w, u / w], order=1, mode="nearest") for k in range(3)], -1).reshape(*lower.shape, 3)
+    change = np.abs(ndimage.gaussian_filter1d(seen, 1.6, axis=0, order=1)).sum(2)
+    line = np.minimum(change / 0.035, 1).mean(1)
+    edges = [down[k] for k in range(1, len(down) - 1) if line[k - 1] <= line[k] > line[k + 1] and line[k] > 0.95 and 0.83 < down[k] < 0.965]
+    if not edges:
+        return photo
+    u, v, w = there @ np.array([(1, edges[-1], 1), (0, edges[-1], 1)]).T
+    return np.concatenate([np.asarray(photo)[:2], np.stack([u / w, v / w], -1)])
+
+
+def flat_side(rgb, photo, index, body, colour):
+    """The front or back of a torso, which is flat: with its four corners in the photo known, it
+    can be laid straight on a sheet, however the camera was tilted"""
+    shot, camera, sheet = own_side(body, index, colour)
+    points = body.reshape(-1, 3)
+    low = points[:, 1].max()
+    wide = np.abs(points[points[:, 1] > low - 0.1][:, 0]).max()
+    model = np.array([(-14, 0), (14, 0), (wide, low), (-wide, low)])
+    on_sheet = np.array(camera["at"]) + (model - camera["low"]) * camera["scale"]
+    there = plane(on_sheet, photo)
+    height, width = sheet.shape[:2]
+    across, down = np.meshgrid(np.arange(width), np.arange(height))
+    u, v, w = there @ np.stack([across.ravel(), down.ravel(), np.ones(width * height)])
+    straight = np.stack([ndimage.map_coordinates(rgb[..., k], [v / w, u / w], order=3, mode="nearest") for k in range(3)], -1)
+    # a light background was white, whatever the lamp made of it
+    white = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), 0)
+    straight = np.clip(straight.reshape(height, width, 3) / (white if white.min() > 0.5 else 1), 0, 1)
+    face = Image.new("L", (width, height))
+    # its upper corners are cut off, and just inside the edge there is no background in it
+    edge = np.array([(-12, 0), (12, 0), (14.3, 2), (wide, low), (-wide, low), (-14.3, 2)])
+    ImageDraw.Draw(face).polygon([tuple(point) for point in np.array(camera["at"]) + (edge - camera["low"]) * camera["scale"]], fill=1)
+    face = np.asarray(face) > 0
+    inside = ndimage.binary_erosion(face, iterations=7)
+    base = np.array(colour[:3])
+    plain = straight[inside & (np.abs(straight - base).max(2) < 0.28)]
+    if len(plain) > 200:
+        straight = to_part_colour(straight, plain, base, near=True)
+    # the edge itself shines, or shows what is behind it: it gets what is beside it
+    _, (row, column) = ndimage.distance_transform_edt(~inside, return_indices=True)
+    return shot, camera, np.where(ndimage.binary_dilation(face, iterations=4)[..., None], straight[row, column], base)
 
 
 def fixed_print(name):
@@ -657,26 +1075,36 @@ class Figure:
         self.triangles += len(corners)
         self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures)))
 
-    def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8):
+    def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8, near=False):
         """A print from BrickLink's photo, or None, with a note either way"""
-        rgb = open_photo(part["id"])
-        shots, cameras, best = None, None, 0
-        by_hand = self.plan["parts"].get(part["id"], {}).get("photoAt")
-        if by_hand and rgb is not None:
-            whole = np.ones(rgb.shape[:2], bool)
-            shots = [
-                {"rgb": rgb, "solid": whole, "middle": x, "top": top, "bottom": low, "left": max(0, int(x - (low - top) * 0.45)), "right": int(x + (low - top) * 0.45)}
-                for x, top, low in by_hand
-            ]
-        for separate in SEPARATORS if rgb is not None and not shots else []:
+        # drawn straight on: the photo is left alone, and the print is on the same sheet as a side without one
+        rgb = None if self.plan["parts"].get(part["id"], {}).get("straight") else open_photo(part["id"])
+        shots, cameras, laid, best = None, None, None, 0
+        own = self.plan["parts"].get(part["id"], {})
+        if kind == "torso":
+            sides = self.torso_photos(part, rgb, colour, corners, own)
+            if sides:
+                shots, cameras, laid = zip(*(flat_side(photo, there, index, corners, colour) for index, (photo, there, _) in enumerate(sides)))
+                cameras = [camera | about for camera, (_, _, about) in zip(cameras, sides)]
+        for ways in ([SEPARATORS, [by_shade(0.45), by_shade(0.6)]] if kind == "legs" and rgb is not None else []):
+            # the second ones are for photos with shadows, when the usual ones do not fit well
+            if shots and cameras[0]["match"] > 0.955:
+                break
+            outlines = [found[0]["solid"] for found in (find_shots(rgb, kind, colour, separate) for separate in ways) if found]
+            # the whole photo is not a pair of legs
+            outlines = [each for each in outlines if np.concatenate([each[0], each[-1], each[:, 0], each[:, -1]]).mean() < 0.12]
+            # ways that find almost the same outline need only one try
+            outlines = [each for at, each in enumerate(outlines) if not any((each ^ other).sum() < each.sum() * 0.02 for other in outlines[:at])]
+            camera, at = known_camera(part["id"] + ("" if ways is SEPARATORS else "-shade"), rgb, corners, outlines)
+            found = straight_front(rgb, outlines[at], camera, corners, colour, near) if camera and camera["match"] > max(least, 0.92) else None
+            if found and (not shots or camera["match"] > cameras[0]["match"]):
+                shots, cameras, laid = [found[0]], [found[1] | {"match": camera["match"], "angles": camera["angles"]}], [found[2]]
+        for separate in SEPARATORS if rgb is not None and kind not in ("legs", "torso") else []:
             if separate is by_rows and best > 0:
                 break
             found = find_shots(rgb, kind, colour, separate, self.plan["parts"].get(part["id"], {}).get("photoBottom"))
             if not found:
                 continue
-            if kind == "torso":
-                shots = found
-                break
             views = [find_camera(shot, corners, [yaw + 180 * index for yaw in yaws], pitches, least) for index, shot in enumerate(found)]
             if not all(views):
                 continue
@@ -688,7 +1116,7 @@ class Figure:
                 break
         found = len(shots or [])
         cameras = list(cameras or [None] * found)
-        textures = [print_texture(shot, colour, camera) for shot, camera in zip(shots or [], cameras)]
+        textures = list(laid) if laid else [print_texture(shot, colour, camera, near) for shot, camera in zip(shots or [], cameras)]
         shots = list(shots or [])
         fixed = [fixed_print(f"{part['id']}-{side}") for side in (1, 2)]
         for index in range(2):
@@ -712,9 +1140,55 @@ class Figure:
         text = f"print taken from a photo, {'front and back' if found == 2 else 'front only'}" if found else "print drawn by hand"
         if found and by_hand:
             text += f"; {' and '.join(by_hand)} corrected by hand"
-        matches = [camera["match"] for camera in cameras[:found] if camera]
+        matches = [camera["match"] for camera in cameras[:found] if camera and "match" in camera]
         self.note(part, "photo", text, **({"match": round(float(min(matches)), 2)} if matches else {}))
         return {"kind": kind, "shots": shots[:sides], "cameras": cameras[:sides], "textures": textures[:sides]}
+
+    def torso_photos(self, part, rgb, colour, corners, own):
+        """The front of a torso and its back, if there is a photo of it: for each the photo, where
+        its corners are there and how well that fits"""
+        low, wide = corners[..., 1].max(), corners[..., 0].max()
+        by_hand = own.get("photoCorners", [])
+        sides = []
+        if rgb is not None and by_hand and all(by_hand):
+            sides = [(rgb, there, {}) for there in by_hand]
+        elif rgb is not None:
+            separators = [*SEPARATORS, by_shade(0.45), by_shade(0.6)]
+            views = torso_sides(part["id"], rgb, colour, corners, self.arms(colour), separators)
+            # without a camera it is taken to be seen straight on
+            shots = next((found for separate in separators if (found := find_shots(rgb, "torso", colour, separate))), [])
+            if one_torso(shots):
+                shots = shots[:1]
+            for index in range(max(len(views), len(by_hand))):
+                view = views[index] if index < len(views) else None
+                if index < len(by_hand) and by_hand[index]:
+                    sides.append((rgb, by_hand[index], {}))
+                elif view and view["match"] > 0.88:
+                    there = torso_corners(view, low, wide)
+                    sides.append((rgb, without_underside(rgb, there) if on_table(rgb) else there, {"match": view["match"], "angles": view["angles"]}))
+                elif index < len(shots):
+                    middle, top, bottom = (shots[index][key] for key in ("middle", "top", "bottom"))
+                    neck = -corners[..., 1].min()
+                    size = (bottom - top) / (low + neck)
+                    model = np.array([(-14, 0), (14, 0), (wide, low), (-wide, low)])
+                    sides.append((rgb, (middle, top + neck * size) + model * size, {}))
+                elif index == 0 and "fromPicture" in own:
+                    sides.append(None)  # replaced below
+                else:
+                    break
+        # the figure's own picture is straight on, but shows no back
+        if "fromPicture" in own:
+            sides = [(open_picture(own["fromPicture"]["figure"]), own["fromPicture"]["corners"], {}), *(sides[1:] if own["fromPicture"].get("back", True) else [])]
+        return sides
+
+    def arms(self, colour):
+        """Both arms, each with its hand, and where it hangs"""
+        hand = self.load("3820.dat", colour)[0]
+        found = []
+        for file, hangs, place in (("3818.dat", ARM_R, HAND_R), ("3819.dat", ARM_L, HAND_L)):
+            own = np.linalg.inv(hangs) @ place
+            found.append((np.concatenate([self.load(file, colour)[0], hand @ own[:3, :3].T + own[:3, 3]]), hangs))
+        return found
 
     def torso(self, part, colour, file):
         name = part["name"]
@@ -732,7 +1206,19 @@ class Figure:
             for found in re.finditer(r"/\s*([A-Z][\w\- ]*?) Hand(s| Left| Right)\b", name):
                 if found[2] in ("s", f" {side}"):
                     hands[bone] = self.named_colour(found[1], colour)
+            # both in one: "Orange Arm and Dark Bluish Gray Hand Left"
+            both = re.search(rf"/\s*([A-Z][\w\- ]*?) Arm and (?:([A-Z][\w\- ]*?) )?\w+ {side}\b", name)
+            if both:
+                arms[bone] = self.named_colour(both[1], colour)
+                hands[bone] = self.named_colour(both[2] or both[1], arms[bone])
         for bone, arm_file in (("R", "3818.dat"), ("L", "3819.dat")):
+            other = self.plan["parts"].get(part["id"], {}).get(f"arm{bone}")
+            if other:
+                # an arm of another shape, which takes the place of the hand too
+                self.add(f"arm{bone}", other["file"], arms[bone], placing(other))
+                for extra in other.get("also", []):
+                    self.add(f"arm{bone}", extra["file"], self.named_colour(extra.get("colour", ""), hands[bone]), placing(other) @ placing(extra), loose=True)
+                continue
             self.add(f"arm{bone}", arm_file, arms[bone])
             self.add(f"hand{bone}", "3820.dat", hands[bone])
 
@@ -764,7 +1250,7 @@ class Figure:
                 names[bone] = next((f for f in files if f.startswith(start)), names[bone])
         elif re.search(r"p[bx]\d", part["id"]):
             pieces = [self.load(names[bone], colour)[0] + (0, 0 if bone == "hips" else 12, 0) for bone in names]
-            prints = self.photo_print(part, "legs", colour, np.concatenate(pieces), range(-50, 51, 5), range(0, 41, 5))
+            prints = self.photo_print(part, "legs", colour, np.concatenate(pieces), range(-50, 51, 5), range(0, 41, 5), near=both is not colour)
         for bone, file in names.items():
             piece = {**prints, "offset": np.array([0, 0 if bone == "hips" else 12, 0])} if prints else None
             self.add(bone, file, colours[bone], prints=piece)

@@ -75,6 +75,19 @@ Prints LDraw lacks are taken from BrickLink's photos, front and back of each par
 3. Save it as `source_images/figures_3d/<part>-1.png`. Every build uses it from then on.
 4. Build this figure, and the others that have the part (search `figures-3d/part-lists/` for it).
 
+**A torso's print that sits too high, low or crooked**: torsos are straightened by themselves, so this is a photo that did not
+fit. Give the part `fromPicture`, the figure and the four corners of the torso's front in its picture (`source_images/`,
+the `.original` if there is one), which is straight on. Hair, beard or armour in front of the print? Then `photoCorners`: the corners of its front in
+the photo and then those of its back (enlarge `figures-3d/photos/<part>.png` with a grid over it to read them).
+
+**Another print that sits crooked or shifted** comes from a slanted photo, so do not repaint it on the slant. Legs are
+straightened by themselves; if one still fails, or for a helmet, give the part `straight: true` in `scripts/figures3d.yaml`, write the textures again to get a sheet seen straight on, and warp the
+print onto it from the figure's own picture, `source_images/<id>.png`: legs by straight rows (hips, thighs, knees, feet), a
+helmet by matching points (corners of the eyes, mouth, edge of the face). Leave out what is not the part, and shift the
+colours so that the plain areas match the sheet.
+
+**A special arm**, like one with a saw for a hand: `armR` or `armL` on the torso, as Saw Fist's `973pb0487c01` has.
+
 Arms, hands, hair and prints that LDraw has as shapes cannot be corrected this way.
 
 ## A Stud.io file
