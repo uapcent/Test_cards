@@ -498,14 +498,19 @@ figures:
       "85861": { skip: *jet }
       "4589b": { skip: *jet }
       "3386": { skip: *jet }
-  sh0164: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
-  sh0127: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
-  sh0166: { parts: { "4073": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  # Iron Man's thrusters: one under each foot, that moves with the leg, and one under each hand
+  sh0164:
+    parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } }
+    add:
+      - { file: 6141.dat, colour: Trans-Light Blue, on: handR, move: [0, 6, -10] }
+      - { file: 6141.dat, colour: Trans-Light Blue, on: handL, move: [0, 6, -10] }
+  sh0127: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
+  sh0166: { parts: { "4073": { on: legR, move: [-10, 28, 0], also: [{ file: 6141.dat, on: legL, move: [10, 28, 0] }] } } }
   sh0084: { parts: { "4081b": { skip: the gun on the back } } }
   sh0380: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
   sh0213:
     parts:
-      "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] }
+      "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }
       "98138pb035": { skip: &tiles the small armour tiles have nothing to sit on }
       "4085d": { skip: *tiles }
       "54200": { skip: *tiles }

@@ -12,7 +12,6 @@ replaced, and 39 have none and keep their picture. A figure can be in more than 
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 144 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 9 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 2 | Correcting it |
 
 ## When there is a solution
 
@@ -23,16 +22,6 @@ replaced, and 39 have none and keep their picture. A figure can be in more than 
    that is there. The comments in that file explain every field.
 3. Run `npm run figures-3d -- <figure ID>` with the figures from the list, and look at them on
    `#/figures-3d`. This page is written again by the same command.
-
-## Marked by hand
-
-Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm run dev`), and kept in
-`scripts/figure-marks.json`. Take the mark off there once it is right.
-
-| Figure | BrickLink | Theme | Wrong | Should hold | Note |
-| --- | --- | --- | --- | --- | --- |
-| Iron Man | sh0164 | Marvel | – | 4073 trans-blue, on each hand, facing donwards. Representing thrusters. |  |
-| Cole | njo0262 | Ninjago | Texture wrong |  | White strips between the legs and on the toes |
 
 ## No model
 
