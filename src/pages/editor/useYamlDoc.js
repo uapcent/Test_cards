@@ -44,11 +44,3 @@ export function useYamlDoc(raw) {
     }
   };
 }
-
-// Saves text as a file through the browser, the way a download link would
-export function download(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/yaml" }));
-  const link = Object.assign(document.createElement("a"), { href: url, download: filename });
-  link.click();
-  URL.revokeObjectURL(url);
-}

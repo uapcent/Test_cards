@@ -32,7 +32,8 @@ cutout, so there's nothing to protect by skipping existing ones: `thumbnails`
 always redoes every single one, which also means it picks up a hand-fixed
 cutout automatically next time it runs. `npm run register` already leaves
 cutouts to be generated afterwards, so the run-`cutouts`-first ordering only
-matters if you're scripting around it.
+matters if you're scripting around it. A cutout put back in the figure's details
+([how](ui-design.md#marking-what-is-wrong-local-only)) gets its thumbnail at once.
 
 Centering a thumbnail on the whole cutout would centre it on a raised weapon or
 an accessory held out to one side just as much as on the figure itself, so

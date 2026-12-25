@@ -18,7 +18,7 @@ function locate(characters, bricklinkId) {
 // One figure at a time: pin its rarity, put it in a particular sub-theme, or give it an
 // icon of its own (the `overrides` of cards.yaml), and set what the collection says about
 // the variant: whether it is the character's favourite, its description and its source
-// (in the theme file, which is why those come back as a theme download).
+// (in the theme file).
 export default function FiguresPanel({ cards, themes, files }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(null);
@@ -141,7 +141,7 @@ export default function FiguresPanel({ cards, themes, files }) {
           {spot && (
             <>
               <h3 className="ed-subhead">In the collection</h3>
-              <p className="ed-hint">These go in {card.themeKey}.yaml, so they come back as a download of that file.</p>
+              <p className="ed-hint">These go in {card.themeKey}.yaml.</p>
 
               <label>Favourite</label>
               <div className="ed-choice" role="group" aria-label="Favourite">

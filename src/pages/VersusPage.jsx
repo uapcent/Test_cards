@@ -1,16 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { variants } from "../data/collection.js";
+import FigureCredits from "../components/FigureCredits.jsx";
 import { Icon, ThemeIcon } from "../components/icons.jsx";
 import { Button, KeyHints, PageHeader } from "../components/ui/ui.jsx";
+import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
+import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { playUi } from "../lib/sound.js";
+import { canDraw3D } from "../lib/webgl.js";
 import "./versus.css";
+
+// It comes with the 3D library, so only when there is a model to show
+const FighterModel = lazy(() => import("../components/FighterModel.jsx"));
 
 const STORAGE_KEY = "ratings";
 const K = 32;
 const LEADERBOARD_SIZE = 15;
 // how long the winner's blow takes before the next pair comes in
 const STRIKE = 620;
+// in 3D the loser falls to pieces, which has to be seen
+const STRIKE_3D = 950;
+const NOBODY = [];
 
 // One entry per picture, keyed the same way the old page keyed them,
 // so votes saved earlier still count
@@ -20,6 +30,7 @@ function buildEntries() {
     if (!variant.hasImage) continue;
     byId.set(variant.id, {
       id: variant.id,
+      brickLinkId: variant.brickLinkId,
       name: character.name,
       label: variant.label,
       year: variant.year,
@@ -83,12 +94,20 @@ function Counting({ value }) {
 }
 
 // One side of the versus screen. The whole panel is the button. `outcome` is "won" or "lost"
-// while the blow lands, with `change` the points it was worth.
-function Contender({ entry, side, rank, rating, outcome, change, onPick }) {
+// while the blow lands, with `change` the points it was worth. `solid` is whether to show the
+// 3D model, of which `next` may come soon; the picture stands there until it has loaded.
+function Contender({ entry, round, side, rank, rating, outcome, change, solid, next, onFail, onPick }) {
+  const [modelOf, setModelOf] = useState(null);
+  const standing = solid && modelOf === entry.brickLinkId;
+  // switched off, and on again: the picture first, once more
+  useEffect(() => {
+    if (!solid) setModelOf(null);
+  }, [solid]);
   const details = [entry.label || "Standard", entry.year].filter(Boolean).join(" · ");
   const classes = ["contender", `contender--${side}`];
   if (!entry.hasCutout) classes.push("contender--photo");
   if (outcome) classes.push(`contender--${outcome}`);
+  if (standing) classes.push("contender--solid");
 
   return (
     <button
@@ -105,9 +124,10 @@ function Contender({ entry, side, rank, rating, outcome, change, onPick }) {
     >
       <span className="contender__backdrop" aria-hidden="true" />
 
-      {/* keyed so each new pair slides in rather than swapping in place */}
-      <span className="contender__inner" key={entry.id}>
-        <span className="contender__top">
+      {/* keyed so each new pair slides in rather than swapping in place; not the 3D stage,
+          which stays for whoever comes next */}
+      <span className="contender__inner">
+        <span className="contender__top" key={`${entry.id}-top`}>
           <span className="contender__theme">
             <ThemeIcon name={entry.icon} size={18} />
             <span>{entry.themeName}</span>
@@ -125,13 +145,20 @@ function Contender({ entry, side, rank, rating, outcome, change, onPick }) {
 
         <span className="contender__stage">
           {outcome && <span className="contender__change">{outcome === "won" ? "+" : "−"}{change}</span>}
-          <img className="contender__figure" src={entry.cutout} alt="" />
-          <span className="contender__reflection-clip">
-            <img className="contender__reflection" src={entry.cutout} alt="" />
+          <span className="contender__picture" key={entry.id}>
+            <img className="contender__figure" src={entry.cutout} alt="" />
+            <span className="contender__reflection-clip">
+              <img className="contender__reflection" src={entry.cutout} alt="" />
+            </span>
           </span>
+          {solid && (
+            <Suspense fallback={null}>
+              <FighterModel id={entry.brickLinkId} round={round} side={side} outcome={outcome} next={next} className="contender__model" onReady={setModelOf} onFail={onFail} />
+            </Suspense>
+          )}
         </span>
 
-        <span className="contender__plate">
+        <span className="contender__plate" key={`${entry.id}-plate`}>
           <span className="contender__text">
             <span className="contender__name">{entry.name}</span>
             <span className="contender__sub">
@@ -162,6 +189,16 @@ export default function VersusPage() {
   const [striking, setStriking] = useState(null);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Both in 3D or both as pictures, or it would not be a fair fight. `failed` has the models
+  // that did not load, or "all" if this browser shows none after all.
+  const index = useFigureIndex();
+  const { solid } = figureView.use();
+  const [failed, setFailed] = useState(() => new Set(canDraw3D() ? [] : ["all"]));
+  const fail = id => setFailed(before => new Set(before).add(id ?? "all"));
+  const canShow = entry => !failed.has("all") && !failed.has(entry.brickLinkId) && hasModel(index?.[entry.brickLinkId]);
+  const inside = solid && pair.every(canShow);
+  const [next, setNext] = useState(NOBODY);
 
   const leaderboard = useMemo(
     () =>
@@ -198,12 +235,13 @@ export default function VersusPage() {
     const following = pickPair(entries, next);
     // already on their way while the blow lands
     for (const entry of following) new Image().src = entry.cutout;
+    if (solid && following.every(canShow)) setNext(following.map(entry => entry.brickLinkId));
     timer.current = setTimeout(
       () => {
         setPair(following);
         setStriking(null);
       },
-      prefersReducedMotion() ? 0 : STRIKE
+      prefersReducedMotion() ? 0 : inside ? STRIKE_3D : STRIKE
     );
   };
 
@@ -247,26 +285,40 @@ export default function VersusPage() {
 
           <Contender
             entry={pair[0]}
+            round={pair}
             side="left"
             rank={rankOf.get(pair[0].id)}
             rating={ratings[pair[0].id].rating}
             outcome={striking && (striking === pair[0].id ? "won" : "lost")}
             change={lastRound?.change}
+            solid={inside}
+            next={next}
+            onFail={fail}
             onPick={() => vote(pair[0])}
           />
 
           <div className="arena__middle">
             <span className="arena__vs" aria-hidden="true">VS</span>
             <Button small className="arena__skip" data-sound="none" onClick={skip}>Skip</Button>
+            {index && !failed.has("all") && (
+              <button type="button" className="arena__solid" aria-pressed={solid} aria-label="Show in 3D" title={solid ? "Show the pictures" : "Show in 3D"} onClick={() => figureView.set({ solid: !solid })}>
+                <Icon name="solid" size={17} />
+                3D
+              </button>
+            )}
           </div>
 
           <Contender
             entry={pair[1]}
+            round={pair}
             side="right"
             rank={rankOf.get(pair[1].id)}
             rating={ratings[pair[1].id].rating}
             outcome={striking && (striking === pair[1].id ? "won" : "lost")}
             change={lastRound?.change}
+            solid={inside}
+            next={next}
+            onFail={fail}
             onPick={() => vote(pair[1])}
           />
         </section>
@@ -307,6 +359,7 @@ export default function VersusPage() {
           ) : (
             <p className="leaderboard__empty">No votes yet. Pick a figure and the ranking starts here.</p>
           )}
+          {inside && <FigureCredits />}
         </aside>
       </div>
 

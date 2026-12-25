@@ -128,7 +128,6 @@
   flex-direction: column;
   height: 100%;
   padding: 16px 30px 18px;
-  animation: contender-in-left 0.22s ease-out;
 }
 
 /* Each row is skewed back around its own middle rather than the whole block
@@ -140,7 +139,15 @@
   transform: skewX(8deg);
 }
 
-.contender--right .contender__inner {
+.contender__top,
+.contender__picture,
+.contender__plate {
+  animation: contender-in-left 0.22s ease-out;
+}
+
+.contender--right .contender__top,
+.contender--right .contender__picture,
+.contender--right .contender__plate {
   animation-name: contender-in-right;
 }
 
@@ -226,6 +233,37 @@
   --figure-height: min(400px, calc(100cqh - 84px));
 }
 
+.contender__picture {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  max-width: 100%;
+}
+
+/* the 3D figure, over its picture, which goes once the model is there. Larger than the stage:
+   it needs room to jump, and the panel cuts off what is too much */
+.contender__model {
+  position: absolute;
+  inset: -34px -30px 0;
+  opacity: 0;
+}
+
+.contender__model canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contender--solid .contender__model {
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+.contender--solid .contender__picture {
+  visibility: hidden;
+}
+
 .contender__figure {
   flex-shrink: 0;
   height: var(--figure-height);
@@ -238,6 +276,24 @@
 .contender:focus-visible .contender__figure {
   transform: translateY(-6px) scale(1.03);
 }
+
+.arena__solid {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 6px;
+  background: rgb(12 14 19 / 0.6);
+  color: var(--text);
+  font: 700 var(--t-2) var(--display);
+  cursor: pointer;
+}
+
+.arena__solid:hover { border-color: var(--text); }
+.arena__solid[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.arena__solid:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* the same picture flipped, clipped to its feet, as on the Showcase */
 .contender__reflection-clip {
@@ -558,6 +614,11 @@
 
   .arena__skip {
     padding: 0 8px;
+    font-size: var(--t-1);
+  }
+
+  .arena__solid {
+    padding: 4px 8px;
     font-size: var(--t-1);
   }
 

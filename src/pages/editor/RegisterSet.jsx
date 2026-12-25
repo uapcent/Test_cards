@@ -12,7 +12,7 @@ import { callDevServer, describeVariants, guessTheme, splitBrickLinkName } from 
 // registered the way the figure tab would, with the fields filled in. The set goes to
 // sets.yaml. A replica set (not official LEGO) marks the figures it brings as replicas.
 // Nothing is written here: the set goes into the page's list, and the files come from its
-// downloads. See setsYaml.js for what is written where.
+// save. See setsYaml.js for what is written where.
 
 const sameNameOf = (characters, name) =>
   characters.map((character, index) => ({ character, index })).filter(({ character }) => character.name.trim().toLowerCase() === name.trim().toLowerCase());
@@ -140,7 +140,7 @@ export default function RegisterSet({ pendingFigures, pendingSets, docs, onAdd }
                   catalog page
                 </a>
               </p>
-              {alreadySaved && <p className="ed-hint ed-hint--warn">Already in sets.yaml. Downloading replaces that entry.</p>}
+              {alreadySaved && <p className="ed-hint ed-hint--warn">Already in sets.yaml. Saving replaces that entry.</p>}
               {alreadyListed && <p className="ed-hint ed-hint--warn">Already in the list. Adding it again replaces it there.</p>}
             </div>
           </div>

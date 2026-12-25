@@ -2,7 +2,7 @@
 
 Figures as 3D models, rebuilt from their parts, so that they can take any pose, be seen from
 any side and be taken apart. 482 of the 522 figures with a card have one; the other 40 keep their
-picture ([why](#what-is-not-right-yet)). They are in three places: the details of a figure, where you can turn it; the battle, which
+picture ([why](#what-is-not-right-yet)). They are in four places: the details of a figure, where you can turn it; Versus; the battle, which
 has a button for the flat board; and the packs, where a Legendary or Gold card is built in front
 of you.
 
@@ -11,6 +11,7 @@ npm run figures-3d                        # every figure with a card
 npm run figures-3d -- njo0009             # only these; any BrickLink ID in the collection works
 npm run figures-3d -- --theme star-wars   # one theme, by its key in themes.yaml
 npm run figures-3d -- --fetch             # collect the parts and photos, build nothing
+npm run figures-3d:gaps                   # only write the list of what is missing
 npm run dev                               # Play > Battle, and #/figures-3d to look them over
 ```
 
@@ -57,7 +58,7 @@ which figures have a card, so after registering a figure, run it with that figur
 stored in fewer bits (`KHR_mesh_quantization`), and the whole file is gzipped, because GitHub Pages
 does not compress `.glb` files by itself. `src/lib/three/figures.js` looks at the first bytes to see whether
 it still has to unpack one: some servers, `npm run dev` among them, let the browser do it. three.js is a separate 170 kB download, made only when a fight starts, a
-pack holds someone to build, or a figure's details are opened.
+pack holds someone to build, or Versus or a figure's details show one with a model.
 
 **Prints.** If LDraw has the printed part, its print is real geometry. If not, the print is
 taken from BrickLink's photo of the part: the script finds the camera the photo was taken
@@ -74,13 +75,78 @@ y is up and the face looks to +z.
 ## Correcting a figure
 
 Open `#/figures-3d`, which exists only under `npm run dev`: each model beside its picture, with the poses, the moves, and a list of
-what is missing or replaced. *Only those to look at* leaves the ones with such a note.
+what is missing or replaced. *Show: not exact* leaves the ones with such a note.
 Corrections go in `scripts/figures3d.yaml` (its comments explain every field), followed by
 `npm run figures-3d`. It is not in `data/` because everything there ends up in the site.
+
+What is wrong and not in those notes, you
+[mark by hand](ui-design.md#marking-what-is-wrong-local-only), there or in the figure's details.
 
 A figure that does not turn out well can be marked `flat: <why>`, and gets no model: the 3D battle then shows its
 cutout standing on a base, and its card has no build and its details
 show only the picture. The same happens by itself when a model does not load.
+
+### A figure built from bricks
+
+A droid or an animal made of small bricks has no place for its parts in a minifigure, and BrickLink's
+list does not say where they go. Build it in Stud.io, save it named after its BrickLink ID, and:
+
+```bash
+npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
+```
+
+- Only the list of parts in the file is read (`scripts/lib/studio.js`): number, colour and place. The
+  shapes come from ldraw.org like all others, never from the Stud.io file. An LDraw export
+  (`.ldr`) works as well.
+- The list is kept in `scripts/figures3d-builds/`, and later builds use it. Remove the figure's `flat`
+  from `scripts/figures3d.yaml`.
+- Where it stands in Stud.io does not matter, but its front should be the front there. If it is not,
+  `facing: 180` in the figure's notes turns it.
+- Stud.io has BrickLink's numbers for prints (`3070bpb174`), which are looked up on ldraw.org. A print it
+  does not have is left out and noted in [the gaps](figures-3d-gaps.md).
+- It is one block without joints, so only movements of the whole body show; `waddle` is made for that.
+  It is built and falls apart brick by brick.
+- Something worn by an ordinary minifigure, such as wings of bricks, cannot be brought in this way yet: a
+  file with a torso or a head in it is refused.
+
+### Correcting a print
+
+On `#/figures-3d`, *Textures: Show them* gives the front and the back of each part with a print
+from a photo. Download one, correct it in any drawing program, and *Put back*: the model is built again
+in some ten seconds, along with every other figure that has the same part. The picture may be larger
+than it was, for a sharper print, but has to keep its shape. *Undo* deletes the corrected one.
+
+- A side without a print, such as the back of most legs, comes as a sheet in the part's own
+  colour, a little darker around the part. Draw on it to give that side a print.
+- Corrected prints are kept in `source_images/figures_3d/`, named by part and side
+  (`973pb2490c01-1.png` is the front, `-2` the back), and every build uses them before the photo.
+- Prints that LDraw has are shapes and not pictures, so they are not there. Nor are arms, hands
+  and hair.
+
+`npm run figures-3d -- --textures njo0262` writes the same pictures to `figures-3d/textures/`.
+
+## How a figure stands
+
+While nothing happens, a figure stands in its own way. `data/personalities.yaml` says who has
+which, by the character's name, or by BrickLink ID where one variant differs:
+
+| Personality | What it does |
+| --- | --- |
+| `calm` | Breathes and looks around. Everyone not in the file. |
+| `rickety` | Cannot keep its balance, and now and then its head spins all the way round. Skeletons, without being in the file. |
+| `afraid` | Trembles, looks over its shoulder, and hides behind its hands. |
+| `brave` | Chest out, and now and then a fist in the air. |
+| `flying` | Hangs in the air, moving its legs. |
+| `sinister` | Leans forward, rubs its hands and laughs. |
+| `brute` | Stands wide, breathes heavily and shows its strength. |
+| `robot` | Turns in jerks. |
+| `waddle` | Walks on the spot, rocking from one short leg to the other. For one built from bricks. |
+| `wise` | Hands together, nods. |
+| `still` | Does not move, like a statue. |
+
+The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
+pose. *Idle* on `#/figures-3d` tries any of them on any figure, without changing the file. With reduced
+motion nobody moves.
 
 ## In the battle
 
@@ -102,6 +168,11 @@ labels over it.
 `src/lib/figureView.js` remembers whether the 3D view is on. See
 [ui-design.md](ui-design.md#figure-details).
 
+## In Versus
+
+`src/components/FighterModel.jsx` is one of the two figures. Its canvas stays when the next pair
+comes; only the figure on it changes. See [ui-design.md](ui-design.md#play-versus).
+
 ## In the packs
 
 `src/pages/packs/BuildShow.jsx` plays before a Legendary card is turned over, and before a Gold
@@ -112,27 +183,23 @@ to the hair; the order is by bone, in `build.js`. See
 
 ## What is not right yet
 
-`#/figures-3d` lists this part by part, with *Only those to look at*; the reasons are in
-`scripts/figures3d.yaml`. This is the summary, as of December 2026.
+[figures-3d-gaps.md](figures-3d-gaps.md) lists every figure that lacks a piece, has another one
+in its place or has no model, with the BrickLink number of each part to look for and what to do
+once there is a solution. `npm run figures-3d` writes it again at the end, from what the builder
+noted; `npm run figures-3d:gaps` writes only the list. `#/figures-3d` shows the same notes beside
+each model.
 
-**40 figures keep their picture.**
-
-- 30 have no body or head in LDraw, or are built from small bricks instead of figure parts:
-  njo0062, njo0063, njo0113, njo0126; sw0359, sw0591, sw0911, sw1340, sw1380, sw1414; sh0147,
-  sh0375, sh0384, sh0504, sh0526, sh0685, sh0861, colspi13; tlm091, tlm092, tlm093, mm001,
-  mm010, col446; coldnd06, coldnd07, idea186; toy003, toy004, toy008.
-- 10 have no part list on BrickLink, so there is nothing to build from: TP285, TP286, TP287,
-  tp301, tp302, 80564, trn102a, 4j006, dim014b, cre003.
-
-**170 models are not exact.** The other 312 have every part.
-
-- 144 have a **stand-in**, a similar part where LDraw lacks the shape. Mostly hair and helmets:
-  elf hair without the ears, crowns, horns, hats joined to hair. Also capes with an unusual
-  edge, shoulder armour, and bare or furry feet.
-- 37 **miss a part**: usually what hangs on the back (a jet, a gun, extra mechanical arms), or
-  small armour tiles.
-- 9 have a part **without its print**, because no photo of it could be used.
-- njo0262 has white strips between the legs and on the toes, where the photo shows no print.
+What the builder cannot know has to be [marked by hand](#correcting-a-figure).
 
 LDraw keeps growing. To look for a part again, delete its entry in `ldraw-search.json` and
 its line in the corrections file.
+
+## Tried, not built
+
+**Things in their hands.** The hole of a hand is always in the same place, so an LDraw sword or
+lightsaber fits with `on: handR, move: [0, 0, -10]`, and follows the arm in every move. What it needs:
+
+- Each item as one model of its own (`assets/figures_3d/items/`), put in the hand by the browser. Built
+  into the figures, every change would mean building and pushing them again.
+- Who holds what in which hand. *Holds* in the marks collects that, in words, until there is a chooser.
+- Personalities that know about it: some hand movements (rubbing them, hiding behind them) do not suit a sword.

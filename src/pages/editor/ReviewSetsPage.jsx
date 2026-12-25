@@ -4,7 +4,8 @@ import { setCatalogUrl, setNumber } from "../../data/sets.js";
 import { themeName, themes } from "../../data/collection.js";
 import { catalogUrl } from "../../../scripts/lib/bricklink.js";
 import { themeText } from "./registerYaml.js";
-import { download, useYamlDoc } from "./useYamlDoc.js";
+import SaveFiles from "./SaveFiles.jsx";
+import { useYamlDoc } from "./useYamlDoc.js";
 import { useThemeFiles } from "./useThemeFiles.js";
 import "./editor.css";
 
@@ -191,21 +192,12 @@ export default function ReviewSetsPage() {
             Review sets <span className="ed-badge">local only</span>
           </h1>
           <p>
-            Finds where the sets and the figures disagree and asks what is true. Changes stay in this tab until you download the
-            files and put them over the ones in <code>data/</code>. “Came loose” only hides the question, in this browser.
+            Finds where the sets and the figures disagree and asks what is true. Changes stay in this tab until you press Save,
+            which writes them to the files in <code>data/</code>. “Came loose” only hides the question, in this browser.
           </p>
         </div>
         <div className="ed-downloads">
-          {setsDoc.dirty && (
-            <button type="button" className="ed-button ed-button--primary" onClick={() => download("sets.yaml", setsDoc.text())}>
-              sets.yaml
-            </button>
-          )}
-          {themeFiles.dirtyKeys.map(key => (
-            <button key={key} type="button" className="ed-button ed-button--primary" onClick={() => download(`${key}.yaml`, themeFiles.text(key))}>
-              {key}.yaml
-            </button>
-          ))}
+          <SaveFiles files={[...(setsDoc.dirty ? [{ name: "sets", text: setsDoc.text() }] : []), ...themeFiles.dirtyKeys.map(name => ({ name, text: themeFiles.text(name) }))]} />
           {dirty && (
             <button
               type="button"
@@ -223,7 +215,7 @@ export default function ReviewSetsPage() {
 
       <p className="ed-summary">
         <b>{total}</b> question{total === 1 ? "" : "s"} open across <b>{sets.length}</b> sets.
-        {dirty ? " Unsaved changes: download the files above." : ""}
+        {dirty ? " Not saved yet." : ""}
       </p>
 
       <div className="ed-tabs" role="tablist" aria-label="Questions">

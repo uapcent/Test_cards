@@ -37,6 +37,8 @@ const ease = t => t * t * (3 - 2 * t);
 const euler = new THREE.Euler();
 const turned = new THREE.Quaternion();
 const radians = THREE.MathUtils.degToRad;
+// from the middle to the outer edge of a foot
+const FOOT = 0.4;
 
 export const poseOf = (name, extra) => ({ ...POSES[name], body: { ...POSES[name].body, ...extra } });
 
@@ -60,20 +62,9 @@ export function applyPose(figure, pose) {
     bone.quaternion.copy(figure.rest[name].quaternion).multiply(turned.setFromEuler(euler));
   }
   const { y, z, turn, lean, tilt } = { ...BODY, ...pose.body };
-  figure.body.position.set(0, y, z);
+  // tilted, it stands on the edge of one foot; without this the other would go into the floor
+  figure.body.position.set(0, y + Math.abs(Math.sin(radians(tilt))) * FOOT, z);
   figure.body.rotation.set(radians(lean), radians(turn), radians(tilt), "YXZ");
-}
-
-// Standing still, alive: a slow breath, and a look around now and then
-export function idlePose(seconds, seed = 0) {
-  const breath = Math.sin(seconds * 2.1 + seed * 1.7);
-  const look = Math.sin(seconds * 0.45 + seed * 2.3) ** 5;
-  return {
-    armR: -8 + breath * 4,
-    armL: -8 - breath * 4,
-    head: [breath * 1.5, look * 28, 0],
-    body: { turn: Math.sin(seconds * 0.6 + seed) * 3, lean: breath * 0.8 }
-  };
 }
 
 // Where a move is at a moment, or null once it is over

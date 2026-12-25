@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { parse } from "yaml";
 import { catalogUrl, ID_PATTERN } from "../../../scripts/lib/bricklink.js";
 import { themes } from "../../data/collection.js";
+import { inWords, markOf, useFigureMarks } from "./figureMarks.js";
 import { themeText } from "./registerYaml.js";
 import "./editor.css";
 
@@ -10,6 +11,7 @@ const BASE = import.meta.env.BASE_URL;
 // What can be wrong with a figure, worst first. `level` says how much it matters:
 // a problem stops a figure from showing or becoming a card, a note is only missing detail.
 const CHECKS = {
+  marked: { level: "problem", label: "Marked by hand", help: "In the figure's details, or on the 3D figures page." },
   "no-code": { level: "problem", label: "No BrickLink code", help: "Without a code there is no picture, and no card." },
   "bad-code": { level: "problem", label: "Odd code", help: "Not the shape of a BrickLink ID, so its picture will not be found." },
   "duplicate-code": { level: "problem", label: "Code used twice", help: "A code is one specific figure; two entries share it." },
@@ -46,7 +48,7 @@ function readVariants() {
   });
 }
 
-function checkVariants(rows, files) {
+function checkVariants(rows, files, marks) {
   const has = {
     source: new Set(files.source.map(idOf)),
     cutouts: new Set(files.cutouts.map(idOf)),
@@ -63,7 +65,7 @@ function checkVariants(rows, files) {
   return rows.map(row => {
     const { variant } = row;
     const id = variant?.image == null ? null : String(variant.image);
-    const issues = [];
+    const issues = id && marks[id] ? ["marked"] : [];
     if (!variant || !id) {
       issues.push("no-code");
     } else if (isRemote(id)) {
@@ -132,7 +134,8 @@ export default function CheckPage() {
     scan();
   }, [scan]);
 
-  const rows = useMemo(() => (files ? checkVariants(readVariants(), files) : []), [files]);
+  const { marks } = useFigureMarks();
+  const rows = useMemo(() => (files ? checkVariants(readVariants(), files, marks) : []), [files, marks]);
   const stray = useMemo(() => (files ? strayFiles(rows, files) : []), [rows, files]);
 
   if (!import.meta.env.DEV) return null;
@@ -224,6 +227,7 @@ export default function CheckPage() {
                     <p className="ed-hint">
                       {row.theme.name} · {row.id ? <a href={catalogUrl(row.id)} target="_blank" rel="noreferrer">{row.id}</a> : String(row.variant?.image ?? "no code")}
                     </p>
+                    {row.issues.includes("marked") && <p className="ed-hint ed-hint--warn">{inWords(markOf(marks, row.id))}</p>}
                   </div>
                   <div className="ed-tags">
                     {row.issues.map(issue => (

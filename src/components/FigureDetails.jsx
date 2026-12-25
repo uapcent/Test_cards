@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { themesByKey } from "../data/collection.js";
 import { setsByFigure } from "../data/sets.js";
-import { hasModel, loadFigureIndex } from "../lib/figureIndex.js";
+import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
 import { canDraw3D } from "../lib/webgl.js";
 import FigureCredits from "./FigureCredits.jsx";
@@ -23,16 +23,12 @@ const Out = ({ href, children }) => (
 // It comes with the 3D library, so only when there is a model to show
 const FigureModel = lazy(() => import("./FigureModel.jsx"));
 
+// Under `npm run dev` only: to mark what is wrong with the picture or the model
+const FigureMarks = import.meta.env.DEV ? lazy(() => import("../pages/editor/FigureMarks.jsx")) : null;
+
 // Whether this variant has a 3D model that this browser can show
 function useHasModel(id) {
-  const [index, setIndex] = useState(null);
-  useEffect(() => {
-    let left = false;
-    loadFigureIndex().then(found => !left && setIndex(found));
-    return () => {
-      left = true;
-    };
-  }, []);
+  const index = useFigureIndex();
   return !!id && hasModel(index?.[id]) && canDraw3D();
 }
 
@@ -143,6 +139,11 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
           {variant.catalogUrl && <Fact name="BrickLink"><Out href={variant.catalogUrl}>{variant.brickLinkId}</Out></Fact>}
         </dl>
         {available && <FigureCredits />}
+        {FigureMarks && variant.brickLinkId && (
+          <Suspense fallback={null}>
+            <FigureMarks key={variant.id} variant={variant} solid={available} />
+          </Suspense>
+        )}
       </div>
     </article>
   );

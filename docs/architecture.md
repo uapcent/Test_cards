@@ -69,12 +69,12 @@ reading this model and deciding how to draw it.
 | Packs: Open | `#/packs` | Choose a booster, open it, and the unlock show. See below. |
 | Packs: Roster | `#/roster` | Who the packs have unlocked. |
 | Packs: Album | `#/album` | The cards pulled. |
-| Play: Versus | `#/versus` | Elo voting between two pictures. |
+| Play: Versus | `#/versus` | Elo voting between two figures, in 3D if both have a model. |
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 
 The local tools are added in `src/App.jsx` only under `npm run dev`. The battle's 3D board
-and three.js are a separate file, fetched when a fight starts or a pack holds a legendary
-figure to build. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
+and three.js are a separate file, fetched when a fight starts, a pack holds a legendary
+figure to build, or Versus or the details show a figure that has a model. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 

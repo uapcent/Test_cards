@@ -1,7 +1,9 @@
 // The 3D figures, made by `npm run figures-3d`. See docs/figures-3d.md.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { personalityOf } from "../../data/personality.js";
 import { loadFigureIndex } from "../figureIndex.js";
+import { FLYING } from "./personalities.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
 const loader = new GLTFLoader();
@@ -9,9 +11,10 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height }
+//   { root, body, bones, rest, height, personality }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
-// bones are its joints by name. A flat one has no bones.
+// bones are its joints by name. A flat one has no bones. The height is as it stands or, if it
+// flies, as it hangs there.
 function standUp(model, bones) {
   const box = new THREE.Box3().setFromObject(model);
   model.position.y -= box.min.y;
@@ -75,13 +78,19 @@ export function frameFor(figure, shape) {
   // wide wings may reach out of the picture, or the one who wears them would be tiny
   const reach = Math.min(1.9, Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) * 1.05);
   // a stage shows as much to the sides of a narrow canvas as of a square one
-  const high = (box.max.y / FILLS / 2) * Math.min(shape, 1);
+  const high = (Math.max(box.max.y, figure.height) / FILLS / 2) * Math.min(shape, 1);
   const distance = Math.max(high, reach / Math.max(shape, 1)) / HALF_VIEW + reach * 0.4;
   const seen = (2 * distance * HALF_VIEW) / Math.min(shape, 1);
   const middle = seen * (0.5 - FEET);
   const from = new THREE.Vector3(0.24, 0.1, 0.96).setLength(distance);
   return { position: [from.x, middle + from.y, from.z], target: [0, middle, 0] };
 }
+
+// It was built again, so the one here is no longer it
+export const forgetModel = id => void models.delete(id);
+
+// Has it at hand for later
+export const preloadModel = id => void loadModel(id).catch(() => {});
 
 export async function createModel(id) {
   const scene = await loadModel(id);
@@ -91,7 +100,11 @@ export async function createModel(id) {
   });
   const { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL } = bones;
   const joints = { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL };
-  return standUp(scene, Object.fromEntries(Object.entries(joints).filter(([, bone]) => bone)));
+  const figure = standUp(scene, Object.fromEntries(Object.entries(joints).filter(([, bone]) => bone)));
+  // a skeleton's hands are part of its arms, and something built from bricks has neither
+  figure.personality = personalityOf(id) ?? (handR || !armR ? "calm" : "rickety");
+  if (figure.personality === "flying") figure.height += FLYING;
+  return figure;
 }
 
 // The picture on a stand, for a figure without a model

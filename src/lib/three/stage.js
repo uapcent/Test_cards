@@ -4,7 +4,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { applyPose, idlePose, movePose } from "./poses.js";
+import { PERSONALITIES } from "./personalities.js";
+import { applyPose, movePose } from "./poses.js";
 
 const GRAVITY = 14;
 const FALL_SECONDS = 1.3;
@@ -55,7 +56,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   // the wheel is for scrolling the page
   controls.enableZoom = false;
 
-  // actor: { figure, seed, move, began, start, hold }
+  // actor: { figure, idle, since, seed, move, began, last, hold }
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
@@ -82,7 +83,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     timer.update(now);
     const seconds = timer.getElapsed();
     for (const actor of actors) {
-      const rest = actor.hold ?? (calm ? {} : idlePose(seconds, actor.seed));
+      actor.since ??= seconds;
+      const rest = actor.hold ?? (calm ? {} : actor.idle(seconds - actor.since, actor.seed));
       if (actor.move) {
         actor.began ??= seconds;
         const pose = movePose(actor.move, seconds - actor.began, actor.last ?? {}, rest);
@@ -131,7 +133,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       figure.root.position.set(...position);
       figure.root.rotation.y = facing;
       scene.add(figure.root);
-      const actor = { figure, seed, move: null, began: null, last: null, hold: null };
+      const actor = { figure, idle: PERSONALITIES[figure.personality] ?? PERSONALITIES.calm, since: null, seed, move: null, began: null, last: null, hold: null };
       actors.add(actor);
       return actor;
     },
@@ -149,7 +151,9 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       const { root, bones, body } = actor.figure;
       root.updateMatrixWorld(true);
       // children first, or a leg would leave with the hips it hangs from
-      const nodes = Object.values(bones).length ? Object.values(bones).reverse() : [body];
+      // and one of bricks is a single bone, that comes apart in bricks
+      const all = Object.values(bones).reverse();
+      const nodes = all.length > 1 ? all : all.length ? [...all[0].children] : [body];
       const pieces = nodes.map(node => {
         scene.attach(node);
         return {

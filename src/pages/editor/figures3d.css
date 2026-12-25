@@ -71,3 +71,7 @@
 .f3__notes .is-wrong b {
   color: var(--gold);
 }
+
+/* marking what is wrong */
+.f3__mark { margin-left: auto; color: #ff7a6b; font-size: 13px; }
+.f3__mark + .ed-dot { margin-left: 6px; }

@@ -10,6 +10,7 @@ export default function FigureSheet({ character, variantIndex, onVariant, onClos
   useEffect(() => {
     const onKeyDown = event => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.target.matches?.("input, textarea")) return;
       event.preventDefault();
       if (count > 1) onVariant((variantIndex + (event.key === "ArrowRight" ? 1 : -1) + count) % count);
     };

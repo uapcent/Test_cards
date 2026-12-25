@@ -22,7 +22,7 @@ const APPROACH = { armR: [-1, 0, 0], armR2: [-1, 0, 0], armL: [1, 0, 0], armL2: 
 // "torso-1" is armour on the torso: after the arms, before the head
 function rankOf(name) {
   const [bone, loose] = name.split("-");
-  return bone === "torso" && loose ? ORDER.indexOf("head") - 0.5 : ORDER.indexOf(bone) + (loose ? 0.1 * loose : 0);
+  return bone === "torso" && loose ? ORDER.indexOf("head") - 0.5 + 0.005 * loose : ORDER.indexOf(bone) + (loose ? 0.1 * loose : 0);
 }
 
 const ease = t => t * t * (3 - 2 * t);
@@ -48,8 +48,9 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
 
   const nodes = [];
   figure.root.traverse(node => {
-    // a mesh of several materials is loaded as a group of meshes
-    if (rankOf(node.name) >= 0) nodes.push(node);
+    // A mesh of several materials is loaded as a group of meshes. A bone without any shape of
+    // its own, as when all of it is bricks, is no piece
+    if (rankOf(node.name) >= 0 && (node.isMesh || node.children.some(child => child.isMesh && rankOf(child.name) < 0))) nodes.push(node);
   });
   const homes = nodes.map(node => ({ node, parent: node.parent, position: node.position.clone(), quaternion: node.quaternion.clone() }));
 

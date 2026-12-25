@@ -1,0 +1,234 @@
+# How the 3D figures stand when nothing is happening. Read by src/data/personality.js; the
+# ways themselves are in src/lib/three/personalities.js.
+#
+# A name is a character's, as in the theme files, and covers all of its variants. A BrickLink
+# ID is one variant, and goes before the name. Whoever is not here is calm, and a skeleton
+# nobody named is rickety.
+#
+#   rickety   cannot keep its balance; its head spins all the way round now and then
+#   afraid    trembles, looks over its shoulder, hides behind its hands
+#   brave     chest out, and a fist in the air now and then
+#   flying    hangs in the air and moves its legs
+#   sinister  hunched, slowly swaying; now and then it laughs
+#   brute     breathes heavily, and beats its chest
+#   robot     moves one joint at a time, in steps
+#   waddle    walks on the spot, rocking from one short leg to the other; for one built from bricks
+#   wise      hardly moves; a bow now and then
+#   still     a statue
+#   calm      breathes, and looks around
+
+flying:
+  - Iron Man
+  - War Machine
+  - Falcon
+  - Vision
+  - Storm
+  - Magneto
+  - Captain Marvel
+  - Nova
+  - Adam Warlock
+  - Vulture
+  - Thor
+  - Scarlet Witch
+  - Dr Strange
+  - Superman
+  - Supergirl
+  - Superboy
+  - Shazam
+  - Hawkman
+  - Hawkgirl
+  - Green Lantern
+  - Sinestro
+  - Martian Manhunter
+  - Blue Beetle
+  - Killer Moth
+  - General Zod
+  - sh0146 # Batman, with his space wings
+  - Watto
+  - Jetpack Racer
+  - Ghost Archer
+
+brave:
+  - Captain America
+  - Wonder Woman
+  - Aquaman
+  - Batman
+  - Robin - Dick Grayson
+  - Robin - Damian Wayne
+  - She-Hulk
+  - Black Panther
+  - Wolverine
+  - Kai
+  - Kai ZX
+  - Lloyd
+  - Lloyd ZX
+  - Dareth
+  - First Spinjitzu Master
+  - Aragorn
+  - Boromir
+  - Gimli
+  - Faramir
+  - Harry Potter
+  - Luffy
+  - Zoro
+  - Shanks
+  - Johnny Thunder
+  - Indiana Jones
+  - Chase McCain
+  - Pirate Captain
+  - Lion Knight
+  - Dragon Knight Scale Mail
+  - Dwarf Barbarian
+  - Dragonborn Paladin
+  - Princess Leia
+  - Ahsoka Tano
+  - Mace Windu
+  - Captain Rex
+  - Commander Cody
+  - Fireman
+  - Orion
+
+afraid:
+  - Truck Driver
+  - Armored Truck Driver
+  - Jar Jar Binks
+  - C-3PO
+  - Lil' Nelson
+  - Postman (Mailman)
+  - Administration Agent
+  - Frodo Saquet
+  - Samwise Gamgee
+  - Merry Brandybuck
+  - Pippin Took
+  - Ron Weasley
+  - Usopp
+  - Scarecrow
+  - Goatherd
+  - Chess Pawn
+  - Lion Knight Pawn
+  - Gnome Fighter
+  - Halfling Druid
+  - Alien Tourist
+  - Kebab Bob
+  - Emmet
+  - Garbage Man Grant
+  - LOM Assistant
+  - Marty McFly
+  - Rebel Friend
+
+sinister:
+  - Loki
+  - Green Goblin
+  - Mysterio
+  - Dr Doom
+  - Dr. Octopus (Otto Octavius)
+  - Agatha Harkness
+  - The Joker
+  - Harley Quinn
+  - Two Face
+  - Poison Ivy
+  - The Penguin
+  - The Riddler
+  - Lex Luthor
+  - Brainiac
+  - Reverse Flash
+  - Ra's Al Ghul
+  - Garmadon
+  - Lord Garmadon
+  - Morro
+  - Clouse
+  - Harumi
+  - Loyalist Leader
+  - Darth Maul
+  - Darth Vader
+  - Chancellor Palpatine
+  - Count Dooku
+  - Asajj Ventress
+  - Gollum
+  - Nazgûl
+  - Sauron
+  - Mouth of Sauron
+  - Saruman the White
+  - Voldemort
+  - Draco Malfoy
+  - Buggy the Clown
+  - Lord Vampyre
+  - Lord Vampyre's Bride
+  - Vampire Knight
+  - Jester with Quiver
+  - Szass Tam
+  - The Lady of Pain
+  - Strahd von Zarovich
+  - Slyboots / Sam Sinister
+  - City Burglar
+  - President Business
+
+brute:
+  - Hulk
+  - Venom
+  - Lizard
+  - Drax
+  - Crossbones
+  - Bane
+  - Bizarro
+  - Chewbacca
+  - Uruk-hai Warrior
+  - Swamp Creature
+  - Saw Fist
+  - Trash Monster
+  - King Kahuka
+  - General Vex
+  - Stone Army Swordsman
+
+robot:
+  - Ultron
+  - Ultron Sentry
+  - Cyborg
+  - Nindroid
+  - Pixal
+  - TC-14
+  - R2-D2
+  - R4-P17
+  - R5-D8 / R5-D4
+  - R7-A7
+  - Battle Droid
+  - Battle Droid Pilot
+  - Super Battle Droid
+  - General Grievous
+  - Cyberman
+  - Robo SWAT
+  - Robo SWAT - Cap
+  - Wiley Fusebot
+  - Nurse Android
+  - Robot T. rex
+
+waddle:
+  - Gonk Droid
+  - PK Droid
+
+rickety:
+  - Zombie Driver
+  - Dummy, Training
+  - Soldier of the Dead
+  - King of the Dead
+
+wise:
+  - Sensei Wu
+  - Wu Sensei
+  - Mystake
+  - Yoda
+  - Obi-Wan Kenobi
+  - Ben Kenobi
+  - Qui-Gon Jinn
+  - Gandalf
+  - Gandalf the White
+  - Elrond
+  - Galadriel
+  - Vitruvius
+  - Green Wizard
+  - Elf Wizard
+  - Alfred Pennyworth
+
+still:
+  - Statue
+  - King of Gondor Statue

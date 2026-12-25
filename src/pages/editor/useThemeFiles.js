@@ -5,8 +5,7 @@ import { OUTPUT } from "./useYamlDoc.js";
 
 // The theme files (data/marvel.yaml and the rest) held in memory for editing, each opened
 // the first time something asks for it. Like useYamlDoc they are Documents, so a file
-// comes back out with its layout intact, and only the files that were changed are offered
-// as downloads.
+// comes back out with its layout intact, and only the files that were changed are saved.
 //
 //   data(key)        a theme file as plain data: the list of characters
 //   change(key, fn)  runs `fn(doc)` on that file's Document and re-renders

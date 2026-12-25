@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { parse } from "yaml";
 import { catalogUrl, extractId, pictureUrl } from "../../../scripts/lib/bricklink.js";
 import { variants as collectionVariants, themeName, themes } from "../../data/collection.js";
@@ -6,13 +6,16 @@ import { docText, themeText } from "./registerYaml.js";
 import RegisterSet from "./RegisterSet.jsx";
 import { callDevServer, describeVariants, guessTheme, savePicture, splitTitle } from "./registerShared.js";
 import { applyAll, applySets } from "./setsYaml.js";
-import { download } from "./useYamlDoc.js";
+import SaveFiles from "./SaveFiles.jsx";
 import "./editor.css";
 
+// set for the page that loads after saving, which makes the pictures
+const PICTURES_DUE = "register-pictures-due";
+
 // Adds figures from BrickLink: give a code, check what it guessed, add it to the list, and
-// when the list is done download the theme files with the figures written in. Like the card
-// editor it changes nothing in data/ by itself; the one file it does write is the figure's
-// full-size picture into source_images/, which is what `npm run cutouts` starts from.
+// when the list is done save it: the figures go into the theme files in data/ and their
+// cutouts and thumbnails are made. The full-size picture those start from is saved into
+// source_images/ as soon as a figure is in the list.
 //
 // The Set tab (RegisterSet.jsx) does the same for a whole set and its figures. Both tabs
 // share one export, so a theme file touched by both comes out once with everything in it.
@@ -37,6 +40,16 @@ export default function RegisterPage() {
     if (!draft) return [];
     return docs.get(draft.themeKey)?.toJS() ?? parse(themeText(draft.themeKey)) ?? [];
   }, [docs, draft?.themeKey]);
+
+  useEffect(() => {
+    if (!sessionStorage.getItem(PICTURES_DUE)) return;
+    // saving loads the page again, sometimes twice: only the last one gets this far
+    const timer = setTimeout(() => {
+      sessionStorage.removeItem(PICTURES_DUE);
+      makeImages();
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (!import.meta.env.DEV) return null;
 
@@ -104,8 +117,7 @@ export default function RegisterPage() {
     if (notes.length) setPendingSets(list => list.map(item => (item.id === set.id ? { ...item, pictures: notes.join("; ") } : item)));
   }
 
-  // The picture sizes are made for the figures in data/, so this belongs after the
-  // downloaded files are in place, not before
+  // The picture sizes are made for the figures in data/, so this comes after saving
   async function makeImages() {
     setMaking(true);
     setMakeResult(null);
@@ -119,6 +131,10 @@ export default function RegisterPage() {
   }
 
 
+  // a figure's picture is fetched after it is added to the list
+  const picturesComing =
+    pending.some(entry => !entry.picture) || pendingSets.some(set => !set.pictures && set.figures.some(row => row.kind === "new" && row.include));
+
   return (
     <main className="ed">
       <header className="ed-header">
@@ -127,9 +143,8 @@ export default function RegisterPage() {
             Register figures and sets <span className="ed-badge">local only</span>
           </h1>
           <p>
-            Give a BrickLink code, check what it found, and add it to the list. When the list is done, download the files
-            and put them over the ones in <code>data/</code>. Then make the picture sizes with the button
-            at the bottom.
+            Give a BrickLink code, check what it found, and add it to the list. When the list is done, press Save: it
+            goes into the files in <code>data/</code>, and the cutouts and thumbnails are made.
           </p>
         </div>
       </header>
@@ -268,7 +283,7 @@ export default function RegisterPage() {
             </small>
           </h2>
           {pending.length === 0 && pendingSets.length === 0 && (
-            <p className="ed-hint">Nothing yet. Figures and sets you add show up here until you download the files.</p>
+            <p className="ed-hint">Nothing yet. Figures and sets you add show up here until you save them.</p>
           )}
           <ul className="ed-pending">
             {pendingSets.map(set => {
@@ -313,22 +328,17 @@ export default function RegisterPage() {
 
           {(docs.size > 0 || setsDoc) && (
             <>
-              <label>Export</label>
+              <label>Save</label>
               <div className="ed-row">
-                {setsDoc && (
-                  <button type="button" className="ed-button ed-button--primary" onClick={() => download("sets.yaml", docText(setsDoc))}>
-                    Download sets.yaml
-                  </button>
-                )}
-                {[...docs].map(([key, doc]) => (
-                  <button key={key} type="button" className="ed-button ed-button--primary" onClick={() => download(`${key}.yaml`, docText(doc))}>
-                    Download {key}.yaml
-                  </button>
-                ))}
+                <SaveFiles
+                  files={[...(setsDoc ? [["sets", setsDoc]] : []), ...docs].map(([name, doc]) => ({ name, text: docText(doc) }))}
+                  disabled={picturesComing && "Waiting for the pictures…"}
+                  onSaved={() => sessionStorage.setItem(PICTURES_DUE, "yes")}
+                />
               </div>
               <p className="ed-hint">
-                Each file is the whole theme file with the new figures at the end of their character, or of the file, and
-                the figures a set brings marked as owned. <code>sets.yaml</code> gets the sets.
+                New figures go at the end of their character, or of the theme file, and the figures a set brings are marked as
+                owned. <code>sets.yaml</code> gets the sets.
               </p>
             </>
           )}
@@ -340,8 +350,7 @@ export default function RegisterPage() {
             </button>
           </div>
           <p className="ed-hint">
-            Makes the cutout and the thumbnail of each figure in <code>data/</code> that lacks one, so do it after the
-            downloaded files are over the ones there. Existing ones are left alone; <code>npm run thumbnails</code> redoes them all.
+            Makes the cutout and the thumbnail of each figure in <code>data/</code> that lacks one. Saving does it too. Existing ones are left alone; <code>npm run thumbnails</code> redoes them all.
           </p>
           {makeResult && (
             <>

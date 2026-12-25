@@ -100,11 +100,12 @@ block as one cut text off the corners.
 come up. That takes 0.6 s. The vote is saved before it starts, and pressing again meanwhile
 does nothing, so a fast hand cannot vote on a pair it has not seen.
 
-**The figure can be seen in 3D.** If it has a model, that takes the place of the picture, and
-dragging it sideways, or the arrow keys while it is in focus, turns it. The **3D** button goes back to the
-picture, and the choice is remembered. The picture stands there until the model has arrived, and
-stays if there is none or it fails. On a phone a finger moving up or down still scrolls. A figure
-you do not have stays dark in 3D too. See [figures-3d.md](figures-3d.md).
+**The figures stand there in 3D** when both have a model, each half turned to the other and with
+its own way of standing ([personalities](figures-3d.md#how-a-figure-stands)). If one has none, both
+are pictures, since anything else would not be a fair fight. The winner strikes and the loser falls to pieces,
+which takes 1 s instead of 0.6. They cannot be turned, because the panel is the button that
+votes. **3D** under Skip goes back to the pictures; it is the same choice as in the figure's
+details. The picture stands there until the model has arrived.
 
 **The figure fits whatever height is left.** The stage is a size container and
 the figure's height is worked out from it, leaving room for the reflection and
@@ -308,10 +309,15 @@ branch, so the editor, its styles and the `yaml` package it needs never reach th
 deployed site (a build was checked for them). The page refuses to render outside dev as
 well, as a second lock.
 
-It edits files in memory and gives them back as downloads, to be put over the ones in
-`data/`; the dev server then reloads them. `cards.yaml` and `themes.yaml` are always
-offered, and a theme file (`ninjago.yaml`) appears as a third download once a figure of
-that theme has been changed. Nothing is written anywhere else.
+It edits files in memory, and **Save** writes the changed ones to `data/`: `cards.yaml`,
+`themes.yaml` and the theme file of any figure that was changed. Every other line of a file
+stays as it was, comments included, and git has the version before.
+
+**How saving works**, here and on the Register and Review sets pages (`SaveFiles.jsx`,
+`POST /__dev/save`): the page sends each file as it should become, and as it was when the page
+opened. If the file is no longer that, something else changed it meanwhile, and nothing is
+saved; nor is anything that is not valid YAML. Several files are written together or not at all.
+The page then loads again. It used to give the files as downloads to put in place by hand.
 
 - **Themes:** a theme's icon, colour and backdrop picture (`themes.yaml`).
 - **Sub-themes:** add, delete, rename and reorder them, set an icon, colour and backdrop
@@ -346,12 +352,11 @@ filled with the name, label, year and a guessed theme, the same guesses `npm run
 makes. It warns if the code is already in the collection or the list, and when the name is
 already in the theme it asks whether this is a variant of one of them or a separate
 character, since names repeat on purpose. *Add to the list* keeps the figure in the tab
-and saves its full-size picture into `source_images/` (the one file this page writes; it
-skips a picture already there). *Download* gives each touched theme file with the new
-figures written in, comments intact, to put over the file in `data/`. Then the *Make
-cutouts and thumbnails* button (`POST /__dev/make-images`) runs `makeCutouts.py` and
-`optimizeImages.py --missing` for the figures in `data/` that lack them. It has to come
-after the files are in `data/`, since the scripts read the collection from there, and it
+and saves its full-size picture into `source_images/` (it skips a picture already there).
+*Save* writes the new figures into the theme files ([how](#card-editor-local-only)), and then
+makes their pictures: `POST /__dev/make-images` runs `makeCutouts.py` and
+`optimizeImages.py --missing` for the figures in `data/` that lack them. The *Make cutouts and
+thumbnails* button does the same at any time. It
 only fills gaps: `--missing` skips thumbnails that exist, because the full
 `npm run thumbnails` redoes all of them and takes about six minutes.
 
@@ -362,11 +367,11 @@ own needs nothing, one in a theme file that you do not own can be marked owned, 
 one is filled in for registering the way the figure tab would, including the "variant or a
 separate character" question. "I own it" ticks every figure, "I want it" unticks them; a
 new figure can also be left out of the collection, and stays in the set's list. Tick
-*Replica* for a set that is not official LEGO. Both tabs share one list and one export, so
-a theme file touched by both comes out once, and `sets.yaml` is offered next to the theme
-files; a set already in it is replaced where it stands.
+*Replica* for a set that is not official LEGO. Both tabs share one list and are
+saved together; a set already in `sets.yaml` is replaced where it stands.
 
-**`#/check`** goes through every figure straight from the YAML and lists what is missing.
+**`#/check`** goes through every figure straight from the YAML and lists what is missing, and
+what was [marked by hand](#marking-what-is-wrong-local-only).
 Problems: no code, an odd or repeated code, no cutout, no thumbnail, no `owned`. Notes
 (hidden until you tick them): no original in `source_images/`, a web link instead of a
 code, no year, no set. It also lists image files no figure uses, and a full art that is
@@ -402,8 +407,7 @@ which is usually the sign that it is in a set it did not come from. *Other setâ€
 to a set already in the file, or to a new one given a number and a name; *Remove* takes it
 out. A set you do not own that loses its last figure this way is deleted with it.
 
-Like the card editor it edits in memory and offers `sets.yaml` and any touched theme file
-as downloads. An answer that changes nothing (*came loose*, *that's right*) is remembered in
+Like the card editor it edits in memory until you press *Save*. An answer that changes nothing (*came loose*, *that's right*) is remembered in
 the browser's `localStorage`, not in the data, so the question stays away without the
 files carrying a flag for it; *Show answered* brings them back.
 
@@ -414,6 +418,24 @@ buttons for the view, the poses and the moves, and what is missing or replaced i
 for correcting them. See
 [figures-3d.md](figures-3d.md).
 
+*Show: marked* lists the ones [marked by hand](#marking-what-is-wrong-local-only), and
+*Textures* gives the prints of a figure to correct; see
+[figures-3d.md](figures-3d.md#correcting-a-print).
+
+## Marking what is wrong (local only)
+
+Under `npm run dev` the details of every figure end with *Mark what is wrong*, which is also on
+`#/figures-3d`: what is wrong with its picture (badly cropped, blurry...) or its 3D model (texture
+missing, out of place...), what it should hold in its hand, and a note. It is saved as you go in
+`scripts/figure-marks.json`. `#/check` lists all of them, and `npm run figures-3d:gaps` adds them to
+[figures-3d-gaps.md](figures-3d-gaps.md). Marking changes nothing on the site by itself; it is
+the list to work from.
+
+*Cutout* there is for a picture the background removal got wrong, mostly a figure with white
+parts: download it (or the original), correct it, and *Put back*. That replaces the cutout, makes its
+thumbnail, and lists the figure in `scripts/manual_cutouts.txt` so that making all cutouts again
+leaves it alone.
+
 ## Figure details
 
 One component, `FigureDetails`, on the Collection's stage and in the sheet used on phones and
@@ -421,6 +443,12 @@ from Sets: the figure large in front of its theme, a bar per variant showing wha
 variants, and the facts. Only facts that exist are listed (few variants have a description, a
 source or a year), and since they come last, nothing moves when they change. In a sheet, the
 left and right arrow keys step through the variants.
+
+**The figure can be seen in 3D.** If it has a model, that takes the place of the picture, and
+dragging it sideways, or the arrow keys while it is in focus, turns it. The **3D** button goes back to the
+picture, and the choice is remembered. The picture stands there until the model has arrived, and
+stays if there is none or it fails. On a phone a finger moving up or down still scrolls. A figure
+you do not have stays dark in 3D too. See [figures-3d.md](figures-3d.md).
 
 ## Accessibility
 
