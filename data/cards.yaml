@@ -39,6 +39,21 @@ iconic:
   - Sauron
   - Luffy
 
+# How many pieces the figures with far more than usual are made of; most have four or five.
+# The more there are, the rarer the card, so a figure this large counts for what it is worth.
+# Count everything that belongs to it: BrickLink leaves out what is built beside the minifigure.
+pieces:
+  tlm029: 65 # Lord Business: BrickLink lists 9, and his stilts are 56 more
+  sw1340: 30 # Droideka
+  sh0110: 26 # Dr. Octopus, with his mechanical arms
+  sh0488: 22 # Condiment King
+
+# The mega builds: figures with something large built from bricks. A pack gives one half as
+# often as any other card of its rarity, gold included.
+mega_builds:
+  - tlm029 # Lord Business
+  - sh0110 # Dr. Octopus
+
 # Every theme is a booster of its own, except these, which are too small to fill one: they
 # share it. Rarity is ranked among the figures of a booster, so each has its own best cards.
 shared_booster:

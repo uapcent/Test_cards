@@ -3,6 +3,7 @@ import { TIER_INFO } from "../../data/tiers.js";
 import { hasModel, loadFigureIndex } from "../../lib/figureIndex.js";
 import { buildUp } from "../../lib/three/build.js";
 import { createModel, timesFurther } from "../../lib/three/figures.js";
+import { gild } from "../../lib/three/gold.js";
 import { createStage } from "../../lib/three/stage.js";
 import { cheerOf } from "../../lib/three/weapons.js";
 import { cut, play } from "../../lib/unlockSound.js";
@@ -59,6 +60,7 @@ export default function BuildShow({ card, tier, onDone }) {
 
     createModel(card.id).then(figure => {
       if (left) return;
+      if (tier === "gold") gild(figure, stage);
       const further = timesFurther(figure);
       if (further > 1) {
         far.multiplyScalar(further);

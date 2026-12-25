@@ -72,6 +72,16 @@ function scarcity(id) {
   return 0.5 * (1 - lotsStanding(id)) + 0.3 * (1 - setsStanding(id)) + 0.2 * (1 - yearStanding(id));
 }
 
+// What a figure is worth for its size, from 0 (up to ten pieces, as nearly all have) to 4
+// (sixty-odd). BrickLink's lots do not show it, since what is built beside a minifigure is
+// not part of what is sold there. Doubling the pieces adds the same each time.
+function bulk(id) {
+  const pieces = cardConfig.pieces?.[id] ?? 0;
+  return pieces > 10 ? Math.min(4, 1.5 * Math.log2(pieces / 10)) : 0;
+}
+
+const megaBuilds = new Set(cardConfig.mega_builds ?? []);
+
 const iconic = cardConfig.iconic.map(matcher);
 
 // Sub-themes per theme, in the order they were written, which is the order they win
@@ -141,15 +151,17 @@ function buildPool() {
       cutout: variant.cutout,
       thumbnail: variant.image,
       scale: variant.scale,
+      mega: megaBuilds.has(variant.id),
       fullArt: fullArtFile ? `${FULL_ARTS}${fullArtFile}` : null,
       // Fame (the iconic list, and how often LEGO remade the name) plus scarcity
-      // (BrickLink), plus a tiny stable nudge so exact ties always break the same
-      // way. Scarcity can carry a rare non-iconic figure past a common iconic one,
+      // (BrickLink) plus size (pieces), plus a tiny stable nudge so exact ties always
+      // break the same way. Scarcity can carry a rare non-iconic figure past a common iconic one,
       // and it is what tells a convention exclusive from the everyday Batman.
       score:
         (iconic.some(match => match(character.name)) ? 5 : 0) +
         Math.min(appearances.get(character.name), 4) * 0.5 +
         scarcity(variant.id) * 5 +
+        bulk(variant.id) +
         jitter(variant.id) * 0.5
     });
   }

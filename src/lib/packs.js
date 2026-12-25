@@ -23,6 +23,16 @@ export const MAX_PACK_SIZE = 100;
 
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
+// How often a mega build comes, next to any other card of its rarity
+const MEGA_SHARE = 0.5;
+
+// A card of a rarity already rolled
+function pickCard(list) {
+  const shareOf = card => (card.mega ? MEGA_SHARE : 1);
+  let roll = Math.random() * list.reduce((sum, card) => sum + shareOf(card), 0);
+  return list.find(card => (roll -= shareOf(card)) < 0) ?? list[list.length - 1];
+}
+
 // Tiers that have someone to draw. A tier with weight but an empty pool (say no
 // figure is Legendary) is skipped instead of failing.
 function usableOdds(odds, pools, only = TIERS) {
@@ -60,14 +70,14 @@ export function rollPack(settings, booster) {
   const pools = Object.fromEntries(TIERS.map(tier => [tier, poolByTier[tier].filter(inPack)]));
 
   const used = new Set();
-  const pickNew = list => {
+  const pickNew = (list, choose = pickCard) => {
     const left = list.filter(card => !used.has(card.id));
-    const card = pick(left.length ? left : list);
+    const card = choose(left.length ? left : list);
     used.add(card.id);
     return card;
   };
 
-  const sticker = settings.sticker ? [entry(pickNew(cardPool.filter(inPack)), "sticker")] : [];
+  const sticker = settings.sticker ? [entry(pickNew(cardPool.filter(inPack), pick), "sticker")] : [];
   const size = Math.max(1, Math.min(MAX_PACK_SIZE, Math.round(settings.size) || 1));
   const cards = [];
 

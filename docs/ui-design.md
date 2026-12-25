@@ -199,7 +199,7 @@ out in `src/data/cardPool.js` from a score and cut into shares (5% Legendary, 10
 best cards; ranked across the whole collection, seven themes had no Legendary and Dungeons &
 Dragons nothing but Commons. A pull first rolls a tier from the odds, then draws a figure
 of that tier, so Darth Vader is always Legendary and Jar Jar always is not. The score
-is fame plus scarcity:
+is fame plus scarcity plus size:
 
 - **Fame:** 5 points for being in the `iconic` list in `data/cards.yaml`, and half a
   point for each time LEGO remade the name in the collection (up to 2).
@@ -209,7 +209,13 @@ is fame plus scarcity:
   one very expensive or very common figure cannot distort the rest. This is what puts a
   convention-exclusive Batman above the everyday one, and lets a scarce figure that is
   not on the iconic list outrank a common one that is.
+- **Size, up to 4 points**, for the few figures with more than ten pieces, counted by hand
+  under `pieces` in `data/cards.yaml`: 26 pieces give 2 points, 65 give all 4. BrickLink's
+  numbers miss this: it sells Lord Business as 9 pieces, without the 56 of his stilts.
 - A tiny stable nudge, so exact ties always break the same way.
+
+**A mega build comes half as often** as any other card of its rarity, gold included:
+`mega_builds` in `data/cards.yaml` lists them. Stickers draw from everyone alike.
 
 A figure with no stats counts as middling, not rare or common. `overrides` in
 `cards.yaml` pin single figures by BrickLink ID.
@@ -263,7 +269,8 @@ card's sound. Reduced motion turns off tilt, shake and the flash.
 bounce, and jump together from the feet to the hair, the camera closes in, and studs burst out
 under the name; then the card turns over. It takes about seven seconds, and a click, Enter or
 Space skips it. Building it first keeps the surprise: the hair or helmet, which gives away who
-it is, comes last. A Gold card gets it too if its figure has a 3D model; the others, the die-cut,
+it is, comes last. A Gold card gets it too if its figure has a 3D model, and then the
+whole figure is cast in gold, with its prints still to be read (`src/lib/three/gold.js`); the others, the die-cut,
 Reveal all, reduced motion and a browser without 3D go straight to the card. So does a model that
 takes more than 2.5 seconds to arrive. See [figures-3d.md](figures-3d.md#in-the-packs).
 

@@ -94,8 +94,39 @@ the unlock show, the roster and the album. Still open:
 - **Rarity has no BrickLink price**, only lots, sets and year: the price guide answers
   a plain request with a bot challenge. The script (`npm run card-stats`) is meant to be
   rerun now and then, since lots for sale drift.
+- **Mega builds** (TODO): two per theme, listed [below](#mega-builds-two-per-theme).
 - **Album:** no filter by theme.
 - **Touch:** tilt follows a finger drag; device-orientation tilt would suit a phone.
+
+### Mega builds, two per theme
+
+A mega build is a figure with something large built from bricks, like Lord Business on his
+stilts. The aim is two in every theme. The names are ideas to choose from: only the ones
+marked as done have a 3D model.
+
+| Theme | First | Second |
+| --- | --- | --- |
+| Lego City | Lord Business (`tlm029`), done | TODO: MetalBeard |
+| Marvel | Dr. Octopus (`sh0110`), done | TODO: Iron Man's Hulkbuster |
+| DC Comics | TODO: Lex Luthor's mech (76097-1) | TODO: Clayface |
+| Ninjago | TODO: Samurai Mech (9448-1) | TODO: Cole's Titan Dragon Mech (71821-1) |
+| Star Wars | TODO: Darth Vader Mech (75368-1) | TODO: Darth Maul Mech (75411-1) |
+| Lord of the Rings | TODO: Treebeard | TODO: the Balrog |
+| Harry Potter | TODO: Hungarian Horntail | TODO: the Basilisk |
+| Dungeons & Dragons | TODO: the red dragon | TODO: the Beholder |
+| Miscellaneous | TODO: WALL-E | TODO: to choose |
+| One Piece | TODO: to choose | TODO: to choose |
+| Monster Fighters | TODO: to choose | TODO: to choose |
+| Medieval | TODO: to choose | TODO: to choose |
+
+- Each needs a Stud.io file of its build; see [figures-3d.md](figures-3d.md#a-minifigure-with-something-built-on-it).
+- **Some may have no BrickLink minifigure number.** The figures listed for 70807-1 (MetalBeard's
+  Duel) do not include MetalBeard. Every card is keyed on that number, so check first, and decide
+  what to use for one without it.
+- A mech is a set with a pilot in it, not a figure: decide whether it replaces the pilot's model
+  or gets a card of its own.
+- Count its pieces under `pieces` in `data/cards.yaml`, the build included: that is what makes its card rare.
+  Then list it under `mega_builds` there, and it comes half as often as others of its rarity.
 
 ## Decisions already made, so they do not get relitigated
 
