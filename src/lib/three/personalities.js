@@ -1,17 +1,19 @@
 // How a figure stands when nothing is happening. Each way gives the pose (see poses.js) at a
 // moment: `s` is how many seconds it has been standing there, and `seed` keeps two of them
-// from moving as one. Who has which is in data/personalities.yaml.
+// from moving as one. Who has which is in data/personalities.yaml. How they stand with a weapon
+// is in weapons.js.
+import { mixPoses } from "./poses.js";
 
-const wave = (s, speed, shift = 0) => Math.sin(s * speed + shift);
+export const wave = (s, speed, shift = 0) => Math.sin(s * speed + shift);
 const ease = t => t * t * (3 - 2 * t);
 // how far along something is that happens now and then: 0 to 1, and null in between
-function now(s, { first, every, lasts }) {
+export function now(s, { first, every, lasts }) {
   if (s < first) return null;
   const at = (s - first) % every;
   return at < lasts ? at / lasts : null;
 }
 // comes up, stays and goes again: how much of it there is, at t from 0 to 1
-const swell = (t, edge = 0.25) => (t === null ? 0 : ease(Math.min(1, t / edge, (1 - t) / edge)));
+export const swell = (t, edge = 0.25) => (t === null ? 0 : ease(Math.min(1, t / edge, (1 - t) / edge)));
 // goes from place to place and rests in each, instead of gliding
 const jumps = (s, each, places, moving = 0.18) => {
   const step = Math.floor(s / each);
@@ -151,5 +153,9 @@ function wise(s, seed) {
 }
 
 const still = () => ({});
+
+// Does the first, for a while the second, and so on
+export const takeTurns = (first, second) => (s, seed) =>
+  mixPoses(first(s, seed), second(s, seed), swell(now(s + seed * 2, { first: 9, every: 20, lasts: 9 }), 0.08));
 
 export const PERSONALITIES = { calm, rickety, afraid, brave, flying, sinister, brute, robot, waddle, wise, still };

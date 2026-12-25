@@ -4,6 +4,7 @@ import { hasModel, loadFigureIndex } from "../../lib/figureIndex.js";
 import { buildUp } from "../../lib/three/build.js";
 import { createModel, timesFurther } from "../../lib/three/figures.js";
 import { createStage } from "../../lib/three/stage.js";
+import { cheerOf } from "../../lib/three/weapons.js";
 import { cut, play } from "../../lib/unlockSound.js";
 import "./build.css";
 
@@ -72,7 +73,7 @@ export default function BuildShow({ card, tier, onDone }) {
           goal = isLast ? 1 : 0.35;
         },
         onBuilt: actor => {
-          stage.play(actor, card.themeKey === "ninjago" ? "twirl" : "cheer");
+          stage.play(actor, card.themeKey === "ninjago" ? "twirl" : cheerOf(figure));
           play("appear", { tier, at: 60 });
           setBuilt(true);
           timer = setTimeout(end, ADMIRE);

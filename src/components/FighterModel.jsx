@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { createModel, frameFor, preloadModel } from "../lib/three/figures.js";
 import { createStage } from "../lib/three/stage.js";
+import { attacksOf, fightsFromAfar } from "../lib/three/weapons.js";
 
 // One of the two figures on the Versus page, in 3D. The panel around it is a button, so it
 // cannot be turned: a drag would be a vote. This file brings the 3D library with it, so it is
@@ -15,7 +16,7 @@ import { createStage } from "../lib/three/stage.js";
 const TOWARDS = { left: 0.42, right: -0.42 };
 // and turns to it to strike
 const STRIKING = 1.7;
-const BLOWS = ["chop", "kick", "spinjitzu"];
+const blowsOf = figure => (fightsFromAfar(figure) ? attacksOf(figure) : [...attacksOf(figure), "spinjitzu"]);
 // when the blow of the winner reaches the loser, in milliseconds
 const REACHES = 300;
 
@@ -79,7 +80,8 @@ export default function FighterModel({ id, round, side, outcome, next, className
     if (!outcome || !actor.current) return;
     if (outcome === "won") {
       facing.current = TOWARDS[side] * STRIKING;
-      stage.current.play(actor.current, BLOWS[Math.floor(Math.random() * BLOWS.length)]);
+      const blows = blowsOf(actor.current.figure);
+      stage.current.play(actor.current, blows[Math.floor(Math.random() * blows.length)]);
       return;
     }
     const timer = setTimeout(() => {

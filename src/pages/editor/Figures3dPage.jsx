@@ -8,6 +8,7 @@ import { createModel, forgetModel, timesFurther } from "../../lib/three/figures.
 import { PERSONALITIES } from "../../lib/three/personalities.js";
 import { MOVES, POSES } from "../../lib/three/poses.js";
 import { createStage } from "../../lib/three/stage.js";
+import { cheerOf, idleOf, STYLES } from "../../lib/three/weapons.js";
 import FigureMarks from "./FigureMarks.jsx";
 import FigureTextures from "./FigureTextures.jsx";
 import { useFigureMarks } from "./figureMarks.js";
@@ -147,7 +148,20 @@ function Viewer({ figure, builds, onRebuilt }) {
     setIdle(name);
     setPose(null);
     hold.current = null;
-    if (actor.current) Object.assign(actor.current, { idle: PERSONALITIES[name], since: null, hold: null });
+    if (!actor.current) return;
+    const { figure: model } = actor.current;
+    if (PERSONALITIES[name]) model.personality = name;
+    model.stands = PERSONALITIES[name] ? "personality" : name;
+    Object.assign(actor.current, { idle: idleOf(model), since: null, hold: null });
+  };
+  // the way it uses its weapon; also for one with empty hands
+  const [style, setStyle] = useState(null);
+  const chooseStyle = name => {
+    if (!actor.current) return;
+    const { figure: model } = actor.current;
+    model.weapon = { hand: "right", shield: false, ...model.weapon, style: name };
+    setStyle(name);
+    chooseIdle("weapon");
   };
   const further = useRef(1);
   const lookFrom = view => stage.current.look(VIEWS[view].map(at => at * further.current), [0, 1.6 * further.current, 0]);
@@ -159,7 +173,8 @@ function Viewer({ figure, builds, onRebuilt }) {
     }
     actor.current = stage.current.add(model);
     actor.current.hold = hold.current;
-    setIdle(model.personality);
+    setStyle(model.weapon?.style ?? null);
+    setIdle(model.weapon && model.stands !== "personality" ? model.stands : model.personality);
   };
   const [error, setError] = useState(null);
   // counts the falls: the figure comes back a moment after each
@@ -211,7 +226,8 @@ function Viewer({ figure, builds, onRebuilt }) {
         {figure.image && <img src={figure.image} alt={`The real ${figure.name}`} />}
       </div>
       <Choices label="Look from" options={Object.keys(VIEWS)} onPick={lookFrom} />
-      <Choices label="Idle" options={Object.keys(PERSONALITIES)} value={pose ? null : idle} onPick={chooseIdle} />
+      <Choices label="Idle" options={[...Object.keys(PERSONALITIES), ...(style ? ["weapon", "turns"] : [])]} value={pose ? null : idle} onPick={chooseIdle} />
+      <Choices label="Weapon" options={Object.keys(STYLES)} value={style} onPick={chooseStyle} />
       <Choices label="Pose" options={Object.keys(POSES)} value={pose} onPick={choosePose} />
       <Choices
         label="Move"
@@ -226,7 +242,7 @@ function Viewer({ figure, builds, onRebuilt }) {
               onBuilt: built => {
                 actor.current = built;
                 built.hold = hold.current;
-                stage.current.play(built, "cheer");
+                stage.current.play(built, cheerOf(built.figure));
               }
             });
             return;

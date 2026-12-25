@@ -52,7 +52,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `weapons.yaml` how they use it. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |

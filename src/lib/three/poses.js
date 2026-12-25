@@ -12,11 +12,40 @@ export const POSES = {
   kick: { armR: 40, armL: -70, legR: -88, legL: 6, body: { lean: -16, y: 0.25 } },
   cheer: { armR: -165, armL: -165, head: [-10, 0, 0], body: { y: 0.1 } },
   hurt: { armR: 45, armL: 45, legR: -18, legL: -10, head: [18, 0, 0], body: { lean: -20, z: -0.25 } },
-  spin: { armR: -80, armL: 80, body: {} }
+  spin: { armR: -80, armL: 80, body: {} },
+
+  // with a weapon in the right hand: see `wield` and weapons.js
+  swungBack: { armR: -150, armL: 10, legR: -8, legL: 14, body: { turn: 26, lean: -8 } },
+  cut: { armR: -4, armL: 34, legR: 30, legL: -30, head: [0, 14, 0], body: { turn: -24, lean: 14 } },
+  drawnBack: { armR: 46, armL: -40, legR: -10, legL: 12, body: { turn: 22, lean: 4 } },
+  stab: { armR: 34, armL: -20, legR: 34, legL: -34, body: { turn: -8, lean: 6 } },
+  overhead: { armR: -172, armL: -20, legR: -6, legL: 10, head: [-8, 0, 0], body: { lean: -14, y: 0.15 } },
+  smashed: { armR: 4, armL: 30, legR: 34, legL: -30, body: { lean: 24 } },
+  parry: { armR: [-72, 0, 0], handR: [0, 0, 55], armL: -30, legR: 14, legL: -12, body: { turn: 8, lean: -5 } },
+  cover: { armR: -82, armL: 10, legR: 14, legL: -12, head: [8, 0, 0], body: { turn: 14, lean: 4, y: -0.02 } },
+  bash: { armR: -84, armL: 30, legR: 32, legL: -32, body: { turn: 16, lean: 14 } },
+  aim: { armR: -46, armL: -12, legR: -10, legL: 12, body: {} },
+  recoil: { armR: -66, armL: -6, legR: -10, legL: 12, head: [-4, 0, 0], body: { lean: -6, z: -0.12 } },
+  drawn: { armR: -45, armL: -34, legR: -14, legL: 14, body: { turn: 12, lean: -4 } },
+  loosed: { armR: -50, armL: 24, legR: -14, legL: 14, body: { turn: 16, lean: -1 } },
+  gather: { armR: -125, armL: -50, legR: -6, legL: 8, head: [-6, 0, 0], body: { turn: 16, lean: -10 } },
+  cast: { armR: -72, armL: 26, legR: 18, legL: -18, body: { turn: -14, lean: 12, z: 0.25 } },
+  cocked: { armR: -160, armL: -50, legR: -10, legL: 14, body: { turn: 34, lean: -8 } },
+  thrown: { armR: -42, armL: 30, legR: 24, legL: -24, body: { turn: -28, lean: 16, z: 0.3 } },
+  // a blade at each end, spun in the hand like a propeller: a whole turn further is the same pose
+  crossed: { armR: -72, handR: [0, 0, 50], armL: -26, legR: 14, legL: -14, body: { turn: -8, lean: 2 } },
+  whirling: { armR: -86, handR: [0, 0, 770], armL: 26, legR: 18, legL: -18, body: { lean: 6 } },
+  whirled: { armR: -80, handR: [0, 0, 1130], armL: 36, legR: 30, legL: -30, head: [0, 10, 0], body: { turn: -16, lean: 12 } },
+  swept: { armR: -84, handR: [0, 0, 90], armL: 44, legR: 26, legL: -26, body: { lean: 8 } },
+  // turned round in the hand, or it would point down behind the back
+  raised: { armR: -170, handR: [0, 0, 180], armL: 12, legR: 8, legL: -8, head: [-10, 0, 0], body: { y: 0.1 } },
+  hoisted: { armR: -84, armL: 16, legR: 6, legL: -6, head: [-10, 0, 0], body: { y: 0.1 } },
+  saluted: { armR: -135, armL: 10, legR: 6, legL: -6, head: [-8, 0, 0], body: { y: 0.1 } }
 };
 
 // A move goes through poses: [when it is reached, 0 to 1; pose; extra body movement]. It
-// starts from wherever the figure is and ends back at rest.
+// starts from wherever the figure is and ends back at rest. With `weapon` it is done with the hand that
+// has the weapon.
 export const MOVES = {
   chop: { seconds: 0.62, steps: [[0.3, "windUp", { z: 0.3 }], [0.52, "strike", { z: 1.5 }], [0.66, "strike", { z: 1.5 }]] },
   kick: { seconds: 0.62, steps: [[0.25, "ready", { z: 0.4, y: 0.3 }], [0.5, "kick", { z: 1.5 }], [0.64, "kick", { z: 1.5 }]] },
@@ -26,7 +55,25 @@ export const MOVES = {
   hit: { seconds: 0.45, steps: [[0.2, "hurt"], [0.5, "hurt"]] },
   guard: { seconds: 0.5, steps: [[0.2, "guard"], [0.65, "guard"]] },
   cheer: { seconds: 0.6, steps: [[0.3, "cheer", { y: 0.35 }], [0.6, "cheer"]] },
-  land: { seconds: 0.6, from: { y: 4.5, turn: -720 }, steps: [[0.55, "ready", { y: 0, turn: 0 }], [0.75, "ready"]] }
+  land: { seconds: 0.6, from: { y: 4.5, turn: -720 }, steps: [[0.55, "ready", { y: 0, turn: 0 }], [0.75, "ready"]] },
+
+  slash: { weapon: true, seconds: 0.64, steps: [[0.28, "swungBack", { z: 0.3 }], [0.48, "cut", { z: 1.5 }], [0.66, "cut", { z: 1.5 }]] },
+  stab: { weapon: true, seconds: 0.62, steps: [[0.28, "drawnBack", { z: 0.1 }], [0.48, "stab", { z: 1.5 }], [0.66, "stab", { z: 1.5 }]] },
+  smash: { weapon: true, seconds: 0.72, steps: [[0.27, "overhead", { z: 0.4, y: 0.45 }], [0.44, "smashed", { z: 1.4 }], [0.68, "smashed", { z: 1.4 }]] },
+  bash: { weapon: true, seconds: 0.6, steps: [[0.25, "cover", { z: -0.1 }], [0.48, "bash", { z: 1.5 }], [0.64, "bash", { z: 1.5 }]] },
+  whirl: { weapon: true, seconds: 0.95, steps: [[0.14, "crossed", { z: 0.1 }], [0.46, "whirling", { z: 0.8 }], [0.64, "whirled", { z: 1.5 }], [0.76, "whirled", { z: 1.5 }]] },
+  sweep: { weapon: true, seconds: 0.85, steps: [[0.2, "swept", { turn: 50, z: 0.3 }], [0.58, "swept", { turn: -330, z: 1.5 }], [0.72, "swept", { turn: -360, z: 1.5 }]] },
+  whirlGuard: { weapon: true, seconds: 0.7, steps: [[0.15, "crossed"], [0.75, "whirling", { lean: -4 }]] },
+  flourish: { weapon: true, seconds: 1.1, steps: [[0.15, "crossed"], [0.55, "whirling", { y: 0.35, lean: 0 }], [0.75, "whirled", { turn: 0, lean: 0 }], [0.85, "whirled", { turn: 0, lean: 0 }]] },
+  shoot: { weapon: true, seconds: 0.8, steps: [[0.2, "aim"], [0.3, "recoil"], [0.45, "aim"], [0.55, "recoil"], [0.75, "aim"]] },
+  loose: { weapon: true, seconds: 0.8, steps: [[0.2, "drawn"], [0.34, "drawn"], [0.4, "loosed"], [0.7, "loosed"]] },
+  cast: { weapon: true, seconds: 0.75, steps: [[0.25, "gather"], [0.42, "cast"], [0.7, "cast"]] },
+  throw: { weapon: true, seconds: 0.65, steps: [[0.28, "cocked"], [0.46, "thrown"], [0.66, "thrown"]] },
+  parry: { weapon: true, seconds: 0.5, steps: [[0.2, "parry"], [0.65, "parry"]] },
+  cover: { weapon: true, seconds: 0.5, steps: [[0.2, "cover"], [0.65, "cover"]] },
+  raise: { weapon: true, seconds: 1, steps: [[0.3, "raised", { y: 0.35 }], [0.45, "raised"], [0.75, "raised"]] },
+  hoist: { weapon: true, seconds: 0.8, steps: [[0.22, "hoisted", { y: 0.35 }], [0.42, "hoisted"], [0.55, "hoisted", { y: 0.25 }], [0.7, "hoisted"]] },
+  salute: { weapon: true, seconds: 0.8, steps: [[0.3, "saluted", { y: 0.35 }], [0.45, "saluted"], [0.7, "saluted"]] }
 };
 
 const BODY = { y: 0, z: 0, turn: 0, lean: 0, tilt: 0 };
@@ -41,6 +88,30 @@ const radians = THREE.MathUtils.degToRad;
 const FOOT = 0.4;
 
 export const poseOf = (name, extra) => ({ ...POSES[name], body: { ...POSES[name].body, ...extra } });
+
+// A pose for a weapon in the right hand, for whoever has it in the left or has one in each. A shield
+// in the other hand stays in front.
+const SHIELD = -58;
+const across = value => {
+  const [x, y, z] = angles(value);
+  return [x, -y, -z];
+};
+export function wield(pose, { hand, shield }) {
+  if (hand === "both") return { ...pose, armL: across(pose.armR), handL: across(pose.handR) };
+  const held = shield ? { ...pose, armL: SHIELD, handL: 0 } : pose;
+  if (hand === "right") return held;
+  const { armR, armL, handR, handL, legR, legL, head, body } = held;
+  return {
+    armR: across(armL),
+    armL: across(armR),
+    handR: across(handL),
+    handL: across(handR),
+    legR: across(legL),
+    legL: across(legR),
+    head: across(head),
+    body: { ...body, turn: -(body?.turn ?? 0), tilt: -(body?.tilt ?? 0) }
+  };
+}
 
 export function mixPoses(from, to, t) {
   const pose = { body: {} };
@@ -67,18 +138,19 @@ export function applyPose(figure, pose) {
   figure.body.rotation.set(radians(lean), radians(turn), radians(tilt), "YXZ");
 }
 
-// Where a move is at a moment, or null once it is over
-export function movePose(name, elapsed, start, end) {
+// Where a move is at a moment, or null once it is over. The weapon is what the figure fights with, if anything
+export function movePose(name, elapsed, start, end, weapon) {
   const move = MOVES[name];
   const at = elapsed / move.seconds;
   if (at >= 1) return null;
   let before = [0, move.from ? { ...POSES.spin, body: move.from } : start];
   for (const [when, pose, extra] of move.steps) {
-    const target = poseOf(pose, extra);
+    const target = move.weapon && weapon ? wield(poseOf(pose, extra), weapon) : poseOf(pose, extra);
     if (at < when) return mixPoses(before[1], target, ease((at - before[0]) / (when - before[0])));
     before = [when, target];
   }
   // a whole number of turns is where it began
   const settled = { ...before[1], body: { ...before[1].body, turn: (before[1].body.turn ?? 0) % 360 } };
+  for (const hand of ["handR", "handL"]) if (settled[hand]) settled[hand] = angles(settled[hand]).map(angle => angle % 360);
   return mixPoses(settled, end, ease((at - before[0]) / Math.max(1 - before[0], 1e-6)));
 }

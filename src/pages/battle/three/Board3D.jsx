@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "../../../lib/hooks.js";
 import { UnitFloats, UnitStats, UnitStatuses } from "../BattleCard.jsx";
 import { createFigure } from "../../../lib/three/figures.js";
 import { createStage } from "../../../lib/three/stage.js";
+import { attacksOf, cheerOf, guardOf } from "../../../lib/three/weapons.js";
 import "./board3d.css";
 
 // The board of a fight with 3D figures. It plays the same
@@ -23,14 +24,13 @@ const keyOf = ({ side, row, lane }) => `${side}-${row}-${lane}`;
 // yours fight away from you, theirs towards you
 const placeOf = ({ side, row, lane }) => [(lane - 1) * LANE_WIDTH, 0, ROW_DEPTH[row] * (side === "player" ? 1 : -1)];
 
-const ATTACKS = ["chop", "kick"];
 // Only one move at a time: the weightiest of what happened to a unit in a frame
-function moveFor(kinds, unit, count) {
-  if (kinds.has("act")) return unit.tags.includes("ninja") && count % 3 === 2 ? "spinjitzu" : ATTACKS[count % ATTACKS.length];
+function moveFor(kinds, unit, count, figure) {
+  if (kinds.has("act")) return unit.tags.includes("ninja") && count % 3 === 2 ? "spinjitzu" : attacksOf(figure)[count % attacksOf(figure).length];
   if (kinds.has("place")) return "land";
   if (kinds.has("hit")) return "hit";
-  if (kinds.has("block")) return "guard";
-  if (kinds.has("heal")) return "cheer";
+  if (kinds.has("block")) return guardOf(figure);
+  if (kinds.has("heal")) return cheerOf(figure);
   return null;
 }
 
@@ -107,7 +107,11 @@ function Board({ state, frame, targetAt, isDisguise, onPlay, onHover, onFail }) 
         members.set(uid, member);
       }
       const kinds = new Set(frame.fx.filter(entry => entry.uid === uid).map(entry => entry.kind));
-      const move = moveFor(kinds, unit, member.attacks);
+      const count = member.attacks;
+      const move = () => {
+        const name = moveFor(kinds, unit, count, member.actor.figure);
+        if (name) stage.play(member.actor, name);
+      };
       if (kinds.has("act")) member.attacks += 1;
 
       if (member.defId !== unit.defId) {
@@ -119,11 +123,11 @@ function Board({ state, frame, targetAt, isDisguise, onPlay, onHover, onFail }) 
           if (member.actor) stage.remove(member.actor);
           member.actor = stage.add(figure, { position: placeOf(slot), facing: slot.side === "player" ? Math.PI : 0, seed: Number(uid.slice(1)) });
           member.height = figure.height;
-          if (move) stage.play(member.actor, move);
+          move();
           setLoaded(count => count + 1);
         });
-      } else if (member.actor && move) {
-        stage.play(member.actor, move);
+      } else if (member.actor) {
+        move();
       }
     }
     for (const [uid, member] of members) {
