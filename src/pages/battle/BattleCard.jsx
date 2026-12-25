@@ -42,6 +42,7 @@ export function HandCard({ def, selected, onClick, onHover, disabled }) {
 // A unit on the board. `fx` is what just happened to it; the parent changes the tile's
 // key when there is some, so the animation plays again.
 export function UnitTile({ unit, fx, frameKey, onHover }) {
+  const statuses = Object.entries(unit.status).filter(([, value]) => value > 0);
   const kinds = new Set(fx.map(entry => entry.kind));
   const classes = ["unit", `unit--${unit.side}`];
   if (unit.leader) classes.push("unit--leader");
@@ -61,17 +62,6 @@ export function UnitTile({ unit, fx, frameKey, onHover }) {
       <span className="unit__art">{unit.image && <img src={unit.image} alt="" />}</span>
       <span className="unit__name">{unit.name}</span>
       {unit.disguise && unit.label && <span className="unit__label">{unit.label}</span>}
-      <UnitStats unit={unit} />
-      <UnitStatuses unit={unit} />
-      <UnitFloats fx={fx} frameKey={frameKey} />
-    </div>
-  );
-}
-
-// Health, attack and the turns left, under a unit's name
-export function UnitStats({ unit }) {
-  return (
-    <>
       <span className="unit__bar">
         <span style={{ width: `${Math.max(0, (unit.health / unit.maxHealth) * 100)}%` }} />
       </span>
@@ -88,41 +78,30 @@ export function UnitStats({ unit }) {
           </span>
         )}
       </span>
-    </>
-  );
-}
-
-export function UnitStatuses({ unit }) {
-  const statuses = Object.entries(unit.status).filter(([, value]) => value > 0);
-  if (statuses.length === 0 && unit.gear.length === 0) return null;
-  return (
-    <span className="unit__statuses">
-      {statuses.map(([key, value]) => (
-        <span key={key} title={key}>
-          {ICONS[key]}
-          {value}
+      {(statuses.length > 0 || unit.gear.length > 0) && (
+        <span className="unit__statuses">
+          {statuses.map(([key, value]) => (
+            <span key={key} title={key}>
+              {ICONS[key]}
+              {value}
+            </span>
+          ))}
+          {unit.gear.map((gear, index) => (
+            <span key={index} title={gear.name}>
+              {gear.icon}
+            </span>
+          ))}
         </span>
-      ))}
-      {unit.gear.map((gear, index) => (
-        <span key={index} title={gear.name}>
-          {gear.icon}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-// "-3" and the like, rising from a unit
-export function UnitFloats({ fx, frameKey }) {
-  return (
-    <span className="unit__floats">
-      {fx
-        .filter(entry => entry.text)
-        .map((entry, index) => (
-          <span key={`${frameKey}-${index}`} className={`float float--${entry.kind}`} style={{ "--i": index }}>
-            {entry.text}
-          </span>
-        ))}
-    </span>
+      )}
+      <span className="unit__floats">
+        {fx
+          .filter(entry => entry.text)
+          .map((entry, index) => (
+            <span key={`${frameKey}-${index}`} className={`float float--${entry.kind}`} style={{ "--i": index }}>
+              {entry.text}
+            </span>
+          ))}
+      </span>
+    </div>
   );
 }
