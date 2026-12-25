@@ -17,6 +17,9 @@
 #   still     a statue
 #   calm      breathes, and looks around
 
+calm:
+  - sh0565 # Iron Man Mark 1, too heavy to fly like the others
+
 flying:
   - Iron Man
   - War Machine

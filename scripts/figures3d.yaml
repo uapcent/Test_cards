@@ -474,8 +474,8 @@ figures:
   sw1340: { flat: it is built from small bricks }
   sw0591: { flat: it is built from small bricks }
   # Iron Man's thrusters are the training dummy's round brick
-  sh0229: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] }, "98138": { on: hips, at: [[-10, 64, 0], [10, 64, 0]] } } }
-  sh0232: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  sh0229: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }, "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
+  sh0232: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
   pi148: { parts: { "64647": { on: head, move: [8, -10, 10] } } }
   tlm048: { parts: { "59230": { on: armR, move: [0, 0, 0], also: [{ file: 59230.dat, on: armL }] } } }
   col436:
