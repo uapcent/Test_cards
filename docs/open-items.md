@@ -111,6 +111,8 @@ the unlock show, the roster and the album. Still open:
    Rarity is ranked within each booster.
 9. Boosters are by theme, and a mixed one holds at most three themes.
 10. The game's own recordings never leave this computer.
+11. The 3D figures are on the website, prints from photos included; if someone objects, that
+    part comes down. Their parts come from ldraw.org only.
 
 ## Battle (prototype)
 

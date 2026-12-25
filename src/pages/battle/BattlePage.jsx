@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { battleConfig as config, battleDefs as defs, battleIcons as ICONS, ninjagoArt, statusText } from "../../data/battle.js";
 import { rewardChoices } from "../../lib/battleCards.js";
 import { LANES, createBattle, pileSizes, playCard, validTargets, wait } from "../../lib/battleEngine.js";
@@ -9,6 +9,19 @@ import { HandCard, UnitTile } from "./BattleCard.jsx";
 import "./battle.css";
 
 const STARTER = config.starters.ninja;
+
+// The 3D library and the models are only fetched once a fight is shown with them. A browser
+// that cannot draw 3D gets the flat board and no button. See docs/figures-3d.md.
+const Board3D = lazy(() => import("./three/Board3D.jsx"));
+let drawn3D = null;
+function canDraw3D() {
+  if (drawn3D === null) {
+    const context = document.createElement("canvas").getContext("webgl2");
+    drawn3D = !!context;
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return drawn3D;
+}
 
 // Several things can happen in one frame. Only the weightiest is heard, so that a blow that
 // also poisons does not turn into a chord.
@@ -22,6 +35,7 @@ function playFrame(fx) {
 // a card after each win. Nothing is saved, like the packs.
 export default function BattlePage() {
   const [run, setRun] = useState({ phase: "intro", deck: STARTER.cards, fight: 0, choices: [] });
+  const [in3D, setIn3D] = useState(canDraw3D);
 
   const startFight = (deck, fight) => setRun({ phase: "fight", deck, fight, choices: [] });
   const onFightEnd = result => {
@@ -37,7 +51,7 @@ export default function BattlePage() {
       {run.phase !== "fight" && <PageHeader route="battle" />}
       {run.phase === "intro" && <Intro onStart={() => startFight(STARTER.cards, 0)} />}
       {run.phase === "fight" && (
-        <Fight key={run.fight} deck={run.deck} encounter={config.run[run.fight]} onEnd={onFightEnd} />
+        <Fight key={run.fight} deck={run.deck} encounter={config.run[run.fight]} onEnd={onFightEnd} in3D={in3D} onView={setIn3D} />
       )}
       {run.phase === "reward" && (
         <Reward
@@ -120,7 +134,7 @@ function Reward({ choices, onPick, next }) {
 
 // One fight. The engine returns a frame per event; they are played back one by one,
 // and the hand is locked until the last has shown.
-function Fight({ deck, encounter, onEnd }) {
+function Fight({ deck, encounter, onEnd, in3D, onView }) {
   const [state, setState] = useState(() => createBattle({ defs, leader: STARTER.leader, deck, encounter }));
   const [queue, setQueue] = useState([]);
   const [frame, setFrame] = useState({ n: 0, fx: [], text: `${encounter.name}. Your turn.` });
@@ -167,6 +181,8 @@ function Fight({ deck, encounter, onEnd }) {
 
   const fxFor = uid => frame.fx.filter(entry => entry.uid === uid);
   const piles = pileSizes(state);
+  const targetAt = ({ side, row, lane }) => side === "player" && targets.some(t => t.row === row && t.lane === lane);
+  const isDisguise = defs[state.player.hand[selected]]?.kind === "unit";
 
   const renderSide = side => {
     const rows = side === "enemy" ? [1, 0] : [0, 1];
@@ -176,9 +192,9 @@ function Fight({ deck, encounter, onEnd }) {
           <div key={row} className={`side__row side__row--${row === 0 ? "front" : "back"}`}>
             {Array.from({ length: LANES }, (_, lane) => {
               const unit = state.units[state.sides[side].grid[row][lane]];
-              const target = side === "player" && targets.find(t => t.row === row && t.lane === lane);
+              const target = targetAt({ side, row, lane });
               const fx = unit ? fxFor(unit.uid) : [];
-              const disguise = target && unit && defs[state.player.hand[selected]]?.kind === "unit";
+              const disguise = target && unit && isDisguise;
               return (
                 <div
                   key={lane}
@@ -223,17 +239,24 @@ function Fight({ deck, encounter, onEnd }) {
         <p className="fight__text" aria-live="polite">
           {frame.text}
         </p>
+        {canDraw3D() && <Button onClick={() => onView(!in3D)}>{in3D ? "Flat board" : "3D board"}</Button>}
         <Button disabled={busy || !!state.over} onClick={() => setQueue(wait(state, defs).frames)}>
           Wait
         </Button>
       </header>
 
       <div className="fight__main">
-        <div className="board">
-          {renderSide("enemy")}
-          <div className="board__line" />
-          {renderSide("player")}
-        </div>
+        {in3D ? (
+          <Suspense fallback={null}>
+            <Board3D state={state} frame={frame} targetAt={targetAt} isDisguise={isDisguise} onPlay={play} onHover={setInspect} onFail={() => onView(false)} />
+          </Suspense>
+        ) : (
+          <div className="board">
+            {renderSide("enemy")}
+            <div className="board__line" />
+            {renderSide("player")}
+          </div>
+        )}
         <Inspector inspect={inspect} log={log} />
       </div>
 

@@ -14,11 +14,13 @@
     "full-arts": "python scripts/optimizeFullArts.py",
     "set-images": "python scripts/fetchSetImages.py",
     "theme-backgrounds": "python scripts/optimizeThemeBackgrounds.py",
-    "battle-sim": "node scripts/battleSim.js"
+    "battle-sim": "node scripts/battleSim.js",
+    "figures-3d": "node scripts/fetchFigures3d.js"
   },
   "dependencies": {
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@rollup/plugin-yaml": "^5.0.0",

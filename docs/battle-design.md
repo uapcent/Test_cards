@@ -106,6 +106,12 @@ needs a drawing:
 
 The four golden weapons also show as placeholders (🗡 ⚡ ❄ ⛏) until they get pictures.
 
+## The 3D board
+
+A fight is shown with 3D figures, and a button switches to the flat board and back. The
+rules, the hand and the log are the same for both. Drag to turn the camera. A browser that
+cannot draw 3D gets the flat board. See [figures-3d.md](figures-3d.md).
+
 ## Not built yet
 
 - Traits on characters, and abilities that use them across themes.

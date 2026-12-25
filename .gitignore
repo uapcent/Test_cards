@@ -9,3 +9,6 @@ __pycache__/
 
 # sounds and music from the LEGO games: copyrighted, for local use only, never pushed
 game-audio/
+
+# what the 3D figures are built from; the finished ones are in assets/figures_3d/
+figures-3d/

@@ -1,0 +1,91 @@
+# Corrections for the 3D figures: how BrickLink's parts become LDraw's. Read only by
+# scripts/fetchFigures3d.js, on this computer; the site never loads it. The models it
+# leads to are in assets/figures_3d/. See docs/figures-3d.md.
+
+# BrickLink's colour name: [BrickLink's number, LDraw's number]
+colours:
+  White: [1, 15]
+  Tan: [2, 19]
+  Yellow: [3, 14]
+  Orange: [4, 25]
+  Red: [5, 4]
+  Green: [6, 2]
+  Blue: [7, 1]
+  Light Gray: [9, 7]
+  Dark Gray: [10, 8]
+  Black: [11, 0]
+  Trans-Clear: [12, 47]
+  Trans-Brown: [13, 40]
+  Trans-Dark Blue: [14, 33]
+  Trans-Light Blue: [15, 43]
+  Trans-Red: [17, 36]
+  Trans-Green: [20, 34]
+  Lime: [34, 27]
+  Bright Green: [36, 10]
+  Medium Blue: [42, 73]
+  Sand Blue: [55, 379]
+  Dark Red: [59, 320]
+  Dark Blue: [63, 272]
+  Pearl Light Gray: [66, 135]
+  Dark Orange: [68, 484]
+  Dark Tan: [69, 28]
+  Pearl Dark Gray: [77, 148]
+  Dark Green: [80, 288]
+  Dark Bluish Gray: [85, 72]
+  Light Bluish Gray: [86, 71]
+  Reddish Brown: [88, 70]
+  Dark Purple: [89, 85]
+  Light Nougat: [90, 78]
+  Flat Silver: [95, 179]
+  Trans-Orange: [98, 57]
+  Bright Light Yellow: [103, 226]
+  Bright Light Blue: [105, 212]
+  Bright Light Orange: [110, 191]
+  Pearl Gold: [115, 297]
+  Dark Brown: [120, 308]
+  Medium Nougat: [150, 84]
+  Dark Azure: [153, 321]
+  Olive Green: [155, 330]
+  Medium Azure: [156, 322]
+
+# One entry per BrickLink part that the script does not get right by itself:
+#   file     the LDraw file to use
+#   standIn  why the shape is not the real one; shown on the review page
+#   skip     leave the part out, and why; shown on the review page
+#   on       what it moves with: head, torso or hips. Hair, hats and masks go on the head
+#            and the rest on the torso unless this says otherwise
+#   turn     degrees about x, y and z
+#   move     x, y and z in LDraw units, where y points down and the face looks to -z
+#   photo    the BrickLink part whose photo has the print, for a skull that is not a plain head
+#   photoBottom  the row of the photo where the part ends, if a shadow hides its edge
+parts:
+  # LDraw has no model of these, so the closest one stands in
+  "23983": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
+  "25379": { file: 30608.dat, standIn: older flat-top hair }
+  "25411": { file: 98385.dat, standIn: other spiked hair }
+  "40925pb05": { file: 24496.dat, standIn: older ninja wrap }
+  "4910pb06": { file: 19857p03.dat, standIn: older ninja wrap }
+  "4910pb07": { file: 19857.dat, standIn: older ninja wrap }
+  "69562pb02": { file: 61183.dat, standIn: the same hair without its headband }
+  "93056pb01": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "93056pb02": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "93057pb02": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "93060pb01": { file: 60115.dat, standIn: older rib cage without the print }
+  "93060pb02": { file: 60115.dat, standIn: older rib cage without the print }
+  "93060pb03": { file: 60115.dat, standIn: older rib cage without the print }
+  "93060pb04": { file: 60115.dat, standIn: older rib cage without the print }
+  "93060pb05": { file: 60115.dat, standIn: older rib cage without the print }
+  "93068pb01": { file: 93066.dat, photo: 93066pb01, move: [0, 24, 0], standIn: Wyplash's skull }
+  "93539pb01": { skip: the lower jaw has no LDraw model }
+  # skulls that hang over the ribs: they are drawn from the neck and not from the head
+  "93064pb01": { file: 93064.dat, photo: 93064pb01, move: [0, 24, 0] }
+  "93066pb01": { file: 93066.dat, photo: 93066pb01, move: [0, 24, 0] }
+  "62537pb02": { file: 62537p01.dat }
+  "93062c01": { file: 93062p01.dat }
+  # the training dummy: a round brick for a head, and a plate to stand on
+  "3062": { file: 3062b.dat, on: head }
+  "4032": { file: 4032a.dat, on: hips, move: [0, 44, 0], turn: [0, 45, 0] }
+
+# One entry per figure that needs something of its own:
+#   flat     show the flat cutout in the 3D battle instead of the model
+figures: {}

@@ -72,7 +72,8 @@ reading this model and deciding how to draw it.
 | Play: Versus | `#/versus` | Elo voting between two pictures. |
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 
-The local tools are added in `src/App.jsx` only under `npm run dev`.
+The local tools are added in `src/App.jsx` only under `npm run dev`. The battle's 3D board
+and three.js are a separate file, fetched when a fight starts; see [figures-3d.md](figures-3d.md).
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 

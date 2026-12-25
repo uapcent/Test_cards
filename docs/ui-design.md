@@ -393,6 +393,13 @@ as downloads. An answer that changes nothing (*came loose*, *that's right*) is r
 the browser's `localStorage`, not in the data, so the question stays away without the
 files carrying a flag for it; *Show answered* brings them back.
 
+## 3D figures (local only)
+
+**`#/figures-3d`** shows each figure of the battle rebuilt in 3D beside its picture, with
+buttons for the view, the poses and the moves, and what is missing or replaced in it. It is
+for correcting them; the battle itself shows them everywhere. See
+[figures-3d.md](figures-3d.md).
+
 ## Figure details
 
 One component, `FigureDetails`, on the Collection's stage and in the sheet used on phones and

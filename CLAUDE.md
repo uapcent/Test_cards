@@ -21,7 +21,8 @@ It does not exist in a build. Likewise `#/register` (add figures, or a whole set
 export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
 [docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
 the sets and the figures disagree and asks which is true; see
-[docs/ui-design.md](docs/ui-design.md#review-sets-local-only).
+[docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the battle's
+3D figures beside their pictures, to look them over; see [docs/figures-3d.md](docs/figures-3d.md).
 
 Image helpers:
 
@@ -35,6 +36,7 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
+npm run figures-3d          # builds the battle's 3D figures into assets/figures_3d/, from LDraw parts
 ```
 
 Run `cutouts` before `thumbnails` when adding a figure — thumbnails are built
@@ -52,9 +54,10 @@ its cutout, never edited by hand itself.
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
-| `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`. |
+| `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`, `figures_3d/`. |
 | `source_images/` | Full-size originals. Not served, only used to make the two sizes above. |
 | `scripts/` | Image tools and the BrickLink scripts; `scripts/lib/collection.js` is how the JS ones read the collection. |
+| `figures-3d/` | What the 3D figures are built from: LDraw parts, photos. Ignored by git, filled by `npm run figures-3d`. |
 | `docs/` | Longer explanations, listed below. |
 
 ## Rules worth knowing before changing things
@@ -64,6 +67,8 @@ its cutout, never edited by hand itself.
   [docs/data-model.md](docs/data-model.md).
 - **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
   is ignored by git and never part of a build; the site makes its sounds in code.
+- **3D parts come only from ldraw.org,** never from Stud.io, and the board has to name their
+  authors. See [docs/figures-3d.md](docs/figures-3d.md).
 - **Images are never referenced by hand.** A variant carries a BrickLink ID like
   `sw0812`, and the code builds every path from it.
 - **Pushes to this repo fail if they are large.** Keep commits small; see
@@ -76,6 +81,7 @@ its cutout, never edited by hand itself.
 - [docs/images.md](docs/images.md) — the three image sizes and the scripts that make them.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
 - [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.
+- [docs/figures-3d.md](docs/figures-3d.md) — the battle's 3D figures: how they are built from LDraw parts, how to correct one, what may be shown.
 - [docs/frontend-rebuild.md](docs/frontend-rebuild.md) — why the pages were merged into three places, and the measurements behind the unlock show.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.

@@ -1,0 +1,73 @@
+.f3 {
+  display: grid;
+  gap: 12px;
+}
+
+.f3 h2 {
+  margin: 0;
+  font-family: var(--display);
+}
+
+.f3 h2 small,
+.f3__notes small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.f3 h2 small {
+  font-size: 14px;
+}
+
+.f3__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.f3__stage {
+  position: relative;
+  height: min(56vh, 560px);
+}
+
+.f3__stage canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, #59617a, #1b1e26);
+  cursor: grab;
+}
+
+.f3__stage .ed-hint {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.f3__pair img {
+  width: 100%;
+  height: min(56vh, 560px);
+  border-radius: 10px;
+  background: var(--disc);
+  object-fit: contain;
+}
+
+.f3__choices {
+  align-items: center;
+}
+
+.f3__choices span {
+  min-width: 80px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.f3__notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.f3__notes .is-wrong b {
+  color: var(--gold);
+}
