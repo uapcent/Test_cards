@@ -119,6 +119,11 @@ colours:
   Medium Tan: [241, 371]
   Coral: [220, 353]
 
+# Colours that look otherwise than LDraw shows them
+looks:
+  Trans-Purple: "#4A22B8"
+  Glitter Trans-Purple: "#1F279E"
+
 # One entry per BrickLink part that the script does not get right by itself:
 #   file     the LDraw file to use
 #   standIn  why the shape is not the real one; shown on the review page
@@ -132,6 +137,8 @@ colours:
 #   move     x, y and z in LDraw units, where y points down and the face looks to -z
 #   at       where it goes, once for each time it is used, as a list of moves
 #   also     more LDraw files for the same part: file, colour (a name from above), on, turn, move
+#   inside   a corner of it in another colour, as glasses in one piece with the hair: colour, and the box
+#            it is in, from and to, in the units of LDraw's file
 #   photo    the BrickLink part whose photo has the print, for a skull that is not a plain head
 #   photoCorners  for a torso photographed from above, below or the side: the corners of its flat
 #            front in the photo (top left, top right, bottom right, bottom left), then of its back.
@@ -140,6 +147,13 @@ colours:
 #   fromPicture  for a torso whose photo is no good: the front comes from the picture of a figure
 #            instead, which is straight on. The corners are as in photoCorners, in the original in
 #            source_images/. The back still comes from the photo (back: false if it is not there)
+#            For anything else than a torso: box, the outer edges of the part in that picture (left, top,
+#            right, bottom, with what a hat or the torso hides), or its four corners. within: only
+#            this much of the picture is the part; plain: true gives the rest the part's own colour.
+#            turned: how many degrees a head looks to its right in the picture. asItIs: true leaves its
+#            colours alone, when two of them are alike and end up the same
+#   mirrored  true: the photo is from one side, so the other half of the print is its mirror image
+#   photoAngles  how far the photo is turned, and from how far above, if that is not found well
 #   photoBottom  the row of the photo where the part ends, if a shadow hides its edge
 #   straight  true: the photo is too slanted to use. The print is <part>-1.png in
 #            source_images/figures_3d/, seen straight on, often from the figure's own picture
@@ -185,7 +199,10 @@ parts:
   "34809": { file: 50231c01.dat, standIn: plain cape }
   "34045": { skip: the cloth skirt has no LDraw model }
   # Star Wars
-  "64802": { file: 4736.dat, standIn: other jet pack }
+  "64802": { file: 64802.dat }                  # drawn by us
+  "7218": { file: 7218.dat, on: head, move: [-16.5, 1.5, 0] }
+  "61190d": { file: 63586.dat, on: head, move: [-17, 4, 0] }
+  "61190c": { file: 61190f.dat, on: head, move: [0, -2, 0] }    # LDraw has another part under this number
   "61182": { file: 46303.dat, standIn: skateboard helmet }
   "74664": { file: 61190c.dat, on: hips, standIn: hard kama instead of cloth }
   "48431pb03": { file: 61190b.dat, standIn: hard shoulder piece instead of cloth }
@@ -200,15 +217,22 @@ parts:
   "92742pb01": { file: 30369.dat, standIn: scout trooper helmet }
   "92742pb03": { file: 30369.dat, standIn: scout trooper helmet }
   "15311pb01": { file: 11217.dat, standIn: clone trooper helmet without its print }
-  "98099pb01": { file: 61189ps0.dat, standIn: clone trooper helmet }
-  "7501pb01": { file: 61189ps0.dat, standIn: clone trooper helmet }
-  "2019pb01": { file: 11217.dat, photo: 2019pb01, standIn: the same helmet without holes }
-  "2019pb06": { file: 11217.dat, photo: 2019pb06, standIn: the same helmet without holes }
+  "98099pb01": { file: 11217.dat, fromPicture: { figure: sw0377, box: [79, 40, 160, 131], within: [83, 40, 162, 131] }, standIn: clone trooper helmet }
+  "7501pb01": { file: 61189.dat, fromPicture: { figure: sw1425, box: [77, 1, 200, 133] }, standIn: older clone trooper helmet }
+  "42861pb02b": { file: 42861.dat, fromPicture: { figure: sw1327, box: [145, 5, 452, 314], within: [145, 5, 452, 300] } }
+  "61189pb07": { file: 61189.dat, fromPicture: { figure: sw0298, box: [57, 24, 140, 115] } }
+  "61189pb08": { file: 61189.dat, fromPicture: { figure: sw0299, box: [58, 2, 173, 139] } }
+  "11217pb02": { file: 11217.dat, fromPicture: { figure: sw0450, box: [77, 10, 167, 120] } }
+  "87610pb27": { file: 87610.dat, fromPicture: { figure: sw1406, box: [187, 82, 401, 297] } }
+  "87610pb28": { file: 87610.dat, fromPicture: { figure: sw1486, box: [90, 4, 208, 124] } }
+  "87610pb29": { file: 87610.dat, fromPicture: { figure: sw1487, box: [89, 2, 209, 124] } }
+  "2019pb01": { file: 11217.dat, photo: 2019pb01, mirrored: true, standIn: the same helmet without holes }
+  "2019pb06": { file: 11217.dat, fromPicture: { figure: sw1278, box: [76, 16, 195, 152] }, standIn: the same helmet without holes }
   "15307pb01": { file: 30483.dat, standIn: older Wookiee head }
   "95678pb04": { file: 30287.dat, standIn: other fur-lined hood }
   "x164pb04": { file: 30370ps2.dat }
   "x164pb06": { file: 30370ps1.dat }
-  "102719pb02": { file: 64805.dat, standIn: older Ewok head }
+  "102719pb02": { file: 64805.dat, colour: Dark Orange, fromPicture: { figure: sw1435, box: [107, 18, 478, 562] }, standIn: older Ewok head }
   # DC
   "18936": { file: 24088.dat, standIn: other winged helmet }
   "19185": { file: 56630c01.dat }
@@ -225,19 +249,19 @@ parts:
   "27326pb01": { file: 10113.dat, standIn: other cowl with ears }
   "28777": { file: 10113.dat, standIn: other cowl with ears }
   "28778": { skip: the ponytail has nothing to hang from }
-  "27147": { skip: the collar has no LDraw model }
+  "27147": { file: 27147.dat }                # drawn by us
   "27145": { file: 27145.dat, move: [0, 32, 0] }
   "26697": { skip: LDraw has the cloth tails flat only }
   "20606pb03": { file: 20606.dat, colour: Reddish Brown }
   "973pb2200c01": { fromPicture: { figure: sh0219, corners: [[172.8, 219.0], [331.5, 219.0], [362.9, 392.0], [141.4, 392.0]] }, photoCorners: [null, [[207.5, 40.5], [281, 40.5], [295.5, 120.8], [197.3, 122]]] }
   "27325": { file: 26066.dat, standIn: other fur collar }
-  "29249": { skip: the cloth coattails have no LDraw model }
+  "29249": { file: 29249.dat, on: hips }      # drawn by us
   "33426": { skip: the cloth skirt has no LDraw model }
   "34316": { file: 36806.dat, standIn: other long hair }
   "88489": { file: 4506.dat }
-  "28149pb02": { file: 28145p01.dat, standIn: the same hair with other glasses }
+  "28149pb02": { file: 28145p02.dat, colour: Reddish Brown, inside: { colour: Black, from: [-20, 1.5, -20], to: [20, 16, -9.5] } }
   "15554pb01": { file: 49556.dat, standIn: other mask without the wings }
-  "15554pb03": { file: 49556.dat, standIn: other mask without the wings }
+  "15554pb03": { file: 15554pb03.dat, standIn: other mask with wings drawn by us }
   "65589pb01": { file: 30273.dat, standIn: other wide-brimmed helmet }
   "42988pb01": { file: 99930.dat, standIn: other hair in one colour }
   "28139pb01": { file: 40251.dat, standIn: other long hair without the rose }
@@ -264,7 +288,10 @@ parts:
   "116330": { file: 50231c02.dat, standIn: plain cape }
   "10908pb04": { file: 10908p04.dat, move: [0, -9, -5] }
   "10908pb05": { file: 10908p02.dat, move: [0, -9, -5] }
-  "10908pb08": { file: 10908.dat, photo: 10908pb08, move: [0, -9, -5] }
+  "10908pb08": { file: 10908.dat, fromPicture: { figure: sh0213, box: [172, 32, 326, 219] }, move: [0, -9, -5] }
+  "3626pb1618": { fromPicture: { figure: sh0282, box: [84, 7, 186, 121] } }
+  "3626pb1698": { fromPicture: { figure: sh0308, box: [103, 18, 195, 121], within: [104, 64, 174, 107], plain: true } }
+  "3626pb1696": { fromPicture: { figure: sh0313, box: [101, 24, 189, 122], within: [102, 46, 188, 111], plain: true } }
   "80430pb04": { file: 10908.dat, photo: 80430pb04, move: [0, -9, -5], standIn: older Iron Man visor }
   "25266pb01": { skip: the wings have no LDraw model }
   "3756pb01": { file: 30381.dat, standIn: other hood }
@@ -287,7 +314,7 @@ parts:
   "43093": { skip: *hulk, unseen: true }
   # LEGO city and the LEGO movie
   "6029b": { skip: the feathers have no LDraw model that fits }
-  "5108": { file: 80911.dat, standIn: other curly hair }
+  "5108": { file: 80911.dat, colour: "#2328A0", standIn: other curly hair }
   "15442": { file: 10052.dat, standIn: other beard }
   "41162": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
   "102509": { file: 20551c01.dat, standIn: other cape with a high collar }
@@ -299,10 +326,10 @@ parts:
   "5468pb01": { file: 2446.dat, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Trans-Neon Orange, move: [0, 6.5, 0] }] }
   "5525": { file: 5525.dat, on: head, move: [0, -10, 0] }
   "79973pb03": { skip: the dinosaur tail has no LDraw model }
-  "2523pb03": { file: 2523.dat, photo: 2523pb03 }
+  "2523pb03": { file: 2523.dat, fromPicture: { figure: col473, box: [72, 5, 197, 142] } }
   "79989pb05": { file: 3629.dat, colour: Dark Brown, standIn: the hat without the hair }
   "77181pb02": { file: 77181.dat, photo: 77181pb02 }
-  "116543pb01": { file: 24496.dat, standIn: ninja wrap instead of the hood }
+  "116543pb01": { file: 116543pb01.dat, standIn: other hood with hair and a knot drawn by us }
   "25128pb010": { file: 25128p05.dat }
   "100662pb04": { file: 100662p02.dat, colour: Dark Pink, move: [0, 0, 0] }
   # The Lord of the Rings
@@ -329,8 +356,8 @@ parts:
   "104255pb02": { file: 13784.dat, standIn: other hair with braids and no hat }
   "107096pb01": { file: 93230.dat, standIn: other hair with pointed ears }
   "65435": { skip: the large shoulder pad has no LDraw model }
-  "5687pb01": { file: 2587.dat, standIn: plain breastplate }
-  "77194pb04": { file: 77194.dat, photo: 77194pb04, move: [0, 24, 0] }
+  "5687pb01": { file: 5687.dat, fromPicture: { figure: coldnd04, box: [38, 205, 535, 528], within: [38, 274, 535, 528] } }
+  "77194pb04": { file: 77194.dat, photo: 77194pb04, mirrored: true, move: [0, 24, 0] }
   # castles, monsters and Toy Story
   "7370": { file: 1879.dat, standIn: other wavy hair with bangs }
   "7372": { file: 25409.dat, standIn: other tousled hair with a side part }
@@ -342,7 +369,7 @@ parts:
   "5187": { file: 30105.dat, standIn: other helmet with bat wings }
   "64647": { file: 64647.dat, on: head, move: [0, -14, 4] }
   "33322": { file: 33322.dat, on: head, move: [0, -8, 0] }
-  "110631": { file: 50231c01.dat, standIn: cape without the fur }
+  "110631": { file: 110631.dat }                # drawn by us
   "57467a": { skip: the harpoon on the back }
   "87769pb01": { file: 87769p01.dat }
   # the droids, whose parts LDraw draws around a pin and not around a neck
@@ -362,7 +389,7 @@ parts:
   "30377": { file: 30377.dat, move: [-16, -6, 0], also: [{ file: 30377.dat, move: [16, -6, 0] }] }
   "59230": { file: 59230.dat, move: [16, -6, 0] }
   "42687": { file: 42687.dat, on: hips, move: [0, 40, 0] }
-  "41889": { file: 41889.dat, move: [0, 9.5, 0] }
+  "41889": { file: 41889.dat, on: torso, move: [0, 9.5, 0] }
   "41890": { file: 41890.dat, move: [-22.5, -38.5, 0], also: [{ file: 41890.dat, turn: [0, 180, 0], move: [22.5, -38.5, 0] }] }
   "87566pb02": { file: 87566p02.dat, move: [0, 14, 0] }
   "87567pb02": { file: 87567p02.dat, on: head, move: [0, -10, 0] }
@@ -371,9 +398,26 @@ parts:
   "87569pb01": { file: 87569p01.dat, move: [-11, 19, 0], also: [{ file: 87569p01.dat, move: [11, 19, 0] }] }
   # child-size legs, and a skirt instead of legs
   "41879": { file: 41879b.dat, on: hips }
+  "41879pb032": { file: 41879b.dat }
+  "41879pb033": { file: 41879b.dat }
   "41879pb014": { file: 41879b.dat, on: hips, standIn: legs without the bare feet }
   "3678bpb071": { file: 3678b.dat, on: hips, turn: [0, 180, 0], photo: 3678bpb071 }
   "24087": { file: 24087.dat, on: hips }
+  "36036pb068": { fromPicture: { figure: sw1306, corners: [[93.7, 309], [264, 316], [280, 601], [91, 584]], within: [92, 412, 276, 600], asItIs: true } }
+  "973pb5432c01": { fromPicture: { figure: sw1306, corners: [[128, 195], [241, 195], [250, 371], [99, 366]], asItIs: true } }
+  "77263": { file: 77263.dat, on: hips }
+  # heads whose photo is from above or the side, and whose figure's picture is not
+  "3626pb1003": { fromPicture: { figure: sw0490, box: [86, 23, 160, 103], within: [86, 44, 160, 100], plain: true } }
+  "3626pb1920": { fromPicture: { figure: sw0878, box: [95, 55, 196, 164], within: [97, 72, 195, 158], plain: true } }
+  "3626pb2134": { fromPicture: { figure: sw0844, box: [140, 51, 262, 182], turned: 23, within: [142, 66, 262, 170], plain: true } }
+  "3626pb2343": { fromPicture: { figure: colsh03, box: [163, 52, 343, 245], within: [200, 80, 311, 238], plain: true } }
+  "3626pb2517": { fromPicture: { figure: colsh11, box: [192, 69, 366, 255], within: [217, 82, 339, 210], plain: true } }
+  "3626pb3505": { fromPicture: { figure: col424, box: [156, 91, 335, 284], within: [158, 161, 333, 280], plain: true } }
+  "3626pb2044": { fromPicture: { figure: sh0471, box: [82, 38, 173, 136], within: [98, 76, 157, 120], plain: true } }
+  "970c01pb02": { fromPicture: { figure: sw0298, box: [52, 172, 145, 306], within: [53, 202, 145, 306] } }
+  "973pb0759c01": { fromPicture: { figure: sw0298, corners: [[67, 125], [131, 125], [143.5, 201], [53, 201]] } }
+  "3245cpb032": { file: 3245c.dat, on: hips, print: 3245cpb032 }
+  "20683pb01": { file: 20683pb01.dat, on: torso }     # drawn by us
   # cloth capes, in the shape they hang in
   "522": { file: 50231c01.dat }
   "522c": { file: 50231c01.dat }
@@ -521,9 +565,26 @@ figures:
       - { file: 15447.dat, colour: Black, on: legR, move: [-10, 28, -1.25] }
       - { file: 15447.dat, colour: Black, on: legL, move: [10, 28, -1.25] }
   tlm091: { flat: it is built from small bricks }
-  tlm092: { flat: LDraw lacks the ghost's shroud }
   # BrickLink's part list forgets their capes
   idea188: { add: [{ file: 50231c01.dat, colour: Dark Purple }] }
+  sh0658: { add: [{ file: 56630c01.dat, colour: "#1A5A70" }] }
+  sh0461: { add: [{ file: hawkwings.dat, colour: Pearl Gold }] }       # drawn by us, they are in the picture only
+  cas048: { add: [{ file: 21459.dat, colour: Black, turn: [0, 180, 215], move: [-19, -24, 15] }] }
+  agt004: { parts: { "48724": { skip: it is for a jet pack that is not there } } }
+  col426:
+    add:
+      - { file: 56630c01.dat, colour: Red }
+      - { file: 56630c01.dat, colour: Dark Bluish Gray, move: [0, -0.5, 1] }
+  tlm092: { parts: { "522pb006": { file: 50231c01.dat, colour: "#2A5F8F" } } }
+  sw0377: { parts: { "2540": { skip: &gear the gear on his back }, "4073": { skip: *gear }, "3070": { skip: *gear } } }
+  # raise: how far the head goes up, with all that is on it: these two have neckwear under it
+  sh0308: { raise: 4.4 }
+  sh0313: { raise: 4.4 }
+  sh0329: { parts: { "10113": { move: [0, -2.5, 0] } } }
+  # the owner would rather have none than Batman's
+  sh0595: { parts: { "27326pb01": { skip: LDraw lacks Catwoman's cowl } } }
+  # the arm that turns the blaster upright is the right one
+  sw0001c: { parts: { "30377": { file: 30377.dat, move: [16, -6, 0] }, "59230": { file: 59230.dat, move: [-16, -6, 0] } } }
   # gingerbread outside, without its icing, and white inside
   sw1483:
     add:
@@ -543,7 +604,6 @@ figures:
   sw0359: { flat: LDraw lacks the head }
   sw1414: { flat: LDraw lacks the head }
   sw0911: { flat: LDraw lacks the tall head }
-  sw0001c: { parts: { "30377": { also: [] } } }
   # Iron Man's thrusters are the training dummy's round brick
   sh0229: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }, "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
   sh0232: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }

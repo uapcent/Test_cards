@@ -72,7 +72,8 @@ the `.original` if there is one), which is straight on. Hair, beard or armour in
 the photo and then those of its back (enlarge `figures-3d/photos/<part>.png` with a grid over it to read them).
 
 **Another print that sits crooked or shifted** comes from a slanted photo, so do not repaint it on the slant. Legs are
-straightened by themselves; if one still fails, or for a helmet, give the part `straight: true` in `scripts/figures3d.yaml`, write the textures again to get a sheet seen straight on, and warp the
+straightened by themselves. For a helmet or a head, use `fromPicture` with a `box` (see *Correcting a print* in `docs/figures-3d.md`). If that
+is not enough, give the part `straight: true` in `scripts/figures3d.yaml`, write the textures again to get a sheet seen straight on, and warp the
 print onto it from the figure's own picture, `source_images/<id>.png`: legs by straight rows (hips, thighs, knees, feet), a
 helmet by matching points (corners of the eyes, mouth, edge of the face). Leave out what is not the part, and shift the
 colours so that the plain areas match the sheet.

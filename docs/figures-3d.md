@@ -152,8 +152,8 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 ### A part LDraw lacks
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
-with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. So far it holds one, Lord Business's
-long cape (`16494.dat`), drawn from the outline in a photo. It must be our own drawing, never a shape from Stud.io.
+with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds two capes, the Joker's
+coattails, Alfred's collar, a jet pack, Hawkgirl's wings, Reverse Flash's mask, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
 
 ### Correcting a print
@@ -169,6 +169,19 @@ than it was, for a sharper print, but has to keep its shape. *Undo* deletes the 
   (`973pb2490c01-1.png` is the front, `-2` the back), and every build uses them before the photo.
 - Prints that LDraw has are shapes and not pictures, so they are not there. Nor are arms, hands
   and hair.
+
+**The print from the figure's picture.** Photos of loose helmets and heads are often taken from the side or from above, and
+then the print lands beside its place. The figure's own picture is straight on, so `fromPicture` takes the front
+from there. `box` is where the part's outer edges are in the original in `source_images/`: left, top, right and bottom, as if nothing
+covered it. For a head under a hat, that is 26 units wide and 28 high, down to the top of the torso.
+
+```yaml
+"87610pb28": { file: 87610.dat, fromPicture: { figure: sw1486, box: [90, 4, 208, 124] } }
+"3626pb1003": { fromPicture: { figure: sw0490, box: [86, 23, 160, 103], within: [86, 44, 160, 100], plain: true } }
+```
+
+`within` leaves out what hangs over it, such as hair, and with `plain` that gets the part's own colour. `turned` is for a head
+that looks to one side, and `asItIs` keeps two colours apart that are almost the same. If the picture is no good either, `mirrored: true` uses the half that the photo shows well for both.
 
 **A photo too slanted to use.** Photos of loose legs and helmets are often taken from the side, and then the print
 lands crooked. `straight: true` on the part leaves its photo alone: the front becomes a sheet seen straight on, like a
@@ -194,7 +207,7 @@ npm run held-items -- katana   # only this one
 What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour. LDraw does not say where
 a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
-things made of several parts together (`goes` in the file). If one is held by the wrong place, `grip`, or `turn` and
+things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
 `move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
 
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
@@ -224,6 +237,32 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
 pose. *Idle* on `#/figures-3d` tries any of them on any figure, without changing the file. With reduced
 motion nobody moves.
+
+### With a weapon
+
+Somebody who holds a weapon stands ready to use it instead, and fights, blocks and cheers with it. `data/weapons.yaml` says
+which items are used in the same way:
+
+| Style | Stands | Attacks |
+| --- | --- | --- |
+| `blade` | With it upright in front, and tries its weight now and then. | Cuts, stabs, kicks. |
+| `gun` | Aims, and lowers it now and then to look around. | Shoots twice, from its place. |
+| `bow` | Draws it now and then. | Draws and lets go, from its place. |
+| `polearm` | With it upright beside them. | Stabs, sweeps. |
+| `double` | A blade at each end: across the body, and spun now and then. | Spins it like a propeller, turns round with it. |
+| `heavy` | With it over the shoulder: axes, hammers, scythes, whips. | Jumps and smashes, sweeps. |
+| `magic` | Holds it up, floating. | Casts, from its place. |
+| `throw` | Spins it in the hand. | Throws, from its place; it stays in the hand. |
+| `shield` | Behind it, for who has nothing else. | Bashes, kicks. |
+
+- An item that is in none of these, such as a cup, is no weapon, and its owner stands in their own way.
+- It is one or the other, never both at once. `stands` in the same file chooses for everyone: `weapon`, `personality`, or `turns`
+  for now one and then the other. `except` chooses for one character or one variant.
+- The flying ones keep flying, but fight with the weapon. Whoever has no arms to move, like the droids, ignores it.
+- The stances and which moves belong to a style are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
+  `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
+  arms for a weapon in each, and keeps a shield in front.
+- *Weapon* on `#/figures-3d` tries a style on any figure, and *Idle* gets `weapon` and `turns`.
 
 ## In the battle
 
@@ -271,6 +310,6 @@ What the builder cannot know has to be [marked by hand](#correcting-a-figure).
 LDraw keeps growing. To look for a part again, delete its entry in `ldraw-search.json` and
 its line in the corrections file.
 
-## Tried, not built
+## Not built yet
 
-**Personalities that know what a figure holds.** Some hand movements (rubbing them, hiding behind them) do not suit a sword.
+**Shots, arrows and thrown things that fly.** A weapon only moves with the hand that holds it.

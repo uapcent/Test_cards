@@ -10,6 +10,7 @@
 #   turn, move   by hand instead: degrees about x, y and z, and a move, from the hole of the hand.
 #            y points down and the front is -z, as in figures3d.yaml
 #   grip     x, y or z: which way the handle runs in LDraw's file, if the wrong bar was taken for it
+#   print    the print on top of a tile: <print>-1.png in source_images/figures_3d/, seen straight on
 #   middle   true: held by its middle and not by its edge or handle
 
 # LDraw's file for a part whose number does not lead to it, or the numbers of similar parts to try if
@@ -24,13 +25,16 @@ parts:
   "3068pb0313": { file: 3068b.dat }
   "59": { file: 59.dat }
   "64567": { file: 64567a.dat }
+  "92747pb17": { file: 92747pb17.dat }        # drawn by us, as LDraw has it without the print
   "25375": { file: 25375-f1.dat }
   "5083": { or: [88001] }
   "3847": { grip: y }
   "4740": { middle: true }
   # guns: their barrel can be as thick as a handle
   "13591": { grip: y, or: [30088] }
-  "15391": { grip: y }
+  "15391": { move: [0, 8.5, 0] }
+  # its arrow is a bar as well
+  "4499": { move: [0, 6, 0] }
   "15445": { grip: y, or: [33440, 58247] }
   "24144": { grip: y, or: [44709, 58247] }
   "30132": { grip: y, or: [88419] }
@@ -53,10 +57,12 @@ parts:
   "18031": { or: [3847] }
   "18034": { or: [3847] }
   "2530": { or: [35744] }
-  "25111": { or: [43887, 21459] }
+  # their edge is at the front, and they curve back
+  "21459": { back: true }
+  "25111": { or: [43887, 21459], back: true }
   "36083f": { or: [27393] }
   "3757": { or: [98141] }
-  "43887": { or: [60752, 2530] }
+  "43887": { or: [60752, 2530], back: true }
   "4497": { or: [93789] }
   "59233": { or: [27256] }
   "60752": { or: [43887, 2530] }
@@ -67,7 +73,7 @@ parts:
   "88704": { or: [75216, 2488] }
   "91884": { or: [75902, 3876] }
   "92289": { or: [92290] }
-  "93055": { or: [21459] }
+  "93055": { or: [21459], back: true }
   "93231": { or: [4499] }
   "93550": { or: [37846, 3847] }
   "93789": { or: [4497] }
@@ -105,8 +111,7 @@ items:
   baton:
     name: "Baton"
     parts:
-      - { part: "64567", colour: Light Bluish Gray, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Light Blue, turn: [180, 0, 0] }
+      - { part: "30374", colour: Trans-Light Blue, move: [0, -64, 0] }
   binoculars:
     name: "Binoculars"
     parts:
@@ -154,7 +159,7 @@ items:
   blue-baton:
     name: "Baton"
     parts:
-      - { part: "87994", colour: Blue }
+      - { part: "87994", colour: Trans-Dark Blue, move: [0, -44, 0] }
   blue-energy-burst:
     name: "Blue energy burst"
     parts:
@@ -206,7 +211,7 @@ items:
   chain-weapon-trans-neon-green-blade:
     name: "Chain weapon, Trans-Neon Green blade"
     parts:
-      - { part: "64567", colour: Trans-Neon Green, turn: [180, 0, 0] }
+      - { part: "64567", colour: Trans-Neon Green, move: [0, -20, 0] }
       # without the chain in between: it is stiff here, and would hold the blade out too far
       - { part: "11439", colour: Trans-Neon Green, goes: above }
   claws:
@@ -248,12 +253,12 @@ items:
   dagger:
     name: "Dagger"
     parts:
-      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "64567", colour: Black, move: [0, -20, 0] }
       - { part: "64727", colour: Flat Silver, goes: above }
   dagger-black-handle-pearl-gold-blade:
     name: "Dagger: black handle, Pearl Gold blade"
     parts:
-      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "64567", colour: Black, move: [0, -20, 0] }
       - { part: "64727", colour: Pearl Gold, goes: above }
   dark-bluish-gray-knife:
     name: "Knife"
@@ -295,7 +300,7 @@ items:
   elemental-jagged-blade:
     name: "Elemental jagged blade"
     parts:
-      - { part: "64567", colour: Black, turn: [180, 0, 0] }
+      - { part: "64567", colour: Black, move: [0, -20, 0] }
       - { part: "11439", colour: Trans-Orange, goes: above }
   energy-burst:
     name: "Energy burst"
@@ -414,6 +419,11 @@ items:
     name: "Blaster with studs"
     parts:
       - { part: "44709", colour: Black }
+  grappling-gun:
+    name: "Grappling gun"
+    parts:
+      - { part: "44709", colour: Black, move: [0, 2, 0] }
+      - { part: "30192", colour: Black, turn: [-113.6, 0, 0], move: [0, -15.3, -19.7] }
   greatsword:
     name: "Greatsword"
     parts:
@@ -507,28 +517,28 @@ items:
   lightsaber-blue-blade:
     name: "Lightsaber, blue blade"
     parts:
-      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Medium Blue, turn: [180, 0, 0] }
+      - { part: "64567", colour: Metallic Silver, move: [0, -20, 0] }
+      - { part: "30374", colour: Trans-Medium Blue, turn: [180, 0, 0], move: [0, -16, 0] }
   lightsaber-green-blade:
     name: "Lightsaber, green blade"
     parts:
-      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Bright Green, turn: [180, 0, 0] }
+      - { part: "64567", colour: Metallic Silver, move: [0, -20, 0] }
+      - { part: "30374", colour: Trans-Bright Green, turn: [180, 0, 0], move: [0, -16, 0] }
   lightsaber-light-blue-blade:
     name: "Lightsaber, light blue blade"
     parts:
-      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Light Blue, turn: [180, 0, 0] }
+      - { part: "64567", colour: Metallic Silver, move: [0, -20, 0] }
+      - { part: "30374", colour: Trans-Light Blue, turn: [180, 0, 0], move: [0, -16, 0] }
   lightsaber-purple-blade:
     name: "Lightsaber, purple blade"
     parts:
-      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Purple, turn: [180, 0, 0] }
+      - { part: "64567", colour: Metallic Silver, move: [0, -20, 0] }
+      - { part: "30374", colour: Trans-Purple, turn: [180, 0, 0], move: [0, -16, 0] }
   lightsaber-red-blade:
     name: "Lightsaber, red blade"
     parts:
-      - { part: "64567", colour: Metallic Silver, turn: [180, 0, 0] }
-      - { part: "30374", colour: Trans-Red, turn: [180, 0, 0] }
+      - { part: "64567", colour: Metallic Silver, move: [0, -20, 0] }
+      - { part: "30374", colour: Trans-Red, turn: [180, 0, 0], move: [0, -16, 0] }
   lion-shield-triangular:
     name: "Lion shield, triangular"
     parts:
@@ -562,7 +572,7 @@ items:
   map-tile-with-dragon:
     name: "Map tile with dragon"
     parts:
-      - { part: 3068pb0313, colour: Tan }
+      - { part: 3068pb0313, colour: Reddish Brown, print: 3068pb0313 }
   megaphone-blaster:
     name: "Megaphone blaster"
     parts:
@@ -668,6 +678,11 @@ items:
     name: "Whip"
     parts:
       - { part: "88704", colour: Reddish Brown }
+  reddish-brown-staff-with-rock:
+    name: "Staff with a rock on top"
+    parts:
+      - { part: "63965", colour: Reddish Brown }
+      - { part: "10178", colour: Trans-Neon Orange, goes: above, into: 4 }
   repulsor:
     name: "Repulsor"
     parts:
@@ -703,7 +718,7 @@ items:
   sceptre-with-red-gem:
     name: "Sceptre with red gem"
     parts:
-      - { part: "64567", colour: Chrome Gold, turn: [180, 0, 0] }
+      - { part: "64567", colour: Chrome Gold, move: [0, -20, 0] }
       - { part: "30153", colour: Trans-Red, goes: above }
   scimitar:
     name: "Scimitar"
@@ -753,7 +768,7 @@ items:
   sickle-sand-green-hilt-black-curved-blade:
     name: "Sickle: Sand Green hilt, black curved blade"
     parts:
-      - { part: "64567", colour: Sand Green, turn: [180, 0, 0] }
+      - { part: "64567", colour: Sand Green, move: [0, -20, 0] }
       - { part: "11089", colour: Black, goes: clip }
   slingshot:
     name: "Slingshot"
@@ -799,12 +814,12 @@ items:
     name: "Stud shooter with blue stud"
     parts:
       - { part: "15391", colour: Light Bluish Gray }
-      - { part: "4073", colour: Trans-Light Blue, goes: front }
+      - { part: "4073", colour: Trans-Light Blue, turn: [67.6, 0, 0], move: [0, -27, -24.5] }
   stud-shooter-with-red-stud:
     name: "Stud shooter with red stud"
     parts:
       - { part: "15391", colour: Light Bluish Gray }
-      - { part: "4073", colour: Trans-Red, goes: front }
+      - { part: "4073", colour: Trans-Red, turn: [67.6, 0, 0], move: [0, -27, -24.5] }
   sword:
     name: "Sword"
     parts:
@@ -820,7 +835,7 @@ items:
   purple-jagged-sword:
     name: "Purple jagged sword"
     parts:
-      - { part: "64567", colour: Tan, turn: [180, 0, 0] }
+      - { part: "64567", colour: Tan, move: [0, -20, 0] }
       - { part: "11439", colour: Trans-Purple, goes: above }
   tan-staff:
     name: "Staff"

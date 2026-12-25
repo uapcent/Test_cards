@@ -55,7 +55,7 @@ async function get(url) {
 
 // ---------- which LDraw file is which part ----------
 
-const { colours, parts: corrections = {}, figures: figureNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
+const { colours, looks = {}, parts: corrections = {}, figures: figureNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
 
 export const isTorso = id => /^973(pb|c|p)/.test(id);
 export const isHead = id => /^3626/.test(id);
@@ -225,7 +225,7 @@ if (options.includes("--items")) {
   const absent = await fetchLDraw(Object.values(files).filter(Boolean));
   if (absent.length > 0) console.log(`  not there: ${absent.join(", ")}`);
   await fetchColours();
-  writeJson(path.join(OUT, "held-plan.json"), { colours, items: chosenItems, files, all: Object.keys(items) });
+  writeJson(path.join(OUT, "held-plan.json"), { colours, looks, items: chosenItems, files, all: Object.keys(items) });
   console.log("Building the items");
   process.exit(runBuilder("--items").status ?? 1);
 }
@@ -366,7 +366,7 @@ console.log(`${printed.length} prints LDraw does not have: photos from BrickLink
 const photographed = parts.filter(({ id }) => chosen[id].photo).map(part => ({ ...part, id: chosen[part.id].photo }));
 await fetchPhotos([...printed, ...photographed]);
 
-writeJson(path.join(OUT, "plan.json"), { colours, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
+writeJson(path.join(OUT, "plan.json"), { colours, looks, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
 if (fetchOnly) process.exit(0);
 console.log(texturesOnly ? "Writing the prints" : "Building the models");
 const run = runBuilder(...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures));

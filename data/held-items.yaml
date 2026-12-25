@@ -40,7 +40,7 @@ sh0278: { right: blue-energy-burst } # Blue Beetle
 sh0281: { right: boomerang } # Captain Boomerang
 sh0282: { right: black-pistol, left: black-pistol } # Red Hood
 sh0289: { right: katana } # Robin - Damian Wayne
-sh0290: { right: rapier-silver } # Ra's Al Ghul
+sh0290: { right: curved-sword } # Ra's Al Ghul
 sh0291: { right: katana } # Talia Al Ghul
 sh0305: { right: yellow-batarang } # Batgirl
 sh0313: { right: teapot } # Alfred Pennyworth
@@ -67,7 +67,7 @@ sh0786: { right: batarang } # Batman
 sh1007: { right: green-energy-burst } # Lex Luthor
 sh1081: { right: cane } # The Riddler
 sh1121: { right: batarang } # Batman
-tlm090: { right: studded-blaster, left: batarang } # Batman
+tlm090: { right: grappling-gun, left: batarang } # Batman
 tp301: { right: flail } # Hawkgirl
 tp302: { right: green-energy-burst } # Green Lantern
 # Dungeons & Dragons
@@ -138,16 +138,14 @@ splc001: { right: walkie-talkie } # Launch Command
 tlm014: { right: wrench } # Wiley Fusebot
 tlm021: { right: staff } # Vitruvius
 tlm035: { right: knife } # Kebab Bob
-tlm036: { right: tea-cup } # Sudds Backwash
+tlm036: { right: revolver } # Sudds Backwash
 tlm037: { right: tea-cup } # Rootbeer Belle
 tlm046: { right: megaphone-blaster } # Robo SWAT
 tlm048: { right: blaster-light-grey } # Robo Skeleton
 tlm049: { right: broom } # Garbage Man Dan
 tlm050: { right: shovel } # Garbage Man Grant
 tlm051: { left: frying-pan } # Gordon Zola
-tlm092: { left: banner-pole } # Vitruvius
-tlm094: { right: sausage-red } # Benny
-tlm096: { right: waffle-tile } # Emmet
+tlm092: { left: reddish-brown-staff-with-rock } # Vitruvius
 tlm098: { right: stud-shooter-with-red-stud } # Bad Cop
 tlm100: { right: blaster-with-clip } # Robo SWAT - Cap
 wtr001: { right: pearl-gold-goblet } # Waiter with Moustache
@@ -443,6 +441,5 @@ sw1424: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
 sw1425: { right: blaster } # Clone Trooper Pilot (Phase 1)
 sw1426: { right: lightsaber-red-blade, left: lightsaber-red-blade } # Asajj Ventress
 sw1435: { right: spear } # Wicket
-sw1483: { left: round-cookie-tile } # Darth Vader
 sw1486: { right: blaster, left: small-round-energy-shield } # Mandalorian Super Commando
 sw1487: { right: small-blaster } # Mandalorian Super Commando

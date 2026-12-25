@@ -3,112 +3,14 @@
     "picture": [],
     "model": [],
     "holds": "",
-    "note": "Missing a brick-built jetpack. Suggestion: Remove the \"collar\" and separate into two figures, with jetpack and without."
+    "note": "Missing a brick-built jetpack. Suggestion: Separate into two figures, with jetpack and without."
   },
-  "cas048": {
-    "picture": [],
-    "model": [],
-    "holds": "black katana on back",
-    "note": ""
-  },
-  "cas509": {
-    "picture": [],
-    "model": [],
-    "holds": "3068pb0313",
-    "note": ""
-  },
-  "cas514": {
+  "col483": {
     "picture": [],
     "model": [
-      "place"
-    ],
-    "holds": "",
-    "note": "armor on face instead of torso"
-  },
-  "col424": {
-    "picture": [],
-    "model": [
-      "offset"
+      "part"
     ],
     "holds": "",
     "note": ""
-  },
-  "col426": {
-    "picture": [],
-    "model": [
-      "offset"
-    ],
-    "holds": "",
-    "note": "Missing cape"
-  },
-  "col438": {
-    "picture": [],
-    "model": [
-      "place"
-    ],
-    "holds": "",
-    "note": "legs inside torso"
-  },
-  "col447": {
-    "picture": [],
-    "model": [
-      "colour"
-    ],
-    "holds": "92747pb17",
-    "note": ""
-  },
-  "col450": {
-    "picture": [],
-    "model": [],
-    "holds": "",
-    "note": "Can we change the cape to be more accurate?"
-  },
-  "col473": {
-    "picture": [],
-    "model": [
-      "missing"
-    ],
-    "holds": "",
-    "note": "right side of the face"
-  },
-  "coldnd03": {
-    "picture": [],
-    "model": [
-      "place"
-    ],
-    "holds": "",
-    "note": "tail on the neck instead of the waist"
-  },
-  "coldnd04": {
-    "picture": [],
-    "model": [
-      "offset"
-    ],
-    "holds": "",
-    "note": ""
-  },
-  "coldnd05": {
-    "picture": [],
-    "model": [
-      "place"
-    ],
-    "holds": "",
-    "note": "legs in torso"
-  },
-  "colsh03": {
-    "picture": [],
-    "model": [
-      "offset"
-    ],
-    "holds": "",
-    "note": ""
-  },
-  "colsh11": {
-    "picture": [],
-    "model": [
-      "offset"
-    ],
-    "holds": "",
-    "note": "face out of place"
   }
 }

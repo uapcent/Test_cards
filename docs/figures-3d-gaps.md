@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 526 figures with a card, 322 have a complete 3D model, 169 have one with something missing or
-replaced, and 35 have none and keep their picture. A figure can be in more than one list.
+Of the 526 figures with a card, 329 have a complete 3D model, 163 have one with something missing or
+replaced, and 34 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 35 | A new LDraw part, or a part list |
+| [No model](#no-model) | 34 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 21 | A new LDraw part |
-| [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 144 | A new LDraw part |
-| [A piece without its print](#a-piece-without-its-print) | 9 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 14 | Correcting it |
+| [A piece nobody has placed](#a-piece-nobody-has-placed) | 16 | Working out where it goes |
+| [Another piece in its place](#another-piece-in-its-place) | 136 | A new LDraw part |
+| [A piece without its print](#a-piece-without-its-print) | 10 | A usable photo, or a new LDraw part |
+| [Marked by hand](#marked-by-hand) | 2 | Correcting it |
 
 ## When there is a solution
 
@@ -31,20 +31,8 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 
 | Figure | BrickLink | Theme | Wrong | Should hold | Note |
 | --- | --- | --- | --- | --- | --- |
-| Aquaman | colsh03 | DC Comics | Texture out of place |  |  |
-| Huntress | colsh11 | DC Comics | Texture out of place |  | face out of place |
-| Green Wizard | cas509 | Medieval | – | 3068pb0313 |  |
-| Lion Knight | cas514 | Medieval | Part out of place |  | armor on face instead of torso |
-| Vampire Knight | col426 | Medieval | Texture out of place |  | Missing cape |
-| Dragonborn Paladin | coldnd04 | Dungeons & Dragons | Texture out of place |  |  |
-| Halfling Druid | coldnd05 | Dungeons & Dragons | Part out of place |  | legs in torso |
-| Tiefling Sorcerer | coldnd03 | Dungeons & Dragons | Part out of place |  | tail on the neck instead of the waist |
-| Agent Chase | agt004 | Lego City | – |  | Missing a brick-built jetpack. Suggestion: Remove the "collar" and separate into two figures, with jetpack and without. |
-| Alien Tourist | col438 | Lego City | Part out of place |  | legs inside torso |
-| Film Noir Detective | col424 | Lego City | Texture out of place |  |  |
-| Ninja | cas048 | Lego City | – | black katana on back |  |
-| Orion | col447 | Lego City | Colour | 92747pb17 |  |
-| Robot T. rex | col473 | Lego City | Texture missing |  | right side of the face |
+| Agent Chase | agt004 | Lego City | – |  | Missing a brick-built jetpack. Suggestion: Separate into two figures, with jetpack and without. |
+| Mysterious Ronin | col483 | Lego City | Wrong part |  |  |
 
 ## No model
 
@@ -80,7 +68,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | LEGO Loco Station Master | trn102a | Lego City | BrickLink has no part list of it |
 | Tractor Driver | 4j006 | Lego City | BrickLink has no part list of it |
 | Unikitty | tlm091 | Lego City | It is built from small bricks |
-| Vitruvius | tlm092 | Lego City | LDraw lacks the ghost's shroud |
 | Buzz Lightyear | toy004 | Miscellaneous | LDraw lacks the head and the suit |
 | Jessie | toy008 | Miscellaneous | LDraw lacks the head |
 | Max | cre003 | Miscellaneous | BrickLink has no part list of it |
@@ -99,10 +86,9 @@ These figures are shown without the piece.
 | Scarlet Witch | sh0897 | Marvel | Dark Red Skirt Cloth with 4 Holes, Tapered Pointed Bottom with Split | [104848](https://www.bricklink.com/v2/catalog/catalogitem.page?P=104848) |
 | Ultron | sh1009 | Marvel | Flat Silver Armor Neck | [19305](https://www.bricklink.com/v2/catalog/catalogitem.page?P=19305) |
 | Alfred Pennyworth | sh0313 | DC Comics | Dark Blue Tuxedo Tails Cloth | [26697](https://www.bricklink.com/v2/catalog/catalogitem.page?P=26697) |
-| Alfred Pennyworth | sh0313 | DC Comics | White Neck Collar | [27147](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27147) |
 | Blue Beetle | sh0278 | DC Comics | Blue Neck Collar Insect with Black Dot | [25886pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25886pb01) |
+| Catwoman | sh0595 | DC Comics | Black Headgear Mask Catwoman with Silver Goggles | [27326pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27326pb01) |
 | Poison Ivy | sh0327 | DC Comics | Green Skirt Cloth 9 Jagged Points | [33426](https://www.bricklink.com/v2/catalog/catalogitem.page?P=33426) |
-| The Joker | sh0353 | DC Comics | Dark Purple Coattails Cloth, Long | [29249](https://www.bricklink.com/v2/catalog/catalogitem.page?P=29249) |
 | Samukai (Skulkin) | njo0014 | Ninjago | White Head, Modified Skull, Jaw Lower with Black Armor and Dark Red Cracks | [93539pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93539pb01) |
 | Sensei Wu | njo0354 | Ninjago | White Skirt Cloth, Ninjago Robe with Light Bluish Gray Trim and 2 White Frog Clasps | [34045](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34045) |
 | Qui-Gon Jinn | sw1334b | Star Wars | Dark Tan Poncho Cloth with Rounded Edges, Symmetric | [106632](https://www.bricklink.com/v2/catalog/catalogitem.page?P=106632) |
@@ -132,7 +118,9 @@ does not say where they go, so each one has to be placed by hand (`on`, `move` a
 | Condiment King | sh0488 | DC Comics | The sauce guns on the back | [88704](https://www.bricklink.com/v2/catalog/catalogitem.page?P=88704), [85861](https://www.bricklink.com/v2/catalog/catalogitem.page?P=85861), [15392](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15392), [99781](https://www.bricklink.com/v2/catalog/catalogitem.page?P=99781), [15391](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15391), [3062](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3062), [4081b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4081b), [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [18986](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18986) |
 | Flash - Jay Garrick | colsh15 | DC Comics | The lightning bolts behind the back | [27256](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27256) |
 | Garmadon | njo0310 | Ninjago | The second pair of arms | [98127pb03c01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98127pb03c01) |
+| Clone ARC Trooper Hammer | sw0377 | Star Wars | The gear on his back | [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [3070](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070), [2540](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2540) |
 | Ann Lee | mof002 | Monster Fighters | The harpoon on the back | [57467a](https://www.bricklink.com/v2/catalog/catalogitem.page?P=57467a) |
+| Agent Chase | agt004 | Lego City | It is for a jet pack that is not there | [48724](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48724) |
 | Jetpack Racer | col451 | Lego City | The jet on the back | [20482](https://www.bricklink.com/v2/catalog/catalogitem.page?P=20482), [85861](https://www.bricklink.com/v2/catalog/catalogitem.page?P=85861), [3386](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3386) |
 | M-Tron Powerlifter | col440 | Lego City | The lifting arm on the back | [3023pb07](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3023pb07), [98138pb175](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb175), [105904pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=105904pb01), [89678](https://www.bricklink.com/v2/catalog/catalogitem.page?P=89678) |
 | Spacewalking Astronaut | col436 | Lego City | The small parts of the backpack | [32828](https://www.bricklink.com/v2/catalog/catalogitem.page?P=32828), [98138](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138), [11090](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11090), [54200pb119](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200pb119), [26603pb416](https://www.bricklink.com/v2/catalog/catalogitem.page?P=26603pb416), [98138pb408](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb408) |
@@ -146,7 +134,6 @@ put right.
 | --- | --- | --- | --- |
 | [41879pb014](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41879pb014) | Dark Brown Legs Short with Molded Light Nougat Lower Legs / Boots  | Legs without the bare feet (`41879b.dat`) | Bilbo Saquet lor144, Frodo Saquet lor112, Merry Brandybuck lor124, Pippin Took lor123, Pippin Took lor159, Samwise Gamgee lor113 |
 | [7554pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7554pb01) | Black Headgear Ninjago Wrap Type 11 with Molded Large Pearl Gold 3 Point Emblem | Older ninja wrap (`98133p02.dat`) | Cole ZX njo1004, Jay ZX njo0998, Kai ZX njo0997, Lloyd ZX njo1005, Zane ZX njo1003 |
-| [64802](https://www.bricklink.com/v2/catalog/catalogitem.page?P=64802) | Sand Green Jet Pack with Nozzles | Other jet pack (`4736.dat`) | Boba Fett sw1245, Jango Fett sw1406, Mandalorian Super Commando sw1486, Mandalorian Super Commando sw1487 |
 | [7875](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7875) | Flat Silver Headgear Helmet Castle with Pointed Top, Cheek Protection and Wings | Other helmet with neck protection (`3844.dat`) | Soldier of Gondor lor155, Soldier of Gondor lor156, Soldier of Gondor lor161, Soldier of Gondor lor162 |
 | [23983](https://www.bricklink.com/v2/catalog/catalogitem.page?P=23983) | Pearl Gold Armor Shoulder Pad with Grille / Fluted Profile and Scabbard for 2 Katanas | Other shoulder armour with two scabbards (`98132.dat`) | Jay njo0210, Kai njo0360, Nya njo0245 |
 | [30410](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30410) | Black Hair Pulled Back | Other hair pulled back (`92756.dat`) | Young Acronix njo1018, Qui-Gon Jinn sw1334b, Qui-Gon Jinn sw1404 |
@@ -155,7 +142,6 @@ put right.
 | [80429](https://www.bricklink.com/v2/catalog/catalogitem.page?P=80429) | Pearl Dark Gray Headgear Helmet Space with Open Face and Large Top Hinge, with Straight… | Older Iron Man helmet (`10907.dat`) | Iron Man sh0823, War Machine sh0819 |
 | [34316](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34316) | Dark Tan Hair Long, Parted in Front | Other long hair (`36806.dat`) | Thor sh0734, Aquaman colsh03 |
 | [18987](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18987) | Flat Silver Headgear Mask Batman Cowl (Open Chin) | Other Batman cowl (`55704.dat`) | Batman sh0146, Batman sh0151 |
-| [27326pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27326pb01) | Dark Purple Headgear Mask Catwoman with Silver Goggles | Other cowl with ears (`10113.dat`) | Catwoman sh0330, Catwoman sh0595 |
 | [18936](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18936) | Pearl Gold Headgear Helmet with Wings and Open Chin (Hawkman) | Other winged helmet (`24088.dat`) | Hawkgirl sh0461, Hawkman sh0154 |
 | [93060pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93060pb03) | White Torso Skeleton, Angular Rib Cage with Rivets, Cracks and White Loincloth | Older rib cage without the print (`60115.dat`) | Bonezai (Skulkin) njo0008, Wyplash njo0028 |
 | [5985](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5985) | Pearl Dark Gray Armor Shoulder Pads Spiked with Dragon Lower Jaw and 2 Studs on Long Back | Other spiked shoulder armour (`12618.dat`) | Dragonian Scout njo0926, Spectral Dragonian Scout njo0983 |
@@ -186,12 +172,12 @@ put right.
 | [18827](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18827) | Pearl Dark Gray Armor Space with Shoulder Protection and 2 Clips | Other shoulder armour (`15437.dat`) | Batman sh0217 |
 | [11599](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11599) | Trans-Medium Blue Wings Insect Lenticular with Neck Bracket | Other insect wings (`10183.dat`) | Blue Beetle sh0278 |
 | [95678pb05](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95678pb05) | White Headgear Hood Fur-lined, Short with Medium Blue Hood | Other fur-lined hood (`30287.dat`) | Captain Cold sh0148 |
+| [27326pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27326pb01) | Dark Purple Headgear Mask Catwoman with Silver Goggles | Other cowl with ears (`10113.dat`) | Catwoman sh0330 |
 | [27323pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27323pb01) | Dark Bluish Gray Hair Short Combed Sideways Part Left Thick with Light Bluish Gray Temples | Other short hair (`99930.dat`) | Commissioner Gordon coltlbm07 |
 | [65589pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=65589pb01) | Flat Silver Headgear Hat, Flat with Wide Brim and Pearl Gold Wings | Other wide-brimmed helmet (`30273.dat`) | Flash - Jay Garrick colsh15 |
 | [28139pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=28139pb01) | Red Hair Female Long Wavy with Curled Bangs with White Rose and Green Leaves | Other long hair without the rose (`40251.dat`) | Poison Ivy sh0327 |
-| [15554pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15554pb03) | Bright Light Orange Headgear Mask Reverse Flash with Red Wings | Other mask without the wings (`49556.dat`) | Reverse Flash sh0471 |
+| [15554pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15554pb03) | Bright Light Orange Headgear Mask Reverse Flash with Red Wings | Other mask with wings drawn by us (`15554pb03.dat`) | Reverse Flash sh0471 |
 | [27037](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27037) | Yellow Cape Cloth, 8 Points Short | Other short cape (`99464c01.dat`) | Robin - Damian Wayne sh0289 |
-| [28149pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=28149pb02) | Black Hair Combo, Large Thick Glasses with Reddish Brown Hair, Parted and Wavy with Brig… | The same hair with other glasses (`28145p01.dat`) | Robin - Dick Grayson sh0315 |
 | [5725](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5725) | Red Cape Flexible Rubber, Billowing | Cloth cape instead of the billowing one (`50231c02.dat`) | Superman sh1055 |
 | [15554pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15554pb01) | Red Headgear Mask The Flash with Yellow Wings | Other mask without the wings (`49556.dat`) | The Flash sh0087 |
 | [27325](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27325) | White Neck Collar Fur, Smooth | Other fur collar (`26066.dat`) | The Penguin sh0314 |
@@ -221,11 +207,11 @@ put right.
 | [48431pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48431pb03) | Blue Armor Pauldron Cloth with Black Neck, Convex Top, and 2 Thick Black Stripes | Hard shoulder piece instead of cloth (`61190b.dat`) | Captain Rex sw0450 |
 | [15307pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15307pb01) | Dark Brown Head, Modified SW Wookiee, Chewbacca with Medium Nougat Face Fur and Teeth | Older Wookiee head (`30483.dat`) | Chewbacca sw0532 |
 | [74662](https://www.bricklink.com/v2/catalog/catalogitem.page?P=74662) | Dark Red Armor Pauldron Cloth, Double | Hard shoulder piece instead of cloth (`61190b.dat`) | Clone ARC Trooper Hammer sw0377 |
-| [98099pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98099pb01) | White Headgear Helmet SW ARC Clone Trooper with Dark Red and Dark Bluish Gray | Clone trooper helmet (`61189ps0.dat`) | Clone ARC Trooper Hammer sw0377 |
+| [98099pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98099pb01) | White Headgear Helmet SW ARC Clone Trooper with Dark Red and Dark Bluish Gray | Clone trooper helmet (`11217.dat`) | Clone ARC Trooper Hammer sw0377 |
 | [92742pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92742pb03) | White Headgear Helmet SW ARF Trooper with Rancor Battalion | Scout trooper helmet (`30369.dat`) | Clone ARF Trooper sw0378 |
 | [92742pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92742pb01) | White Headgear Helmet SW ARF Trooper with Lightning Squadron | Scout trooper helmet (`30369.dat`) | Clone ARF Trooper Razor sw0297 |
 | [15311pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15311pb01) | Olive Green Headgear Helmet SW Elite Corps Trooper with Camouflage | Clone trooper helmet without its print (`11217.dat`) | Clone Scout Trooper sw0518 |
-| [7501pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7501pb01) | White Headgear Helmet SW Clone Pilot with Black Visor, Light Bluish Gray Stripes, Red Ga… | Clone trooper helmet (`61189ps0.dat`) | Clone Trooper Pilot (Phase 1) sw1425 |
+| [7501pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7501pb01) | White Headgear Helmet SW Clone Pilot with Black Visor, Light Bluish Gray Stripes, Red Ga… | Older clone trooper helmet (`61189.dat`) | Clone Trooper Pilot (Phase 1) sw1425 |
 | [2019pb06](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2019pb06) | White Headgear Helmet SW Clone Trooper (Phase 2) with Holes with Black Visor and Orange… | The same helmet without holes (`11217.dat`) | Clone Trooper, 501st Legion, 332nd Company (Phase 2) sw1278 |
 | [2019pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2019pb01) | White Headgear Helmet SW Clone Trooper (Phase 2) with Holes with Black Visor and Dark Ta… | The same helmet without holes (`11217.dat`) | Commander Cody sw1233 |
 | [95678pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95678pb04) | Tan Headgear Hood Fur-lined, Short with Dark Brown Hood, Light Bluish Gray Chin Strap  | Other fur-lined hood (`30287.dat`) | Han Solo sw0709 |
@@ -248,8 +234,6 @@ put right.
 | [112428pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=112428pb01) | Coral Hair Combo, Bandana with Molded Dark Brown Short Dreadlocks | Other bandana without the dreadlocks (`2543.dat`) | Usopp op015 |
 | [95326](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95326) | Dark Orange Hair Female Messy with Swept-up Ponytail, Side Bangs and Clip | Other hair with a ponytail (`25405.dat`) | Ann Lee mof002 |
 | [5187](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5187) | Black Headgear Helmet with Bat Wings, Rounded Top, Angled Wings | Other helmet with bat wings (`30105.dat`) | Vampire Knight col426 |
-| [110631](https://www.bricklink.com/v2/catalog/catalogitem.page?P=110631) | Black Cape Cloth, Notched Edges, Fur Effect | Cape without the fur (`50231c01.dat`) | Wolfpack Beastmaster col450 |
-| [5687pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5687pb01) | Flat Silver Armor Breastplate with Leg Protection and Large Round Shoulder Pads with Gol… | Plain breastplate (`2587.dat`) | Dragonborn Paladin coldnd04 |
 | [108310pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=108310pb01) | White Hair Short, Thick and Messy with Molded Medium Tan Elf Ears | The hair without the elf ears (`36762.dat`) | Elf Bard coldnd09 |
 | [107096pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=107096pb01) | Dark Brown Hair Long Side Bangs, Bun with Molded Medium Brown Elf Ears | Other hair with pointed ears (`93230.dat`) | Elf Wizard idea181 |
 | [107096pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=107096pb02) | Black Hair Long Side Bangs, Bun with Molded Yellow Elf Ears | Other hair with pointed ears (`93230.dat`) | Gith Warlock coldnd02 |
@@ -263,7 +247,7 @@ put right.
 | [5468pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5468pb01) | White Headgear Helmet Space with Closed Visor, Breathing Tubes and Antenna with Orange L… | Plain helmet and visor (`2446.dat`) | Ice Planet Explorer col444 |
 | [89844pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=89844pb01) | White Headgear Helmet with Molded Trans-Red Visor and Printed Black Number 3 | Plain helmet and visor (`2446.dat`) | Jetpack Racer col451 |
 | [79989pb05](https://www.bricklink.com/v2/catalog/catalogitem.page?P=79989pb05) | Dark Red Mini Doll, Hair Combo, Hair with Hat, Long Wavy Over Right Shoulder with Molded… | The hat without the hair (`3629.dat`) | Monster Hunter col476 |
-| [116543pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=116543pb01) | Black Headgear Hood, Tied on Side, Molded Tan Hair Tuft | Ninja wrap instead of the hood (`24496.dat`) | Mysterious Ronin col483 |
+| [116543pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=116543pb01) | Black Headgear Hood, Tied on Side, Molded Tan Hair Tuft | Other hood with hair and a knot drawn by us (`116543pb01.dat`) | Mysterious Ronin col483 |
 | [41162](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41162) | Reddish Brown Armor Shoulder Pad with Debossed Shuriken Throwing Star and Scabbard for 1… | Other shoulder armour with two scabbards (`98132.dat`) | Mysterious Ronin col483 |
 | [5108](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5108) | Trans-Purple Hair Curly, Bushy, Hole on Top | Other curly hair (`80911.dat`) | Orion col447 |
 | [49663pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=49663pb01) | White Headgear Helmet Space, City Astronaut with Molded Black Neck Base | Older astronaut helmet (`87781.dat`) | Spacewalking Astronaut col436 |
@@ -275,7 +259,7 @@ put right.
 
 | Part | What it should be | What is there now | Figures |
 | --- | --- | --- | --- |
-| [522pb006](https://www.bricklink.com/v2/catalog/catalogitem.page?P=522pb006) | White Cape Cloth, Standard - Starched Fabric - 4.0cm Height with Silver Iridescent Dots | LDraw has it without this print only | Galadriel lor103, Vitruvius tlm021 |
+| [522pb006](https://www.bricklink.com/v2/catalog/catalogitem.page?P=522pb006) | White Cape Cloth, Standard - Starched Fabric - 4.0cm Height with Silver Iridescent Dots | LDraw has it without this print only | Galadriel lor103, Vitruvius tlm021, Vitruvius tlm092 |
 | [64798pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=64798pb01) | Black Hair Swept Back with Widow's Peak with White Side Streaks | No usable photo of its print, so it is plain | Ra's Al Ghul sh0290 |
 | [95674pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95674pb04) | Lime Headgear Hat, Bowler with Dark Purple Question Mark Large | No usable photo of its print, so it is plain | The Riddler sh0593 |
 | [95674pb05](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95674pb05) | Bright Green Headgear Hat, Bowler with Gold Question Mark | No usable photo of its print, so it is plain | The Riddler sh1081 |
