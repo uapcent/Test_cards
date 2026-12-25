@@ -72,9 +72,7 @@ reading this model and deciding how to draw it.
 | Play: Versus | `#/versus` | Elo voting between two pictures. |
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 
-The local tools, and the old Tokens, Showcase and Classic pages (`#/old-tokens`...), are added
-in `src/App.jsx` only under `npm run dev`. The old three, with `DetailsDialog.jsx` and their
-stylesheets, are there to compare until the Collection is approved, and can then be deleted.
+The local tools are added in `src/App.jsx` only under `npm run dev`.
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 
@@ -161,9 +159,9 @@ a card.
 **A pack is saved when it is opened**, before any card is shown. The cards still face down are
 left out of the album and the roster by `shownCounts`.
 
-**Card classes are `tcard`, not `card`.** `classic.css` is loaded on every page and
-defines a global `.card` (with `overflow: hidden`), which silently clipped the
-trading cards' figures until they were renamed. Any new stylesheet should either
+**Card classes are `tcard`, not `card`.** A page since removed defined a global `.card`
+(with `overflow: hidden`), which silently clipped the trading cards' figures until they were
+renamed. Any new stylesheet should either
 prefix its classes or nest them under its page.
 
 **Sound is synthesised** with the Web Audio API, so there are no audio files in the

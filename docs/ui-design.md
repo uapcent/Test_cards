@@ -19,7 +19,7 @@ copies artwork from those games: the icons and shapes are drawn here.
 
 **The bar.** How far the collection is, the three places, and the sound. On a phone the
 places move to the bottom, within reach of a thumb. Under `npm run dev` there is also a
-spanner, the Workshop, with the local tools and the old pages. Old addresses (`#/tokens`,
+spanner, the Workshop, with the local tools. Old addresses (`#/tokens`,
 `#/showcase`, `#/classic`, `#/rankings`) open the page that replaced them.
 
 **One set of parts**, in `src/components/ui/`: the button, the page header (its pages are the

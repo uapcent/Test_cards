@@ -1,7 +1,6 @@
 # TODO: These pictures are in source_images/ but have no entry here: njo0990, njo0991.
 # Register them, or remove them (npm run images:unused lists them).
 - name: Kai
-  glow: '#ff0000ff'
   variants:
     - label: The Golden Weapons
       image: njo0007
@@ -23,7 +22,6 @@
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
 - name: Jay
-  glow: '#00c3ffff'
   variants:
     - label: The Golden Weapons
       image: njo0004
@@ -41,7 +39,6 @@
       image: njo0852
       owned: true
 - name: Zane
-  glow: '#ffffffff'
   variants:
     - label: DX
       image: njo0018
@@ -67,7 +64,6 @@
       image: njo0306
       owned: true
 - name: Cole
-  glow: '#ff9900ff'
   variants:
     - label: RX
       image: njo0262
@@ -79,7 +75,6 @@
       image: njo0900
       owned: true
 - name: Lloyd
-  glow: '#00ff22ff'
   variants:
     # TODO: njo0123 is labelled "The Golden Weapons", but it comes from set 70755-1
     # (Tournament of Elements).
@@ -93,7 +88,6 @@
       image: njo0853
       owned: true
 - name: Nya
-  glow: '#0051ffff'
   variants:
     - label: The Golden Weapons
       image: njo0012
@@ -214,7 +208,6 @@
       image: njo0804
       owned: true
 - name: Morro
-  glow: '#03da15ff'
   variants:
     - label: Possession
       image: njo0158

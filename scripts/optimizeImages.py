@@ -1,4 +1,4 @@
-"""Makes the small, padded thumbnails used by Tokens, Classic and Rankings.
+"""Makes the small, padded thumbnails used by the tokens, the roster and Versus.
 
 Built from the cutouts (background already removed) rather than the raw
 BrickLink originals, so the padding around the figure is transparent and the

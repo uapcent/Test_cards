@@ -100,20 +100,17 @@
       image: colsh03
       owned: false
 - name: Green Lantern
-  glow: '#09ff00ff'
   variants:
     - label: Hal Jordan
       image: sh0145
       owned: true
 - name: Green Lantern
-  glow: '#09ff00ff'
   variants:
     - label: Guy Gardner
       image: tp302
       owned: true
       replica: true
 - name: The Flash
-  glow: '#ffe600ff'
   variants:
     - image: sh0087
       owned: true
@@ -222,7 +219,6 @@
     - image: sh0593
       owned: false
 - name: Sinestro
-  glow: '#ffe600ff'
   variants:
     - image: sh0144
       owned: true

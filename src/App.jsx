@@ -26,17 +26,13 @@ const PAGES = {
 // new figures, the one that checks the collection and the one that reviews the sets. They
 // are added only when import.meta.env.DEV is true; Vite turns that into `false` in a build
 // and drops the dead branch, so they (and the YAML library they need) are never shipped.
-// The last three are the pages the Collection replaces, kept to compare until it is approved.
 const WORKSHOP = [];
 if (import.meta.env.DEV) {
   WORKSHOP.push(
     { route: "card-editor", label: "Card editor", Page: lazy(() => import("./pages/editor/CardEditorPage.jsx")) },
     { route: "register", label: "Register", Page: lazy(() => import("./pages/editor/RegisterPage.jsx")) },
     { route: "check", label: "Check", Page: lazy(() => import("./pages/editor/CheckPage.jsx")) },
-    { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) },
-    { route: "old-tokens", label: "Old Tokens page", Page: lazy(() => import("./pages/TokensPage.jsx")) },
-    { route: "old-showcase", label: "Old Showcase page", Page: lazy(() => import("./pages/ShowcasePage.jsx")) },
-    { route: "old-classic", label: "Old Classic page", Page: lazy(() => import("./pages/ClassicPage.jsx")) }
+    { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) }
   );
 }
 

@@ -84,7 +84,6 @@ function buildCharacter(raw, themeKey, themeName, index) {
     themeKey,
     themeName,
     name: raw.name,
-    glow: raw.glow ?? null,
     variants,
     ownedCount,
     // Shown on the token or tile, and the one a page starts on

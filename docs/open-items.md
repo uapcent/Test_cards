@@ -67,12 +67,9 @@ good end state if no picture is added.
 
 Built on 25 December 2026 from [frontend-rebuild.md](frontend-rebuild.md). Still open:
 
-- **Approve the new Collection**, then delete the old Tokens, Showcase and Classic pages, their
-  stylesheets, `DetailsDialog.jsx`, their lines in `src/App.jsx`, and the parts of `app.css`
-  only they use (`.details*`).
-- **The pace of the unlock and where the music starts** are to be judged by eye and ear.
-- **None of the sounds the site itself plays has been tuned by ear.** They were written and
-  measured, never heard. If the brick snap disappoints, a few CC0 files are the alternative.
+- **The sounds the published site plays in the unlock** are made in code, unlike the recordings
+  heard under `npm run dev`, and have not been tuned by ear. If they disappoint, a few CC0 files
+  are the alternative.
 - **Not tried on a real phone**, only at a phone's size.
 - **Playing the unlock for a real figure**, when one is added to the YAML, is an idea for later.
 
@@ -107,7 +104,7 @@ the unlock show, the roster and the album. Still open:
    expected.
 3. The Collection opens first. Tokens and Showcase are two ways of viewing it, not pages.
 4. Hovering only names a figure; a click or Enter puts it on the stage.
-5. `glow` is optional; characters without one do not glow.
+5. The old Tokens, Showcase and Classic pages are gone, and so is `glow`, which only Classic used.
 6. Theme icons are drawn here rather than taken from brand artwork.
 7. The cards pulled are saved in the browser. (They were session-only until the roster.)
 8. A trading card is one variant, and its rarity is fixed per figure; only the pull is random.

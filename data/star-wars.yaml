@@ -1,14 +1,12 @@
 # TODO: These pictures are in source_images/ but have no entry here: sw1419. Register
 # them, or remove them (npm run images:unused lists them).
 - name: Qui-Gon Jinn
-  glow: '#4bff27ff'
   variants:
     - image: sw1334b
       owned: true
     - image: sw1404
       owned: false
 - name: Obi-Wan Kenobi
-  glow: '#0099ffff'
   variants:
     - label: Padawan
       image: sw0812
@@ -52,14 +50,12 @@
     - image: sw0649
       owned: false
 - name: Darth Maul
-  glow: '#ff0000ff'
   variants:
     - image: sw1415
       owned: true
     - image: sw1333
       owned: true
 - name: Obi-Wan Kenobi
-  glow: '#0099ffff'
   variants:
     - label: Episode II
       image: sw1255
@@ -79,7 +75,6 @@
     - image: sw0442
       owned: false
 - name: Obi-Wan Kenobi
-  glow: '#0099ffff'
   variants:
     - label: Clone Wars
       image: sw1424
@@ -94,7 +89,6 @@
       image: sw0939
       owned: false
 - name: Ahsoka Tano
-  glow: '#00ffafff'
   variants:
     - label: Padawan
       image: sw1396
@@ -119,39 +113,32 @@
     - image: sw0365
       owned: true
 - name: Mace Windu
-  glow: '#9900ffff'
   variants:
     - image: sw1205
       owned: false
 - name: Plo Koon
-  glow: '#0099ffff'
   variants:
     - image: sw1414
       owned: false
 - name: Ki-Adi-Mundi
-  glow: '#ffff00ff'
   variants:
     - image: sw0911
       owned: false
 - name: Kit Fisto
-  glow: '#00ffafff'
   variants:
     - image: sw0422
       owned: false
 - name: Yoda
-  glow: '#33ff00ff'
   variants:
     - image: sw0707
       owned: false
       wishlist: true
 - name: Obi-Wan Kenobi
-  glow: '#0099ffff'
   variants:
     - label: Episode III
       image: sw0362
       owned: false
 - name: Anakin Skywalker
-  glow: '#0099ffff'
   variants:
     - label: Episode III
       image: '80564'
@@ -180,7 +167,6 @@
       image: sw0298
       owned: true
 - name: Count Dooku
-  glow: '#ff0000ff'
   variants:
     - image: sw0472
       owned: false
@@ -225,7 +211,6 @@
       image: sw1203
       owned: false
 - name: Ben Kenobi
-  glow: '#0099ffff'
   variants:
     - image: sw0552
       owned: false
@@ -272,7 +257,6 @@
     - image: sw0973
       owned: false
 - name: Luke Skywalker
-  glow: '#00ff0dff'
   variants:
     - label: Jedi
       image: sw1262
@@ -295,7 +279,6 @@
     - image: sw1435
       owned: false
 - name: Darth Vader
-  glow: '#ff0000ff'
   variants:
     - image: sw1273
       owned: true

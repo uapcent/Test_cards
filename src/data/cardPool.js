@@ -138,7 +138,6 @@ function buildPool() {
       icon: overrides[variant.id]?.icon ?? subtheme?.icon ?? theme.icon,
       accent: subtheme?.accent ?? theme.accent,
       art: subtheme?.art ?? theme.art,
-      glow: character.glow,
       cutout: variant.cutout,
       thumbnail: variant.image,
       scale: variant.scale,

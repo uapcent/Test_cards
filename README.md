@@ -72,6 +72,5 @@ cutout exists yet.
 
 - **Pushes to this repo fail if they are large.** Keep commits small; see
   [docs/deployment.md](docs/deployment.md).
-- **A character is not the same as a variant**, and **`glow` is optional on
-  purpose** — see [docs/data-model.md](docs/data-model.md) before changing the
+- **A character is not the same as a variant** — see [docs/data-model.md](docs/data-model.md) before changing the
   collection by hand.

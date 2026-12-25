@@ -1,5 +1,4 @@
 - name: Iron Man
-  glow: '#04e2ffff'
   variants:
     - label: Mark 1
       image: sh0565
@@ -26,7 +25,6 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sh0823
       source: Iron Man 3
 - name: Hulk
-  glow: '#09ff00ff'
   variants:
     - label: Strongest Avenger
       image: sh0013
@@ -55,13 +53,11 @@
       image: sh0186
       owned: true
 - name: Scarlet Witch
-  glow: '#ff0000ff'
   variants:
     - label: Infinity Saga
       image: sh0897
       owned: true
 - name: Vision
-  glow: '#fbff00ff'
   variants:
     - image: sh0303
       owned: false
@@ -71,12 +67,10 @@
       image: sh0261
       owned: true
 - name: Dr Strange
-  glow: '#00ff37ff'
   variants:
     - image: sh0802
       owned: false
 - name: Moon Knight
-  glow: '#ffffffff'
   variants:
     - image: colmar14
       owned: true
@@ -292,7 +286,6 @@
     - image: sh0877
       owned: false
 - name: Loki
-  glow: '#07ca00ff'
   variants:
     - label: Infinity Saga
       image: sh0860

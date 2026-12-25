@@ -1,8 +1,8 @@
 # Rebuilding the frontend — report
 
 Written 25 December 2026, before any of it was built. It covers why the site felt disjointed,
-what to rebuild it into, and how to make the LEGO game unlock animation. Steps 1 to 5 of the
-[order of work](#order-of-work) have since been built, and "today" below means before that. How
+what to rebuild it into, and how to make the LEGO game unlock animation. All of the
+[order of work](#order-of-work) has since been built, and "today" below means before that. How
 the site works now is in [ui-design.md](ui-design.md) and [architecture.md](architecture.md).
 
 **Built differently from the plan:** pages slide with a plain CSS animation instead of
@@ -357,7 +357,7 @@ push problem in [deployment.md](deployment.md) should not come up.
 | 3 | The single Collection screen, with Tokens and Showcase as its two modes; Classic goes. **Built** | Large |
 | 4 | Motion and sound across Collection and Sets. **Built** | Medium |
 | 5 | Versus and Battle moved to the shared parts, with sound. **Built** | Medium |
-| 6 | Update these documents (**done**); delete the old pages and styles, once the new Collection is approved | Small |
+| 6 | Delete the old pages and styles, update these documents. **Done** | Small |
 
 Step 0 comes first because the animation depends on feel, which cannot be judged on paper,
 and because the current sounds were never tuned by ear either.
@@ -368,8 +368,8 @@ and because the current sounds were never tuned by ear either.
   Everyday actions stay under a quarter of a second, and only rare events get a show.
 - **Phones.** Blurred backdrops, foil cards and hundreds of slots at once are heavy. Test
   steps 2 and 3 on a real phone.
-- **Losing something you liked.** Merging three pages drops some habits. The old pages stay
-  until step 3 is approved.
+- **Losing something you liked.** Merging three pages drops some habits. The old pages stayed
+  until the new Collection was approved.
 - **Cleared browser data erases the roster**, and it does not follow you between devices,
   the same as the Rankings votes.
 
@@ -390,10 +390,10 @@ Built as recommended, and easy to change back:
 7. **The published site makes its own sounds and has no music.** The game's recordings play only
    on this computer: publishing them would be sharing copyrighted files.
 
-Still open:
+Settled by trying it on 25 December 2026:
 
-8. **The pace of the unlock and where its music starts**, to settle by watching it.
-9. **Whether the new Collection replaces the old pages**, which can then be deleted.
+8. **The pace of the unlock and where its music starts** stay as they are.
+9. **The new Collection replaces the old pages**, which have been deleted.
 
 ## How this was checked
 

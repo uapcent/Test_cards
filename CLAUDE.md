@@ -49,7 +49,7 @@ its cutout, never edited by hand itself.
 | Path | What |
 | --- | --- |
 | `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks. |
-| `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). Tokens, Showcase and Classic are the old pages, shown only under `npm run dev` until the Collection is approved. |
+| `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`. |
@@ -62,8 +62,6 @@ its cutout, never edited by hand itself.
 - **A character is not the same as a variant.** Visibly different versions of a
   figure are separate characters, and repeated names are intentional. See
   [docs/data-model.md](docs/data-model.md).
-- **`glow` is optional on purpose.** Characters without one do not glow on the
-  old Classic page. It is not a bug.
 - **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
   is ignored by git and never part of a build; the site makes its sounds in code.
 - **Images are never referenced by hand.** A variant carries a BrickLink ID like

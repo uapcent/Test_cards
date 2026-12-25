@@ -86,8 +86,8 @@ picture fully black gives the "not owned" look for free.
 The tokens crop a small circle out of the head and chest, and — since a
 thumbnail's padding is transparent, same as a cutout's — the disc's own colour
 shows through around the figure instead of a white square. Thumbnails are a
-tenth of the size of a cutout, and there are hundreds on screen at once on the
-Tokens page, which is the part a cutout is too large and too slow to generate
+tenth of the size of a cutout, and there are hundreds on screen at once in the
+Collection, which is the part a cutout is too large and too slow to generate
 for.
 
 ## Images hosted elsewhere
@@ -135,8 +135,7 @@ touched, so a finished render is safe. The dev server needs a restart to notice 
 one, because the list of files is read once when it starts (`vite.config.js`).
 `npm run images:unused` reports a full art that matches no figure, but never deletes one.
 
-`assets/theme_backgrounds/` holds optional pictures behind the large figure on
-the Showcase page, and behind the selected figure on Tokens, named per theme
+`assets/theme_backgrounds/` holds optional pictures behind the large figure, named per theme
 in `data/themes.yaml`. They are dimmed, desaturated, blurred and masked so
 they fade out towards the edges. The intent is atmosphere, not decoration you
 notice — but dimmed and blurred is not the same as tiny: run
@@ -147,7 +146,7 @@ doesn't make that theme's first load noticeably slower than the others.
 
 ## Known issue: figures look different sizes
 
-On the Showcase page the large figure is drawn at a fixed height, but each cutout
+The large figure is drawn at a fixed height, but each cutout
 was trimmed to its own content, so the *figure inside the box* is not always the
 same share of it. A figure holding a staff above its head, or with a cape or wings
 spread wide, fills its box differently from a plain one, and ends up looking
@@ -161,7 +160,7 @@ used so far for Gorilla Grodd, Thanos and Harry Potter's child variant (all a
 genuinely different kind of piece from a standard minifig) and every
 astromech droid. It's per-variant rather than per-character, since a
 character's variants aren't always the same kind of piece — and it only
-affects the Showcase page's large figure, not the tile grid. Nobody has to
+affects the large figure, not the tile grid. Nobody has to
 guess what "1" (the default) means: it's simply unscaled, the same as every
 other figure.
 

@@ -365,8 +365,7 @@
   cursor: pointer;
 }
 
-.chip:hover,
-.chip--on {
+.chip:hover {
   border-color: var(--gold);
   color: var(--gold);
 }

@@ -29,7 +29,6 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 
 ```yaml
 - name: Batman
-  glow: "#04e2ffff"        # optional; only used by the old Classic page
   variants:
     - label: New 52
       image: sh0151
@@ -47,7 +46,6 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | Field | Meaning |
 | --- | --- |
 | `name` | Shown everywhere. Duplicates across the file are expected — see below. |
-| `glow` | Optional colour. The old Classic page glows in it on hover; characters without one do not glow, by choice. |
 | `variants` | At least one. A figure with a single version still has a one-entry list. |
 
 ### Variant fields
