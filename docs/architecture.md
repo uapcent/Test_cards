@@ -174,6 +174,14 @@ unlock plays the real game's recordings and music if they are in
 `docs/prototypes/unlock/game-audio/`. They are copyrighted: git ignores the folder and a build
 does not look for it.
 
+In the same way, `src/lib/figureSound.js` makes the sounds of a figure being picked and of a blow
+in Versus and Battle, and under `npm run dev` hands them to `gameSounds.js`: figures then speak,
+and strike with the sound of the weapon in `data/held-items.yaml`. Who has which voice and which
+weapon sounds like what are the tables in that file. It reads `game-audio/figures/`, which needs
+every file those tables name, as `NAME.WAV`; if one is missing, all the figures keep the made-up
+sounds and the console says which. They come from the Character Voices, Weapons and Miscellaneous
+Sound Effects packs of The Complete Saga.
+
 **Full arts** in `assets/full_arts/<id>.png|webp` are found by `vite.config.js`,
 which lists the folder once and hands the names to the page as `__FULL_ARTS__`. A
 new file needs the dev server restarted. A figure with no full art shows its normal

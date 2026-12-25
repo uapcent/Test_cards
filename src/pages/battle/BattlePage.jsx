@@ -3,6 +3,7 @@ import { battleConfig as config, battleDefs as defs, battleIcons as ICONS, ninja
 import { rewardChoices } from "../../lib/battleCards.js";
 import { LANES, createBattle, pileSizes, playCard, validTargets, wait } from "../../lib/battleEngine.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
+import { strike } from "../../lib/figureSound.js";
 import { playUi } from "../../lib/sound.js";
 import { canDraw3D } from "../../lib/webgl.js";
 import { Button, PageHeader } from "../../components/ui/ui.jsx";
@@ -18,9 +19,21 @@ const Board3D = lazy(() => import("./three/Board3D.jsx"));
 // Several things can happen in one frame. Only the weightiest is heard, so that a blow that
 // also poisons does not turn into a chord.
 const LOUDEST = ["hit", "block", "heal", "place", "status", "act"];
-function playFrame(fx) {
+function playLoudest(fx) {
   const kind = LOUDEST.find(name => fx.some(entry => entry.kind === name));
   if (kind) playUi(kind);
+}
+// `before` is the state it changes: whoever falls is no longer in the new one
+function playFrame({ fx, state }, before) {
+  const attack = fx.find(entry => entry.kind === "act");
+  if (!attack) return playLoudest(fx);
+  const who = ({ uid }) => {
+    const unit = state.units[uid] ?? before.units[uid];
+    return unit && { id: unit.defId, name: unit.name };
+  };
+  const struck = fx.find(entry => entry.kind === "hit") ?? fx.find(entry => entry.kind === "block");
+  const falls = Object.keys(before.units).some(uid => !state.units[uid]);
+  strike({ by: who(attack), on: struck && who(struck), lands: 0.15, outcome: struck?.kind ?? null, falls, apart: falls }, () => playLoudest(fx));
 }
 
 // The battle prototype: open the starter pack, fight the run's encounters in order, pick
@@ -146,7 +159,7 @@ function Fight({ deck, encounter, onEnd, in3D, onView }) {
     const delay = prefersReducedMotion() ? 120 : queue[0].fx.length ? 520 : 260;
     const timer = setTimeout(() => {
       const [next, ...rest] = queue;
-      playFrame(next.fx);
+      playFrame(next, state);
       setState(next.state);
       setFrame(current => ({ n: current.n + 1, fx: next.fx, text: next.text }));
       setLog(current => [next.text, ...current].slice(0, 30));

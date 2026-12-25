@@ -5,10 +5,10 @@ import FigureToken from "../../components/FigureToken.jsx";
 import { Icon } from "../../components/icons.jsx";
 import { FilterBar, KeyHints, PageHeader, ThemeTabs } from "../../components/ui/ui.jsx";
 import { charactersById, collection, themes, themesByKey } from "../../data/collection.js";
+import { picked } from "../../lib/figureSound.js";
 import { moveFocus } from "../../lib/gridNav.js";
 import { useMediaQuery } from "../../lib/hooks.js";
-import { playUi } from "../../lib/sound.js";
-import { FILTERS, show, showTheme, showVariant, useCollection } from "./collectionStore.js";
+import { FILTERS, show, showTheme, showVariant, useCollection, variantOf } from "./collectionStore.js";
 import styles from "./collection.module.css";
 
 const VIEWS = [
@@ -90,7 +90,7 @@ export default function CollectionPage() {
       const chosen = charactersById.get(id);
       show({ figure: id });
       // the sheet makes the same sound itself, when it comes up
-      if (wide) playUi(chosen.ownedCount ? "drop" : "locked");
+      if (wide) picked({ id: variantOf(chosen).brickLinkId, name: chosen.name }, chosen.ownedCount);
       else setSheet(true);
     },
     [wide]
@@ -98,7 +98,8 @@ export default function CollectionPage() {
 
   const changeVariant = useCallback(
     index => {
-      if (wide) playUi(character.variants[index].owned ? "drop" : "locked");
+      const variant = character.variants[index];
+      if (wide) picked({ id: variant.brickLinkId, name: character.name }, variant.owned);
       showVariant(character.id, index);
     },
     [character, wide]
