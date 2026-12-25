@@ -1657,7 +1657,7 @@ def build_item(job):
         if not rows:
             if os.path.exists(path):
                 os.remove(path)
-            return name, {"name": item["name"], "error": "LDraw has no model of it"}
+            return name, {"name": item["name"], "use": item["use"], "error": "LDraw has no model of it"}
         glb, node = Glb(), {"name": "held"}
         if any(textures for _, _, textures in prints):
             figure.mesh(glb, node, [(*row, *about) for row, about in zip(rows, prints)])
@@ -1667,9 +1667,9 @@ def build_item(job):
         glb.json["nodes"].append(node)
         glb.save(path)
         turn = holding.wrist(parts[0][0])
-        return name, {"name": item["name"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {})}
+        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {})}
     except Exception as error:  # one bad item must not stop the others
-        return name, {"name": item["name"], "error": f"{type(error).__name__}: {error}"}
+        return name, {"name": item["name"], "use": item["use"], "error": f"{type(error).__name__}: {error}"}
 
 
 def build_items():

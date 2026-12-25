@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
 import { parseDocument } from "yaml";
+import { withHands } from "./scripts/lib/heldItems.js";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
 // The image files in a folder, or none if it does not exist
@@ -87,6 +88,20 @@ function saveData(files) {
   for (const [file, text] of ready) writeFileSync(file, text);
 }
 
+// Who holds what, one figure at a time: the rest of the file stays as it is now
+const HELD = "data/held-items.yaml";
+function saveHands({ id, right, left, idle, name, theme }) {
+  const items = JSON.parse(readFileSync("assets/figures_3d/items/index.json", "utf8"));
+  const strange = [right, left].find(item => item && !Object.hasOwn(items, item));
+  if (strange) throw new Error(`There is no item "${strange}".`);
+  if (idle && !["weapon", "personality"].includes(idle)) throw new Error("It stands with its weapon, or by its personality.");
+  const text = withHands(readFileSync(HELD, "utf8"), { id, right, left, idle, name, theme });
+  const document = parseDocument(text);
+  const saved = document.errors.length ? null : (document.toJS()[id] ?? {});
+  if (!saved || (saved.right ?? null) !== (right || null) || (saved.left ?? null) !== (left || null)) throw new Error("held-items.yaml would not be right. Nothing was saved.");
+  writeFileSync(HELD, text);
+}
+
 // The prints of the 3D figures: as they are now in SHEETS, and the ones corrected by hand
 const SHEETS = "figures-3d/textures";
 const FIXED = "source_images/figures_3d";
@@ -118,6 +133,7 @@ async function rebuildWith(id, name) {
 //   POST /__dev/save               { files: [{ name, before, text }] }: writes files in data/
 //   GET  /__dev/figure-marks       what was marked as wrong with the figures
 //   POST /__dev/figure-marks       { id, entry }: changes one, or without entry removes it
+//   POST /__dev/held-items         { id, right, left, idle, name, theme }: what a figure holds
 //   GET  /__dev/original?id=       the full-size picture from source_images/
 //   POST /__dev/cutout?id=         a cutout corrected by hand (WebP); makes its thumbnail too
 //   GET  /__dev/textures?id=       the prints of a 3D figure: name, side, size
@@ -171,6 +187,12 @@ function devTools() {
             const sorted = Object.fromEntries(Object.entries(marks).sort(([a], [b]) => a.localeCompare(b)));
             writeFileSync(MARKS, `${JSON.stringify(sorted, null, 2)}\n`);
             return json(res, 200, sorted);
+          }
+          if (url.pathname === "/held-items" && req.method === "POST") {
+            const hands = await readJson(req);
+            if (!ID_PATTERN.test(hands.id)) return json(res, 400, { error: "That is not a BrickLink ID." });
+            saveHands(hands);
+            return json(res, 200, { ok: true });
           }
           if (url.pathname === "/save" && req.method === "POST") {
             saveData((await readJson(req, 4000000)).files);

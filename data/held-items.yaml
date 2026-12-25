@@ -1,6 +1,10 @@
 # What each 3D figure has in its hands, by BrickLink ID. Read by src/data/heldItems.js: change a line and
-# the site shows it, without building anything. right and left are the figure's own hands.
+# the site shows it, without building anything, or choose it on #/figures-3d. right and left are the figure's own hands.
 # The items are those of scripts/held-items.yaml, and their models are in assets/figures_3d/items/.
+#
+# While nothing happens they stand ready with their weapon, and the flying ones fly. idle chooses otherwise:
+# `{ right: katana, idle: personality }` stands in its own way (personalities.yaml), and `idle: weapon`
+# brings a flying one down to stand with it. They fight with what they hold in any case.
 #
 # Not here, because it is part of their model already: Iron Man's thrusters (sh0164), the candy
 # cane of the gingerbread Darth Vader (sw1483) and the saw that Saw Fist (agt005) has for a hand.

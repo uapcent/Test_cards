@@ -3,10 +3,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
-import { standsBy, weaponOf } from "../../data/weapons.js";
 import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
 import { gripsOf } from "./grips.js";
 import { FLYING } from "./personalities.js";
+import { idleBy, weaponOf } from "./weapons.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
 const loader = new GLTFLoader();
@@ -14,11 +14,11 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, stands }
+//   { root, body, bones, rest, height, personality, weapon, idle }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
-// bones are its joints by name. A flat one has no bones. The weapon and how it stands with one are
-// as in src/data/weapons.js. The height is as it stands or, if it
-// flies, as it hangs there.
+// bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
+// and idle says whether it stands with that ("weapon") or in its own way ("personality").
+// The height is as it stands or, if it flies, as it hangs there.
 function standUp(model, bones) {
   const box = new THREE.Box3().setFromObject(model);
   model.position.y -= box.min.y;
@@ -98,12 +98,13 @@ export function frameFor(figure, shape) {
 // It was built again, so the one here is no longer it
 export const forgetModel = id => void models.delete(id);
 
-// The things a figure holds: [{ side, name, scene, wrist }]. One that is not there or does not load is left out,
+// The things a figure holds: [{ side, use, scene, wrist }]. One that is not there or does not load is left out,
 // and the figure stands there without it.
 async function loadHeld(id) {
   const items = await loadItemIndex();
-  const hands = Object.entries(heldBy(id)).filter(([, name]) => items[name] && !items[name].error);
-  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, name, scene, wrist: items[name].wrist ?? 0 }), () => null)));
+  const { right, left } = heldBy(id);
+  const hands = Object.entries({ right, left }).filter(([, name]) => items[name] && !items[name].error);
+  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, use: items[name].use, scene, wrist: items[name].wrist ?? 0 }), () => null)));
   return models.filter(Boolean);
 }
 
@@ -148,10 +149,9 @@ export async function createModel(id) {
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personalityOf(id) ?? (handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds
-  figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, name }) => [side, name]))) : null;
-  const flies = figure.personality === "flying";
-  figure.stands = flies ? "personality" : standsBy(id);
-  if (flies) figure.height += FLYING;
+  figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use]))) : null;
+  figure.idle = figure.weapon ? (heldBy(id).idle ?? idleBy(figure.personality)) : "personality";
+  if (figure.personality === "flying" && figure.idle === "personality") figure.height += FLYING;
   return figure;
 }
 

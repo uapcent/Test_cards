@@ -22,6 +22,7 @@ It does not exist in a build. These pages save straight into `data/`. Likewise `
 the sets and the figures disagree and asks which is true; see
 [docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the
 3D figures beside their pictures, to look them over and to correct their prints; see [docs/figures-3d.md](docs/figures-3d.md).
+There you choose what each one holds, which decides how it fights, and whether it also stands that way.
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`.
 
@@ -52,7 +53,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `weapons.yaml` how they use it. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |

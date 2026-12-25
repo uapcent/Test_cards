@@ -1,7 +1,7 @@
-// How the figures use what they hold. Which item is used in which way is in data/weapons.yaml.
+// How the figures use what they hold. Each item says itself in which way, as `use` in scripts/held-items.yaml.
 // Everything here is for a weapon in the right hand: `wield` in poses.js gives it to the left, or
 // to both. A hand is tilted, so a blade is upright and a gun level with the arm at -45.
-import { now, PERSONALITIES, swell, takeTurns, wave } from "./personalities.js";
+import { now, PERSONALITIES, swell, wave } from "./personalities.js";
 import { wield } from "./poses.js";
 
 // Standing ready: a pose at a moment, like the personalities
@@ -139,6 +139,20 @@ export const STYLES = {
   throw: { stand: throwing, attack: ["throw"], guard: "guard", cheer: "cheer", far: true },
   shield: { stand: shield, attack: ["bash", "kick"], guard: "cover", cheer: "cheer" }
 };
+
+// How the things in its hands are used together, or null without a weapon. It gets the `use` of each, { right, left }:
+//   style   one of STYLES
+//   hand    "right", "left", or "both" with one in each
+//   shield  whether the other hand has a shield
+export function weaponOf({ right, left }) {
+  const [r, l] = [right, left].map(use => (STYLES[use] ? use : null));
+  if (!r && !l) return null;
+  if (r === l) return { style: r, hand: "both", shield: false };
+  // with two different ones it fights with the right, unless that is only a shield
+  const hand = !r || (r === "shield" && l) ? "left" : "right";
+  return { style: hand === "right" ? r : l, hand, shield: (hand === "right" ? l : r) === "shield" };
+}
+
 const BARE = { attack: ["chop", "kick"], guard: "guard", cheer: "cheer" };
 
 const styleOf = figure => STYLES[figure.weapon?.style] ?? BARE;
@@ -149,9 +163,11 @@ export const fightsFromAfar = figure => !!styleOf(figure).far;
 
 export const standWith = weapon => (s, seed) => wield(STYLES[weapon.style].stand(s, seed), weapon);
 
-// How a figure stands when nothing is happening: with its weapon or in its own way, never both at once
-export function idleOf({ weapon, stands, personality }) {
-  const own = PERSONALITIES[personality] ?? PERSONALITIES.calm;
-  if (!weapon || stands === "personality") return own;
-  return stands === "turns" ? takeTurns(standWith(weapon), own) : standWith(weapon);
+// Whether somebody with a weapon stands ready with it ("weapon") or in their own way ("personality"),
+// unless data/held-items.yaml says so: the flying ones keep flying. How they fight does not depend on it
+export const idleBy = personality => (personality === "flying" ? "personality" : "weapon");
+
+// How a figure stands when nothing is happening
+export function idleOf({ weapon, idle, personality }) {
+  return weapon && idle === "weapon" ? standWith(weapon) : (PERSONALITIES[personality] ?? PERSONALITIES.calm);
 }

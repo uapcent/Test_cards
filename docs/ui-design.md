@@ -415,7 +415,9 @@ files carrying a flag for it; *Show answered* brings them back.
 
 **`#/figures-3d`** shows each figure that has a 3D model beside its picture, with
 buttons for the view, the poses and the moves, and what is missing or replaced in it. It is
-for correcting them. See
+for correcting them, and *Holds* is where you choose what is in each hand, from a list you can
+search. The items are grouped by how they are used, since that decides how it fights. *Idle* says whether it also
+stands that way, or by its personality. See
 [figures-3d.md](figures-3d.md).
 
 *Show: marked* lists the ones [marked by hand](#marking-what-is-wrong-local-only), and

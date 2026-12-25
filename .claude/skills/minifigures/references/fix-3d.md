@@ -37,7 +37,7 @@ the figure's right hand is at -x. `turn` is applied before `move`. Everything is
 So something under the feet is at y 40 on the `hips` and y 28 on a leg.
 
 **Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
-`njo0007: { left: katana }`. If there is no such item yet, add its parts to `scripts/held-items.yaml` and run
+`njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), and run
 `npm run held-items -- <item>`. Its handle is found by itself; if it is held by the wrong place, give the part a `grip`, or
 a `turn` and `move` from the hole of the hand. The comments in that file explain every field.
 

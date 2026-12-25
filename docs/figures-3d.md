@@ -195,7 +195,8 @@ sheets of today, and nothing uses them. The picture is smaller than the photo, s
 ## What a figure holds
 
 `data/held-items.yaml` says which item is in each hand, by BrickLink ID: `njo0007: { left: katana }`. *Left* and
-*right* are the figure's own. Changing a line needs no build. The items are models of their own, in
+*right* are the figure's own. *Holds* on `#/figures-3d` changes it: choose an item for a hand, and the figure takes it, shows
+what it does with it, and its line in the file is saved. Nothing has to be built. The items are models of their own, in
 `assets/figures_3d/items/`, and the browser puts them in the hands (`src/lib/three/grips.js`), so they are wherever the
 figures are: the details, Versus, the battle and the packs.
 
@@ -204,7 +205,7 @@ npm run held-items             # builds every item
 npm run held-items -- katana   # only this one
 ```
 
-What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour. LDraw does not say where
+What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour, and [how it is used](#with-a-weapon). LDraw does not say where
 a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
@@ -235,15 +236,15 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `still` | Does not move, like a statue. |
 
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
-pose. *Idle* on `#/figures-3d` tries any of them on any figure, without changing the file. With reduced
+pose. *Try idle* on `#/figures-3d` tries any of them on any figure, without changing the file. With reduced
 motion nobody moves.
 
 ### With a weapon
 
-Somebody who holds a weapon stands ready to use it instead, and fights, blocks and cheers with it. `data/weapons.yaml` says
-which items are used in the same way:
+Somebody who holds a weapon stands ready to use it instead, unless told otherwise, and fights, blocks and cheers with it. The item decides
+how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items -- <item>` takes to the site. Without one, nothing is built:
 
-| Style | Stands | Attacks |
+| `use` | Stands | Attacks |
 | --- | --- | --- |
 | `blade` | With it upright in front, and tries its weight now and then. | Cuts, stabs, kicks. |
 | `gun` | Aims, and lowers it now and then to look around. | Shoots twice, from its place. |
@@ -254,15 +255,17 @@ which items are used in the same way:
 | `magic` | Holds it up, floating. | Casts, from its place. |
 | `throw` | Spins it in the hand. | Throws, from its place; it stays in the hand. |
 | `shield` | Behind it, for who has nothing else. | Bashes, kicks. |
+| `none` | No weapon, such as a cup: its owner stands in their own way. | As with empty hands. |
 
-- An item that is in none of these, such as a cup, is no weapon, and its owner stands in their own way.
-- It is one or the other, never both at once. `stands` in the same file chooses for everyone: `weapon`, `personality`, or `turns`
-  for now one and then the other. `except` chooses for one character or one variant.
-- The flying ones keep flying, but fight with the weapon. Whoever has no arms to move, like the droids, ignores it.
-- The stances and which moves belong to a style are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
+- With two different weapons they fight with the right one, unless that is only a shield.
+- Each can stand in its own way instead: *Idle* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
+  in its line of `data/held-items.yaml`. The flying ones keep flying unless it says `idle: weapon`. That is only for while nothing
+  happens: attacks, blocks and cheers always go by what they hold.
+- Whoever has no arms to move, like the droids, ignores it.
+- The stances and which moves belong to a `use` are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
   `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
   arms for a weapon in each, and keeps a shield in front.
-- *Weapon* on `#/figures-3d` tries a style on any figure, and *Idle* gets `weapon` and `turns`.
+- To try one on a figure, give it such an item on `#/figures-3d`. That is saved, so put the old one back afterwards.
 
 ## In the battle
 

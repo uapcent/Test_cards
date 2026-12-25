@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { battleDefs } from "../../data/battle.js";
 import { cardPool } from "../../data/cardPool.js";
+import { themesByKey } from "../../data/collection.js";
+import { heldBy, putInHandsOf } from "../../data/heldItems.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
 import { buildUp } from "../../lib/three/build.js";
-import { loadFigureIndex, readFigureIndexAgain } from "../../lib/figureIndex.js";
+import { loadFigureIndex, loadItemIndex, readFigureIndexAgain } from "../../lib/figureIndex.js";
 import { createModel, forgetModel, timesFurther } from "../../lib/three/figures.js";
+import { gripsOf } from "../../lib/three/grips.js";
 import { PERSONALITIES } from "../../lib/three/personalities.js";
 import { MOVES, POSES } from "../../lib/three/poses.js";
 import { createStage } from "../../lib/three/stage.js";
-import { cheerOf, idleOf, STYLES } from "../../lib/three/weapons.js";
+import { attacksOf, cheerOf, idleBy, idleOf } from "../../lib/three/weapons.js";
 import FigureMarks from "./FigureMarks.jsx";
 import FigureTextures from "./FigureTextures.jsx";
 import { useFigureMarks } from "./figureMarks.js";
+import HeldItems from "./HeldItems.jsx";
+import { callDevServer } from "./registerShared.js";
 import "./editor.css";
 import "./figures3d.css";
 
@@ -31,6 +36,8 @@ const SHOWN = {
   marked: figure => figure.marked,
   "not exact": figure => figure.looks > 0 || figure.error
 };
+// what somebody with a weapon does while nothing happens
+const IDLES = ["weapon", "personality"];
 const LOOKS_WRONG = ["missing", "standIn", "plain"];
 const VIEWS = { front: [2.2, 3, 9], back: [-2.2, 3, -9], side: [9.4, 2.6, 0.5], above: [2, 9, 4.5] };
 
@@ -70,7 +77,7 @@ export default function Figures3dPage() {
       Object.entries(index ?? {}).map(([key, entry]) => {
         const card = cards.get(key);
         const looks = (entry.notes ?? []).filter(note => LOOKS_WRONG.includes(note.kind)).length;
-        return { id: key, ...entry, name: card?.name ?? battleDefs[key]?.name ?? key, label: card?.label, image: card?.cutout, looks, marked: !!marks[key] };
+        return { id: key, ...entry, name: card?.name ?? battleDefs[key]?.name ?? key, label: card?.label, theme: themesByKey.get(card?.themeKey)?.name, image: card?.cutout, looks, marked: !!marks[key] };
       }),
     [index, marks]
   );
@@ -89,7 +96,7 @@ export default function Figures3dPage() {
           </h1>
           <p>
             The figures rebuilt from LDraw parts, next to the real ones. Corrections go in <code>scripts/figures3d.yaml</code>, followed by{" "}
-            <code>npm run figures-3d</code>; who stands how is in <code>data/personalities.yaml</code>. A figure marked <code>flat</code> there keeps its picture.
+            <code>npm run figures-3d</code>; who stands how with empty hands is in <code>data/personalities.yaml</code>. A figure marked <code>flat</code> there keeps its picture.
           </p>
         </div>
       </header>
@@ -137,31 +144,47 @@ function Viewer({ figure, builds, onRebuilt }) {
   // a pose stays until another is chosen, also for the next figure
   const [pose, setPose] = useState(null);
   const hold = useRef(null);
-  // how it stands without one; trying another way is only for this figure
+  // another way to stand, tried out on this figure only; again takes it back
   const [idle, setIdle] = useState(null);
+  // the hands it has, the style of its weapon and how it stands without one; null until it is there
+  const [own, setOwn] = useState(null);
   const choosePose = name => {
     setPose(name);
-    hold.current = POSES[name];
+    hold.current = POSES[name] ?? null;
     if (actor.current) actor.current.hold = hold.current;
   };
   const chooseIdle = name => {
-    setIdle(name);
-    setPose(null);
-    hold.current = null;
-    if (!actor.current) return;
-    const { figure: model } = actor.current;
-    if (PERSONALITIES[name]) model.personality = name;
-    model.stands = PERSONALITIES[name] ? "personality" : name;
-    Object.assign(actor.current, { idle: idleOf(model), since: null, hold: null });
+    const tried = name === idle ? null : name;
+    setIdle(tried);
+    choosePose(null);
+    if (actor.current) Object.assign(actor.current, { idle: tried ? PERSONALITIES[tried] : idleOf(actor.current.figure), since: null });
   };
-  // the way it uses its weapon; also for one with empty hands
-  const [style, setStyle] = useState(null);
-  const chooseStyle = name => {
-    if (!actor.current) return;
-    const { figure: model } = actor.current;
-    model.weapon = { hand: "right", shield: false, ...model.weapon, style: name };
-    setStyle(name);
-    chooseIdle("weapon");
+  const [items, setItems] = useState({});
+  useEffect(() => void loadItemIndex().then(setItems), [builds]);
+  // counts the changes of what it holds: each brings the figure back, showing what it does with it
+  const [changes, setChanges] = useState(0);
+  const showOff = useRef(false);
+  const [unsaved, setUnsaved] = useState(null);
+  // `change` is of what data/held-items.yaml says of it: { right, left, idle }
+  const save = async change => {
+    const { id, name, theme } = figure;
+    const before = heldBy(id);
+    const now = { ...before, ...change };
+    const give = hands => {
+      putInHandsOf(id, hands);
+      setChanges(value => value + 1);
+    };
+    choosePose(null);
+    showOff.current = !!(change.right || change.left);
+    setUnsaved(null);
+    give(now);
+    try {
+      await callDevServer("held-items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...now, name, theme }) });
+    } catch (problem) {
+      showOff.current = false;
+      give(before);
+      setUnsaved(`Not saved: ${problem.message}`);
+    }
   };
   const further = useRef(1);
   const lookFrom = view => stage.current.look(VIEWS[view].map(at => at * further.current), [0, 1.6 * further.current, 0]);
@@ -173,8 +196,10 @@ function Viewer({ figure, builds, onRebuilt }) {
     }
     actor.current = stage.current.add(model);
     actor.current.hold = hold.current;
-    setStyle(model.weapon?.style ?? null);
-    setIdle(model.weapon && model.stands !== "personality" ? model.stands : model.personality);
+    setIdle(null);
+    setOwn({ sides: ["right", "left"].filter(side => gripsOf(figure.id, model.bones, side).length > 0), style: model.weapon?.style, personality: model.personality, idle: model.idle });
+    if (showOff.current && model.weapon) stage.current.play(actor.current, attacksOf(model)[0]);
+    showOff.current = false;
   };
   const [error, setError] = useState(null);
   // counts the falls: the figure comes back a moment after each
@@ -211,7 +236,11 @@ function Viewer({ figure, builds, onRebuilt }) {
       if (actor.current) stage.current?.remove(actor.current);
       actor.current = null;
     };
-  }, [figure.id, figure.error, figure.flat, falls, builds]);
+  }, [figure.id, figure.error, figure.flat, falls, builds, changes]);
+  useEffect(() => {
+    setUnsaved(null);
+    setOwn(null);
+  }, [figure.id]);
 
   return (
     <section className="f3">
@@ -226,8 +255,23 @@ function Viewer({ figure, builds, onRebuilt }) {
         {figure.image && <img src={figure.image} alt={`The real ${figure.name}`} />}
       </div>
       <Choices label="Look from" options={Object.keys(VIEWS)} onPick={lookFrom} />
-      <Choices label="Idle" options={[...Object.keys(PERSONALITIES), ...(style ? ["weapon", "turns"] : [])]} value={pose ? null : idle} onPick={chooseIdle} />
-      <Choices label="Weapon" options={Object.keys(STYLES)} value={style} onPick={chooseStyle} />
+      {own?.sides.length > 0 && <HeldItems key={figure.id} sides={own.sides} hands={heldBy(figure.id)} items={items} onPick={(side, item) => save({ [side]: item })} />}
+      {own?.style && <Choices label="Idle" options={IDLES} value={own.idle} onPick={idle => idle !== own.idle && save({ idle: idle === idleBy(own.personality) ? null : idle })} />}
+      {own && (
+        <p className={unsaved ? "ed-hint ed-hint--warn" : "ed-hint"} role="status">
+          {unsaved ??
+            (own.style ? (
+              <>
+                Fights with <b>{own.style}</b> moves, from what it holds. Idle: <b>{own.idle === "weapon" ? own.style : own.personality}</b>.
+              </>
+            ) : (
+              <>
+                Idle: <b>{own.personality}</b>, its own way, as it {own.sides.length > 0 ? "holds no weapon" : "cannot hold anything"}.
+              </>
+            ))}
+        </p>
+      )}
+      <Choices label="Try idle" options={Object.keys(PERSONALITIES)} value={pose ? null : (idle ?? (own?.idle === "weapon" ? null : own?.personality))} onPick={chooseIdle} />
       <Choices label="Pose" options={Object.keys(POSES)} value={pose} onPick={choosePose} />
       <Choices
         label="Move"

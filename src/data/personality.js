@@ -6,6 +6,4 @@ import { variants } from "./collection.js";
 const byWho = new Map(Object.entries(personalities).flatMap(([kind, who]) => who.map(each => [String(each), kind])));
 const names = new Map(variants.map(({ character, variant }) => [variant.brickLinkId, character.name]));
 
-// the character it is, by its BrickLink ID
-export const nameOf = id => names.get(id);
-export const personalityOf = id => byWho.get(id) ?? byWho.get(nameOf(id));
+export const personalityOf = id => byWho.get(id) ?? byWho.get(names.get(id));

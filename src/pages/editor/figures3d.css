@@ -75,3 +75,45 @@
 /* marking what is wrong */
 .f3__mark { margin-left: auto; color: #ff7a6b; font-size: 13px; }
 .f3__mark + .ed-dot { margin-left: 6px; }
+
+/* what it holds */
+.f3__held {
+  display: grid;
+  gap: 8px;
+}
+
+.f3__items {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ring);
+  border-radius: 10px;
+}
+
+.f3__find {
+  display: flex;
+  gap: 8px;
+}
+
+.f3__find input {
+  flex: 1;
+  min-width: 0;
+}
+
+.f3__shelf {
+  display: grid;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.f3__shelf h3 {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.f3__shelf small {
+  color: var(--muted);
+}

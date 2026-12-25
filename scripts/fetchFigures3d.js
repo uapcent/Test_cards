@@ -23,6 +23,7 @@ import { ID_PATTERN, fetchFigureParts } from "./lib/bricklink.js";
 import { cards } from "./lib/cards.js";
 import { DATA_DIR, ROOT } from "./lib/collection.js";
 import { partsOf, readBuild } from "./lib/studio.js";
+import { STYLES } from "../src/lib/three/weapons.js";
 
 const OUT = path.join(ROOT, "figures-3d");
 const LIBRARY = "https://library.ldraw.org";
@@ -189,6 +190,13 @@ if (options.includes("--items")) {
   const unknown = names.find(name => !items[name]);
   if (unknown) {
     console.error(`There is no item "${unknown}" in scripts/held-items.yaml.`);
+    process.exit(1);
+  }
+  // how it is used, so that nobody is left without a stance by an oversight
+  const uses = [...Object.keys(STYLES), "none"];
+  for (const [name, { use }] of Object.entries(items)) {
+    if (uses.includes(use)) continue;
+    console.error(`scripts/held-items.yaml: ${name} ${use ? `cannot have "use: ${use}"` : "does not say its use"}. It is one of: ${uses.join(", ")}.`);
     process.exit(1);
   }
   // what is said of a part goes for every item with it, but where one is on another only that counts

@@ -154,8 +154,4 @@ function wise(s, seed) {
 
 const still = () => ({});
 
-// Does the first, for a while the second, and so on
-export const takeTurns = (first, second) => (s, seed) =>
-  mixPoses(first(s, seed), second(s, seed), swell(now(s + seed * 2, { first: 9, every: 20, lasts: 9 }), 0.08));
-
 export const PERSONALITIES = { calm, rickety, afraid, brave, flying, sinister, brute, robot, waddle, wise, still };
