@@ -3,8 +3,10 @@
 // turns all of it into the models in assets/figures_3d/. What is collected lands in
 // figures-3d/, which git ignores; see docs/figures-3d.md.
 //
-//   npm run figures-3d                 the figures of the battle, data/battle.yaml
-//   npm run figures-3d -- njo0009      only these
+//   npm run figures-3d                    every figure that has a card
+//   npm run figures-3d -- njo0009         only these
+//   npm run figures-3d -- --theme marvel  only a theme, by its key in data/themes.yaml
+//   npm run figures-3d -- --fetch         only collect, and build nothing
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -29,7 +31,7 @@ const writeJson = (file, value) => {
 
 // One request at a time, spaced as each site asks: ldraw.org allows 60 a minute. A site
 // that says it has had enough ends the run; what was fetched stays.
-const SPACING = { "library.ldraw.org": 1050, "www.bricklink.com": 700, "img.bricklink.com": 400 };
+const SPACING = { "library.ldraw.org": 1050, "www.bricklink.com": 1800, "img.bricklink.com": 400 };
 const lastAsked = {};
 async function takeTurn(host) {
   const due = (lastAsked[host] ?? 0) + SPACING[host];
@@ -56,6 +58,7 @@ export const isLegs = id => /^970/.test(id);
 // one, so a result counts only if its name belongs to the same kind of part
 function matching(id, found) {
   if (isTorso(id)) return found.filter(file => /^973p/.test(file));
+  if (/^3626[abc]?$/.test(id)) return ["3626c.dat"];
   if (isHead(id)) return found.filter(file => /^3626[bc]p/.test(file)).sort((a, b) => b.localeCompare(a));
   if (isLegs(id)) return found.filter(file => /^381[567][bc]p/.test(file));
   const base = id.replace(/(pb|c)\d+$/, "").toLowerCase();
@@ -135,18 +138,39 @@ async function fetchPhotos(parts) {
 
 // ---------- the run ----------
 
-const battleIds = () => [...new Set(Object.values(readYaml("battle.yaml").characters).flatMap(character => Object.keys(character.looks)))];
-const asked = process.argv.slice(2);
+// Every variant with a card. The site's own code knows which those are, so Vite loads it here.
+async function cards() {
+  const { createServer } = await import("vite");
+  // a cache of its own, or it would clear the one of a running `npm run dev`
+  const server = await createServer({ root: ROOT, cacheDir: path.join(OUT, "vite"), appType: "custom", logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
+  const { cardPool } = await server.ssrLoadModule("/src/data/cardPool.js");
+  await server.close();
+  return cardPool;
+}
+const options = process.argv.slice(2);
+const fetchOnly = options.includes("--fetch");
+const themeAt = options.indexOf("--theme");
+const theme = themeAt < 0 ? null : options[themeAt + 1];
+const asked = options.filter((option, index) => !option.startsWith("--") && (themeAt < 0 || index !== themeAt + 1));
 const wrong = asked.find(id => !ID_PATTERN.test(id));
 if (wrong) {
   console.error(`"${wrong}" is not a BrickLink ID.`);
   process.exit(1);
 }
-const ids = asked.length > 0 ? asked : battleIds();
+const pool = asked.length > 0 ? [] : (await cards()).filter(card => !theme || card.themeKey === theme);
+const ids = asked.length > 0 ? asked : [...new Set(pool.map(card => card.id))].filter(id => ID_PATTERN.test(id));
+if (ids.length === 0) {
+  console.error(theme ? `No cards in a theme called "${theme}".` : "Nothing to do.");
+  process.exit(1);
+}
 
 console.log(`${ids.length} figures: part lists from BrickLink`);
 const figures = {};
 for (const id of ids) {
+  if (figureNotes[id]?.flat) {
+    figures[id] = [];
+    continue;
+  }
   const file = path.join(OUT, "part-lists", `${id}.json`);
   if (!fs.existsSync(file)) {
     await takeTurn("www.bricklink.com");
@@ -173,10 +197,29 @@ for (const { id } of parts) {
   chosen[id] = { files: isLegs(id) ? files : files.slice(0, 1), ...fix };
 }
 
+// A hat or a cape LDraw does not have with this print it may have without: the shape, then,
+// and the print from a photo if there is a usable one. Cloth is photographed flat.
+const numberOf = id => id.replace(/(pb|px|c|p)\d+.*$/, "");
+const lacking = parts.filter(({ id }) => !isTorso(id) && !isHead(id) && !isLegs(id) && chosen[id].files.length === 0 && !chosen[id].skip);
+console.log(`${lacking.length} parts not found: looking for them without their print`);
+const bases = await search([...new Set(lacking.map(part => numberOf(part.id)))]);
+for (const { id, name } of lacking) {
+  const number = numberOf(id);
+  const shapes = [number, number.replace(/[a-z]$/, ""), `${number}a`, `${number}b`, `${number}c`].map(shape => `${shape}.dat`);
+  const file = shapes.find(shape => bases[number].includes(shape));
+  if (!file) continue;
+  chosen[id].files = [file];
+  if (number === id) continue;
+  chosen[id].plainShape = true;
+  if (!/Cloth/.test(name)) chosen[id].photo ??= id;
+}
+
 // the plain body, under every print that has to come from a photo
 const BODY = ["973.dat", "3818.dat", "3819.dat", "3820.dat", "3626c.dat", "3815.dat", "3816.dat", "3817.dat"];
+// and the other legs there are, chosen by name in buildFigures3d.py
+const LEGS = ["37365.dat", "37366.dat", "24082.dat", "24083.dat", "2532.dat", "10177b.dat"];
 console.log("Models from ldraw.org");
-const missing = await fetchLDraw([...BODY, ...Object.values(chosen).flatMap(part => part.files)]);
+const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(chosen).flatMap(part => [...part.files, ...(part.also ?? []).map(extra => extra.file)])]);
 if (missing.length > 0) console.log(`  not there: ${missing.join(", ")}`);
 const config = path.join(LDRAW, "LDConfig.ldr");
 if (!fs.existsSync(config)) {
@@ -185,12 +228,13 @@ if (!fs.existsSync(config)) {
   fs.writeFileSync(config, await response.text());
 }
 
-const printed = parts.filter(({ id }) => /pb\d+/.test(id) && (isTorso(id) || isHead(id) || isLegs(id)) && chosen[id].files.length === 0);
+const printed = parts.filter(({ id }) => /p[bx]\d+/.test(id) && (isTorso(id) || isHead(id) || isLegs(id)) && chosen[id].files.length === 0);
 console.log(`${printed.length} prints LDraw does not have: photos from BrickLink`);
 const photographed = parts.filter(({ id }) => chosen[id].photo).map(part => ({ ...part, id: chosen[part.id].photo }));
 await fetchPhotos([...printed, ...photographed]);
 
 writeJson(path.join(OUT, "plan.json"), { colours, parts: chosen, figures, notes: figureNotes });
+if (fetchOnly) process.exit(0);
 console.log("Building the models");
 // the first Python that has what the script needs; several can be installed
 const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);

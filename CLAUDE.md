@@ -21,7 +21,7 @@ It does not exist in a build. Likewise `#/register` (add figures, or a whole set
 export the theme YAML) and `#/check` (what is missing: codes, cutouts, thumbnails); see
 [docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
 the sets and the figures disagree and asks which is true; see
-[docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the battle's
+[docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the
 3D figures beside their pictures, to look them over; see [docs/figures-3d.md](docs/figures-3d.md).
 
 Image helpers:
@@ -36,7 +36,7 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
-npm run figures-3d          # builds the battle's 3D figures into assets/figures_3d/, from LDraw parts
+npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars
 ```
 
 Run `cutouts` before `thumbnails` when adding a figure — thumbnails are built
@@ -67,8 +67,8 @@ its cutout, never edited by hand itself.
   [docs/data-model.md](docs/data-model.md).
 - **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
   is ignored by git and never part of a build; the site makes its sounds in code.
-- **3D parts come only from ldraw.org,** never from Stud.io, and the board has to name their
-  authors. See [docs/figures-3d.md](docs/figures-3d.md).
+- **3D parts come only from ldraw.org,** never from Stud.io, and their authors have to be named
+  where the figures are shown. See [docs/figures-3d.md](docs/figures-3d.md).
 - **Images are never referenced by hand.** A variant carries a BrickLink ID like
   `sw0812`, and the code builds every path from it.
 - **Pushes to this repo fail if they are large.** Keep commits small; see
@@ -81,7 +81,7 @@ its cutout, never edited by hand itself.
 - [docs/images.md](docs/images.md) — the three image sizes and the scripts that make them.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
 - [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.
-- [docs/figures-3d.md](docs/figures-3d.md) — the battle's 3D figures: how they are built from LDraw parts, how to correct one, what may be shown.
+- [docs/figures-3d.md](docs/figures-3d.md) — the 3D figures: how they are built from LDraw parts, how to correct one, what may be shown.
 - [docs/frontend-rebuild.md](docs/frontend-rebuild.md) — why the pages were merged into three places, and the measurements behind the unlock show.
 - [docs/deployment.md](docs/deployment.md) — GitHub Pages, the workflow, the push problem.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.

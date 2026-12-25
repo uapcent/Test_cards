@@ -59,6 +59,29 @@
 .missing .figure img { filter: grayscale(1) brightness(0.5); }
 .photo .figure img { border-radius: 10px; }
 .photo .reflection { visibility: hidden; }
+/* the 3D figure has taken its place */
+.away { visibility: hidden; }
+.missing canvas { filter: grayscale(1) brightness(0.5); }
+.solid {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 6px;
+  background: rgb(12 14 19 / 0.6);
+  color: var(--text);
+  font: 700 var(--t-2) var(--display);
+  cursor: pointer;
+}
+.solid:hover { border-color: var(--text); }
+.solid[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.solid:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .none { margin: auto; color: var(--muted); }
 
 /* ---------- what there is to read ---------- */

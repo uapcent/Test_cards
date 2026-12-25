@@ -3,11 +3,12 @@
   python scripts/buildFigures3d.py [ids...]
 
 Run through `npm run figures-3d`, which fetches first. Each figure becomes one .glb file:
-a tree of named bones (torso, head, armR, handR, legR...) with the parts hanging from them,
+a tree of named bones (torso, head, armR, handR, legR...) with loose parts such as hair as nodes of their own (head-1),
 so that the site can pose it. The index.json beside them says how each one turned out. LDraw
 measures in units of 0.4 mm with y pointing down and the face looking to -z; a .glb has y
 up and the face to +z, and here 40 LDraw units are 1. See docs/figures-3d.md.
 """
+import gzip
 import io
 import json
 import math
@@ -42,6 +43,12 @@ def turn(axis, degrees):
     m[i, i] = m[j, j] = c
     m[i, j], m[j, i] = -s, s
     return m
+
+
+def placing(fix):
+    """Where a correction puts a part: turned about x, y and z, then moved"""
+    x, y, z = fix.get("turn", [0, 0, 0])
+    return move(*fix.get("move", [0, 0, 0])) @ turn("z", z) @ turn("y", y) @ turn("x", x)
 
 
 def placed(position, rotation):
@@ -217,9 +224,15 @@ def by_colour(rgb, colour):
     return ndimage.binary_opening(same & (size > strength * 0.3), iterations=2)
 
 
+def by_rows(rgb, colour):
+    """What differs from both ends of its row, for a white part on light grey"""
+    ends = np.concatenate([rgb[:, :8], rgb[:, -8:]], 1).mean(1, keepdims=True)
+    return ndimage.binary_opening(np.abs(rgb - ends).max(2) > 0.06, iterations=2)
+
+
 # No one way of telling a part from its background suits every photo: some have shadows,
 # some show a white part on white, one a head on a baseplate
-SEPARATORS = [by_white(0.93), by_edges, by_white(0.97), by_white(0.85), by_white(0.985), by_colour]
+SEPARATORS = [by_white(0.93), by_edges, by_white(0.97), by_white(0.85), by_white(0.985), by_colour, by_rows]
 
 
 def open_photo(part):
@@ -266,8 +279,10 @@ def find_shots(rgb, kind, colour, separate, bottom=None):
             return None
         top, last, middle = rows[0], rows[-1], (right - left) / 2
         if kind == "torso":
-            shoulders = range(top + 1, top + max(3, int((last - top) * 0.06)))
-            middle = np.mean([np.where(own[y])[0].mean() for y in shoulders])
+            shoulders = [np.where(own[y])[0] for y in range(top + 1, top + max(3, int((last - top) * 0.06)))]
+            if not all(len(across) for across in shoulders):
+                return None
+            middle = np.mean([across.mean() for across in shoulders])
         if kind in ("torso", "head"):
             # hands hang below a torso, and a small second head can float above a head:
             # the middle column has neither
@@ -491,10 +506,12 @@ class Glb:
         self.json["buffers"] = [{"byteLength": len(self.data)}]
         text = json.dumps({k: v for k, v in self.json.items() if v != []}, separators=(",", ":")).encode()
         text += b" " * (-len(text) % 4)
+        whole = struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(self.data))
+        whole += struct.pack("<II", len(text), 0x4E4F534A) + text
+        whole += struct.pack("<II", len(self.data), 0x004E4942) + self.data
         with open(path, "wb") as f:
-            f.write(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(self.data)))
-            f.write(struct.pack("<II", len(text), 0x4E4F534A) + text)
-            f.write(struct.pack("<II", len(self.data), 0x004E4942) + self.data)
+            # without the time, so that a model that did not change is the same file
+            f.write(gzip.compress(whole, 9, mtime=0))
 
 
 def linear(rgb):
@@ -504,6 +521,15 @@ def linear(rgb):
 
 
 # ---------- putting a figure together ----------
+OTHER_LEGS = {
+    r"Medium Legs": {"legR": "37365.dat", "legL": "37366.dat"},
+    r"Animal Leg": {"legR": "24082.dat"},
+    r"Animal Legs": {"legL": "24083.dat"},
+    r"Pirate Peg Leg": {"legR": "2532.dat"},
+    r"Cybernetic Right Leg": {"legR": "10177b.dat"},
+}
+
+
 class Figure:
     def __init__(self, plan, palette):
         self.plan = plan
@@ -523,7 +549,8 @@ class Figure:
         raise ValueError(f"BrickLink's colour {brick_link} is not in scripts/figures3d.yaml")
 
     def named_colour(self, name, otherwise):
-        known = self.plan["colours"].get(name.strip())
+        # "Lime", but also "Lime Double" and "Metallic Silver Mechanical"
+        known = self.plan["colours"].get(name.strip()) or self.plan["colours"].get(name.strip().rpartition(" ")[0])
         return self.palette[known[1]] if known else otherwise
 
     def load(self, file, colour):
@@ -532,7 +559,7 @@ class Figure:
         self.authors |= authors
         return corners, colours, missing
 
-    def add(self, bone, file, colour, matrix=None, prints=None):
+    def add(self, bone, file, colour, matrix=None, prints=None, loose=False):
         corners, colours, missing = self.load(file, colour)
         if missing:
             self.notes.append({"part": file, "name": file, "kind": "missing", "text": f"files not on ldraw.org: {', '.join(sorted(missing))}"})
@@ -541,19 +568,28 @@ class Figure:
         normals = smooth_normals(corners)
         shot_of, places, textures = np.full(len(corners), -1), None, []
         if prints:
-            shot_of, places = print_part(corners, prints["kind"], prints["shots"], prints["cameras"], prints.get("offset", 0))
+            shot_of, places = print_part(corners @ prints.get("turned", np.eye(3)).T, prints["kind"], prints["shots"], prints["cameras"], prints.get("offset", 0))
             textures = prints["textures"]
         if matrix is not None:
             corners = corners @ matrix[:3, :3].T + matrix[:3, 3]
             normals = normals @ matrix[:3, :3].T
         self.triangles += len(corners)
-        self.pieces.setdefault(bone, []).append((corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures))
+        self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures)))
 
     def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8):
         """A print from BrickLink's photo, or None, with a note either way"""
         rgb = open_photo(part["id"])
         shots, cameras, best = None, None, 0
-        for separate in SEPARATORS if rgb is not None else []:
+        by_hand = self.plan["parts"].get(part["id"], {}).get("photoAt")
+        if by_hand and rgb is not None:
+            whole = np.ones(rgb.shape[:2], bool)
+            shots = [
+                {"rgb": rgb, "solid": whole, "middle": x, "top": top, "bottom": low, "left": max(0, int(x - (low - top) * 0.45)), "right": int(x + (low - top) * 0.45)}
+                for x, top, low in by_hand
+            ]
+        for separate in SEPARATORS if rgb is not None and not shots else []:
+            if separate is by_rows and best > 0:
+                break
             found = find_shots(rgb, kind, colour, separate, self.plan["parts"].get(part["id"], {}).get("photoBottom"))
             if not found:
                 continue
@@ -579,7 +615,7 @@ class Figure:
     def torso(self, part, colour, file):
         name = part["name"]
         prints = None
-        if not file and "pb" in part["id"]:
+        if not file and re.search(r"p[bx]\d", part["id"]):
             prints = self.photo_print(part, "torso", colour, None, [0], [0])
         self.add("torso", file or "973.dat", colour, prints=prints)
         arms, hands = {}, {}
@@ -605,18 +641,29 @@ class Figure:
 
     def legs(self, part, colour, files):
         own = re.match(r"970c(\d+)", part["id"])
-        leg_colour = colour if not own or int(own[1]) == 0 else self.colour(int(own[1]))
+        both = colour if not own or int(own[1]) == 0 else self.colour(int(own[1]))
+        colours = {"hips": colour, "legR": both, "legL": both}
+        # two different legs: "1 Black Left Leg, 1 Red Right Leg"
+        for own_colour, side in re.findall(r"1 ([A-Z][\w\- ]*?) (Left|Right)\b", part["name"]):
+            colours[f"leg{side[0]}"] = self.named_colour(own_colour, both)
         names = {"hips": "3815.dat", "legR": "3816.dat", "legL": "3817.dat"}
+        # other legs than the ordinary ones; fetchFigures3d.js fetches these with the body
+        for words, other in OTHER_LEGS.items():
+            if re.search(words, part["name"]):
+                names |= other
+        peg = re.search(r"1 ([A-Z][\w ]*?) Pirate Peg Leg", part["name"])
+        if peg:
+            colours["legR"] = self.named_colour(peg[1], both)
         prints = None
-        if len(files) >= 3:
+        if files:
             for bone, start in (("hips", "3815"), ("legR", "3816"), ("legL", "3817")):
                 names[bone] = next((f for f in files if f.startswith(start)), names[bone])
-        elif "pb" in part["id"]:
+        elif re.search(r"p[bx]\d", part["id"]):
             pieces = [self.load(names[bone], colour)[0] + (0, 0 if bone == "hips" else 12, 0) for bone in names]
             prints = self.photo_print(part, "legs", colour, np.concatenate(pieces), range(-50, 51, 5), range(0, 41, 5))
         for bone, file in names.items():
             piece = {**prints, "offset": np.array([0, 0 if bone == "hips" else 12, 0])} if prints else None
-            self.add(bone, file, colour if bone == "hips" else leg_colour, prints=piece)
+            self.add(bone, file, colours[bone], prints=piece)
 
     def other(self, part, colour, fix, files, skeleton):
         if fix.get("skip"):
@@ -625,8 +672,15 @@ class Figure:
             return self.note(part, "missing", "LDraw has no model of it")
         if fix.get("standIn"):
             self.note(part, "standIn", fix["standIn"])
-        angles = fix.get("turn", [0, 0, 0])
-        matrix = move(*fix.get("move", [0, 0, 0])) @ turn("z", angles[2]) @ turn("y", angles[1]) @ turn("x", angles[0])
+        colour = self.named_colour(fix.get("colour", ""), colour)
+        # a skirt goes where the legs would; a dress is a slope with its back to the front
+        skirt = re.search(r"Lower Body|Slope 65", part["name"])
+        if part["id"].startswith("3678b") and "turn" not in fix:
+            fix = {**fix, "turn": [0, 180, 0]}
+        # LDraw draws a creature's head from the neck, and a plain one from its middle
+        if "Head, Modified" in part["name"] and "move" not in fix and self.load(files[0], colour)[0][:, 1].min() < -20:
+            fix = {**fix, "move": [0, 24, 0]}
+        matrix = placing(fix)
         if skeleton and re.match(r"(93061|93609|93062|6265|6266)", part["id"]):
             # as many as the list says, each on the next free side; Samukai has a second pair of arms
             limb = "leg" if part["id"].startswith(("93062", "6266")) else "arm"
@@ -637,15 +691,26 @@ class Figure:
         on_head = re.search(r"Hair|Headgear|Visor|Hat\b|Helmet|Head\b|Bandana", part["name"])
         prints = None
         if fix.get("photo"):
-            corners, _, _ = self.load(files[0], colour)
+            corners = self.load(files[0], colour)[0] @ matrix[:3, :3].T
             # chosen by hand, so a rougher match will do
             prints = self.photo_print({**part, "id": fix["photo"]}, "head", colour, corners, range(-60, 61, 10), range(0, 41, 5), 0.7)
-        return self.add(fix.get("on") or ("head" if on_head else "torso"), files[0], colour, matrix, prints)
+            if prints:
+                prints["turned"] = matrix[:3, :3]
+        elif fix.get("plainShape"):
+            self.note(part, "plain", "LDraw has it without this print only")
+        # hair, hats, masks and armour come off; a skull or a rib cage is the bone itself
+        loose = not re.search(r"Head,|Skeleton|Lower Body|Brick, Round|Legs Mech|Torso Mech|Arm Mech|Leg Mech|Slope 65|^Cone", part["name"])
+        bone = fix.get("on") or ("hips" if skirt else "head" if on_head else "torso")
+        for place in fix.get("at", [[0, 0, 0]]):
+            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose)
+        for extra in fix.get("also", []):
+            self.add(extra.get("on", bone), extra["file"], self.named_colour(extra.get("colour", ""), colour), placing(extra), loose=loose)
+        return None
 
-    def build(self, parts):
+    def build(self, parts, own=None):
         skeleton = any(re.match(r"(93060|60115|6260)", part["id"]) for part in parts)
         for part in parts:
-            fix = self.plan["parts"][part["id"]]
+            fix = {**self.plan["parts"][part["id"]], **(own or {}).get(part["id"], {})}
             files = fix["files"]
             colour = self.colour(part["colour"])
             if part["id"].startswith("973"):
@@ -661,6 +726,7 @@ class Figure:
     def write(self, path, bones):
         glb = Glb()
         names = list(bones)
+        extras = []
         for name in names:
             _, matrix = bones[name]
             matrix = matrix.copy()
@@ -669,14 +735,26 @@ class Figure:
             whole[:3, :3], whole[:3, 3] = rotation, FLIP @ matrix[:3, 3] * SCALE
             node = {"name": name, "rotation": quaternion(rotation), "translation": whole[:3, 3].tolist()}
             children = [names.index(child) for child in names if bones[child][0] == name]
+            pieces = self.pieces.get(name, [])
+            fixed = [piece for loose, piece in pieces if not loose]
+            for number, piece in enumerate([piece for loose, piece in pieces if loose]):
+                extras.append((name, f"{name}-{number + 1}", piece))
             if children:
                 node["children"] = children
-            primitives = self.primitives(glb, self.pieces.get(name, []))
-            if primitives:
-                glb.json["meshes"].append({"primitives": primitives})
-                node["mesh"] = len(glb.json["meshes"]) - 1
+            self.mesh(glb, node, fixed)
             glb.json["nodes"].append(node)
+        # what can come off is a node of its own, so that a figure can be built piece by piece
+        for bone, name, piece in extras:
+            glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
+            glb.json["nodes"].append({"name": name})
+            self.mesh(glb, glb.json["nodes"][-1], [piece])
         glb.save(path)
+
+    def mesh(self, glb, node, pieces):
+        primitives = self.primitives(glb, pieces)
+        if primitives:
+            glb.json["meshes"].append({"primitives": primitives})
+            node["mesh"] = len(glb.json["meshes"]) - 1
 
     @staticmethod
     def primitives(glb, pieces):
@@ -707,14 +785,18 @@ def quaternion(m):
 
 def build(job):
     figure_id, plan = job
+    own = plan["notes"].get(figure_id) or {}
+    path = os.path.join(OUT, f"{figure_id}.glb.gz")
+    if own.get("flat"):
+        if os.path.exists(path):
+            os.remove(path)
+        return figure_id, {"flat": own["flat"]}
     try:
         figure = Figure(plan, read_colours())
-        bones = figure.build(plan["figures"][figure_id])
-        path = os.path.join(OUT, f"{figure_id}.glb")
+        bones = figure.build(plan["figures"][figure_id], own.get("parts"))
         figure.write(path, bones)
         return figure_id, {
             "rig": "skeleton" if bones is SKELETON else "minifigure",
-            "flat": bool((plan["notes"].get(figure_id) or {}).get("flat")),
             "notes": figure.notes,
             "authors": sorted(figure.authors),
             "triangles": figure.triangles,
@@ -734,6 +816,8 @@ def main():
     if os.path.isfile(index_path):
         with open(index_path, encoding="utf8") as f:
             index = json.load(f)
+        names = index["authors"]
+        index = {key: entry | ({"authors": [names[n] for n in entry["authors"]]} if "authors" in entry else {}) for key, entry in index["figures"].items()}
     failed = 0
     with Pool(min(6, os.cpu_count() or 1)) as pool:
         for figure_id, result in pool.imap(build, [(figure_id, plan) for figure_id in ids]):
@@ -742,12 +826,21 @@ def main():
                 failed += 1
                 print(f"  {figure_id}: {result['error']}")
                 continue
+            if "flat" in result:
+                print(f"  {figure_id}: keeps its picture; {result['flat']}")
+                continue
             words = {"standIn": "stand-in", "missing": "missing", "plain": "without print"}
             notes = [f"{words[n['kind']]}: {n['part']}" for n in result["notes"] if n["kind"] in words]
             print(f"  {figure_id}: {result['triangles']} triangles, {result['size'] // 1024} kB{'; ' if notes else ''}{', '.join(notes)}")
     with open(index_path, "w", encoding="utf8") as f:
-        json.dump(index, f, indent=1)
-    print(f"{len(ids) - failed} of {len(ids)} figures built")
+        # each author once, and the figures by number; a line for each figure
+        names = sorted({name for entry in index.values() for name in entry.get("authors", [])})
+        lines = [
+            json.dumps(key) + ":" + json.dumps(entry | ({"authors": [names.index(name) for name in entry["authors"]]} if "authors" in entry else {}), separators=(",", ":"))
+            for key, entry in sorted(index.items())
+        ]
+        f.write('{"authors":' + json.dumps(names) + ',"figures":{\n' + ",\n".join(lines) + "\n}}\n")
+    print(f"{len(ids) - failed} of {len(ids)} figures done")
     sys.exit(1 if failed else 0)
 
 

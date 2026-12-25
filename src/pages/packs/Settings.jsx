@@ -1,6 +1,7 @@
 import { poolByTier } from "../../data/cardPool.js";
 import { TIERS, TIER_INFO } from "../../data/tiers.js";
 import { DEFAULT_SETTINGS, MAX_PACK_SIZE, PRESETS } from "../../lib/packs.js";
+import FigureCredits from "../../components/FigureCredits.jsx";
 import { replaceSettings, startOver, updateSettings, usePackStore } from "../../lib/packStore.js";
 import { Button } from "../../components/ui/ui.jsx";
 import { useState } from "react";
@@ -89,6 +90,7 @@ export default function Settings({ settings }) {
           )}
         </div>
       )}
+      <FigureCredits />
     </aside>
   );
 }

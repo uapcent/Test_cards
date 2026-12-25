@@ -4,6 +4,7 @@ import { rewardChoices } from "../../lib/battleCards.js";
 import { LANES, createBattle, pileSizes, playCard, validTargets, wait } from "../../lib/battleEngine.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
 import { playUi } from "../../lib/sound.js";
+import { canDraw3D } from "../../lib/webgl.js";
 import { Button, PageHeader } from "../../components/ui/ui.jsx";
 import { HandCard, UnitTile } from "./BattleCard.jsx";
 import "./battle.css";
@@ -13,15 +14,6 @@ const STARTER = config.starters.ninja;
 // The 3D library and the models are only fetched once a fight is shown with them. A browser
 // that cannot draw 3D gets the flat board and no button. See docs/figures-3d.md.
 const Board3D = lazy(() => import("./three/Board3D.jsx"));
-let drawn3D = null;
-function canDraw3D() {
-  if (drawn3D === null) {
-    const context = document.createElement("canvas").getContext("webgl2");
-    drawn3D = !!context;
-    context?.getExtension("WEBGL_lose_context")?.loseContext();
-  }
-  return drawn3D;
-}
 
 // Several things can happen in one frame. Only the weightiest is heard, so that a blow that
 // also poisons does not turn into a chord.

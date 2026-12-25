@@ -299,6 +299,8 @@ const UI_PATHS = {
       <circle cx="17" cy="17" r="3.2" />
     </g>
   ),
+  // a box seen from a corner: in 3D
+  solid: <path d="M12 3l7.500 4.200v9.600L12 21l-7.500-4.200V7.200zM4.500 7.200 12 11.500l7.500-4.300M12 11.500V21" {...stroke} />,
   tiles: <path d="M6 4h5.500L9 20H3.500zM15 4h5.500L18 20h-5.500z" {...stroke} />
 };
 

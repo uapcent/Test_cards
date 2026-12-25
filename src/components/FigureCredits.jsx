@@ -1,0 +1,27 @@
+import { useEffect, useState } from "react";
+import { loadFigureIndex } from "../lib/figureIndex.js";
+import styles from "./figureCredits.module.css";
+
+// Who drew the parts of the 3D figures. Their licence (CC BY) asks for the authors, the
+// licence and what was changed, so this goes wherever the figures are shown.
+export default function FigureCredits() {
+  const [authors, setAuthors] = useState([]);
+  useEffect(() => {
+    let left = false;
+    loadFigureIndex().then(index => !left && setAuthors([...new Set(Object.values(index).flatMap(figure => figure.authors ?? []))].sort()));
+    return () => {
+      left = true;
+    };
+  }, []);
+  if (authors.length === 0) return null;
+  return (
+    <details className={styles.credits}>
+      <summary>About the 3D figures</summary>
+      <p>
+        Built from parts of the <a href="https://library.ldraw.org">LDraw Parts Library</a>, used under{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The parts were coloured, put together and given joints here, and some
+        carry a print taken from a photo. Part authors: {authors.join(", ")}. LDraw is a trademark of the Estate of James Jessiman.
+      </p>
+    </details>
+  );
+}

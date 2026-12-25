@@ -1,5 +1,10 @@
+import { Suspense, lazy, useEffect, useState } from "react";
 import { themesByKey } from "../data/collection.js";
 import { setsByFigure } from "../data/sets.js";
+import { hasModel, loadFigureIndex } from "../lib/figureIndex.js";
+import { figureView } from "../lib/figureView.js";
+import { canDraw3D } from "../lib/webgl.js";
+import FigureCredits from "./FigureCredits.jsx";
 import { Icon, ThemeIcon } from "./icons.jsx";
 import { Backdrop } from "./ui/ui.jsx";
 import styles from "./figureDetails.module.css";
@@ -15,6 +20,22 @@ const Out = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 );
 
+// It comes with the 3D library, so only when there is a model to show
+const FigureModel = lazy(() => import("./FigureModel.jsx"));
+
+// Whether this variant has a 3D model that this browser can show
+function useHasModel(id) {
+  const [index, setIndex] = useState(null);
+  useEffect(() => {
+    let left = false;
+    loadFigureIndex().then(found => !left && setIndex(found));
+    return () => {
+      left = true;
+    };
+  }, []);
+  return !!id && hasModel(index?.[id]) && canDraw3D();
+}
+
 // Everything about one character: the figure standing large in front of its theme, its
 // variants to choose between, and the facts of the chosen one. The Collection has it beside
 // the grid on a wide screen; everywhere else it comes up in a Sheet.
@@ -23,6 +44,14 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
   const theme = themesByKey.get(character.themeKey);
   const inSets = (variant.brickLinkId && setsByFigure.get(variant.brickLinkId)) || [];
   const several = character.variants.length > 1;
+  const { solid } = figureView.use();
+  // no 3D after all, for this one or for "all": the picture it is
+  const [failed, setFailed] = useState(null);
+  const available = useHasModel(variant.brickLinkId) && failed !== "all" && failed !== variant.brickLinkId;
+  // whose model is on the stage; the picture stands there until it is
+  const [modelOf, setModelOf] = useState(null);
+  const inside = available && solid;
+  const standing = inside && modelOf === variant.brickLinkId;
 
   return (
     <article className={styles.details} aria-label={character.name}>
@@ -44,12 +73,33 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
 
       <div className={`${styles.stage}${variant.owned ? "" : ` ${styles.missing}`}${variant.hasCutout ? "" : ` ${styles.photo}`}`}>
         {variant.hasImage ? (
-          <span key={variant.id} className={styles.figure} style={{ "--figure-scale": variant.scale }}>
+          <span key={variant.id} className={`${styles.figure}${standing ? ` ${styles.away}` : ""}`} style={{ "--figure-scale": variant.scale }}>
             <img src={variant.cutout} alt={`${character.name}, ${variant.label || "standard"}`} />
             <span className={styles.reflection} aria-hidden="true"><img src={variant.cutout} alt="" /></span>
           </span>
         ) : (
           <p className={styles.none}>No picture yet</p>
+        )}
+        {inside && (
+          <Suspense fallback={null}>
+            <FigureModel id={variant.brickLinkId} name={character.name} onReady={setModelOf} onFail={id => setFailed(id ?? "all")} />
+          </Suspense>
+        )}
+        {available && (
+          <button
+            type="button"
+            className={styles.solid}
+            aria-pressed={solid}
+            aria-label="Show in 3D"
+            title={solid ? "Show the picture" : "Show in 3D"}
+            onClick={() => {
+              setModelOf(null);
+              figureView.set({ solid: !solid });
+            }}
+          >
+            <Icon name="solid" size={17} />
+            3D
+          </button>
         )}
       </div>
 
@@ -92,6 +142,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
           )}
           {variant.catalogUrl && <Fact name="BrickLink"><Out href={variant.catalogUrl}>{variant.brickLinkId}</Out></Fact>}
         </dl>
+        {available && <FigureCredits />}
       </div>
     </article>
   );

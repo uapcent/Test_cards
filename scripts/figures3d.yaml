@@ -27,6 +27,12 @@ colours:
   Dark Red: [59, 320]
   Dark Blue: [63, 272]
   Pearl Light Gray: [66, 135]
+  Nougat: [28, 92]
+  Yellowish Green: [158, 326]
+  Trans-Dark Pink: [50, 45]
+  Chrome Blue: [52, 61]
+  Bright Pink: [104, 29]
+  Glow In Dark White: [159, 329]
   Dark Orange: [68, 484]
   Dark Tan: [69, 28]
   Pearl Dark Gray: [77, 148]
@@ -47,6 +53,71 @@ colours:
   Dark Azure: [153, 321]
   Olive Green: [155, 330]
   Medium Azure: [156, 322]
+  Reddish Orange: [167, 402]
+  Umber: [168, 423]
+  Sienna: [169, 422]
+  Satin Trans-Light Blue: [223, 362]
+  Brown: [8, 6]
+  Trans-Neon Green: [16, 42]
+  Trans-Neon Orange: [18, 38]
+  Trans-Yellow: [19, 46]
+  Chrome Gold: [21, 334]
+  Chrome Silver: [22, 383]
+  Pink: [23, 13]
+  Purple: [24, 22]
+  Medium Orange: [31, 462]
+  Light Yellow: [33, 18]
+  Medium Green: [37, 74]
+  Dark Turquoise: [39, 3]
+  Light Turquoise: [40, 11]
+  Aqua: [41, 118]
+  Violet: [43, 110]
+  Glow In Dark Opaque: [46, 21]
+  Dark Pink: [47, 5]
+  Sand Green: [48, 378]
+  Trans-Purple: [51, 52]
+  Sand Purple: [54, 373]
+  Light Pink: [56, 77]
+  Sand Red: [58, 335]
+  Milky White: [60, 79]
+  Pearl Light Gold: [61, 142]
+  Light Blue: [62, 9]
+  Chrome Green: [64, 62]
+  Metallic Gold: [65, 82]
+  Metallic Silver: [67, 80]
+  Metallic Green: [70, 81]
+  Magenta: [71, 26]
+  Medium Violet: [73, 112]
+  Trans-Medium Blue: [74, 41]
+  Medium Lime: [76, 115]
+  Flat Dark Gold: [81, 147]
+  Pearl White: [83, 183]
+  Copper: [84, 134]
+  Sky Blue: [87, 232]
+  Light Brown: [91, 86]
+  Light Purple: [93, 69]
+  Medium Dark Pink: [94, 351]
+  Blue-Violet: [97, 89]
+  Glitter Trans-Dark Pink: [100, 114]
+  Glitter Trans-Clear: [101, 117]
+  Glitter Trans-Purple: [102, 129]
+  Fabuland Brown: [106, 450]
+  Trans-Pink: [107, 45]
+  Trans-Bright Green: [108, 35]
+  Dark Blue-Violet: [109, 23]
+  Pearl Very Light Gray: [119, 150]
+  Glow In Dark Trans: [118, 294]
+  Trans-Neon Yellow: [121, 54]
+  Chrome Black: [122, 64]
+  Light Aqua: [152, 323]
+  Lavender: [154, 31]
+  Medium Lavender: [157, 30]
+  Dark Yellow: [161, 180]
+  Neon Yellow: [236, 368]
+  Dark Nougat: [225, 128]
+  Medium Brown: [240, 370]
+  Medium Tan: [241, 371]
+  Coral: [220, 353]
 
 # One entry per BrickLink part that the script does not get right by itself:
 #   file     the LDraw file to use
@@ -54,16 +125,21 @@ colours:
 #   skip     leave the part out, and why; shown on the review page
 #   on       what it moves with: head, torso or hips. Hair, hats and masks go on the head
 #            and the rest on the torso unless this says otherwise
+#   colour   another colour, by its name above, where BrickLink's is not what one sees
 #   turn     degrees about x, y and z
 #   move     x, y and z in LDraw units, where y points down and the face looks to -z
+#   at       where it goes, once for each time it is used, as a list of moves
+#   also     more LDraw files for the same part: file, colour (a name from above), on, turn, move
 #   photo    the BrickLink part whose photo has the print, for a skull that is not a plain head
+#   photoAt  for a torso that cannot be told from its background: the middle, the top of the
+#            neck and the bottom edge in the photo, in pixels, of the front and of the back
 #   photoBottom  the row of the photo where the part ends, if a shadow hides its edge
 parts:
   # LDraw has no model of these, so the closest one stands in
   "23983": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
   "25379": { file: 30608.dat, standIn: older flat-top hair }
   "25411": { file: 98385.dat, standIn: other spiked hair }
-  "40925pb05": { file: 24496.dat, standIn: older ninja wrap }
+  "40925pb05": { file: 30177.dat, standIn: older ninja wrap }
   "4910pb06": { file: 19857p03.dat, standIn: older ninja wrap }
   "4910pb07": { file: 19857.dat, standIn: older ninja wrap }
   "69562pb02": { file: 61183.dat, standIn: the same hair without its headband }
@@ -85,7 +161,368 @@ parts:
   # the training dummy: a round brick for a head, and a plate to stand on
   "3062": { file: 3062b.dat, on: head }
   "4032": { file: 4032a.dat, on: hips, move: [0, 44, 0], turn: [0, 45, 0] }
+  "973pb1866c01": { photoAt: [[138, 24, 184], [384, 27, 183]] }
+  "973pb2848c01": { photoAt: [[146, 13, 188], [411, 13, 187]] }
+  # Ninjago, the parts LDraw lacks
+  "7554pb01": { file: 98133p02.dat, standIn: older ninja wrap }
+  "4919pb01": { file: 24496.dat, standIn: ninja wrap instead of the wolf mask }
+  "5985": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "86124": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "18961pb01": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "5501": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
+  "41158pb01": { file: 15437.dat, standIn: other shoulder armour }
+  "5983": { file: 30175.dat, standIn: samurai helmet instead of the dragon }
+  "41153pb01": { file: 30175.dat, standIn: samurai helmet without the crystals }
+  "30410": { file: 92756.dat, standIn: other hair pulled back }
+  "75867": { file: 36806.dat, standIn: other long straight hair }
+  "34809": { file: 50231c01.dat, standIn: plain cape }
+  "34045": { skip: the cloth skirt has no LDraw model }
+  # Star Wars
+  "64802": { file: 4736.dat, standIn: other jet pack }
+  "61182": { file: 46303.dat, standIn: skateboard helmet }
+  "74664": { file: 61190c.dat, on: hips, standIn: hard kama instead of cloth }
+  "48431pb03": { file: 61190b.dat, standIn: hard shoulder piece instead of cloth }
+  "74662": { file: 61190b.dat, standIn: hard shoulder piece instead of cloth }
+  "x134pb01": { file: 30480ps0.dat }
+  "95747pb02": { file: 92761.dat }
+  "19888": { file: 50231c01.dat }
+  "21777": { file: 6093a.dat, standIn: other ponytail }
+  "106632": { skip: the cloth poncho has no LDraw model }
+  "92762pb01": { file: 30171b.dat, standIn: cap instead of the captain's hat }
+  "4364pb03": { file: 92745.dat, standIn: older headdress without the crown }
+  "92742pb01": { file: 30369.dat, standIn: scout trooper helmet }
+  "92742pb03": { file: 30369.dat, standIn: scout trooper helmet }
+  "15311pb01": { file: 11217.dat, standIn: clone trooper helmet without its print }
+  "98099pb01": { file: 61189ps0.dat, standIn: clone trooper helmet }
+  "7501pb01": { file: 61189ps0.dat, standIn: clone trooper helmet }
+  "2019pb01": { file: 11217.dat, photo: 2019pb01, standIn: the same helmet without holes }
+  "2019pb06": { file: 11217.dat, photo: 2019pb06, standIn: the same helmet without holes }
+  "15307pb01": { file: 30483.dat, standIn: older Wookiee head }
+  "95678pb04": { file: 30287.dat, standIn: other fur-lined hood }
+  "x164pb04": { file: 30370ps2.dat }
+  "x164pb06": { file: 30370ps1.dat }
+  "102719pb02": { file: 64805.dat, standIn: older Ewok head }
+  # DC
+  "18936": { file: 24088.dat, standIn: other winged helmet }
+  "19185": { file: 56630c01.dat }
+  "56630": { file: 56630c01.dat }
+  "20551": { file: 20551c01.dat }
+  "37157": { file: 56630c01.dat }
+  "29028": { file: 56630c01.dat }
+  "37046": { file: 50231c01.dat }
+  "5725": { file: 50231c02.dat, standIn: cloth cape instead of the billowing one }
+  "27037": { file: 99464c01.dat, standIn: other short cape }
+  "29453": { file: 99464c01.dat }
+  "11599": { file: 10183.dat, standIn: other insect wings }
+  "25886pb01": { skip: the insect collar has no LDraw model }
+  "27326pb01": { file: 10113.dat, standIn: other cowl with ears }
+  "28777": { file: 10113.dat, standIn: other cowl with ears }
+  "28778": { skip: the ponytail has nothing to hang from }
+  "27147": { skip: the collar has no LDraw model }
+  "27145": { file: 27145.dat, move: [0, 32, 0] }
+  "26697": { skip: LDraw has the cloth tails flat only }
+  "20606pb03": { file: 20606.dat, colour: Reddish Brown }
+  "973pb2200c01": { photoAt: [[91, 14, 129], [214, 14, 127]] }
+  "27325": { file: 26066.dat, standIn: other fur collar }
+  "29249": { skip: the cloth coattails have no LDraw model }
+  "33426": { skip: the cloth skirt has no LDraw model }
+  "34316": { file: 36806.dat, standIn: other long hair }
+  "88489": { file: 4506.dat }
+  "28149pb02": { file: 28145p01.dat, standIn: the same hair with other glasses }
+  "15554pb01": { file: 49556.dat, standIn: other mask without the wings }
+  "15554pb03": { file: 49556.dat, standIn: other mask without the wings }
+  "65589pb01": { file: 30273.dat, standIn: other wide-brimmed helmet }
+  "42988pb01": { file: 99930.dat, standIn: other hair in one colour }
+  "28139pb01": { file: 40251.dat, standIn: other long hair without the rose }
+  "95678pb05": { file: 30287.dat, standIn: other fur-lined hood }
+  "27323pb01": { file: 99930.dat, standIn: other short hair }
+  # Marvel
+  "1884": { file: 50231c01.dat }
+  "10909": { file: 24636.dat, standIn: other horned helmet }
+  "18984pb04": { file: 13787.dat, standIn: other drooping hat with ears in one colour }
+  "19303": { file: 49556.dat, standIn: other mask }
+  "36618": { file: 50231c01.dat }
+  "19305": { skip: the neck armour has no LDraw model }
+  "24135": { skip: the breathing regulator has no LDraw model }
+  "79973": { skip: the dinosaur tail has no LDraw model }
+  "x219": { file: 40240.dat }
+  "3758": { file: 93563.dat, standIn: other mohawk }
+  "7312": { file: 3884.dat, standIn: other hair with a side part }
+  "15339": { file: 8035.dat, standIn: other shoulder pads }
+  "21841": { file: 50231c01.dat }
+  "79786": { file: 20551c01.dat, standIn: cloth cape instead of the billowing one }
+  "104771": { file: 50231c01.dat, standIn: plain cape }
+  "104848": { skip: the cloth skirt has no LDraw model }
+  "113920": { skip: the cloth serape has no LDraw model }
+  "116330": { file: 50231c02.dat, standIn: plain cape }
+  "10908pb04": { file: 10908p04.dat, move: [0, -9, -5] }
+  "973pb1178c01": { photoAt: [[132, 20, 196], [396, 18, 198]] }
+  "10908pb05": { file: 10908p02.dat, move: [0, -9, -5] }
+  "10908pb08": { file: 10908.dat, photo: 10908pb08, move: [0, -9, -5] }
+  "80430pb04": { file: 10908.dat, photo: 80430pb04, move: [0, -9, -5], standIn: older Iron Man visor }
+  "25266pb01": { skip: the wings have no LDraw model }
+  "3756pb01": { file: 30381.dat, standIn: other hood }
+  "7317pb01": { file: 23187.dat, standIn: other wavy hair }
+  "11620pb01": { file: 49556.dat, standIn: other mask }
+  "17012pb01": { file: 20950.dat, standIn: other full helmet }
+  # the Hulk is five parts, all drawn from the ground up
+  "10121c01pb01":
+    file: 10128p02.dat
+    move: [0, 72, 0]
+    also:
+      - { file: 10154.dat, move: [40, -54, 0] }
+      - { file: 10127.dat, turn: [0, 0, -22.5], move: [70, -14, -40] }
+      - { file: 10124.dat, move: [-40, -54, 0] }
+      - { file: 10126.dat, turn: [0, 0, 22.5], move: [-70, -14, -40] }
+  "10154": { skip: &hulk it comes with the body }
+  "10124": { skip: *hulk }
+  "10126": { skip: *hulk }
+  "10127": { skip: *hulk }
+  "43093": { skip: *hulk }
+  # LEGO city and the LEGO movie
+  "6029b": { skip: the feathers have no LDraw model that fits }
+  "5108": { file: 80911.dat, standIn: other curly hair }
+  "15442": { file: 10052.dat, standIn: other beard }
+  "41162": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
+  "102509": { file: 20551c01.dat, standIn: other cape with a high collar }
+  "117772": { skip: the cloth skirt has no LDraw model }
+  "16691pb01": { file: 36806.dat, standIn: other long hair without the headband }
+  "15494pb01": { file: 36933.dat, standIn: other fur hat }
+  "49663pb01": { file: 87781.dat, standIn: older astronaut helmet }
+  "89844pb01": { file: 2446.dat, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Trans-Red, move: [0, 6.5, 0] }] }
+  "5468pb01": { file: 2446.dat, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Trans-Neon Orange, move: [0, 6.5, 0] }] }
+  "5525": { file: 5525.dat, on: head, move: [0, -10, 0] }
+  "79973pb03": { skip: the dinosaur tail has no LDraw model }
+  "2523pb03": { file: 2523.dat, photo: 2523pb03 }
+  "79989pb05": { file: 3629.dat, colour: Dark Brown, standIn: the hat without the hair }
+  "77181pb02": { file: 77181.dat, photo: 77181pb02 }
+  "116543pb01": { file: 24496.dat, standIn: ninja wrap instead of the hood }
+  "25128pb010": { file: 25128p05.dat }
+  "100662pb04": { file: 100662p02.dat, colour: Dark Pink, move: [0, 0, 0] }
+  # The Lord of the Rings
+  "7875": { file: 3844.dat, standIn: other helmet with neck protection }
+  "100953pb01": { file: 13766.dat, standIn: other hair with elf ears }
+  "13765pb01": { file: 13766.dat, standIn: other hair with elf ears }
+  "10904": { file: 50231c01.dat, standIn: cape without the tatters }
+  "117243": { file: 90396.dat, standIn: other hair without the crown }
+  "117243pb01": { file: 90396.dat, standIn: other hair without the crown }
+  "13768pb01": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }
+  "5695pb01": { file: 10051.dat, standIn: other helmet without spikes }
+  "10057pb02": { file: 10057pm0.dat, on: hips }
+  "10058": { file: 10058.dat, on: hips, turn: [50, 0, 0], at: [[14, -38.5, -6.75], [-14, -38.5, -6.75]] }
+  "101658": { file: 50231c01.dat }
+  # Dungeons & Dragons
+  "34685": { skip: the scarf has no LDraw model }
+  "109634": { file: 56630c01.dat, standIn: other cape with points }
+  "109641": { file: 20551c01.dat, standIn: other cape with a high collar }
+  "108310pb01": { file: 36762.dat, standIn: the hair without the elf ears }
+  "107096pb02": { file: 93230.dat, standIn: other hair with pointed ears }
+  "108311pb01": { file: 30381.dat, standIn: other hood without antlers }
+  "5704pb01": { file: 10051.dat, standIn: other helmet without spikes }
+  "108309pb01": { file: 62696.dat, standIn: other hair without horns }
+  "104255pb02": { file: 13784.dat, standIn: other hair with braids and no hat }
+  "107096pb01": { file: 93230.dat, standIn: other hair with pointed ears }
+  "65435": { skip: the large shoulder pad has no LDraw model }
+  "5687pb01": { file: 2587.dat, standIn: plain breastplate }
+  "77194pb04": { file: 77194.dat, photo: 77194pb04, move: [0, 24, 0] }
+  # castles, monsters and Toy Story
+  "7370": { file: 1879.dat, standIn: other wavy hair with bangs }
+  "7372": { file: 25409.dat, standIn: other tousled hair with a side part }
+  "112428pb01": { file: 2543.dat, colour: Coral, standIn: other bandana without the dreadlocks }
+  "112401pb01": { file: 2528ap31.dat, colour: Orange, standIn: other pirate hat without the blue hair }
+  "10227": { skip: the swamp creature's head cover has no LDraw model }
+  "95326": { file: 25405.dat, standIn: other hair with a ponytail }
+  "4498": { file: 4498.dat, turn: [0, 180, 0] }
+  "5187": { file: 30105.dat, standIn: other helmet with bat wings }
+  "64647": { file: 64647.dat, on: head, move: [0, -14, 4] }
+  "33322": { file: 33322.dat, on: head, move: [0, -8, 0] }
+  "110631": { file: 50231c01.dat, standIn: cape without the fur }
+  "57467a": { skip: the harpoon on the back }
+  "87769pb01": { file: 87769p01.dat }
+  # the droids, whose parts LDraw draws around a pin and not around a neck
+  "30362": { file: 30362.dat, turn: [0, 90, 0], move: [20, 24, 0], also: [{ file: 30362.dat, turn: [0, -90, 0], move: [-20, 24, 0] }] }
+  "553pb004": { file: 30367aps1.dat, on: head, move: [0, 14, 0] }
+  "553pb044": { file: 30367cps3.dat, on: head, move: [0, 14, 0] }
+  "553pb056": { file: 553.dat, photo: 553pb056, on: head, move: [0, 14, 0] }
+  "98100pb01": { file: 98100ps1.dat, on: head, move: [0, 14, 0] }
+  "30361px2": { file: 30361aps1.dat, move: [0, 24, 0] }
+  "30361pb047": { file: 30361dps2.dat, move: [0, 24, 0] }
+  "30361cpb055": { file: 30361.dat, photo: 30361cpb055, move: [0, 24, 0] }
+  "30361cpb017": { file: 30361.dat, photo: 30361cpb017, move: [0, 24, 0] }
+  "30376": { file: 30376.dat, on: hips, move: [0, 32, 0] }
+  "30375": { file: 30375.dat, move: [0, 26, 0] }
+  "30375ps2": { file: 30375ps2.dat, move: [0, 26, 0] }
+  "30378": { file: 30378.dat, on: head, move: [0, 18, 0] }
+  "30377": { file: 30377.dat, move: [-16, -6, 0], also: [{ file: 30377.dat, move: [16, -6, 0] }] }
+  "59230": { file: 59230.dat, move: [16, -6, 0] }
+  "42687": { file: 42687.dat, on: hips, move: [0, 40, 0] }
+  "41889": { file: 41889.dat, move: [0, 9.5, 0] }
+  "41890": { file: 41890.dat, move: [-22.5, -38.5, 0], also: [{ file: 41890.dat, turn: [0, 180, 0], move: [22.5, -38.5, 0] }] }
+  "87566pb02": { file: 87566p02.dat, move: [0, 14, 0] }
+  "87567pb02": { file: 87567p02.dat, on: head, move: [0, -10, 0] }
+  "87568pb02L": { file: 87568p01.dat, move: [24, -24, 0], also: [{ file: 87568p01.dat, turn: [70, 0, 0], move: [30, -24, 0] }] }
+  "87568pb02R": { file: 87568p02.dat, move: [-24, -24, 0], also: [{ file: 87568p02.dat, turn: [70, 0, 0], move: [-30, -24, 0] }] }
+  "87569pb01": { file: 87569p01.dat, move: [-11, 19, 0], also: [{ file: 87569p01.dat, move: [11, 19, 0] }] }
+  # child-size legs, and a skirt instead of legs
+  "41879": { file: 41879b.dat, on: hips }
+  "41879pb014": { file: 41879b.dat, on: hips, standIn: legs without the bare feet }
+  "3678bpb071": { file: 3678b.dat, on: hips, turn: [0, 180, 0], photo: 3678bpb071 }
+  "24087": { file: 24087.dat, on: hips }
+  # cloth capes, in the shape they hang in
+  "522": { file: 50231c01.dat }
+  "522c": { file: 50231c01.dat }
+  "99464": { file: 99464c01.dat }
+  "25514": { file: 56630c01.dat }
+  # Iron Man's helmets
+  "10907pb01": { file: 10907.dat }
+  "10908pb09": { file: 10908p02.dat, move: [0, -9, -5] }
+  "10908pb10": { file: 10908p03.dat, move: [0, -9, -5] }
+  "80429": { file: 10907.dat, standIn: older Iron Man helmet }
+  "80430pb03": { file: 10908.dat, photo: 80430pb03, move: [0, -9, -5], standIn: older Iron Man visor }
+  "28631pb08": { file: 10907.dat, standIn: Iron Man helmet without the plates, also: [{ file: 10908p03.dat, move: [0, -9, -5] }] }
+  "11097pb01": { file: 8035.dat, standIn: other shoulder pads }
+  "3070pb094": { skip: the armour tile has nothing to sit on }
+  "3069pb0443": { skip: the armour tile has nothing to sit on }
+  # hair, hats and heads
+  "18987": { file: 55704.dat, standIn: other Batman cowl }
+  "18827": { file: 15437.dat, standIn: other shoulder armour }
+  "69560pb01": { file: 98385.dat, standIn: other spiked hair }
+  "98118pb01": { file: 2446.dat, colour: Reddish Brown, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Black, move: [0, 6.5, 0] }] }
+  "5753pb01": { file: 6093a.dat, standIn: other ponytail }
+  "13768": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }
+  "112400pb02": { file: 8107.dat, standIn: other straw hat, also: [{ file: 62810.dat, colour: Black }] }
+  "7369": { file: 80911.dat, standIn: other short curly hair }
+  "77194pb03": { file: 77194.dat, photo: 77194pb03, move: [0, 24, 0] }
+  "23318": { file: 2447b.dat, move: [0, 6.5, 0], standIn: smaller visor }
+  # Darth Vader's jaw and the fireman's hose go around the neck, and Lloyd's scarf over the mouth
+  "19917": { file: 19917.dat, move: [0, 24, 0] }
+  "6158": { file: 6158.dat, move: [0, 24, 0] }
+  "15619": { file: 15619.dat, move: [0, 20, 0] }
+  # the dragon's two horns
+  "53451": { file: 53451.dat, on: head, turn: [60, 0, 0], at: [[-9, 3, 2], [9, 3, 2]] }
+  # what hangs on the back is drawn in front
+  "28974": { file: 28974.dat, turn: [0, 180, 0] }
+  "42446": { file: 42446.dat, turn: [0, 180, 0] }
+  "48724": { file: 48724.dat, turn: [0, 180, 0] }
+  "18986": { file: 18986.dat, turn: [0, 180, 0] }
+  # Batman's space wings, and the engines they hide
+  "20273a": { file: 98722.dat, standIn: other wings without the print }
+  "3839b": { skip: it is hidden behind the wings }
+  "4589b": { skip: it is hidden behind the wings }
 
 # One entry per figure that needs something of its own:
-#   flat     show the flat cutout in the 3D battle instead of the model
-figures: {}
+#   flat     keep the picture and build no model, and why
+#   parts    corrections for this figure only, written as above
+figures:
+  # Garmadon has a second torso, with two more arms, under the first
+  njo0310: { parts: { "98127pb03c01": { skip: the second pair of arms } } }
+  # what is clipped on a helmet: a bone, and the horns
+  njo0013: { parts: { "93160": { on: head, turn: [0, 0, 90], move: [0, -8, -21] } } }
+  njo1016: { parts: { "93160": { on: head, turn: [0, 0, 90], move: [0, -8, -21] } } }
+  njo0050: { parts: { "95344": { on: head, turn: [0, 0, 180], move: [0, -28, -21] } } }
+  njo0983: { parts: { "13564": { on: head, turn: [0, 0, 90], at: [[-12, 24, 0], [12, 24, 0]] } } }
+  # snake people whose head LDraw lacks: without it they are nobody
+  njo0062: { flat: LDraw lacks the head }
+  njo0063: { flat: LDraw lacks the head }
+  njo0113: { flat: LDraw lacks the head }
+  njo0126: { flat: LDraw lacks the head }
+  # what is held or hangs behind
+  colsh15: { parts: { "27256": { skip: the lightning bolts behind the back } } }
+  sh0488:
+    parts:
+      "88704": { skip: &sauce the sauce guns on the back }
+      "85861": { skip: *sauce }
+      "15392": { skip: *sauce }
+      "99781": { skip: *sauce }
+      "15391": { skip: *sauce }
+      "3062": { skip: *sauce }
+      "4081b": { skip: *sauce }
+      "4073": { skip: *sauce }
+      "18986": { skip: *sauce }
+  # the giants, whose bodies LDraw lacks
+  sh0147: { flat: LDraw lacks the body }
+  sh0375: { flat: LDraw lacks the torso with the long arms }
+  colspi13: { flat: LDraw lacks the head }
+  sh0384: { flat: LDraw lacks the head }
+  sh0861: { flat: LDraw lacks the burning skull }
+  sh0685: { flat: LDraw lacks the swirling sand he stands on }
+  sh0504: { flat: LDraw lacks the body }
+  sh0526: { flat: LDraw lacks the head }
+  tlm091: { flat: it is built from small bricks }
+  tlm093: { flat: it is built from small bricks }
+  tlm092: { flat: LDraw lacks the ghost's shroud }
+  mm001: { flat: LDraw lacks the body }
+  mm010: { flat: LDraw lacks the body }
+  idea186: { flat: LDraw lacks the body }
+  coldnd06: { flat: LDraw lacks the head }
+  coldnd07: { flat: LDraw lacks the head }
+  toy003: { flat: LDraw lacks the head }
+  toy004: { flat: LDraw lacks the head and the suit }
+  toy008: { flat: LDraw lacks the head }
+  col446: { flat: LDraw lacks the head }
+  # built from small bricks and not from the parts of a figure
+  sw0359: { flat: LDraw lacks the head }
+  sw1414: { flat: LDraw lacks the head }
+  sw0911: { flat: LDraw lacks the tall head }
+  sw0001c: { parts: { "30377": { also: [] } } }
+  sw1340: { flat: it is built from small bricks }
+  sw1380: { flat: it is built from small bricks }
+  sw0591: { flat: it is built from small bricks }
+  # Iron Man's thrusters are the training dummy's round brick
+  sh0229: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] }, "98138": { on: hips, at: [[-10, 64, 0], [10, 64, 0]] } } }
+  sh0232: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  pi148: { parts: { "64647": { on: head, move: [8, -10, 10] } } }
+  tlm048: { parts: { "59230": { on: armR, move: [0, 0, 0], also: [{ file: 59230.dat, on: armL }] } } }
+  col436:
+    parts:
+      "32828": { skip: &backpack the small parts of the backpack }
+      "98138": { skip: *backpack }
+      "11090": { skip: *backpack }
+      "54200pb119": { skip: *backpack }
+      "26603pb416": { skip: *backpack }
+      "98138pb408": { skip: *backpack }
+  col440:
+    parts:
+      "3023pb07": { skip: &lifter the lifting arm on the back }
+      "98138pb175": { skip: *lifter }
+      "105904pb01": { skip: *lifter }
+      "89678": { skip: *lifter }
+  col451:
+    parts:
+      "20482": { skip: &jet the jet on the back }
+      "85861": { skip: *jet }
+      "4589b": { skip: *jet }
+      "3386": { skip: *jet }
+  sh0164: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  sh0127: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  sh0166: { parts: { "4073": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] } } }
+  sh0084: { parts: { "4081b": { skip: the gun on the back } } }
+  sh0380: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
+  sh0213:
+    parts:
+      "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] }
+      "98138pb035": { skip: &tiles the small armour tiles have nothing to sit on }
+      "4085d": { skip: *tiles }
+      "54200": { skip: *tiles }
+  sh0819:
+    parts:
+      "48729b": { skip: &gun the gun on the shoulder }
+      "4081b": { skip: *gun }
+      "64567": { skip: *gun }
+  sh0165:
+    parts:
+      "2569": { skip: &antennas the antennas on the back }
+      "61252": { skip: *antennas }
+      "3069": { skip: *antennas }
+      "4073": { skip: *antennas }
+  sh0110:
+    parts:
+      "30552": { skip: &arms the four mechanical arms on the back }
+      "30553": { skip: *arms }
+      "48723": { skip: *arms }
+      "48729b": { skip: *arms }
+      "30554b": { skip: *arms }
+      "48724": { skip: *arms }
+  sh0261: { parts: { "18674": { skip: it holds the wings } } }
+  # Leia's binoculars hang on her back
+  sw0407: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }

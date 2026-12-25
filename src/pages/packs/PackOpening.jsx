@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import TradingCard, { CARD_HEIGHT, CARD_WIDTH, CardBack } from "../../components/TradingCard.jsx";
 import { Icon } from "../../components/icons.jsx";
 import { Button } from "../../components/ui/ui.jsx";
@@ -7,10 +7,18 @@ import { prefersReducedMotion, useNarrow } from "../../lib/hooks.js";
 import { bestOf } from "../../lib/packs.js";
 import { closePack, revealTo } from "../../lib/packStore.js";
 import { anticipation, playReveal } from "../../lib/sound.js";
+import { canDraw3D } from "../../lib/webgl.js";
 import { OpenBack, OpenFront } from "./Booster.jsx";
 import Burst from "./Burst.jsx";
 import UnlockShow from "./unlock/UnlockShow.jsx";
 import { useEmerge } from "./useEmerge.js";
+
+// The build comes with the 3D library, so it is only fetched for a pack with someone to build
+const loadBuild = () => import("./BuildShow.jsx");
+const BuildShow = lazy(loadBuild);
+const BUILT = ["legendary", "gold"];
+// how long a card may be held back for a model that is still on its way, in milliseconds
+const PATIENCE = 2500;
 
 // how many waiting cards are drawn behind the current one
 const MAX_STACK = 5;
@@ -33,26 +41,60 @@ export default function PackOpening({ pack, booster, contents }) {
   const timer = useRef(null);
   const emerge = useEmerge(pack.from);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const stageCard = useRef(null);
+
+  // the card whose figure is being built, before it is turned over
+  const [building, setBuilding] = useState(null);
+  // who can be built, once their models are here
+  const models = useRef(null);
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    const wanted = cards.slice(pack.revealed).filter(item => BUILT.includes(item.tier)).map(item => item.card);
+    if (wanted.length && !prefersReducedMotion() && canDraw3D()) {
+      models.current = loadBuild().then(({ prepare }) => prepare(wanted)).catch(() => new Set());
+    }
+    return () => {
+      gone.current = true;
+      clearTimeout(timer.current);
+    };
+    // a new pack is a new component
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const current = cards[cursor];
   const onLastCard = up && cursor === last;
   const scale = narrow ? 1.05 : 1.3;
 
-  // Turn over the card at `index` after its build-up
+  const turnOver = index => {
+    playReveal(cards[index].tier);
+    setUp(true);
+    revealTo(index + 1);
+    setBusy(false);
+  };
+
+  // Turn over the card at `index` after its build-up. A legendary figure is built first.
   const reveal = index => {
-    const { tier } = cards[index];
+    const { tier, card } = cards[index];
     const delay = anticipation(tier);
     setBusy(true);
     timer.current = setTimeout(
-      () => {
-        playReveal(tier);
-        setUp(true);
-        revealTo(index + 1);
-        setBusy(false);
+      async () => {
+        if (BUILT.includes(tier) && models.current) {
+          const ready = await Promise.race([models.current, new Promise(resolve => setTimeout(resolve, PATIENCE))]);
+          if (gone.current) return;
+          if (ready?.has(card.id)) return setBuilding(index);
+        }
+        turnOver(index);
       },
       Math.max(delay, 60)
     );
+  };
+
+  const onBuilt = () => {
+    setBuilding(null);
+    turnOver(building);
+    stageCard.current?.focus();
   };
 
   const advance = () => {
@@ -109,7 +151,14 @@ export default function PackOpening({ pack, booster, contents }) {
         {waiting > MAX_STACK ? ` · ${waiting} to go` : ""}
       </p>
 
+      {building !== null && (
+        <Suspense fallback={null}>
+          <BuildShow key={cards[building].uid} card={cards[building].card} tier={cards[building].tier} onDone={onBuilt} />
+        </Suspense>
+      )}
+
       <button
+        ref={stageCard}
         type="button"
         className={`stage__card${busy ? " stage__card--charging" : ""}`}
         onClick={advance}

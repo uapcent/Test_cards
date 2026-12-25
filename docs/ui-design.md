@@ -100,6 +100,12 @@ block as one cut text off the corners.
 come up. That takes 0.6 s. The vote is saved before it starts, and pressing again meanwhile
 does nothing, so a fast hand cannot vote on a pair it has not seen.
 
+**The figure can be seen in 3D.** If it has a model, that takes the place of the picture, and
+dragging it sideways, or the arrow keys while it is in focus, turns it. The **3D** button goes back to the
+picture, and the choice is remembered. The picture stands there until the model has arrived, and
+stays if there is none or it fails. On a phone a finger moving up or down still scrolls. A figure
+you do not have stays dark in 3D too. See [figures-3d.md](figures-3d.md).
+
 **The figure fits whatever height is left.** The stage is a size container and
 the figure's height is worked out from it, leaving room for the reflection and
 for the lift on hover, so the name plate is never pushed out and a raised weapon
@@ -252,6 +258,14 @@ then flash, shake and burst. Cards come worst to best, the die-cut first, and a 
 good pulls raises the chime's pitch. Reveal all skips ahead and plays only the best
 card's sound. Reduced motion turns off tilt, shake and the flash.
 
+**A Legendary is built before its card is turned.** As in the LEGO games, the pieces drop,
+bounce, and jump together from the feet to the hair, the camera closes in, and studs burst out
+under the name; then the card turns over. It takes about seven seconds, and a click, Enter or
+Space skips it. Building it first keeps the surprise: the hair or helmet, which gives away who
+it is, comes last. A Gold card gets it too if its figure has a 3D model; the others, the die-cut,
+Reveal all, reduced motion and a browser without 3D go straight to the card. So does a model that
+takes more than 2.5 seconds to arrive. See [figures-3d.md](figures-3d.md#in-the-packs).
+
 **Settings are on the page** (pack size up to 100, the odds of each tier, sticker and
 guaranteed-Rare toggles) with presets for Normal, Lucky, All
 Legendary and All Gold. Odds are weights, not percentages; the page shows the
@@ -395,9 +409,9 @@ files carrying a flag for it; *Show answered* brings them back.
 
 ## 3D figures (local only)
 
-**`#/figures-3d`** shows each figure of the battle rebuilt in 3D beside its picture, with
+**`#/figures-3d`** shows each figure that has a 3D model beside its picture, with
 buttons for the view, the poses and the moves, and what is missing or replaced in it. It is
-for correcting them; the battle itself shows them everywhere. See
+for correcting them. See
 [figures-3d.md](figures-3d.md).
 
 ## Figure details

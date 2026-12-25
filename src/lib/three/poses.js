@@ -21,6 +21,8 @@ export const MOVES = {
   chop: { seconds: 0.62, steps: [[0.3, "windUp", { z: 0.3 }], [0.52, "strike", { z: 1.5 }], [0.66, "strike", { z: 1.5 }]] },
   kick: { seconds: 0.62, steps: [[0.25, "ready", { z: 0.4, y: 0.3 }], [0.5, "kick", { z: 1.5 }], [0.64, "kick", { z: 1.5 }]] },
   spinjitzu: { seconds: 0.75, steps: [[0.15, "spin", { turn: 90 }], [0.55, "spin", { z: 1.5, turn: 720 }], [0.8, "ready", { z: 1, turn: 1080 }], [1, "stand", { turn: 1080 }]] },
+  // spinjitzu on the spot, to show off
+  twirl: { seconds: 1.3, steps: [[0.12, "spin", { turn: 60 }], [0.5, "spin", { y: 0.5, turn: 1080 }], [0.62, "cheer", { turn: 1080 }], [0.85, "cheer", { turn: 1080 }]] },
   hit: { seconds: 0.45, steps: [[0.2, "hurt"], [0.5, "hurt"]] },
   guard: { seconds: 0.5, steps: [[0.2, "guard"], [0.65, "guard"]] },
   cheer: { seconds: 0.6, steps: [[0.3, "cheer", { y: 0.35 }], [0.6, "cheer"]] },

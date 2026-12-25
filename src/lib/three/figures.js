@@ -1,21 +1,12 @@
 // The 3D figures, made by `npm run figures-3d`. See docs/figures-3d.md.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadFigureIndex } from "../figureIndex.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
 const loader = new GLTFLoader();
 const pictures = new THREE.TextureLoader();
 const models = new Map();
-let index = null;
-
-// What the last build says of each figure: { njo0009: { rig, flat, notes, ... } }. Empty if
-// nothing has been built: a page comes back then instead of a file.
-export function loadFigureIndex() {
-  index ??= fetch(`${FOLDER}index.json`, { cache: "no-cache" })
-    .then(response => (response.headers.get("content-type")?.includes("json") ? response.json() : {}))
-    .catch(() => ({}));
-  return index;
-}
 
 // Every figure stands on y = 0 with its face to +z. A figure is
 //   { root, body, bones, rest, height }
@@ -35,14 +26,61 @@ function standUp(model, bones) {
   return { root, body, bones, rest, height: box.max.y - box.min.y };
 }
 
+// The models are stored compressed. Some servers undo that on the way and some do not, so
+// the first two bytes decide.
+async function fetchModel(id) {
+  const response = await fetch(`${FOLDER}${id}.glb.gz`);
+  if (!response.ok) throw new Error(`${id}: ${response.status}`);
+  let data = await response.arrayBuffer();
+  const [first, second] = new Uint8Array(data, 0, 2);
+  if (first === 0x1f && second === 0x8b) data = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  return (await loader.parseAsync(data, "")).scene;
+}
+
+// More than a fight needs. Beyond that, whoever has not been asked for the longest goes.
+const KEPT = 48;
+
 async function loadModel(id) {
-  if (!models.has(id)) {
-    const loading = loader.loadAsync(`${FOLDER}${id}.glb`).then(({ scene }) => scene);
-    models.set(id, loading);
-    // a failed one may be there next time
-    loading.catch(() => models.delete(id));
+  const loading = models.get(id) ?? fetchModel(id);
+  // asked for again: to the end of the line
+  models.delete(id);
+  models.set(id, loading);
+  // a failed one may be there next time
+  loading.catch(() => models.delete(id));
+  if (models.size > KEPT) {
+    const [oldest, model] = models.entries().next().value;
+    models.delete(oldest);
+    model.then(forget, () => {});
   }
-  return (await models.get(id)).clone(true);
+  return (await loading).clone(true);
+}
+
+// Off the graphics card. If a scene still shows it, it is simply sent there again.
+function forget(scene) {
+  scene.traverse(({ geometry, material }) => {
+    geometry?.dispose();
+    material?.map?.dispose();
+    material?.dispose();
+  });
+}
+
+// Where a stage's camera has to be to see all of a figure, whichever way it is turned, on a
+// canvas of this shape (width / height). The figure takes most of the height, and its feet
+// are a little above the bottom.
+const HALF_VIEW = Math.tan(THREE.MathUtils.degToRad(16));
+const FILLS = 0.8;
+const FEET = 0.13;
+export function frameFor(figure, shape) {
+  const box = new THREE.Box3().setFromObject(figure.root);
+  // wide wings may reach out of the picture, or the one who wears them would be tiny
+  const reach = Math.min(1.9, Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) * 1.05);
+  // a stage shows as much to the sides of a narrow canvas as of a square one
+  const high = (box.max.y / FILLS / 2) * Math.min(shape, 1);
+  const distance = Math.max(high, reach / Math.max(shape, 1)) / HALF_VIEW + reach * 0.4;
+  const seen = (2 * distance * HALF_VIEW) / Math.min(shape, 1);
+  const middle = seen * (0.5 - FEET);
+  const from = new THREE.Vector3(0.24, 0.1, 0.96).setLength(distance);
+  return { position: [from.x, middle + from.y, from.z], target: [0, middle, 0] };
 }
 
 export async function createModel(id) {

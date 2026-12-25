@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { battleDefs } from "../../data/battle.js";
 import { cardPool } from "../../data/cardPool.js";
 import { prefersReducedMotion } from "../../lib/hooks.js";
-import { createModel, loadFigureIndex } from "../battle/three/figures.js";
-import { MOVES, POSES } from "../battle/three/poses.js";
-import { createStage } from "../battle/three/stage.js";
+import { buildUp } from "../../lib/three/build.js";
+import { loadFigureIndex } from "../../lib/figureIndex.js";
+import { createModel } from "../../lib/three/figures.js";
+import { MOVES, POSES } from "../../lib/three/poses.js";
+import { createStage } from "../../lib/three/stage.js";
 import "./editor.css";
 import "./figures3d.css";
 
@@ -45,7 +47,8 @@ export default function Figures3dPage() {
   );
   const shown = figures.filter(figure => !onlyNoted || figure.looks > 0 || figure.error);
   const open = figures.find(figure => figure.id === id);
-  const exact = figures.filter(figure => figure.looks === 0 && !figure.error).length;
+  const flat = figures.filter(figure => figure.flat).length;
+  const exact = figures.filter(figure => figure.looks === 0 && !figure.error && !figure.flat).length;
 
   return (
     <main className="ed">
@@ -56,7 +59,7 @@ export default function Figures3dPage() {
           </h1>
           <p>
             The figures rebuilt from LDraw parts, next to the real ones. Corrections go in <code>scripts/figures3d.yaml</code>, followed by{" "}
-            <code>npm run figures-3d</code>. A figure marked <code>flat: true</code> there keeps its picture in the 3D battle.
+            <code>npm run figures-3d</code>. A figure marked <code>flat</code> there keeps its picture.
           </p>
         </div>
       </header>
@@ -69,7 +72,7 @@ export default function Figures3dPage() {
       {open && (
         <>
           <p className="ed-summary">
-            <b>{figures.length}</b> figures, <b>{exact}</b> with every part, <b>{figures.length - exact}</b> with a part missing or replaced.
+            <b>{figures.length}</b> figures, <b>{exact}</b> with every part, <b>{figures.length - exact - flat}</b> with a part missing or replaced, <b>{flat}</b> that keep their picture.
           </p>
           <div className="ed-split">
             <div className="ed-side">
@@ -101,6 +104,7 @@ function Viewer({ figure }) {
   const canvas = useRef(null);
   const stage = useRef(null);
   const actor = useRef(null);
+  const stopBuild = useRef(null);
   const [pose, setPose] = useState("idle");
   // a pose stays until another is chosen, also for the next figure; the idle one breathes
   const hold = useRef(null);
@@ -129,9 +133,9 @@ function Viewer({ figure }) {
 
   useEffect(() => {
     let left = false;
-    setError(figure.error ?? null);
+    setError(figure.error ?? (figure.flat ? `It keeps its picture: ${figure.flat}.` : null));
     const timer = setTimeout(() => {
-      if (figure.error) return;
+      if (figure.error || figure.flat) return;
       createModel(figure.id).then(
         model => {
           if (!left && stage.current) stand(model);
@@ -143,10 +147,12 @@ function Viewer({ figure }) {
     return () => {
       left = true;
       clearTimeout(timer);
+      stopBuild.current?.();
+      stopBuild.current = null;
       if (actor.current) stage.current?.remove(actor.current);
       actor.current = null;
     };
-  }, [figure.id, figure.error, falls]);
+  }, [figure.id, figure.error, figure.flat, falls]);
 
   return (
     <section className="f3">
@@ -164,9 +170,22 @@ function Viewer({ figure }) {
       <Choices label="Pose" options={["idle", ...Object.keys(POSES)]} value={pose} onPick={choosePose} />
       <Choices
         label="Move"
-        options={[...Object.keys(MOVES), "fall"]}
+        options={[...Object.keys(MOVES), "fall", "build"]}
         onPick={move => {
           if (!actor.current) return;
+          if (move === "build") {
+            const { figure: model } = actor.current;
+            stage.current.remove(actor.current);
+            actor.current = null;
+            stopBuild.current = buildUp(stage.current, model, {
+              onBuilt: built => {
+                actor.current = built;
+                built.hold = hold.current;
+                stage.current.play(built, "cheer");
+              }
+            });
+            return;
+          }
           if (move !== "fall") return stage.current.play(actor.current, move);
           stage.current.breakApart(actor.current);
           actor.current = null;
@@ -185,9 +204,11 @@ function Viewer({ figure }) {
             ))}
         </ul>
       )}
-      <p className="ed-hint">
-        {figure.triangles?.toLocaleString()} triangles. Parts from the LDraw library (CC BY), by {figure.authors?.join(", ")}.
-      </p>
+      {figure.triangles && (
+        <p className="ed-hint">
+          {figure.triangles.toLocaleString()} triangles. Parts from the LDraw library (CC BY), by {figure.authors?.join(", ")}.
+        </p>
+      )}
     </section>
   );
 }

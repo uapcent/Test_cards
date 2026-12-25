@@ -73,7 +73,8 @@ reading this model and deciding how to draw it.
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 
 The local tools are added in `src/App.jsx` only under `npm run dev`. The battle's 3D board
-and three.js are a separate file, fetched when a fight starts; see [figures-3d.md](figures-3d.md).
+and three.js are a separate file, fetched when a fight starts or a pack holds a legendary
+figure to build. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 
@@ -145,7 +146,7 @@ collection.js ───┘        (one card per          (rolls a pack)       (s
 rosters, who is unlocked, and what the unlock show has to play.
 
 **The packs are a folder**, `src/pages/packs/`: a file for each of the three pages, and for the
-sealed pack, the pack being opened, the settings and the confetti, with `packs.css` beside
+sealed pack, the pack being opened, the build of a legendary figure, the settings and the confetti, with `packs.css` beside
 them. The unlock show is in `unlock/`: `UnlockShow.jsx` plays it, `lib/sequence.js` runs its
 waits and animations so that they can all be skipped at once. `collection.js` exports a flat `variants` list, which
 this page and Versus both use, since both work one picture at a time.

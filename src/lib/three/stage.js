@@ -1,6 +1,6 @@
 // The scene the 3D figures stand in: a renderer, lights, a floor and a camera the pointer
-// can turn. Shared by the battle's board and the review page; neither React nor the rules
-// of the game are known here.
+// can turn. Shared by the battle's board, the build in the packs, the figure details and
+// the review page; neither React nor the rules of the game are known here.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -15,8 +15,9 @@ const VIEW_ANGLE = 32;
 //   shadow          how far from the middle shadows are drawn
 //   wide            the shape (width / height) the view was set up for; a narrower canvas
 //                   sees the same width, from further away as it were
+//   turns           whether the pointer turns the camera
 //   calm            nothing moves by itself, for who asked for less motion
-export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, calm = false }) {
+export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, turns = true, calm = false }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -45,6 +46,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   camera.position.set(...from);
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(...target);
+  controls.enabled = turns;
   controls.enablePan = false;
   controls.enableDamping = !calm;
   controls.maxPolarAngle = Math.PI / 2 - 0.04;
@@ -94,7 +96,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
     controls.update();
     renderer.render(scene, camera);
-    for (const listener of listeners) listener(camera);
+    for (const listener of listeners) listener(camera, seconds, timer.getDelta());
   }
   request = requestAnimationFrame(frame);
 
@@ -163,8 +165,14 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    look(position) {
+    look(position, at) {
+      if (at) controls.target.set(...at);
       camera.position.set(...position);
+      controls.update();
+    },
+    // the camera goes round what it looks at, by an angle in radians
+    turn(angle) {
+      camera.position.sub(controls.target).applyAxisAngle(camera.up, -angle).add(controls.target);
       controls.update();
     },
     // Everything goes: a page leaves nothing on the graphics card but the shared models
