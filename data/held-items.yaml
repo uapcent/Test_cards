@@ -372,7 +372,6 @@ op014: { right: frying-pan } # Sanji
 op015: { right: slingshot } # Usopp
 op017: { right: sword } # Mihawk
 # Star Wars
-"80564": { right: lightsaber-blue-blade } # Anakin Skywalker
 sw0001c: { right: blaster } # Battle Droid
 sw0295: { right: lightsaber-light-blue-blade } # Luke Skywalker
 sw0297: { right: blaster } # Clone ARF Trooper Razor
@@ -435,6 +434,7 @@ sw1334b: { right: lightsaber-green-blade } # Qui-Gon Jinn
 sw1378: { right: blaster } # Ackbar Trooper
 sw1379: { right: lightsaber-blue-blade } # Jedi Bob
 sw1396: { right: lightsaber-green-blade } # Ahsoka Tano
+sw1398: { right: lightsaber-blue-blade } # Anakin Skywalker
 sw1404: { right: lightsaber-green-blade } # Qui-Gon Jinn
 sw1406: { right: blaster, left: blaster } # Jango Fett
 sw1414: { right: lightsaber-blue-blade } # Plo Koon

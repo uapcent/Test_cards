@@ -2,12 +2,12 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 526 figures with a card, 337 have a complete 3D model, 155 have one with something missing or
-replaced, and 34 have none and keep their picture. A figure can be in more than one list.
+Of the 526 figures with a card, 338 have a complete 3D model, 155 have one with something missing or
+replaced, and 33 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 34 | A new LDraw part, or a part list |
+| [No model](#no-model) | 33 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 20 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 130 | A new LDraw part |
@@ -54,7 +54,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | Chen | njo0126 | Ninjago | LDraw lacks the head |
 | Chop'rai | njo0113 | Ninjago | LDraw lacks the head |
 | Snike | njo0063 | Ninjago | LDraw lacks the head |
-| Anakin Skywalker | 80564 | Star Wars | BrickLink has no part list of it |
 | Commando Droid | sw0359 | Star Wars | LDraw lacks the head |
 | Ki-Adi-Mundi | sw0911 | Star Wars | LDraw lacks the tall head |
 | Plo Koon | sw1414 | Star Wars | LDraw lacks the head |

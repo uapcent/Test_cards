@@ -857,8 +857,8 @@
   name: Ahsoka's Jedi Interceptor
   year: 2025
   theme: star-wars
-  owned: false
-  figures: [sw1396, sw1397]
+  owned: true
+  figures: [sw1396, sw1398, sw1397]
 - id: 7913-1
   name: Clone Trooper Battle Pack
   year: 2011

@@ -8,7 +8,6 @@
 #
 # A figure missing here (or with a null) counts as unknown, and is treated as
 # middling rather than rare or common.
-'80564': {sets: null, lots: null, year: null, date: '2026-09-30'}
 adv010: {sets: 20, lots: 587, year: 1998, date: '2026-09-30'}
 adv038: {sets: 9, lots: 247, year: 1998, date: '2026-09-30'}
 agt004: {sets: 1, lots: 47, year: 2008, date: '2026-09-30'}
@@ -418,6 +417,7 @@ sw1380: {sets: 1, lots: 264, year: 2024, date: '2026-09-30'}
 sw1389: {sets: 1, lots: 71, year: 2024, date: '2026-09-30'}
 sw1396: {sets: 1, lots: 332, year: 2025, date: '2026-09-30'}
 sw1397: {sets: 2, lots: 884, year: 2025, date: '2026-09-30'}
+sw1398: {sets: 2, lots: 326, year: 2025, date: '2026-12-25'}
 sw1404: {sets: 1, lots: 115, year: 2025, date: '2026-09-30'}
 sw1406: {sets: 1, lots: 80, year: 2025, date: '2026-09-30'}
 sw1414: {sets: 1, lots: 511, year: 2025, date: '2026-09-30'}
