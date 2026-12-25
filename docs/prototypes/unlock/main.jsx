@@ -2,15 +2,14 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../../src/styles/app.css";
 import "../../../src/pages/packs/packs.css";
-import { ThemeIcon } from "../../../src/components/icons.jsx";
 import { Button } from "../../../src/components/ui/ui.jsx";
-import { MAX_THEMES, MIXED } from "../../../src/data/boosters.js";
+import { MAX_THEMES, MIXED, boosterOfTheme } from "../../../src/data/boosters.js";
 import { cardsById } from "../../../src/data/cardPool.js";
 import { DEFAULT_SETTINGS, rollPack } from "../../../src/lib/packs.js";
-import { playRip } from "../../../src/lib/sound.js";
 import { soundSettings, updateSound } from "../../../src/lib/soundSettings.js";
 import { ownerOf, rosters } from "../../../src/lib/unlock.js";
 import { MUSIC_ENTRIES, loadRecordings, setMusicEntry } from "../../../src/lib/unlockSound.js";
+import SealedPack from "../../../src/pages/packs/SealedPack.jsx";
 import UnlockShow from "../../../src/pages/packs/unlock/UnlockShow.jsx";
 import "./bench.css";
 
@@ -75,20 +74,13 @@ function App() {
   }, []);
   const [unlocked, setUnlocked] = useState(() => new Map());
   const [show, setShow] = useState(null);
-  const [ripping, setRipping] = useState(false);
 
-  const theme = rosters.find(roster => roster.key === themeKey);
   const themed = mode === "themed";
+  const booster = themed ? boosterOfTheme(themeKey) : MIXED;
 
   const open = () => {
-    if (ripping) return;
-    setRipping(true);
-    playRip();
-    setTimeout(() => {
-      const pack = roll(mode, themeKey, Number(size));
-      setShow({ run: 1, pack, before: startingPoint(start, unlocked, pack) });
-      setRipping(false);
-    }, 650);
+    const pack = roll(mode, themeKey, Number(size));
+    setShow({ run: 1, pack, before: startingPoint(start, unlocked, pack) });
   };
 
   const change = setter => value => {
@@ -138,21 +130,7 @@ function App() {
         </UnlockShow>
       ) : (
         <main className="proto__idle">
-          <button
-            type="button"
-            className={`pack${ripping ? " pack--ripping" : ""}${themed ? " pack--themed" : ""}`}
-            style={themed ? { "--theme-accent": theme.accent } : undefined}
-            onClick={open}
-          >
-            <span className="pack__top" />
-            <span className="pack__body">
-              <ThemeIcon name={themed ? theme.icon : "brick"} size={48} />
-              <b>{themed ? theme.name : "Minifigure Booster"}</b>
-              <small>{size} characters</small>
-            </span>
-            <span className="pack__bottom" />
-            <span className="pack__cta">{ripping ? "…" : "Tear it open"}</span>
-          </button>
+          <SealedPack key={booster.key} booster={booster} contents={`${size} characters`} onOpen={open} />
           <p>{MODES.find(([key]) => key === mode)[2]}</p>
         </main>
       )}

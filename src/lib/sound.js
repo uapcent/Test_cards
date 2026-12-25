@@ -171,6 +171,22 @@ export function playRip() {
   buzz(30);
 }
 
+// A little of the tear, for a finger dragging along the seam
+export function playTear() {
+  if (!context()) return;
+  noise({ length: 0.07, from: between(1400, 2600), to: 4200, gain: 0.09, q: 0.6 });
+  crinkle({ count: 5, span: 0.07, gain: 0.12, low: 2200, high: 8000 });
+}
+
+// The cards sliding out of the wrapper: card on foil, then a soft tap as they are squared up
+export function playCardsOut() {
+  if (!context()) return;
+  noise({ length: 0.6, from: 700, to: 2600, gain: 0.1, q: 0.5, rise: true });
+  crinkle({ at: 0.1, count: 14, span: 0.5, gain: 0.05 });
+  noise({ at: 0.75, length: 0.35, from: 2400, to: 500, gain: 0.08, q: 0.5 });
+  thud({ at: 1.2, gain: 0.2 });
+}
+
 // How long the build-up before a flip lasts, in milliseconds. The page waits this long
 // before turning the card, so the sound has room to grow.
 const BUILD_UP = { common: 0, rare: 0, sticker: 0, epic: 450, legendary: 750, gold: 1100 };

@@ -28,15 +28,19 @@ export const replaceSettings = settings => store.set({ settings: { ...settings, 
 
 const keyOf = ({ card, tier }) => `${card.id}|${tier}`;
 
-// The cards are saved here, before any is shown, so closing the tab halfway loses nothing
-export function openPack() {
+// The cards are saved here, before any is shown, so closing the tab halfway loses nothing.
+// `from` is where the torn pack is on the screen, for the cards to come out of it.
+export function openPack(from = null) {
   store.set(({ settings, booster, counts, packsOpened }) => {
     const cards = rollPack(settings, boosterByKey(booster));
     const next = { ...counts };
     for (const item of cards) next[keyOf(item)] = (next[keyOf(item)] ?? 0) + 1;
-    return { pack: { cards, revealed: 0, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
+    return { pack: { cards, revealed: 0, from, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
   });
 }
+
+// The cards have left their wrapper
+export const cardsOut = () => store.set(({ pack }) => (pack ? { pack: { ...pack, from: null } } : {}));
 
 export const closePack = () => store.set({ pack: null });
 

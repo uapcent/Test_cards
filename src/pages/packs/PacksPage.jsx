@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, PageHeader, Progress } from "../../components/ui/ui.jsx";
-import { ThemeIcon } from "../../components/icons.jsx";
 import { shelf } from "../../data/boosters.js";
 import { boosterByKey, chooseBooster, shownCounts, usePackStore } from "../../lib/packStore.js";
 import { rosterSize, rostersOf, unlockedFrom, unlockedIn } from "../../lib/unlock.js";
 import { loadRecordings } from "../../lib/unlockSound.js";
+import Booster from "./Booster.jsx";
 import PackOpening from "./PackOpening.jsx";
 import SealedPack from "./SealedPack.jsx";
 import Settings from "./Settings.jsx";
@@ -22,9 +22,19 @@ export default function PacksPage() {
   const booster = boosterByKey(state.booster);
   const unlocked = useMemo(() => unlockedFrom(shownCounts({ counts, pack })), [counts, pack]);
 
+  const contents = `${settings.size} ${settings.size === 1 ? "card" : "cards"}${settings.sticker ? " + 1 sticker" : ""}`;
+
   useEffect(() => {
     loadRecordings();
   }, []);
+
+  // on a phone the shelf is a row to swipe along: start with the chosen booster in view
+  const shelfRow = useRef(null);
+  useEffect(() => {
+    const row = shelfRow.current;
+    const chosen = row?.querySelector('[aria-pressed="true"]');
+    if (chosen) row.scrollLeft = chosen.offsetLeft - row.offsetLeft - (row.clientWidth - chosen.clientWidth) / 2;
+  }, [pack]);
 
   return (
     <main className="page packs">
@@ -40,10 +50,10 @@ export default function PacksPage() {
       <div className={`packs__body${showSettings ? " packs__body--with-settings" : ""}`}>
         <section className="packs__main">
           {pack ? (
-            <PackOpening key={packsOpened} pack={pack} />
+            <PackOpening key={packsOpened} pack={pack} booster={booster} contents={contents} />
           ) : (
             <div className="idle">
-              <SealedPack key={booster.key} booster={booster} size={settings.size} sticker={settings.sticker} />
+              <SealedPack key={booster.key} booster={booster} contents={contents} />
               <p className="idle__pools">
                 {booster.mixed
                   ? "Up to three themes at random, each with its own roster."
@@ -51,7 +61,7 @@ export default function PacksPage() {
                     ? rostersOf(booster).map(roster => roster.name).join(", ")
                     : `${unlockedIn(rostersOf(booster), unlocked)} of ${total(booster)} characters unlocked`}
               </p>
-              <div className="shelf" role="group" aria-label="Choose a booster">
+              <div ref={shelfRow} className="shelf" role="group" aria-label="Choose a booster">
                 {shelf.map(entry => (
                   <button
                     key={entry.key}
@@ -60,10 +70,9 @@ export default function PacksPage() {
                     aria-pressed={entry === booster}
                     data-tick
                     data-sound="slide"
-                    style={{ "--theme-accent": entry.accent }}
                     onClick={() => chooseBooster(entry.key)}
                   >
-                    <span className="shelf__art"><ThemeIcon name={entry.icon} size={28} /></span>
+                    <Booster booster={entry} mini />
                     <span className="shelf__name">{entry.name}</span>
                     {!entry.mixed && <Progress have={unlockedIn(rostersOf(entry), unlocked)} total={total(entry)} />}
                   </button>

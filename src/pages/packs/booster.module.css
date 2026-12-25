@@ -1,0 +1,154 @@
+/* Sizes are in cqw, a hundredth of the wrapper's width: it is 100 wide and 162 high. */
+@property --tear { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.booster { position: relative; display: block; width: 100%; aspect-ratio: 100 / 162; container-type: inline-size; color: #fff; }
+
+.bag, .strip, .inside { position: absolute; left: 0; right: 0; overflow: hidden; }
+
+/* ---------- the strip that tears off ---------- */
+.strip {
+  top: 0;
+  height: 27cqw;
+  display: grid;
+  place-items: center;
+  padding-top: 7cqw;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.34) 0 0.7cqw, rgb(0 0 0 / 0.2) 0.7cqw 1.7cqw) 0 0 / 100% 7cqw no-repeat,
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.12) 0 4cqw, transparent 4cqw 11cqw),
+    linear-gradient(100deg, color-mix(in oklab, var(--accent), black 25%), color-mix(in oklab, var(--accent), white 22%) 50%, color-mix(in oklab, var(--accent), black 25%));
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 3.4cqw 100% repeat-x;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font: 700 min(12.5cqw, calc(112cqw / var(--letters)))/1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0.6cqw 0 rgb(0 0 0 / 0.55), 0 0 4cqw rgb(0 0 0 / 0.5);
+  transform: skewX(-8deg);
+}
+.brand svg { width: 9cqw; height: 9cqw; }
+
+/* ---------- the bag ---------- */
+.bag {
+  top: 26.6cqw;
+  bottom: 0;
+  background: color-mix(in oklab, var(--accent), black 40%);
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 3.4cqw 100% repeat-x;
+}
+
+.scene, .rays, .shine { position: absolute; inset: 0; }
+
+/* where they are: the theme's backdrop, brighter than anywhere else on the site */
+.scene {
+  background:
+    radial-gradient(circle at 50% 38%, color-mix(in oklab, var(--accent), white 38%) 0, color-mix(in srgb, var(--accent), transparent 45%) 60%, transparent 90%),
+    linear-gradient(transparent 45%, color-mix(in oklab, var(--accent), black 62%) 92%),
+    var(--art) 50% 30% / cover,
+    linear-gradient(160deg, color-mix(in oklab, var(--accent), white 25%), var(--accent) 55%, color-mix(in oklab, var(--accent), black 45%));
+  filter: saturate(1.35) brightness(1.12);
+}
+
+.rays {
+  background: repeating-conic-gradient(from 4deg at 50% 38%, rgb(255 255 255 / 0.26) 0 7deg, transparent 7deg 18deg);
+  mask: radial-gradient(circle at 50% 38%, #000 8%, transparent 74%);
+}
+
+.rainbow .rays {
+  background: repeating-conic-gradient(from 4deg at 50% 38%, #ff5d5d 0 10deg, #ffc14e 10deg 20deg, #6de08a 20deg 30deg, #57b6ff 30deg 40deg, #b98cff 40deg 50deg, transparent 50deg 60deg);
+  opacity: 0.6;
+}
+
+/* the characters: one up front, two over the shoulders */
+.star {
+  position: absolute;
+  max-width: none;
+  translate: -50% 0;
+  transform: translate(calc(var(--px, 0) * var(--depth)), calc(var(--py, 0) * var(--depth)));
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+}
+.first { --depth: 5cqw; z-index: 1; bottom: 14cqw; left: 50%; height: 106cqw; filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.8)) drop-shadow(0 2cqw 4cqw rgb(0 0 0 / 0.65)); }
+.left, .right { --depth: 2cqw; bottom: 36cqw; height: 84cqw; filter: brightness(0.82) drop-shadow(0 0 3cqw rgb(0 0 0 / 0.6)); }
+.left { left: 21%; }
+.right { left: 79%; }
+
+.foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1.6cqw;
+  height: 62cqw;
+  padding: 0 4cqw 9.5cqw;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 0.7cqw, rgb(0 0 0 / 0.24) 0.7cqw 1.7cqw) 0 100% / 100% 6.5cqw no-repeat,
+    linear-gradient(transparent, color-mix(in oklab, var(--accent), black 68%) 66%);
+  text-align: center;
+}
+
+.title {
+  font: 700 min(13.5cqw, calc(112cqw / var(--word)))/0.94 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform: skewX(-8deg);
+  background: linear-gradient(#fff 25%, #ffe08a 60%, #e9a92a);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.7cqw 0 rgb(0 0 0 / 0.75)) drop-shadow(0 0 3cqw rgb(0 0 0 / 0.6));
+}
+
+.contents { font: 600 4.4cqw/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; }
+
+/* foil: rounded by the light on its sides, with a band of colour that follows the pointer */
+.shine {
+  z-index: 3;
+  background:
+    linear-gradient(105deg, transparent calc(var(--mx, 12%) - 20%), rgb(255 120 200 / 0.1) calc(var(--mx, 12%) - 9%), rgb(255 255 255 / 0.24) var(--mx, 12%), rgb(90 210 255 / 0.12) calc(var(--mx, 12%) + 9%), transparent calc(var(--mx, 12%) + 20%)),
+    linear-gradient(90deg, rgb(0 0 0 / 0.42), transparent 7%, rgb(255 255 255 / 0.2) 11%, transparent 19%, transparent 82%, rgb(255 255 255 / 0.13) 90%, transparent 94%, rgb(0 0 0 / 0.42));
+  pointer-events: none;
+}
+
+/* ---------- tearing: --tear goes from 0 to 1 along the seam ---------- */
+.seam {
+  position: absolute;
+  z-index: 4;
+  top: 26.4cqw;
+  left: 0;
+  right: 0;
+  height: 0.9cqw;
+  background: #fff;
+  box-shadow: 0 0 3cqw 0.8cqw #fff3c4, 0 0 8cqw 2cqw var(--gold);
+  clip-path: inset(-20cqw calc(100% - var(--tear) * 100%) -20cqw -20cqw);
+  opacity: calc(var(--tear) * 12);
+}
+.glow { position: absolute; top: 16cqw; left: 6%; right: 6%; height: 22cqw; border-radius: 50%; background: radial-gradient(closest-side, #fff6d5, transparent); opacity: var(--tear); }
+.strip { transform-origin: 100% 100%; transform: rotate(calc(var(--tear) * 7deg)); }
+
+:global([data-from="right"]) .seam { clip-path: inset(-20cqw -20cqw -20cqw calc(100% - var(--tear) * 100%)); }
+:global([data-from="right"]) .strip { transform-origin: 0 100%; transform: rotate(calc(var(--tear) * -7deg)); }
+
+:global([data-torn]) .strip { animation: fly 0.5s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+:global([data-torn][data-from="right"]) .strip { animation-name: fly-left; }
+:global([data-torn]) .seam { opacity: 0; transition: opacity 0.3s; }
+@keyframes fly { to { transform: translate(55cqw, -62cqw) rotate(52deg); opacity: 0; } }
+@keyframes fly-left { to { transform: translate(-55cqw, -62cqw) rotate(-52deg); opacity: 0; } }
+
+/* ---------- the open bag ---------- */
+.inside {
+  top: 23.5cqw;
+  height: 40cqw;
+  border-radius: 50% 50% 0 0 / 5cqw 5cqw 0 0;
+  background: linear-gradient(#f4efe0, #9a937f 5cqw, #3a3730 14cqw);
+}
+
+/* ---------- on the shelf ---------- */
+.mini .star, .mini .shine { transition: none; }
+.mini .left, .mini .right { filter: brightness(0.82); }
+.mini .first { filter: drop-shadow(0 0 3cqw rgb(0 0 0 / 0.6)); }
+.mini .foot { padding-bottom: 10cqw; }

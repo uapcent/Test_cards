@@ -1,5 +1,5 @@
 import cardConfig from "../../data/cards.yaml";
-import { boosterOfTheme, boosters } from "./boosters.js";
+import { boosterOfTheme, boosters, shelf } from "./boosters.js";
 import { characters, variants } from "./collection.js";
 import { TIERS } from "./tiers.js";
 
@@ -176,6 +176,15 @@ function buildPool() {
 export const cardPool = buildPool();
 
 export const cardsById = new Map(cardPool.map(card => [card.id, card]));
+
+// Who is printed on each booster (`boosters` in cards.yaml): only cards that can come out of
+// it, with its best ones in the place of any that are missing
+const STARS = 3;
+for (const booster of shelf) {
+  const own = cardPool.filter(card => booster.themes.includes(card.themeKey)).sort((a, b) => b.score - a.score);
+  const wanted = (cardConfig.boosters?.[booster.key]?.stars ?? []).map(id => own.find(card => card.id === id)).filter(Boolean);
+  booster.stars = [...new Set([...wanted, ...own])].slice(0, STARS);
+}
 
 // Figures grouped by their base tier; a Gold pull is drawn from the top two
 export const poolByTier = Object.fromEntries(

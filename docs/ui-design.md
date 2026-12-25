@@ -135,6 +135,22 @@ small to fill one (one pack nearly finished the smallest) and share "Odds & Ends
 random cards come from 4.3 themes on average, and most rosters would come up for a single
 character.
 
+**The pack is a printed foil bag**, after the ones in Pokémon TCG Pocket: a strip on top with the
+theme's name, and under it a title and three characters who can come out, one in front and two
+over the shoulders. The titles and characters are `boosters` in `data/cards.yaml`. The one in
+front uses its full art when it has one, which is what makes Vader's pack the best looking; a
+new full art for a star improves its pack too. The small packs on the shelf are the same drawing
+(`Booster.jsx`), since all of it is sized from the pack's width.
+
+**Tearing follows the finger.** Swiping along the pack, either way, runs a line of light along
+the seam and lifts the strip; past 45% it comes off by itself, before that it springs back. A
+press or Enter tears it too. Up and down still scroll the page.
+
+**The cards come out of the bag** (`useEmerge.js`): the bag is drawn in two halves with the deck
+between them, the deck slides up out of its mouth, then the bag drops away while the cards grow
+into their place and fan out. About 1.3 s, and a press skips it. With reduced motion the cards
+are simply there.
+
 **The unlock.** After the last card, the roster rises with a "?" for everyone not yet
 unlocked, and each character of the pack is held up and flown to their seat, the best one
 last. It copies the character unlock of LEGO Star Wars: The Complete Saga; what the game does,

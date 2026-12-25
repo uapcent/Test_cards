@@ -7,14 +7,17 @@ import { prefersReducedMotion, useNarrow } from "../../lib/hooks.js";
 import { bestOf } from "../../lib/packs.js";
 import { closePack, revealTo } from "../../lib/packStore.js";
 import { anticipation, playReveal } from "../../lib/sound.js";
+import { OpenBack, OpenFront } from "./Booster.jsx";
 import Burst from "./Burst.jsx";
 import UnlockShow from "./unlock/UnlockShow.jsx";
+import { useEmerge } from "./useEmerge.js";
 
 // how many waiting cards are drawn behind the current one
 const MAX_STACK = 5;
 
-// A pack being opened, one card at a time, with the rest fanned out behind it
-export default function PackOpening({ pack }) {
+// A pack being opened: the cards slide out of the wrapper, and are turned over one at a time
+// with the rest fanned out behind
+export default function PackOpening({ pack, booster, contents }) {
   const narrow = useNarrow();
   const { cards } = pack;
   const last = cards.length - 1;
@@ -28,6 +31,7 @@ export default function PackOpening({ pack }) {
   // dismissed, or when everything was revealed at once.
   const [done, setDone] = useState(pack.revealed >= cards.length);
   const timer = useRef(null);
+  const emerge = useEmerge(pack.from);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -52,6 +56,7 @@ export default function PackOpening({ pack }) {
   };
 
   const advance = () => {
+    if (emerge.playing) return emerge.skip();
     if (busy || done) return;
     if (!up) {
       reveal(cursor);
@@ -97,7 +102,8 @@ export default function PackOpening({ pack }) {
   const step = narrow ? 12 : 18;
 
   return (
-    <div className={`stage${big && !prefersReducedMotion() ? " stage--shake" : ""}`}>
+    <div ref={emerge.stage} className={`stage${big && !prefersReducedMotion() ? " stage--shake" : ""}${emerge.playing ? " stage--emerging" : ""}`}>
+      {emerge.playing && <span ref={emerge.back} className="stage__bag"><OpenBack booster={booster} /></span>}
       <p className="stage__count" aria-live="polite">
         Card {cursor + 1} of {cards.length}
         {waiting > MAX_STACK ? ` · ${waiting} to go` : ""}
@@ -111,13 +117,15 @@ export default function PackOpening({ pack }) {
         aria-label={up ? (onLastCard ? "Unlock the characters" : "Next card") : "Reveal card"}
         autoFocus
       >
-        <span className="deck" style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}>
+        <span ref={emerge.deck} className="deck" style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}>
           {Array.from({ length: stacked }, (_, i) => stacked - i).map(depth => (
             <span
               key={depth}
               className="deck__back"
               style={{
-                transform: `translate(${depth * step}px, ${-depth * 3}px) rotate(${depth * 1.2}deg)`,
+                "--x": `${depth * step}px`,
+                "--y": `${-depth * 3}px`,
+                "--turn": `${depth * 1.2}deg`,
                 filter: `brightness(${1 - depth * 0.09})`
               }}
             >
@@ -140,6 +148,8 @@ export default function PackOpening({ pack }) {
           <span key={`flash-${current.uid}`} className="stage__flash" style={{ "--flash": TIER_INFO[current.tier].color }} />
         )}
       </button>
+
+      {emerge.playing && <span ref={emerge.front} className="stage__bag stage__bag--front"><OpenFront booster={booster} contents={contents} /></span>}
 
       <div className="stage__caption" aria-live="polite">
         {up ? (

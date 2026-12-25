@@ -53,6 +53,39 @@ shared_booster:
     - harry-potter
 
 
+# What is printed on each booster: a title, and the characters who star on it, by BrickLink
+# ID: the one in front, then the two behind. One that is not in the collection is replaced by
+# the booster's best card. `shared` is the booster above and `mixed` the one with every theme.
+boosters:
+  marvel:
+    title: Heroes Assemble
+    stars: [sh0038, sh0177, sh0164]
+  dc:
+    title: Gotham Nights
+    stars: [sh0151, sh0353, sh0456]
+  ninjago:
+    title: Masters of Spinjitzu
+    stars: [njo0123, njo0121, njo0210]
+  star-wars:
+    title: Dark Side Rising
+    stars: [sw1273, sw1262, sw0707]
+  lord-of-the-rings:
+    title: The Long Road
+    stars: [lor001, dim008, lor139]
+  dungeons-and-dragons:
+    title: Roll for Glory
+    stars: [coldnd04, coldnd12, coldnd07]
+  lego-city:
+    title: City Heroes
+    stars: [cty0356, tlm094, pi148]
+  shared:
+    title: Lost Treasures
+    stars: [op016, dim036, cas514]
+  mixed:
+    title: Lucky Dip
+    stars: [sh0151, sw1273, sh0038]
+
+
 # Sub-themes: a faction, a hero family, an episode, a season. Each card belongs to
 # at most one, inside its own theme, and takes from it an icon, a colour and a
 # background, falling back to its theme's for whatever a sub-theme leaves out.

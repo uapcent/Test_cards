@@ -32,5 +32,9 @@ export const MIXED = {
 
 export const shelf = [...boosters, MIXED];
 
+// The title printed on the pack; its characters (`stars`) are added by cardPool.js, which
+// knows the cards
+for (const booster of shelf) booster.title = cardConfig.boosters?.[booster.key]?.title ?? booster.name;
+
 const byTheme = new Map(boosters.flatMap(booster => booster.themes.map(key => [key, booster])));
 export const boosterOfTheme = key => byTheme.get(key);

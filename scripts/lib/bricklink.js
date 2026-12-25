@@ -107,14 +107,17 @@ export function parseSetInventory(html) {
   return figures;
 }
 
+// The inventory tab of an item's catalog page, a set's or a minifigure's
+const inventoryUrl = itemId =>
+  `https://www.bricklink.com/v2/catalog/catalogitem_invtab.page?idItem=${itemId}&st=1&show_invid=0&show_matchcolor=1&show_pglink=0&show_pcc=0&show_missingpcc=0`;
+
 export async function fetchSet(id) {
   const url = setCatalogUrl(id);
   const page = await fetch(url, { headers: BROWSER });
   if (!page.ok) throw new Error(`BrickLink returned ${page.status} for ${url}`);
   const facts = parseSetPage(await page.text());
   if (!facts.itemId) throw new Error(`BrickLink has no set ${id}.`);
-  const inventoryUrl = `https://www.bricklink.com/v2/catalog/catalogitem_invtab.page?idItem=${facts.itemId}&st=1&show_invid=0&show_matchcolor=1&show_pglink=0&show_pcc=0&show_missingpcc=0`;
-  const inventory = await fetch(inventoryUrl, { headers: BROWSER });
+  const inventory = await fetch(inventoryUrl(facts.itemId), { headers: BROWSER });
   if (!inventory.ok) throw new Error(`BrickLink returned ${inventory.status} for the inventory of ${id}`);
   return { id, url, name: facts.name, year: facts.year, themeGuess: facts.themeGuess, figures: parseSetInventory(await inventory.text()) };
 }
@@ -129,4 +132,24 @@ export function matchTheme(themes, brickLinkTheme) {
     themes.find(theme => theme.name.toLowerCase().includes(wanted) || wanted.includes(theme.name.toLowerCase())) ??
     null
   );
+}
+
+// ---------- parts ----------
+// The parts a minifigure is built from, for the 3D models: { id, colour, quantity, name }
+export function parseFigureInventory(html) {
+  const regular = html.split(/<TR class="pciinvExtraHeader">/i).find(part => /^\s*<TD[^>]*>\s*Regular Items/i.test(part)) ?? html;
+  return [...regular.matchAll(/itemId=([\w.-]+)&(?:amp;)?itemColor=(\d+)[\s\S]*?<TD>\s*(\d+)\s*<\/TD>[\s\S]*?<b>([^<]*)<\/b>/gi)].map(
+    ([, id, colour, quantity, name]) => ({ id, colour: Number(colour), quantity: Number(quantity), name: decode(name) })
+  );
+}
+
+export async function fetchFigureParts(id) {
+  const { html } = await fetchCatalogPage(id);
+  const itemId = html.match(/idItem:\s*(\d+)/)?.[1];
+  if (!itemId) throw new Error(`BrickLink has no figure ${id}`);
+  const inventory = await fetch(inventoryUrl(itemId), { headers: BROWSER });
+  if (!inventory.ok) throw new Error(`BrickLink returned ${inventory.status} for the parts of ${id}`);
+  const parts = parseFigureInventory(await inventory.text());
+  if (parts.length === 0) throw new Error(`BrickLink lists no parts for ${id}`);
+  return parts;
 }

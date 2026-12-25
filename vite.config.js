@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
@@ -105,6 +106,30 @@ ${result.output}
   };
 }
 
+// The 3D figures are for this computer only. App.jsx and BattlePage.jsx leave them out of a
+// build; this stops the build if one ever gets in, as code, as a model or as an LDraw part.
+function no3dInBuild() {
+  let folder = "dist";
+  return {
+    name: "no-3d-in-build",
+    apply: "build",
+    configResolved(config) {
+      folder = path.resolve(config.root, config.build.outDir);
+    },
+    generateBundle(options, bundle) {
+      for (const file of Object.values(bundle)) {
+        const found = Object.keys(file.modules ?? {}).find(id => /figures-?3d|\/battle\/three\/|\/node_modules\/three\//.test(id.replaceAll("\\", "/")));
+        if (found) this.error(`${found} is for this computer only and must not be in a build (docs/figures-3d.md)`);
+      }
+    },
+    closeBundle(error) {
+      if (error) return;
+      const found = readdirSync(folder, { recursive: true }).find(file => /\.(glb|gltf|dat|ldr|mpd|io)$|figures-3d/i.test(file));
+      if (found) this.error(`${found} is a 3D file and must not be in a build (docs/figures-3d.md)`);
+    }
+  };
+}
+
 export default defineConfig({
   // The site is served from https://uapcent.github.io/Test_cards/
   base: "/Test_cards/",
@@ -113,5 +138,5 @@ export default defineConfig({
   // stale files from an earlier build must not ship
   build: { emptyOutDir: true },
   define: { __FULL_ARTS__: JSON.stringify(fullArts), __THEME_ART__: JSON.stringify(themeArt), __SET_IMAGES__: JSON.stringify(setImages) },
-  plugins: [react(), yaml(), devTools()]
+  plugins: [react(), yaml(), devTools(), no3dInBuild()]
 });
