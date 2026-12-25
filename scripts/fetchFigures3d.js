@@ -6,7 +6,10 @@
 //   npm run figures-3d                    every figure that has a card
 //   npm run figures-3d -- njo0009         only these
 //   npm run figures-3d -- --theme marvel  only a theme, by its key in data/themes.yaml
+//   npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"   a figure built from bricks in
+//                                         Stud.io: keeps its part list and builds it
 //   npm run figures-3d -- --fetch         only collect, and build nothing
+//   npm run figures-3d -- --textures njo0009   only write its prints to figures-3d/textures/
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -15,7 +18,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { load } from "js-yaml";
 import { ID_PATTERN, fetchFigureParts } from "./lib/bricklink.js";
+import { cards } from "./lib/cards.js";
 import { DATA_DIR, ROOT } from "./lib/collection.js";
+import { partsOf, readBuild } from "./lib/studio.js";
 
 const OUT = path.join(ROOT, "figures-3d");
 const LIBRARY = "https://library.ldraw.org";
@@ -138,20 +143,37 @@ async function fetchPhotos(parts) {
 
 // ---------- the run ----------
 
-// Every variant with a card. The site's own code knows which those are, so Vite loads it here.
-async function cards() {
-  const { createServer } = await import("vite");
-  // a cache of its own, or it would clear the one of a running `npm run dev`
-  const server = await createServer({ root: ROOT, cacheDir: path.join(OUT, "vite"), appType: "custom", logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
-  const { cardPool } = await server.ssrLoadModule("/src/data/cardPool.js");
-  await server.close();
-  return cardPool;
-}
 const options = process.argv.slice(2);
 const fetchOnly = options.includes("--fetch");
+const texturesOnly = options.includes("--textures");
 const themeAt = options.indexOf("--theme");
 const theme = themeAt < 0 ? null : options[themeAt + 1];
 const asked = options.filter((option, index) => !option.startsWith("--") && (themeAt < 0 || index !== themeAt + 1));
+// A .io or .ldr file, named after the figure: its list of parts goes to BUILDS
+const BUILDS = path.join(ROOT, "scripts", "figures3d-builds");
+for (const [at, file] of asked.entries()) {
+  if (!/\.(io|ldr)$/i.test(file)) continue;
+  const id = path.basename(file, path.extname(file));
+  if (!ID_PATTERN.test(id)) {
+    console.error(`${file}: name it after the figure's BrickLink ID, like sw1380.io.`);
+    process.exit(1);
+  }
+  try {
+    const text = readBuild(file);
+    // it would take the place of the figure we have, prints, joints and all
+    if (partsOf(text).some(part => /^(973|3814|3626)/.test(part.file))) throw new Error("it has a minifigure's torso or head in it, and only figures all of bricks can be built from a file so far");
+    fs.mkdirSync(BUILDS, { recursive: true });
+    fs.writeFileSync(path.join(BUILDS, `${id}.ldr`), text);
+    console.log(`${id}: ${partsOf(text).length} parts from ${path.basename(file)}`);
+  } catch (error) {
+    console.error(`${file}: ${error.message}`);
+    process.exit(1);
+  }
+  asked[at] = id;
+}
+const builds = {};
+for (const file of fs.existsSync(BUILDS) ? fs.readdirSync(BUILDS) : []) builds[path.basename(file, ".ldr")] = partsOf(fs.readFileSync(path.join(BUILDS, file), "utf8"));
+
 const wrong = asked.find(id => !ID_PATTERN.test(id));
 if (wrong) {
   console.error(`"${wrong}" is not a BrickLink ID.`);
@@ -167,7 +189,8 @@ if (ids.length === 0) {
 console.log(`${ids.length} figures: part lists from BrickLink`);
 const figures = {};
 for (const id of ids) {
-  if (figureNotes[id]?.flat) {
+  // these need no part list from BrickLink
+  if (figureNotes[id]?.flat || builds[id]) {
     figures[id] = [];
     continue;
   }
@@ -214,12 +237,26 @@ for (const { id, name } of lacking) {
   if (!/Cloth/.test(name)) chosen[id].photo ??= id;
 }
 
+// Stud.io gives a print BrickLink's number, 3070bpb174, and ldraw.org one of its own, 3070bpc4,
+// which its search finds by the number without the shape's letter
+const built = ids.flatMap(id => (builds[id] ?? []).map(part => ({ ...part, id })));
+const printOf = file => file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/);
+const prints = await search([...new Set(built.map(part => printOf(part.file)).filter(Boolean).map(([, number, , print]) => number + print))]);
+for (const part of built) {
+  const print = printOf(part.file);
+  if (!print) continue;
+  const [, number, letter, code] = print;
+  const file = prints[number + code].find(each => new RegExp(`^${number}[a-z]?p\\w+\\.dat$`).test(each));
+  if (!file) part.plain = part.file;
+  part.file = file ?? `${number}${letter}.dat`;
+}
+
 // the plain body, under every print that has to come from a photo
 const BODY = ["973.dat", "3818.dat", "3819.dat", "3820.dat", "3626c.dat", "3815.dat", "3816.dat", "3817.dat"];
 // and the other legs there are, chosen by name in buildFigures3d.py
 const LEGS = ["37365.dat", "37366.dat", "24082.dat", "24083.dat", "2532.dat", "10177b.dat"];
 console.log("Models from ldraw.org");
-const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(chosen).flatMap(part => [...part.files, ...(part.also ?? []).map(extra => extra.file)])]);
+const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => (note.add ?? []).map(extra => extra.file)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...(part.also ?? []).map(extra => extra.file)])]);
 if (missing.length > 0) console.log(`  not there: ${missing.join(", ")}`);
 const config = path.join(LDRAW, "LDConfig.ldr");
 if (!fs.existsSync(config)) {
@@ -233,14 +270,16 @@ console.log(`${printed.length} prints LDraw does not have: photos from BrickLink
 const photographed = parts.filter(({ id }) => chosen[id].photo).map(part => ({ ...part, id: chosen[part.id].photo }));
 await fetchPhotos([...printed, ...photographed]);
 
-writeJson(path.join(OUT, "plan.json"), { colours, parts: chosen, figures, notes: figureNotes });
+writeJson(path.join(OUT, "plan.json"), { colours, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
 if (fetchOnly) process.exit(0);
-console.log("Building the models");
+console.log(texturesOnly ? "Writing the prints" : "Building the models");
 // the first Python that has what the script needs; several can be installed
 const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);
 if (!python) {
   console.error("No Python with numpy, scipy and Pillow: pip install numpy scipy pillow");
   process.exit(1);
 }
-const built = spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...Object.keys(figures)], { stdio: "inherit" });
-process.exit(built.status ?? 1);
+const run = spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures)], { stdio: "inherit" });
+// what is still wrong with them, for people: docs/figures-3d-gaps.md
+if (run.status === 0 && !texturesOnly) spawnSync(process.execPath, [path.join(ROOT, "scripts", "listFigureGaps.js")], { stdio: "inherit" });
+process.exit(run.status ?? 1);

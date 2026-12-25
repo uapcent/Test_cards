@@ -1,6 +1,7 @@
 """Builds the 3D figures in assets/figures_3d/ from what fetchFigures3d.js collected in figures-3d/.
 
   python scripts/buildFigures3d.py [ids...]
+  python scripts/buildFigures3d.py --textures ids...   only writes their prints as pictures
 
 Run through `npm run figures-3d`, which fetches first. Each figure becomes one .glb file:
 a tree of named bones (torso, head, armR, handR, legR...) with loose parts such as hair as nodes of their own (head-1),
@@ -24,6 +25,9 @@ from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
 OUT = os.path.join(ROOT, "..", "assets", "figures_3d")
+SHEETS = os.path.join(ROOT, "textures")
+# prints corrected by hand: 973pb1234c01-1.png is the front of that torso, -2 its back
+FIXED = os.path.join(ROOT, "..", "source_images", "figures_3d")
 SCALE = 1 / 40
 FLIP = np.diag([1.0, -1.0, -1.0])  # LDraw's axes to glTF's
 
@@ -87,6 +91,9 @@ SKELETON = {
     "legR": ("hips", move(-10, 12, 0)),
     "legL": ("hips", move(10, 12, 0)),
 }
+
+# built from bricks: one block, that comes apart brick by brick
+BRICKS = {"torso": (None, np.eye(4))}
 
 
 # ---------- reading LDraw ----------
@@ -383,6 +390,49 @@ def print_texture(shot, colour, camera=None):
     return rgb * soft + base * (1 - soft)
 
 
+def own_side(corners, index, colour, size=480, edge=20):
+    """A side of a part that no photo shows (0 the front, 1 the back), seen straight on: a sheet
+    in the part's colour to draw on, a little darker around the part, and where the part is on it"""
+    rotation = turn("y", 180 * index)[:3, :3]
+    seen = (corners.reshape(-1, 3) @ rotation.T)[:, :2]
+    low, high = seen.min(0), seen.max(0)
+    scale = size / (high[1] - low[1])
+    width, height = (int(math.ceil(side)) + 2 * edge for side in (high - low) * scale)
+    shape = ndimage.binary_dilation(outline(edge + (seen - low) * scale, (width, height)), iterations=3)
+    sheet = np.where(shape[..., None], 1, 0.8) * np.array(colour[:3])
+    return {"solid": shape}, {"rotation": rotation, "low": low, "scale": np.array([scale, scale]), "at": (edge, edge)}, sheet
+
+
+def fixed_print(name):
+    """A print corrected by hand, which goes before the one from the photo"""
+    path = os.path.join(FIXED, f"{name}.png")
+    if not os.path.isfile(path):
+        return None
+    with Image.open(path) as picture:
+        return np.asarray(picture.convert("RGB"), float) / 255
+
+
+def own_part(shot):
+    """The columns of the photo that are this shot: front and back are often on one photo"""
+    if "left" not in shot:
+        return slice(None)
+    return slice(max(0, shot["left"] - 6), shot["right"] + 6)
+
+
+def put_back(texture, columns, fixed):
+    """A corrected side, back in its place in the whole picture. It can be larger than it was"""
+    width = texture[:, columns].shape[1]
+    grown = fixed.shape[1] / width
+    if columns == slice(None):
+        return fixed
+    size = (round(texture.shape[1] * grown), fixed.shape[0])
+    whole = np.asarray(Image.fromarray((texture * 255).round().astype("uint8")).resize(size, Image.LANCZOS), float) / 255
+    start = round((columns.start or 0) * grown)
+    room = whole[:, start : start + fixed.shape[1]].shape[1]
+    whole[:, start : start + room] = fixed[:, :room]
+    return whole
+
+
 def print_part(corners, kind, shots, cameras, offset):
     """Which triangles carry the print, on which shot, and where in the photo each corner is"""
     normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
@@ -538,6 +588,8 @@ class Figure:
         self.notes = []
         self.authors = set()
         self.triangles = 0
+        # every side of a part that has or could have a print: name, part, side, picture
+        self.sheets = []
 
     def note(self, part, kind, text, **more):
         self.notes.append({"part": part["id"], "name": part["name"], "kind": kind, "text": text, **more})
@@ -549,9 +601,14 @@ class Figure:
         raise ValueError(f"BrickLink's colour {brick_link} is not in scripts/figures3d.yaml")
 
     def named_colour(self, name, otherwise):
-        # "Lime", but also "Lime Double" and "Metallic Silver Mechanical"
-        known = self.plan["colours"].get(name.strip()) or self.plan["colours"].get(name.strip().rpartition(" ")[0])
-        return self.palette[known[1]] if known else otherwise
+        # "Lime", but also "Lime Double" and "Flat Silver Prosthetic / Cybernetic"
+        words = name.split()
+        while words:
+            known = self.plan["colours"].get(" ".join(words))
+            if known:
+                return self.palette[known[1]]
+            words.pop()
+        return otherwise
 
     def load(self, file, colour):
         """A part's triangles, their colours and what it lacks; its authors are remembered"""
@@ -605,18 +662,41 @@ class Figure:
                 shots, cameras, best = found, views, score
             if best > 1:
                 break
-        if not shots:
+        found = len(shots or [])
+        cameras = list(cameras or [None] * found)
+        textures = [print_texture(shot, colour, camera) for shot, camera in zip(shots or [], cameras)]
+        shots = list(shots or [])
+        fixed = [fixed_print(f"{part['id']}-{side}") for side in (1, 2)]
+        for index in range(2):
+            source = "photo" if index < found else "blank"
+            if index >= found:
+                shot, camera, sheet = own_side(corners, index, colour)
+                shots.append(shot)
+                cameras.append(camera)
+                textures.append(sheet)
+            columns = own_part(shots[index])
+            if fixed[index] is not None:
+                textures[index] = put_back(textures[index], columns, fixed[index])
+                source = "fixed"
+            self.sheets.append({"name": f"{part['id']}-{index + 1}", "part": part["name"], "side": ["front", "back"][index], "source": source, "picture": textures[index][:, columns] if fixed[index] is None else fixed[index]})
+        if not found and not any(each is not None for each in fixed):
             self.note(part, "plain", "no usable photo of its print, so it is plain")
             return None
-        sides = "front and back" if len(shots) == 2 else "front only"
-        self.note(part, "photo", f"print taken from a photo, {sides}", **({"match": round(float(min(c["match"] for c in cameras)), 2)} if cameras else {}))
-        return {"kind": kind, "shots": shots, "cameras": cameras, "textures": [print_texture(shot, colour, camera) for shot, camera in zip(shots, cameras or [None] * len(shots))]}
+        # a side nobody has drawn stays without a picture
+        sides = 2 if fixed[1] is not None else max(found, 1)
+        by_hand = [side for side, each in zip(("front", "back"), fixed) if each is not None]
+        text = f"print taken from a photo, {'front and back' if found == 2 else 'front only'}" if found else "print drawn by hand"
+        if found and by_hand:
+            text += f"; {' and '.join(by_hand)} corrected by hand"
+        matches = [camera["match"] for camera in cameras[:found] if camera]
+        self.note(part, "photo", text, **({"match": round(float(min(matches)), 2)} if matches else {}))
+        return {"kind": kind, "shots": shots[:sides], "cameras": cameras[:sides], "textures": textures[:sides]}
 
     def torso(self, part, colour, file):
         name = part["name"]
         prints = None
         if not file and re.search(r"p[bx]\d", part["id"]):
-            prints = self.photo_print(part, "torso", colour, None, [0], [0])
+            prints = self.photo_print(part, "torso", colour, self.load("973.dat", colour)[0], [0], [0])
         self.add("torso", file or "973.dat", colour, prints=prints)
         arms, hands = {}, {}
         for side, bone in (("Right", "R"), ("Left", "L")):
@@ -644,7 +724,7 @@ class Figure:
         both = colour if not own or int(own[1]) == 0 else self.colour(int(own[1]))
         colours = {"hips": colour, "legR": both, "legL": both}
         # two different legs: "1 Black Left Leg, 1 Red Right Leg"
-        for own_colour, side in re.findall(r"1 ([A-Z][\w\- ]*?) (Left|Right)\b", part["name"]):
+        for own_colour, side in re.findall(r"1 ([A-Z][\w\- /]*?) (Left|Right)\b", part["name"]):
             colours[f"leg{side[0]}"] = self.named_colour(own_colour, both)
         names = {"hips": "3815.dat", "legR": "3816.dat", "legL": "3817.dat"}
         # other legs than the ordinary ones; fetchFigures3d.js fetches these with the body
@@ -666,6 +746,8 @@ class Figure:
             self.add(bone, file, colours[bone], prints=piece)
 
     def other(self, part, colour, fix, files, skeleton):
+        if fix.get("unseen"):
+            return None
         if fix.get("skip"):
             return self.note(part, "missing", fix["skip"])
         if not files:
@@ -722,6 +804,39 @@ class Figure:
             else:
                 self.other(part, colour, fix, files, skeleton)
         return SKELETON if skeleton else MINIFIGURE
+
+    def assemble(self, figure_id):
+        """The whole figure, from its part list or from the bricks of its own build"""
+        own = self.plan["notes"].get(figure_id) or {}
+        bricks = self.plan.get("builds", {}).get(figure_id)
+        bones = self.bricks(bricks, own.get("facing", 0)) if bricks else self.build(self.plan["figures"][figure_id], own.get("parts"))
+        for extra in own.get("add", []):
+            self.add(extra.get("on", "torso"), extra["file"], self.named_colour(extra["colour"], None), placing(extra), loose=True)
+        return bones
+
+    def bricks(self, bricks, facing):
+        """Bricks where Stud.io has them, moved to the middle and with their front to the front"""
+        placed_bricks = []
+        for brick in bricks:
+            colour = self.palette.get(brick["colour"])
+            if colour is None:
+                raise ValueError(f"LDraw has no colour {brick['colour']}")
+            if brick.get("plain"):
+                self.note({"id": brick["plain"][:-4], "name": brick["file"]}, "plain", "LDraw has it without this print only")
+            matrix = turn("y", facing) @ np.array(brick["matrix"], float)
+            corners, _, _ = self.load(brick["file"], colour)
+            points = corners.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
+            if len(points):
+                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix))
+            else:
+                self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
+        low = np.min([each[0] for each in placed_bricks], 0)
+        high = np.max([each[1] for each in placed_bricks], 0)
+        middle = (low + high) / 2
+        # from the floor up, which is the order it is put together in; y points down
+        for _, _, file, colour, matrix in sorted(placed_bricks, key=lambda each: -each[1][1]):
+            self.add("torso", file, colour, move(-middle[0], 0, -middle[2]) @ matrix, loose=True)
+        return BRICKS
 
     def write(self, path, bones):
         glb = Glb()
@@ -783,6 +898,23 @@ def quaternion(m):
     return [x / length, y / length, z / length, w / length]
 
 
+def sheets(job):
+    """Writes the prints of a figure as pictures, to be corrected in any drawing program"""
+    figure_id, plan = job
+    own = plan["notes"].get(figure_id) or {}
+    figure = Figure(plan, read_colours())
+    if not own.get("flat"):
+        figure.assemble(figure_id)
+    os.makedirs(SHEETS, exist_ok=True)
+    listed = []
+    for sheet in {sheet["name"]: sheet for sheet in figure.sheets}.values():
+        picture = Image.fromarray((sheet.pop("picture") * 255).round().astype("uint8"))
+        picture.save(os.path.join(SHEETS, f"{sheet['name']}.png"))
+        listed.append({**sheet, "width": picture.width, "height": picture.height})
+    with open(os.path.join(SHEETS, f"{figure_id}.json"), "w", encoding="utf8") as f:
+        json.dump(listed, f)
+
+
 def build(job):
     figure_id, plan = job
     own = plan["notes"].get(figure_id) or {}
@@ -793,10 +925,10 @@ def build(job):
         return figure_id, {"flat": own["flat"]}
     try:
         figure = Figure(plan, read_colours())
-        bones = figure.build(plan["figures"][figure_id], own.get("parts"))
+        bones = figure.assemble(figure_id)
         figure.write(path, bones)
         return figure_id, {
-            "rig": "skeleton" if bones is SKELETON else "minifigure",
+            "rig": "skeleton" if bones is SKELETON else "bricks" if bones is BRICKS else "minifigure",
             "notes": figure.notes,
             "authors": sorted(figure.authors),
             "triangles": figure.triangles,
@@ -809,6 +941,10 @@ def build(job):
 def main():
     with open(os.path.join(ROOT, "plan.json"), encoding="utf8") as f:
         plan = json.load(f)
+    if sys.argv[1:2] == ["--textures"]:
+        for figure_id in sys.argv[2:]:
+            sheets((figure_id, plan))
+        return
     ids = sys.argv[1:] or list(plan["figures"])
     os.makedirs(OUT, exist_ok=True)
     index_path = os.path.join(OUT, "index.json")

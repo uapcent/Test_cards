@@ -123,6 +123,8 @@ colours:
 #   file     the LDraw file to use
 #   standIn  why the shape is not the real one; shown on the review page
 #   skip     leave the part out, and why; shown on the review page
+#            ("LDraw" in the reason: it waits for a new LDraw part; otherwise for someone to place it)
+#   unseen   with skip: nobody can see that it is not there, so it is not reported
 #   on       what it moves with: head, torso or hips. Hair, hats and masks go on the head
 #            and the rest on the torso unless this says otherwise
 #   colour   another colour, by its name above, where BrickLink's is not what one sees
@@ -274,11 +276,11 @@ parts:
       - { file: 10127.dat, turn: [0, 0, -22.5], move: [70, -14, -40] }
       - { file: 10124.dat, move: [-40, -54, 0] }
       - { file: 10126.dat, turn: [0, 0, 22.5], move: [-70, -14, -40] }
-  "10154": { skip: &hulk it comes with the body }
-  "10124": { skip: *hulk }
-  "10126": { skip: *hulk }
-  "10127": { skip: *hulk }
-  "43093": { skip: *hulk }
+  "10154": { skip: &hulk it comes with the body, unseen: true }
+  "10124": { skip: *hulk, unseen: true }
+  "10126": { skip: *hulk, unseen: true }
+  "10127": { skip: *hulk, unseen: true }
+  "43093": { skip: *hulk, unseen: true }
   # LEGO city and the LEGO movie
   "6029b": { skip: the feathers have no LDraw model that fits }
   "5108": { file: 80911.dat, standIn: other curly hair }
@@ -407,12 +409,14 @@ parts:
   "18986": { file: 18986.dat, turn: [0, 180, 0] }
   # Batman's space wings, and the engines they hide
   "20273a": { file: 98722.dat, standIn: other wings without the print }
-  "3839b": { skip: it is hidden behind the wings }
-  "4589b": { skip: it is hidden behind the wings }
+  "3839b": { skip: it is hidden behind the wings, unseen: true }
+  "4589b": { skip: it is hidden behind the wings, unseen: true }
 
 # One entry per figure that needs something of its own:
 #   flat     keep the picture and build no model, and why
 #   parts    corrections for this figure only, written as above
+#   facing   for one built from bricks (figures3d-builds/): degrees to turn it to the front
+#   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 figures:
   # Garmadon has a second torso, with two more arms, under the first
   njo0310: { parts: { "98127pb03c01": { skip: the second pair of arms } } }
@@ -451,6 +455,8 @@ figures:
   tlm091: { flat: it is built from small bricks }
   tlm093: { flat: it is built from small bricks }
   tlm092: { flat: LDraw lacks the ghost's shroud }
+  # BrickLink's part list forgets his cape
+  idea188: { add: [{ file: 50231c01.dat, colour: Dark Purple }] }
   mm001: { flat: LDraw lacks the body }
   mm010: { flat: LDraw lacks the body }
   idea186: { flat: LDraw lacks the body }
@@ -466,7 +472,6 @@ figures:
   sw0911: { flat: LDraw lacks the tall head }
   sw0001c: { parts: { "30377": { also: [] } } }
   sw1340: { flat: it is built from small bricks }
-  sw1380: { flat: it is built from small bricks }
   sw0591: { flat: it is built from small bricks }
   # Iron Man's thrusters are the training dummy's round brick
   sh0229: { parts: { "3062": { on: hips, at: [[-10, 40, 0], [10, 40, 0]] }, "98138": { on: hips, at: [[-10, 64, 0], [10, 64, 0]] } } }
@@ -523,6 +528,6 @@ figures:
       "48729b": { skip: *arms }
       "30554b": { skip: *arms }
       "48724": { skip: *arms }
-  sh0261: { parts: { "18674": { skip: it holds the wings } } }
+  sh0261: { parts: { "18674": { skip: it holds the wings, unseen: true } } }
   # Leia's binoculars hang on her back
   sw0407: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }

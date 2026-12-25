@@ -15,7 +15,8 @@
     "set-images": "python scripts/fetchSetImages.py",
     "theme-backgrounds": "python scripts/optimizeThemeBackgrounds.py",
     "battle-sim": "node scripts/battleSim.js",
-    "figures-3d": "node scripts/fetchFigures3d.js"
+    "figures-3d": "node scripts/fetchFigures3d.js",
+    "figures-3d:gaps": "node scripts/listFigureGaps.js"
   },
   "dependencies": {
     "react": "^19.3.0",

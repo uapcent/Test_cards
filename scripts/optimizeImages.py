@@ -11,7 +11,8 @@ there's no reason to skip one that already exists — re-running this after
 fixing a cutout by hand picks the fix up automatically.
 
     python scripts/optimizeImages.py            every thumbnail again (several minutes)
-    python scripts/optimizeImages.py --missing  only the ones that do not exist yet
+    python scripts/optimizeImages.py --missing  only the ones that do not exist yet, of figures in data/
+    python scripts/optimizeImages.py sw0812     only these
 
 --missing is what the dev-only register page runs, to give new figures a thumbnail
 without redoing all of them.
@@ -23,6 +24,7 @@ import sys
 import numpy as np
 
 from image_sources import find_sources
+from makeCutouts import used_image_ids
 
 # ===== CONFIG =====
 ROOT = Path(__file__).resolve().parent.parent
@@ -139,7 +141,14 @@ def main():
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
 
     only_missing = "--missing" in sys.argv[1:]
+    ids = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
     originals = find_sources()
+    if only_missing:
+        # an original no figure uses needs no thumbnail
+        used = set(used_image_ids())
+        originals = {image_id: original for image_id, original in originals.items() if image_id in used}
+    if ids:
+        originals = {image_id: originals.get(image_id, CUTOUT_DIR / f"{image_id}.webp") for image_id in ids}
     no_cutout = 0
     for image_id, original in sorted(originals.items()):
         if only_missing and (THUMB_DIR / f"{image_id}.webp").exists():
