@@ -284,6 +284,13 @@
       owned: true
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=227299
+- name: Darth Vader
+  variants:
+    - label: Gingerbread
+      image: sw1483
+      owned: true
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1483
 - name: Imperial Stormtrooper
   variants:
     - image: sw1327
