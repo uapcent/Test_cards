@@ -94,6 +94,13 @@
     - label: The Lego Movie
       image: tlm095
       owned: true
+- name: Lord Business
+  variants:
+    - label: The Lego Movie
+      image: tlm029
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=tlm029
 - name: Robo Skeleton
   variants:
     - label: Lego Movie

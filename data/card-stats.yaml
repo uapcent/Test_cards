@@ -427,6 +427,7 @@ sw1435: {sets: 1, lots: 40, year: 2025, date: '2026-09-30'}
 sw1483: {sets: 1, lots: 357, year: 2025, date: '2026-12-25'}
 tlm014: {sets: 1, lots: 124, year: 2014, date: '2026-09-30'}
 tlm021: {sets: 2, lots: 86, year: 2014, date: '2026-09-30'}
+tlm029: {sets: 1, lots: 48, year: 2014, date: '2026-12-25'}
 tlm034: {sets: 1, lots: 100, year: 2014, date: '2026-09-30'}
 tlm035: {sets: 1, lots: 50, year: 2014, date: '2026-09-30'}
 tlm036: {sets: 1, lots: 45, year: 2014, date: '2026-09-30'}
