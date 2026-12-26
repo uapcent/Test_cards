@@ -7,7 +7,8 @@ import "./figureMarks.css";
 //   variant   the variant from the collection, or just { brickLinkId, cutout }
 //   solid     whether there is a 3D model to say something about
 //   open      shown at once instead of behind its title
-export default function FigureMarks({ variant, solid, open = false }) {
+//   holds     whether to ask what it should hold; the 3D figures page does that where the items are
+export default function FigureMarks({ variant, solid, open = false, holds = true }) {
   const { marks, error } = useFigureMarks();
   const id = variant.brickLinkId;
   const own = markOf(marks, id);
@@ -31,10 +32,12 @@ export default function FigureMarks({ variant, solid, open = false }) {
       <summary>{marks[id] ? "Marked" : "Mark what is wrong"}</summary>
       {kinds("picture", "Picture", PICTURE)}
       {solid && kinds("model", "3D model", MODEL)}
-      <label className="fm__row">
-        <span>Holds</span>
-        <input type="text" value={own.holds} maxLength={200} placeholder="e.g. golden sword in the right hand" onChange={event => mark(id, { holds: event.target.value })} />
-      </label>
+      {holds && (
+        <label className="fm__row">
+          <span>Holds</span>
+          <input type="text" value={own.holds} maxLength={200} placeholder="e.g. golden sword in the right hand" onChange={event => mark(id, { holds: event.target.value })} />
+        </label>
+      )}
       <label className="fm__row">
         <span>Note</span>
         <textarea rows={2} value={own.note} maxLength={1000} placeholder="What is wrong" onChange={event => mark(id, { note: event.target.value })} />

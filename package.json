@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test \"tests/*.test.js\"",
     "thumbnails": "python scripts/optimizeImages.py",
     "images:unused": "node scripts/cleanup_unused_images.js",
     "cutouts": "python scripts/makeCutouts.py",

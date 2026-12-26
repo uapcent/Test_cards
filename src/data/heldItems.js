@@ -7,6 +7,9 @@ const held = { ...saved };
 // ready to use it, "personality" its own way
 export const heldBy = id => held[id] ?? {};
 
+// What everyone holds, for counting which things are used most
+export const everyoneHolds = () => Object.values(held);
+
 // Gives it other things until the page loads again. Only the 3D figures page does, which saves them too
 export function putInHandsOf(id, { right, left, idle }) {
   if (right || left) held[id] = { ...(right && { right }), ...(left && { left }), ...(idle && { idle }) };

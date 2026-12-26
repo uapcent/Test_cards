@@ -33,7 +33,7 @@ if (import.meta.env.DEV) {
     { route: "register", label: "Register", Page: lazy(() => import("./pages/editor/RegisterPage.jsx")) },
     { route: "check", label: "Check", Page: lazy(() => import("./pages/editor/CheckPage.jsx")) },
     { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) },
-    { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/Figures3dPage.jsx")) }
+    { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/figures3d/Figures3dPage.jsx")) }
   );
 }
 
