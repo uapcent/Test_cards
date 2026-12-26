@@ -22,6 +22,7 @@ from PIL import Image
 import sys
 
 import numpy as np
+from scipy import ndimage
 
 from image_sources import find_sources
 from makeCutouts import used_image_ids
@@ -43,6 +44,17 @@ HEAD_WIDTH_FRACTION = 0.45   # a row this wide (of the figure's total width) cou
 HEAD_SEARCH_FRACTION = 0.5   # only look this far down the figure for where the head starts
 HEAD_BAND_FRACTION = 0.22    # once found, average the head's centre over this much further down
 # ==================
+
+
+def largest_shape(alpha: np.ndarray) -> np.ndarray:
+    """The figure alone: BrickLink puts its spare head beside it, and a loose piece must not
+    count when looking for where the head is."""
+    shapes, count = ndimage.label(alpha > 128)
+    if count < 2:
+        return alpha > 8
+    sizes = np.bincount(shapes.ravel())
+    sizes[0] = 0
+    return shapes == sizes.argmax()
 
 
 def find_head_center_x(alpha_mask: np.ndarray) -> float | None:
@@ -98,8 +110,7 @@ def create_thumbnail(image_id: str, source: Path):
     with Image.open(source) as original:
         img = original.convert("RGBA")
         original_height = img.height
-        alpha_mask = np.array(img)[..., 3] > 8
-        head_x = find_head_center_x(alpha_mask)
+        head_x = find_head_center_x(largest_shape(np.array(img)[..., 3]))
 
         # Every figure is a standing minifig, always taller than it is wide —
         # only a spread-out accessory (wings, a cape, a weapon held out to the

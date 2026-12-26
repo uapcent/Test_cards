@@ -55,7 +55,8 @@ accessory that sticks out past 200px simply get cropped by the canvas, which
 the head-centring above already copes with.
 
 `makeCutouts.py` skips files that already exist, so it's cheap to re-run after
-adding a figure. Both need Pillow, NumPy and PyYAML.
+adding a figure. Both need Pillow, NumPy and PyYAML, and `thumbnails` SciPy too: it leaves out the
+spare heads BrickLink puts beside a figure when it looks for the head.
 
 The flood fill in `makeCutouts.py` can't always tell a mostly-white figure
 apart from the BrickLink background, so some cutouts get fixed by hand instead.
