@@ -9,7 +9,7 @@ import { picked } from "../../lib/figureSound.js";
 import { moveFocus } from "../../lib/gridNav.js";
 import { useMediaQuery } from "../../lib/hooks.js";
 import { FILTERS, show, showTheme, showVariant, useCollection, variantOf } from "./collectionStore.js";
-import SeasonGrid from "./SeasonGrid.jsx";
+import SeasonRows from "./SeasonRows.jsx";
 import styles from "./collection.module.css";
 
 const VIEWS = [
@@ -108,6 +108,7 @@ export default function CollectionPage() {
   const closeSheet = useCallback(() => setSheet(false), []);
 
   const Figure = view === "tokens" ? Token : Tile;
+  const gridClass = view === "tokens" ? styles.tokens : styles.tiles;
   let index = 0;
   const draw = (entry, first) => (
     <Figure
@@ -153,15 +154,9 @@ export default function CollectionPage() {
                 </h2>
               )}
               {theme !== "all" && group.theme.seasons ? (
-                <SeasonGrid
-                  theme={group.theme}
-                  characters={group.visible}
-                  everything={filterKey === "all"}
-                  tiles={view === "showcase"}
-                  draw={entry => draw(entry, entry === group.visible[0])}
-                />
+                <SeasonRows theme={group.theme} characters={group.visible} className={gridClass} draw={draw} />
               ) : (
-                <div className={view === "tokens" ? styles.tokens : styles.tiles}>{group.visible.map((entry, i) => draw(entry, i === 0))}</div>
+                <div className={gridClass}>{group.visible.map((entry, i) => draw(entry, i === 0))}</div>
               )}
             </section>
           ))}

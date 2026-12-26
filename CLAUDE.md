@@ -54,7 +54,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `seasons.yaml` the seasons of Ninjago, which is shown as a grid of them. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `seasons.yaml` the seasons of Ninjago, which is shown season by season. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`, `creator/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |

@@ -34,10 +34,6 @@ stay.
 Earth Benton (`njo1011`), Chuck the Carpenter (`njo1014`), the statue (`njo1013`), Young Garmadon
 (`njo1001`) and Young Wu (`njo0999`). They stand last on the page until their `season` is filled in.
 
-**The Ninjago grid is mostly empty:** 160 of its 192 places. The grid cannot tell a figure
-that is missing from the collection from one LEGO never made. That needs a list of every ninja per season,
-from BrickLink or Brickset; those that exist can then be added with `owned: false`.
-
 ## Planned but not built
 
 **Adding figures automatically.** Done, differently from the plan below:

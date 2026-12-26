@@ -1,36 +1,35 @@
 # The seasons of a theme, for one whose characters change their looks with every season. Such
-# a theme is shown as a grid on the Collection page: a row for each season, a column for each
-# main character. Everyone else of a season stands beside its row.
+# a theme is shown season by season on the Collection page. A season nobody is from yet is not
+# shown.
 #
-#   columns   the main characters, left to right
-#     name    shown over the column
-#     names   what they are called in the theme file, if it is not only that
-#   seasons   in the order they came out, each a row, also those with nobody yet
+#   first     who comes first in every season, in this order, by their name in the theme file;
+#             everyone else follows as they are in the file
+#   seasons   in the order they came out
 #     key     what a character's `season` says in the theme file
-#     name    shown over the row
+#     name    shown over the figures
 #     about   optional: what it is, if not a season with a number
 #     year    when it came out
 #
 # A figure goes by the season its look is FROM, not the year it was sold: a Legacy figure of
 # 2026 in a ZX suit is Rise of the Snakes.
 ninjago:
-  columns:
-    - name: Kai
-      names: [Kai, Kai ZX]
-    - name: Jay
-      names: [Jay, Jay ZX]
-    - name: Zane
-      names: [Zane, Zane ZX]
-    - name: Cole
-      names: [Cole, Cole ZX]
-    - name: Lloyd
-      names: [Lloyd, Lloyd ZX]
-    - name: Nya
-      names: [Nya, Samurai X (Nya)]
-    - name: Wu
-      names: [Sensei Wu, Wu Sensei]
-    - name: Garmadon
-      names: [Garmadon, Lord Garmadon]
+  first:
+    - Kai
+    - Kai ZX
+    - Jay
+    - Jay ZX
+    - Zane
+    - Zane ZX
+    - Cole
+    - Cole ZX
+    - Lloyd
+    - Lloyd ZX
+    - Nya
+    - Samurai X (Nya)
+    - Sensei Wu
+    - Wu Sensei
+    - Garmadon
+    - Lord Garmadon
   seasons:
     - { key: golden-weapons, name: The Golden Weapons, about: Pilot, year: 2011 }
     - { key: rise-of-the-snakes, name: Rise of the Snakes, about: Season 1, year: 2012 }
