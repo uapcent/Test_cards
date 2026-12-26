@@ -1,266 +1,216 @@
-# Three battle games
+# The battle game: proposal
 
-Three designs for a battle game with the 3D figures, to choose one from. None is built. Every number is a
-first guess, to be tuned by playing. The pictures were staged with the real models; the games behind them do not exist.
-
-| | [Tabletop](#1-tabletop) | [Toy Box](#2-toy-box) | [Stand or Call](#3-stand-or-call) |
-| --- | --- | --- | --- |
-| Kind | Turn-based tactics | Auto-battler | Card game |
-| You decide | Where everyone goes | Who is on the team, and beside whom | When to play whom, and how |
-| Factions combine through | The board | Counts and neighbours | The order of your cards |
-| Your side | 4 figures | Up to 8 | A deck of 12 to 20, 6 on the board |
-| A run | 5 fights, about 40 min | 8 fights, about 20 min | 7 fights, about 30 min |
-
-**Recommendation: build Toy Box first.** The reasons are [at the end](#which-one-first).
-
-## What all three share
-
-What the owner asked for on 26 December 2026:
+Nothing here is built, and every number is a first guess. The first version had three games. The owner turned the auto-battler
+down on 26 December 2026 and asked for characters that each feel unique. So this version starts from the characters, and then gives
+the two games that are left. The characters themselves are in [game-roster.yaml](game-roster.yaml), a draft to correct by hand.
 
 | Do | Don't |
 | --- | --- |
-| Plan moves, build teams, play cards | Timing and reflexes |
-| Runs that start over | Losing a figure for good |
-| Luck you see before you decide | Attacks that miss, hidden rolls |
-| Anyone beside anyone: Batman, the Joker and Sauron | Taking characters apart to mix them |
-| Figures unlocked by pulling them in packs | Lots of text |
+| A purpose and an ability of its own for each character | Auto-battlers |
+| Rarity says how strong and how complex a character is | Rarity by what a figure costs on BrickLink |
+| Looks with the same ability count as one character | Taking characters apart to mix them |
+| Plan moves, play cards | Timing and reflexes |
+| Runs that start over, luck you see before you decide | Losing a figure for good, hidden rolls |
+| Anyone beside anyone, unlocked in packs | Lots of text |
 
-- **Your roster is what you pulled**, owned or not. A run offers figures from it. With fewer than 20 pulled, a
-  starter box lends the rest.
-- **A lost run costs the run.** Whoever falls is rebuilt after the fight, and the roster never shrinks.
-- **One line per ability, 50 characters at most.** `npm test` can check that. A gimmick is one icon, the same on
-  every figure of its faction, so it is learned once.
+## 1. Rarity belongs to the character
 
-### Factions do things, types receive them
+**What is wrong today.** `src/data/cardPool.js` works rarity out per figure: fame, plus how scarce it is on BrickLink. That gives:
 
-**A faction** is a group within a theme, and has one gimmick. **A type** crosses themes, and does nothing by
-itself: it is what buffs aim at. Two rules make mixing worth it:
+| Figure | Today | Because |
+| --- | --- | --- |
+| Darth Vader | Legendary | Only by hand, in `overrides`. The rules put him 24th of 88 in Star Wars: a Rare |
+| Boba Fett as a boy | Epic | Scarce. He is 10th, and the grown one is a Rare |
+| Anakin, Episode III | Common | Easy to buy |
+| Thor, Voldemort | Common | Easy to buy |
+| Fireman, Classic Town | Legendary | Old and scarce |
 
-1. **A gimmick works on the fight, not on its own faction.** Ice makes anyone slip.
-2. **A buff names a type, never a faction.** Gonk Droid does not help "Droids", he helps *Robots*: Zane from
-   Ninjago, Robo SWAT from The LEGO Movie, an Ultron Sentry from Marvel.
+And 43 characters are in two or more rarities at once, depending on the look.
 
-So a faction is why you start a team, and types are why you finish it with somebody from another theme.
+**The answer is to split one number into two.**
 
-| Faction | Figures | Gimmick | In one line |
-| --- | --- | --- | --- |
-| Marvel | 73 | **Team-up** | When a friend strikes, they join in |
-| Ninja | 48 | **Elements** | Leave fire, ice, water or lightning behind |
-| Gotham | 44 | **Mark** | The next hit on a marked enemy hurts more |
-| Troopers (clones, Empire, rebels) | 35 | **Volley** | Shoot together |
-| Middle-earth | 34 | **Fellowship** | Stronger with every other faction beside them |
-| Jedi & Sith | 33 | **Force** | Move anyone, friend or enemy |
-| The LEGO Movie | 25 | **Master Build** | Build from the bricks of the fallen |
-| Dungeons & Dragons | 21 | **Dice** | Roll a d20 first, then decide |
-| Skulkin | 14 | **Bones** | Fall, and get back up |
-| Droids | 13 | **Charge** | Give their energy to somebody else |
+- **Rarity is the character's, and set by hand.** It says how strong and how complex they are. Nothing on BrickLink changes it.
+- **Scarcity is the look's, worked out as now.** It says how seldom you pull that look and how special its card is. It never makes
+  anyone stronger.
 
-The other 186 are **guest stars**: Superman, Luffy, the Chess Queen, the firemen. They have no gimmick, but they do
-have types, and many of the best buffs. A group can grow into a faction later.
+So the padawan from a convention is a Common on a splendid card, and the Vader from a cereal box is Darth Vader.
 
-| Type | Figures | Found in | Who buffs it |
-| --- | --- | --- | --- |
-| **Robot** | 38 | Droids, Ninja (Zane, Pixal), LEGO Movie, Marvel (Ultron), Cyberman | Gonk Droid, Dr. Julien |
-| **Undead** | 30 | Skulkin, Middle-earth, D&D, Lord Vampyre, the ghosts | King of the Dead, Szass Tam |
-| **Wizard** | 29 | D&D, Middle-earth, Marvel, Harry Potter | Gandalf, Elf Wizard |
-| **Flyer** | 38 | Marvel, Gotham, the Lanterns, Hawkgirl | Storm, Green Lantern |
-| **Bystander** | 28 | Hobbits, C-3PO, Emmet, Marty McFly | Superman, Alfred |
-| **Brute** | 69 | Marvel, Skulkin, D&D dwarves, Cole | Sauron, Bane |
-| **Blade** | 129 | Ninja, Jedi & Sith, Middle-earth | Kai the blacksmith, Aragorn |
-| **Shooter** | 101 | Troopers, Marvel, Gotham, space | Captain Rex, Hawkeye |
+| Question | Answer |
+| --- | --- |
+| Is the Vader of an expensive set stronger than the one of a 10 € box? | No. Same character, same abilities. The expensive one is harder to pull and looks better doing it: its own card finish and entrance |
+| Does Anakin have Vader's abilities? | No. Three characters: **the boy** (Rare, takes a friend along in his podracer), **Anakin** (Epic, stronger each round, until he hurts his friends too) and **Darth Vader** (Legendary) |
+| When are two looks one character? | When they would do the same. All Vaders are one, gingerbread included; so are six Iron Men and ten Batmen. A child is somebody else |
+| And Ninjago? | The exception. Kai is one character, but each suit you pulled is another ability, and he can change once a round. The [prototype](battle-design.md#disguises) already has those for the first ninja |
+| What is a second pull of the same look good for? | For a Common, one more of it in your squad. For the others nothing yet, see [the end](#still-to-decide) |
 
-A figure has up to two types. Most are already in the data: Blade, Shooter and part of Brute come from
-`held-items.yaml`; Flyer, Bystander and part of Robot from `personalities.yaml`. A first count gives at least one to
-387 of 526 figures. The other 139, mostly empty-handed, need one by hand or go without.
+This goes on top of the collection and changes nothing in it: there, visibly different figures stay separate entries, as
+[data-model.md](data-model.md) says.
 
-## 1. Tabletop
+### The four rarities
 
-*Four toys on a small board, against an enemy that tells you what it will do.*
+| | Characters | What they can do | Costs | Health |
+| --- | --- | --- | --- | --- |
+| **Legendary** | 27 | A passive, two moves, and one move once a fight. Nobody else has any of it | 4 | 7 |
+| **Epic** | 73 | Two abilities of their own | 3 | 5 |
+| **Rare** | 212 | One ability of their own | 2 | 4 |
+| **Common** | 23 kinds | One ability for the whole kind, best in numbers | 1 | 3 |
+
+Those are 335 characters and kinds for the 526 figures that have a picture. A Common is a kind and not a person: all astromechs share an ability, and so
+do skeletons, clone troopers and firemen. But R2-D2 is an Epic, Captain Rex too, and Bonezai a Rare, since they have a name.
+
+**The Legendaries** are the `iconic` list the owner had already written in `data/cards.yaml`, plus Emmet and Strahd, because every
+booster needs somebody to hope for:
+
+- Star Wars: Darth Vader, Luke, Yoda, Obi-Wan, Han Solo, Chewbacca, Princess Leia, Boba Fett
+- Marvel: Iron Man, Hulk, Captain America, Spider-Man, Thanos
+- DC: Batman, Superman, Wonder Woman, the Joker
+- Ninjago: Kai, Lloyd, Sensei Wu
+- Lord of the Rings: Gandalf, Frodo, Sauron
+- The others: Harry Potter, Luffy, Emmet, Strahd
+
+### Strong, and still fair
+
+Vader **should** beat a Rare. What keeps a squad of five Vaders away is the cost, the deployment cost of the paper cards: a squad has points to spend, a
+named character can be in it once, and at most two may be Legendary. Commons are cheap and can be repeated, so a new player has a squad at once,
+and three clones around Rex stay worth it for ever.
+
+### In the packs
+
+A pack rolls the rarity, then **the character**, then the look. Today it picks among all the cards of a rarity. With the new
+list that would give Luke, who has 6 looks, a quarter of all Star Wars Legendaries, and Vader, with 2, one in twelve. Character first makes it one in eight for each.
+
+DC and Dungeons & Dragons have no Commons in the draft: everybody there has a name. Their packs need some from elsewhere, such as Townsfolk
+for DC and Skeletons for D&D, or a few Rares moved down.
+
+## 2. Everyone has a purpose
+
+Four roles say what somebody is for, like the three of *Marvel Rivals*:
+
+| Role | For | Such as |
+| --- | --- | --- |
+| **Guard** | Takes hits, holds ground | Darth Vader, Captain America, Hulk, Droideka |
+| **Striker** | Does damage | Iron Man, Darth Maul, Legolas, Hawkeye |
+| **Helper** | Makes others better, heals, builds | Emmet, Princess Leia, R2-D2, Gonk Droid |
+| **Trickster** | Moves and stops the enemy, sets traps | The Joker, Batman, Magneto, Jar Jar Binks |
+
+*Marvel Rivals* can give everybody a full set because it has few heroes. With 335, the rarity decides how much there is to write and to learn:
+
+| Character | | What they do |
+| --- | --- | --- |
+| **Darth Vader** | Legendary guard | Enemies beside him cannot move away |
+| | | **Choke:** an enemy within 3 loses its strike |
+| | | **Saber throw:** 2 to everyone in a line |
+| | | **No escape,** once a fight: pulls every enemy 2 tiles closer, then 3 to all beside him |
+| **The Joker** | Legendary trickster | Drops a trap beside him when he is hit |
+| | | **Buzzer:** 1, and no strike |
+| | | **Present:** whoever steps on it takes 3 |
+| | | **Last laugh,** once a fight: every announced strike turns round |
+| **Magneto** | Epic trickster | Moves Robots and whoever holds metal, 3 tiles |
+| | | Shots stop in front of him |
+| **Marty McFly** | Epic helper | Takes back a friend's whole turn |
+| | | Hoverboard: over water, ice and fire |
+| **Jar Jar Binks** | Rare trickster | Trips: whoever stands beside him falls, friend or not |
+| **Gonk Droid** | Rare helper | A battery: a Robot beside it acts twice |
+| **Astromech** | Common helper | Repairs a Robot or a wall 1 |
+
+[game-roster.yaml](game-roster.yaml) has all 335, with 489 lines in total. They are ideas, one line each, not tested rules. Some will turn out too strong,
+or to need a rule of their own.
+
+### Factions and types stay, one level up
+
+With abilities of their own, characters no longer carry their faction's gimmick. The **squad** does: two of a faction give it that faction's
+**power, once a round**, for anyone to profit from. So a squad has one to three powers, and the reason to mix stays.
+
+| Faction | With two of them, once a round |
+| --- | --- |
+| Marvel | A friend strikes: somebody beside the target joins in for 1 |
+| Ninja | Leave fire, water, ice or lightning on 2 tiles |
+| Gotham | Mark an enemy: the next hit does 2 more |
+| Troopers (clones, Empire, rebels) | Watch a line: 1 to the first enemy to cross it |
+| Middle-earth | +1 damage for one friend, for each other faction in the squad, up to 2 |
+| Jedi & Sith | Push or pull anyone 1 tile, friend or enemy |
+| The LEGO Movie | Make a wall of the bricks of somebody who fell |
+| Dungeons & Dragons | A d20, shown as the round starts. 15 or more: one friend does double damage |
+| Skulkin | The first of yours to fall stands up again with 1 health. Once a fight |
+| Droids | A friend may move again |
+
+**Types** cross themes and do nothing by themselves. They are what helpers aim at, and **a buff names a type, never a faction**: Gonk Droid powers *Robots*, so he
+is as good for Zane, Robo SWAT and Ultron as for R2-D2. There are eight: Robot, Undead, Wizard, Flyer, Bystander, Brute, Blade and Shooter. Most of them can be read
+from `held-items.yaml` and `personalities.yaml`.
+
+Everyone else is a **guest star**: no faction, so no squad power, but a role, abilities and types like the rest.
+
+## 3. The game: Tabletop
+
+*A handful of toys on a small board, against an enemy that tells you what it will do.*
 
 ![Qui-Gon pushes an Uruk-hai along Zane's ice, through Rex's line of fire](prototypes/games/tabletop.webp)
 
-The closest to the paper cards of [battle-game.md](battle-game.md), and to *Into the Breach*.
+**This is the one to build.** Tactics on a board is where abilities can differ most: there are 335 ways to matter when there are places, pushes, walls, traps and
+turns to play with, and far fewer when all there is are health and attack. It is also the game of the paper cards in [battle-game.md](battle-game.md), and nearest to
+*Into the Breach*.
 
 **The board** is 7 by 7, with walls and an edge. Whoever is pushed off the table is out, and leaves no bricks.
 
 **A round**
 
 1. Enemies move, and show which way and how hard each will strike.
-2. Each of your four moves up to 3 tiles and does one thing: its strike, or its gimmick.
+2. Each of yours moves up to 3 tiles and does one thing: strikes, or uses an ability. The squad may use its powers.
 3. The enemies strike as announced, **at whoever is there now**, their own side included.
 
-Hold out for 5 rounds, or beat everyone. Health is 2 to 5 and damage 1 to 3, so you can count it in your head. What
-a figure holds is its strike: a blade hits beside it, a polearm two tiles in a row, a gun the first in a line, a bow
-over walls, a hammer hard but without moving, and bare hands hit for 1 and shove one tile.
+Hold out for 5 rounds, or beat everyone. A strike is what the figure holds: a blade hits beside it, a polearm two tiles in a row, a gun the first in a
+line, a bow over walls, a hammer hard but without moving. Bare hands hit for 1 and shove one tile.
 
-| Faction | On the board |
-| --- | --- |
-| Ninja | Paints 4 tiles in a line. Ice: slide until something stops you. Fire: 1 damage. Water carries lightning |
-| Jedi & Sith | Push or pull anyone 2 tiles, from up to 3 away |
-| Troopers | Watch a line. The first enemy to cross it each round is shot for 2 |
-| Droids | Skip their action: a neighbour gets a second one |
-| Gotham | Beside a wall they cannot be targeted. Their strike Marks: the next hit does +2 |
-| Marvel | A friend hits an enemy beside them: they add 1. Once a round |
-| LEGO Movie | Turn a fallen figure's bricks into a wall or a turret |
-| Skulkin | Get up again from their own bones next round, once a fight |
-| D&D | A d20 each, shown as the round starts. 15 or more: double damage. 5 or less: they can only move. One roll may be given to a friend |
-| Middle-earth | +1 damage for each other faction beside them, up to 2 |
+**Combinations nobody has to write**
 
-**Combinations**
+- **The slide, as in the picture.** The squad is Qui-Gon, Zane, Rex and Emmet: 13 points. An Uruk-hai with 4 health left is about to swing at whatever is in front of him. Zane has frozen the
+  row, Rex is watching the column. Qui-Gon pushes. The Uruk-hai slides through Rex's line (2) and crashes into the Nazgûl (1 each). Now the Nazgûl, with 3
+  left, is in front of him, takes his swing (2), and falls. That is 6 damage from one push.
+- **Nowhere to go.** Enemies beside Darth Vader cannot leave, and the Joker's present lies one push away.
+- **One battery, two themes.** Gonk Droid lets Zane act twice: a second row of ice, or the same enemy hit twice.
+- **Too clever.** Marty takes back the turn in which Jar Jar tripped Superman.
 
-- **The slide, as in the picture.** An Uruk-hai (4 health) is about to swing at whatever is in front of him. Zane has frozen
-  the row, Rex is watching the column. Qui-Gon pushes. The Uruk-hai slides through Rex's line (2), and crashes into the
-  Nazgûl (1 each). Now the Nazgûl (3 health) is in front of him, takes his swing (2), and falls. That is 6 damage from one
-  push, and the ice is still there.
-- **A borrowed 20.** The Elf Wizard rolls 20 and gives it to Chewbacca, whose shot hits a target marked by Catwoman.
-- **Recycling.** The Nazgûl's bricks lie where he fell. Emmet makes them a wall, and Batman has somewhere to hide.
+**A run**
 
-**A run:** pick 4 of 8 offered, then 5 boards. After each, take one of three figures or one of three upgrades. Up to 8 travel
-with you, and 4 play. The mega builds make good bosses: Dr. Octopus on 2 by 2 tiles, with arms that strike on their own.
+1. **Choose your star**: anyone you have pulled. Pull Darth Vader today and you play him today.
+2. Fill the squad from what is offered out of your own roster. The first fight has 7 points, the fifth and last has 13.
+3. After each fight, take one figure of three, or an upgrade. Whoever fell is rebuilt.
+4. Lose, and the run is over. The roster stays as it was. With fewer than 20 characters pulled, a starter box lends some.
 
-**The hard parts:** a board, an enemy that sets up fair problems, and boards worth playing. Each figure needs little,
-but each board is made by hand. The figures cannot walk yet; hopping from tile to tile like a moved toy would suit them.
+**Enemies** use the same characters and lines, so each is written once. Darth Vader is a prize in a pack and a boss at the end of a run.
 
-**Try first:** one board, Zane, Qui-Gon, Rex and Emmet against five of Middle-earth. If pushing them into each other is not fun
-with four figures, more will not help.
+**The hard parts**
 
-## 2. Toy Box
+- **Boards and enemies are hand work.** An enemy that sets up a fair puzzle is the real task, more than the abilities.
+- **489 lines are a lot of rules.** They have to be built from a small set of pieces (push, pull, hold, wall, mark, burn, heal, swap, strike again), as the
+  prototype's `effects` in `data/battle.yaml` are. A line that needs code of its own should be a Legendary's.
+- **The figures cannot walk yet.** Hopping from tile to tile like a moved toy would suit them. Things that fly through the air, and bricks that stay on the
+  floor (now they vanish after 1.3 seconds), are missing too.
 
-*Tip out the box, line up your favourites, and let them loose.*
-
-![Two rows of toys fight on a wooden floor; Wyldstyle is being lifted to another place](prototypes/games/toy-box.webp)
-
-An auto-battler such as *Teamfight Tactics* or *Super Auto Pets*. [battle-game.md](battle-game.md) once turned the kind down as too
-passive. The hand, below, is the answer to that.
-
-**Between fights** five figures fall out of the box. You have 10 studs: a figure costs 3, tipping out five more costs 1. Then
-you place them on 4 by 2 places. You start with room for 3, and end with 8. The next enemy is already lined up opposite,
-so you can answer it.
-
-**The fight** plays itself in 30 to 40 seconds, without luck: the same line-ups give the same fight. But you are the kid
-on the floor. **Three times a fight, time stops and your hand comes down**: pick up any figure of yours and put it
-somewhere else. Save Emmet, bring Gonk Droid to Zane, drop Hulk in the middle.
-
-**Two of a faction wake its gimmick for them. Four give it to the whole team.** So the best eight are not eight ninja, but
-four and two and two, or four and a handful of guests.
-
-| Faction | With 2 | With 4 |
-| --- | --- | --- |
-| Ninja | Their hits carry their element | Everyone's hits carry that of the nearest ninja |
-| Troopers | Fire together every 3 seconds | All Shooters join the volley |
-| Marvel | When one strikes, the nearest of them does too | The nearest friend does too, whoever it is |
-| Jedi & Sith | The fight opens with their last figure pulled to the front | Every 8 seconds, all enemies are pulled into a heap |
-| Gotham | Start behind the enemy, and Mark | A Mark jumps on when its bearer falls |
-| Droids | Charge the friend in front: +25% speed | Charge everyone beside them |
-| LEGO Movie | 3 fallen, of either side, become a turret | The turret becomes a mech |
-| Skulkin | The first to fall gets up with a third of its health | The first three to fall do, whoever they are |
-| D&D | Roll while you shop: the die is their bonus next fight | Everyone gets the best of the rolls |
-| Middle-earth | +5% to all they do, for each faction in the team | The same for everyone |
-
-Types need no counting. One buffer is enough, and it works on neighbours, so places matter: "Robots beside it are 25% faster".
-
-**Combinations**
-
-- **Burning volley.** Ninja 4 and Troopers 2: every shot of the volley carries Kai's fire.
-- **One battery, three themes.** Gonk Droid between Zane and Robo SWAT speeds both up. If Zane is one of four ninja,
-  the hits of whoever stands nearest to him freeze too.
-- **Nothing is wasted.** Skulkin 4 and LEGO Movie 2: a figure that falls, gets up and falls again leaves bricks twice.
-- **The heap.** Jedi & Sith 4 pull all enemies together, just as Sauron swings his mace.
-
-One rule keeps it from running away: **what was set off by something else sets off nothing more.** A joined strike can burn,
-but nobody joins it.
-
-**A run:** 8 fights, 3 hearts, and a lost fight costs a heart. Each run opens **five of the ten factions**, shown at the start,
-plus guests. With all ten, four of one would hardly ever turn up; with five, every run is also a new puzzle. A second copy of a figure
-makes it stronger for that run. Once you have played some, **your own old teams come back as enemies**, saved in the browser as they
-stood, so there is always somebody to beat, and no server.
-
-**The hard parts:** balance, and keeping a fight of 16 readable. The first can be checked by machine, since a fight without luck
-plays in an instant: `npm run battle-sim` already does this for the prototype.
-
-**Try first:** the fight alone, on the flat board, with Ninja, Droids, Troopers and The LEGO Movie. Then the hand. Then 3D.
-
-## 3. Stand or Call
+## 4. The other one: Stand or Call
 
 *Every card can be played two ways.*
 
 ![Gonk Droid powers Zane and two LEGO Movie robots; Batman is called in to mark a skeleton](prototypes/games/stand-or-call.webp)
 
-It grows out of the [prototype](battle-design.md) at `#/battle`: same board of three lanes, same counters (⏳), same statuses.
+It grows out of the [prototype](battle-design.md) at `#/battle`, with its three lanes and counters. A card can **stand** on the board with its character's abilities and stay, or be
+**called**: it drops in, does its once-a-fight move (Legendary) or its faction's power (everyone else), and leaves. One of each per turn.
 
-**A figure card has two halves.** **Stand** (▣): it goes on the board, with its own one-line ability, and stays. **Call** (➶): it drops in,
-does its faction's gimmick once, and leaves for the discard pile. Each turn you may play **one of each**, in either order. Then the
-enemy plays the card it had been showing, the counters drop, and you draw two.
+It is the quicker one to build, since the engine, the board and two fights exist. But a board of three lanes leaves less room to be different: Magneto, Jar Jar and
+the Joker's present are about *places*. Take it if playing soon matters more. The roster serves both.
 
-So a hand of five is ten choices, and a card is never dead: a Droid too weak to stand is still a battery. And since the Call is
-the same for a whole faction, there are ten to learn and not five hundred.
+## 5. In what order
 
-| Faction | Call |
-| --- | --- |
-| Ninja | Its element on one enemy: 2 Burn, 1 Freeze, Wet, or a shock to its neighbours |
-| Droids | ⏳ −2 for a friend |
-| Gotham | Mark an enemy: the next hit does +3 |
-| Troopers | 1 damage to the first enemy in every lane |
-| Marvel | The next friend to strike is joined by those beside it |
-| Jedi & Sith | Two enemies change places |
-| LEGO Movie | A wall in an empty place, with 2 health for each figure fallen so far, up to 8 |
-| Skulkin | A skeleton (2 health, 1 attack) in an empty place |
-| D&D | Damage: a third of its roll. The die is rolled when you draw the card |
-| Middle-earth | +1 attack for a friend, for each faction on your side, up to 3 |
-
-A guest star has no gimmick, so its Call is simply a hit for 2.
-
-**Combinations**
-
-- **The robot line, as in the picture.** Gonk Droid stands: "Robots' ⏳ drops by 2 a turn". Zane, who freezes what he hits, now strikes every
-  second turn and not every third, and what he hits loses every second turn. Robo SWAT and Wiley Fusebot speed up too.
-- **One, made four.** Zane hits for 1. Call Batman (+3). Next turn call R2-D2 (⏳ −2), and Zane strikes for 4, at once.
-- **Wrong place.** Two enemies change places, so the one about to strike meets Cole's shield and not your leader.
-
-**A run:** a starter deck of 12 around a leader (Sensei Wu exists already), then 7 fights. After each, one card of three from your
-roster, or remove one. Enemies keep themed decks: Skulkin first, then Mordor, then the Separatists.
-
-**The hard parts:** a good Stand line for many figures. Until one has its own, it can stand with one that fits its type. The rest exists:
-engine, board in both looks, simulator and two fights.
-
-**Try first:** add the Call to today's prototype, with the four golden-weapon ninja and six new cards: Gonk Droid, R2-D2, Batman,
-Captain Rex, Robo SWAT and Emmet.
-
-## Which one first
-
-| | Tabletop | Toy Box | Stand or Call |
-| --- | --- | --- | --- |
-| Shows the 3D figures off | Best up close | Best in numbers | Well |
-| Factions and types matter | Much | Most | Much |
-| Writing per figure | Little | Least: numbers, types, sometimes a line | A line each |
-| Exists already | The figures | The figures, the simulator idea | Nearly everything |
-| Work | Most | Middle | Least |
-| Main risk | Boards and enemies are hand work | Too passive | Feels like other card games |
-
-**Toy Box**, because of the packs. There are over 500 figures to pull, and only there does nearly every one work on the day it
-is pulled, without anybody writing for it first. It is also where a faction's gimmick and a type's buff matter most, and it is the
-box of toys tipped out on the floor that [battle-design.md](battle-design.md) says this is about.
-
-**Choose Stand or Call instead** to be playing soonest. **Choose Tabletop** if the paper cards are the dream: it is the best at making you
-feel clever, and the most work.
-
-Factions, types and their data are the same in all three, so that part is never wasted, whichever comes first.
-
-## What the 3D side still needs
-
-| Missing today | Tabletop | Toy Box | Stand or Call |
-| --- | --- | --- | --- |
-| Walking or hopping to another place | Yes | Yes | No |
-| Shots and thrown things that fly | Yes | Yes | Yes |
-| Bricks that stay on the floor (they vanish after 1.3 seconds) | Yes | Yes | No |
-| Walls and turrets of bricks | Yes | Yes | Walls |
-| A camera for a wide fight | No | Yes | No |
-
-A usual figure has some 5,300 triangles in 18 separately drawn pieces. The 14 in the Toy Box picture were drawn together without trouble, but as
-a still: whether 16 of them move smoothly on an ordinary computer has to be measured first.
+1. **Correct the roster.** Move whoever is in the wrong rarity. Start with the Legendaries and Epics; there are 100.
+2. **Use it for the cards**: rarity from the roster, scarcity only for the look, character first in the packs. Useful before there is any game, but it changes the
+   rarity of 365 of the 526 cards on the site.
+3. **One board, flat, no 3D:** Vader, Zane, Qui-Gon, Rex, Gonk Droid and the Joker against Uruk-hai and Skeletons. If pushing them into each other is not fun with six, 335 will
+   not help.
+4. Then the 3D board, then a run, then more characters, a theme at a time.
 
 ## Still to decide
 
-- **Packs are free and unlimited today**, so a roster fills as fast as you care to open them. If they should be earned, winning a run is the
-  natural way.
-- **Whether any of these replaces the prototype** at `#/battle`, or stands beside it under Play.
+- **Which looks belong together.** In the draft all of Luke is one, from farm boy to Jedi, and so is all of Obi-Wan but old Ben Kenobi. Splitting them gives more characters and thinner ones.
+- **What a repeat is good for**, above Common. More power would undo "same character, same strength"; a better finish or a new entrance would not.
+- **Famous pairs**, like the team-ups of *Marvel Rivals*: Han and Chewbacca, Woody and Buzz, Batman and the Joker. Left out until the game stands without them.
+- **Snike and Bytar** are Serpentine, but `data/cards.yaml` has them under Skulkin. The draft roster keeps them apart.

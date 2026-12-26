@@ -94,7 +94,8 @@ its cutout, never edited by hand itself.
 - [docs/prototypes/](docs/prototypes/) — the wireframes the design came from.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.
 - [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
-- [docs/game-proposals.md](docs/game-proposals.md) — three battle games to choose from (tactics, auto-battler, cards), with the factions and types they share; none is built.
+- [docs/game-proposals.md](docs/game-proposals.md) — the battle game now proposed: rarity set by hand per character, roles, factions, and the tactics game to build; not built yet.
+- [docs/game-roster.yaml](docs/game-roster.yaml) — its 335 characters with rarity, role, looks and abilities; a draft to correct by hand, read by nothing yet.
 
 ## History in one paragraph
 
