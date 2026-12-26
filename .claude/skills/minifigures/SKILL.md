@@ -52,6 +52,8 @@ on the owner's computer that is `py`, not `python`, so use `py scripts/makeCutou
    BrickLink's names are long. Shorten them the way the neighbours are written, and put the rest in
    `label`, or in `description` if it is still too much. Quote text with a colon in it.
    `owned` is always there: false unless the user said they have it, and ask if it is unclear.
+   In Ninjago a character is one entry per season: add `season:` under the name, a key from
+   `data/seasons.yaml`, for the season the look is from and not the year it was sold.
    All fields: `docs/data-model.md`.
 
 4. Make its pictures. Both only fill in what is missing:

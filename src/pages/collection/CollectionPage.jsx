@@ -4,11 +4,12 @@ import FigureSheet from "../../components/FigureSheet.jsx";
 import FigureToken from "../../components/FigureToken.jsx";
 import { Icon } from "../../components/icons.jsx";
 import { FilterBar, KeyHints, PageHeader, ThemeTabs } from "../../components/ui/ui.jsx";
-import { charactersById, collection, themes, themesByKey } from "../../data/collection.js";
+import { charactersById, collection, seasonName, themes, themesByKey } from "../../data/collection.js";
 import { picked } from "../../lib/figureSound.js";
 import { moveFocus } from "../../lib/gridNav.js";
 import { useMediaQuery } from "../../lib/hooks.js";
 import { FILTERS, show, showTheme, showVariant, useCollection, variantOf } from "./collectionStore.js";
+import SeasonGrid from "./SeasonGrid.jsx";
 import styles from "./collection.module.css";
 
 const VIEWS = [
@@ -108,6 +109,17 @@ export default function CollectionPage() {
 
   const Figure = view === "tokens" ? Token : Tile;
   let index = 0;
+  const draw = (entry, first) => (
+    <Figure
+      key={entry.id}
+      character={entry}
+      index={index++}
+      selected={entry.id === character.id}
+      tabIndex={first ? 0 : -1}
+      onPreview={setPreview}
+      onOpen={open}
+    />
+  );
 
   return (
     <main className={`page page--screen ${styles.page}`}>
@@ -130,7 +142,7 @@ export default function CollectionPage() {
           onMouseLeave={() => setPreview(null)}
         >
           {groups.map(group => (
-            <section key={group.theme.key} className={styles.group}>
+            <section key={group.theme.key} className={theme === "all" ? styles.group : undefined}>
               {theme === "all" && (
                 <h2>
                   <button type="button" data-sound="slide" onClick={() => showTheme(group.theme.key)}>
@@ -140,19 +152,17 @@ export default function CollectionPage() {
                   </button>
                 </h2>
               )}
-              <div className={view === "tokens" ? styles.tokens : styles.tiles}>
-                {group.visible.map((entry, i) => (
-                  <Figure
-                    key={entry.id}
-                    character={entry}
-                    index={index++}
-                    selected={entry.id === character.id}
-                    tabIndex={i === 0 ? 0 : -1}
-                    onPreview={setPreview}
-                    onOpen={open}
-                  />
-                ))}
-              </div>
+              {theme !== "all" && group.theme.seasons ? (
+                <SeasonGrid
+                  theme={group.theme}
+                  characters={group.visible}
+                  everything={filterKey === "all"}
+                  tiles={view === "showcase"}
+                  draw={entry => draw(entry, entry === group.visible[0])}
+                />
+              ) : (
+                <div className={view === "tokens" ? styles.tokens : styles.tiles}>{group.visible.map((entry, i) => draw(entry, i === 0))}</div>
+              )}
             </section>
           ))}
           {groups.length === 0 && <p className={styles.none}>No one here matches “{filter.label}”.</p>}
@@ -168,7 +178,7 @@ export default function CollectionPage() {
       <KeyHints hints={[["Arrows", "Move"], ["Enter", "Choose"], ["Q E", "Theme"]]}>
         {named && (
           <>
-            <b>{named.name}</b> · {named.themeName} · {named.ownedCount} of {named.variants.length} owned
+            <b>{named.name}</b> · {seasonName(named) ?? named.themeName} · {named.ownedCount} of {named.variants.length} owned
           </>
         )}
       </KeyHints>

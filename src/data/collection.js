@@ -1,3 +1,4 @@
+import seasonIndex from "../../data/seasons.yaml";
 import themeIndex from "../../data/themes.yaml";
 import { catalogUrl } from "../../scripts/lib/bricklink.js";
 import { resolveScale } from "./figureScale.js";
@@ -6,7 +7,7 @@ import { resolveScale } from "./figureScale.js";
 // by the code that needs it: battle.yaml, for one, belongs to the Battle page alone, which is
 // loaded only when opened.
 const themeFiles = import.meta.glob(
-  ["../../data/*.yaml", "!**/themes.yaml", "!**/sets.yaml", "!**/cards.yaml", "!**/card-stats.yaml", "!**/battle.yaml", "!**/personalities.yaml", "!**/held-items.yaml"],
+  ["../../data/*.yaml", "!**/themes.yaml", "!**/seasons.yaml", "!**/sets.yaml", "!**/cards.yaml", "!**/card-stats.yaml", "!**/battle.yaml", "!**/personalities.yaml", "!**/held-items.yaml"],
   { eager: true, import: "default" }
 );
 
@@ -84,6 +85,8 @@ function buildCharacter(raw, themeKey, themeName, index) {
     themeKey,
     themeName,
     name: raw.name,
+    // which season its look is from, for a theme in data/seasons.yaml
+    season: raw.season ?? null,
     variants,
     ownedCount,
     // Shown on the token or tile, and the one a page starts on
@@ -111,6 +114,8 @@ export const themes = themeIndex.map(theme => {
 
   return {
     ...theme,
+    // how to lay it out by season, for the few themes in data/seasons.yaml
+    seasons: seasonIndex[theme.key] ?? null,
     // optional picture behind the large figure on the Showcase page
     art: theme.art ? `${THEME_ART}${theme.art}` : null,
     characters: built,
@@ -120,6 +125,15 @@ export const themes = themeIndex.map(theme => {
 });
 
 export const themesByKey = new Map(themes.map(theme => [theme.key, theme]));
+
+// What a character's season is called, "Dragons Rising, Season 2" where the name alone could be
+// several. Null without one.
+export function seasonName({ themeKey, season }) {
+  const seasons = themesByKey.get(themeKey)?.seasons?.seasons ?? [];
+  const found = seasons.find(entry => entry.key === season);
+  if (!found) return null;
+  return seasons.filter(entry => entry.name === found.name).length > 1 ? `${found.name}, ${found.about}` : found.name;
+}
 
 // A theme's name from its key, or the key itself for one that is not in themes.yaml
 export const themeName = key => themesByKey.get(key)?.name ?? key;

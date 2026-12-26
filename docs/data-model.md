@@ -46,6 +46,7 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | Field | Meaning |
 | --- | --- |
 | `name` | Shown everywhere. Duplicates across the file are expected — see below. |
+| `season` | Only in a theme with seasons (Ninjago): the key of the one its look is from. See [below](#seasonsyaml). |
 | `variants` | At least one. A figure with a single version still has a one-entry list. |
 
 ### Variant fields
@@ -120,6 +121,21 @@ episode order and shows the same character many times.
 Consequence: 339 of the 384 characters have exactly one variant, so variant lists
 are usually short and the Showcase hides the list when there is only one unnamed
 variant.
+
+## seasons.yaml
+
+In Ninjago everyone has a new suit, weapon and power every season, so there a character is one
+entry **per season**: `Kai` with `season: skybound` and `Kai` with `season: movie` are two. Looks
+from the same season stay together as variants.
+
+`data/seasons.yaml` lists the seasons in order and the main characters, who get a column each on the
+[Collection page](ui-design.md#a-theme-by-its-seasons). Another theme gets the same grid by being
+added there.
+
+A figure goes by the season its look is **from**, not the year it was sold: a ZX suit in a Legacy set
+of 2026 is `rise-of-the-snakes`. LEGO's 2022 `core` suits belong to no season and have a row of their
+own. Without a `season`, or with a key that does not exist, a figure is shown last, under "Season not
+settled". The Register page and `npm run register` do not ask for it: add it by hand.
 
 ## Derived state
 

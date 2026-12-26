@@ -1,0 +1,59 @@
+# The seasons of a theme, for one whose characters change their looks with every season. Such
+# a theme is shown as a grid on the Collection page: a row for each season, a column for each
+# main character. Everyone else of a season stands beside its row.
+#
+#   columns   the main characters, left to right
+#     name    shown over the column
+#     names   what they are called in the theme file, if it is not only that
+#   seasons   in the order they came out, each a row, also those with nobody yet
+#     key     what a character's `season` says in the theme file
+#     name    shown over the row
+#     about   optional: what it is, if not a season with a number
+#     year    when it came out
+#
+# A figure goes by the season its look is FROM, not the year it was sold: a Legacy figure of
+# 2026 in a ZX suit is Rise of the Snakes.
+ninjago:
+  columns:
+    - name: Kai
+      names: [Kai, Kai ZX]
+    - name: Jay
+      names: [Jay, Jay ZX]
+    - name: Zane
+      names: [Zane, Zane ZX]
+    - name: Cole
+      names: [Cole, Cole ZX]
+    - name: Lloyd
+      names: [Lloyd, Lloyd ZX]
+    - name: Nya
+      names: [Nya, Samurai X (Nya)]
+    - name: Wu
+      names: [Sensei Wu, Wu Sensei]
+    - name: Garmadon
+      names: [Garmadon, Lord Garmadon]
+  seasons:
+    - { key: golden-weapons, name: The Golden Weapons, about: Pilot, year: 2011 }
+    - { key: rise-of-the-snakes, name: Rise of the Snakes, about: Season 1, year: 2012 }
+    - { key: green-ninja, name: Legacy of the Green Ninja, about: Season 2, year: 2012 }
+    - { key: rebooted, name: Rebooted, about: Season 3, year: 2014 }
+    - { key: tournament-of-elements, name: Tournament of Elements, about: Season 4, year: 2015 }
+    - { key: possession, name: Possession, about: Season 5, year: 2015 }
+    - { key: skybound, name: Skybound, about: Season 6, year: 2016 }
+    - { key: day-of-the-departed, name: Day of the Departed, about: Special, year: 2016 }
+    - { key: hands-of-time, name: The Hands of Time, about: Season 7, year: 2017 }
+    - { key: movie, name: The Lego Ninjago Movie, about: Film, year: 2017 }
+    - { key: sons-of-garmadon, name: Sons of Garmadon, about: Season 8, year: 2018 }
+    - { key: hunted, name: Hunted, about: Season 9, year: 2018 }
+    - { key: march-of-the-oni, name: March of the Oni, about: Season 10, year: 2019 }
+    - { key: forbidden-spinjitzu, name: Secrets of the Forbidden Spinjitzu, about: Season 11, year: 2019 }
+    - { key: prime-empire, name: Prime Empire, about: Season 12, year: 2020 }
+    - { key: master-of-the-mountain, name: Master of the Mountain, about: Season 13, year: 2020 }
+    - { key: the-island, name: The Island, about: Special, year: 2021 }
+    - { key: seabound, name: Seabound, about: Season 14, year: 2021 }
+    - { key: crystalized, name: Crystalized, about: Season 15, year: 2022 }
+    # LEGO's own 2022 suits, which belong to no season
+    - { key: core, name: Core, about: Not a season, year: 2022 }
+    - { key: dragons-rising-1, name: Dragons Rising, about: Season 1, year: 2023 }
+    - { key: dragons-rising-2, name: Dragons Rising, about: Season 2, year: 2024 }
+    - { key: dragons-rising-3, name: Dragons Rising, about: Season 3, year: 2025 }
+    - { key: dragons-rising-4, name: Dragons Rising, about: Season 4, year: 2026 }

@@ -65,6 +65,21 @@ pointer.
 **One token or tile per character, not per variant.** The variants are on the stage, the way
 the games let you pick a character and then a costume.
 
+### A theme by its seasons
+
+Ninjago is a grid: a row for each season with its name small above it, a column for each of the eight
+main characters. Read across, it is who you have from a season; read down, all the suits of one ninja.
+Everybody else of a season stands under the row, in the same columns, or beside it on a very wide
+screen. Themes with seasons are in `data/seasons.yaml`; the layout is `src/lib/seasonGrid.js`.
+
+- **An empty place is a dashed outline.** It means there is nothing of that character from that season
+  in the collection, not that LEGO made one. One that is in the collection but not owned is dark
+  with a padlock, as everywhere.
+- **"All" shows every season**, also those with nobody. The other filters leave out the seasons with
+  no match, but the owned count over a row is always that of the whole season.
+- **Up and down stay with one character** and pass over the empty places.
+- **Under the "All" theme** Ninjago is a plain grid like the others, in the order of its seasons.
+
 **Token states**, all readable at 52 px:
 
 | State | Drawn as |

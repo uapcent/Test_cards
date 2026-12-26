@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState } from "react";
-import { themesByKey } from "../data/collection.js";
+import { seasonName, themesByKey } from "../data/collection.js";
 import { setsByFigure } from "../data/sets.js";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
@@ -40,6 +40,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
   const theme = themesByKey.get(character.themeKey);
   const inSets = (variant.brickLinkId && setsByFigure.get(variant.brickLinkId)) || [];
   const several = character.variants.length > 1;
+  const season = seasonName(character);
   const { solid } = figureView.use();
   // no 3D after all, for this one or for "all": the picture it is
   const [failed, setFailed] = useState(null);
@@ -118,6 +119,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
 
         <dl className={styles.facts}>
           {!several && variant.label && <Fact name="Version">{variant.label}</Fact>}
+          {season && (several || season !== variant.label) && <Fact name="Season">{season}</Fact>}
           <Fact name="Status">
             {variant.owned ? "Owned" : "Not owned"}
             {variant.wishlist && ", on the wishlist"}
