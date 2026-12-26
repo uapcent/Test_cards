@@ -42,7 +42,7 @@ test("an item chosen again goes to the front", () => {
 test("every icon is of an item, and every item with a model has one", () => {
   const files = fs.readdirSync(new URL("../assets/figures_3d/items/", import.meta.url));
   const named = ending => files.filter(file => file.endsWith(ending)).map(file => file.slice(0, -ending.length)).sort();
-  assert.deepEqual(named(".webp"), named(".glb.gz"));
+  assert.deepEqual(named(".webp"), [...named(".glb"), ...named(".glb.gz")].sort());
 });
 
 const FILE = "# Who holds what\n\n# Ninjago\nnjo0007: { left: katana } # Kai\nnjo0010: { right: spear, left: mug, idle: personality } # Zane\n";

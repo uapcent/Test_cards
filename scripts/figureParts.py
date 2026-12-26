@@ -3,7 +3,7 @@
     python scripts/figureParts.py
 
 `npm run figures-3d` runs it after building, and `npm run figures-3d -- --parts` only this. It reads
-assets/figures_3d/*.glb.gz and writes assets/figures_3d/parts/: index.json, and <slot>-<id>.webp for each part, drawn
+assets/figures_3d/*.glb and writes assets/figures_3d/parts/: index.json, and <slot>-<id>.webp for each part, drawn
 by itemIcons.py. A part goes by the BrickLink ID of a figure that has it, and stays with that one for as long as it does,
 since saved characters and links name it. Only icons of parts that changed are drawn again, and the same models always
 give the same files. See docs/figures-3d.md.
@@ -19,7 +19,8 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from itemIcons import MODEL, draw, open_model, shapes_of, together, turned
+from itemIcons import draw, open_model, shapes_of, together, turned
+from models import model_names
 
 FIGURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d")
 PARTS = os.path.join(FIGURES, "parts")
@@ -74,12 +75,11 @@ def print_of(shapes):
     return whole.hexdigest()
 
 
-def split(path):
+def split(figure):
     """The parts of a figure, {slot: (print, shapes)}, or why it has none to give"""
-    figure = os.path.basename(path)[:-len(MODEL)]
     if figure in DROIDS:
         return figure, "a battle droid"
-    gltf, binary = open_model(path)
+    gltf, binary = open_model(FIGURES, figure)
     places = {node.get("name"): node.get("translation", (0, 0, 0)) for node in gltf["nodes"]}
     if SECOND_ARMS & places.keys() or not all(name in places and np.allclose(places[name], place, atol=0.002) for name, place in JOINTS.items()):
         return figure, "other joints"
@@ -171,7 +171,7 @@ def main():
         with open(INDEX, encoding="utf8") as f:
             before = json.load(f)
     with Pool(min(6, os.cpu_count() or 1)) as pool:
-        split_up = dict(pool.imap(split, sorted(glob.glob(os.path.join(FIGURES, "*" + MODEL)))))
+        split_up = dict(pool.imap(split, model_names(FIGURES)))
         figures = {figure: parts for figure, parts in split_up.items() if not isinstance(parts, str)}
         listed = list_parts(figures, before)
         os.makedirs(PARTS, exist_ok=True)

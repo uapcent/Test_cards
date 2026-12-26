@@ -1,11 +1,11 @@
 import { execFile } from "node:child_process";
-import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
 import { parseDocument } from "yaml";
 import { withHands } from "./scripts/lib/heldItems.js";
+import { fingerprint, modelFile, packModels } from "./scripts/lib/models.js";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
 // The image files in a folder, or none if it does not exist
@@ -62,10 +62,7 @@ const readMarks = () => (existsSync(MARKS) ? JSON.parse(readFileSync(MARKS, "utf
 // to correct. Each has the day and what its model was: once that is another, it is to be looked at again
 const CHECKS = "scripts/figure-checks.json";
 const readChecks = () => (existsSync(CHECKS) ? JSON.parse(readFileSync(CHECKS, "utf8")) : {});
-const modelOf = id => {
-  const file = `assets/figures_3d/${id}.glb.gz`;
-  return existsSync(file) ? createHash("md5").update(readFileSync(file)).digest("hex") : null;
-};
+const modelOf = id => fingerprint(`assets/figures_3d/${id}`);
 const statesOf = checks => Object.fromEntries(Object.entries(checks).map(([id, { model }]) => [id, model === modelOf(id) ? "same" : "changed"]));
 function saveCheck(id, right) {
   const checks = readChecks();
@@ -315,6 +312,32 @@ ${result.output}
   };
 }
 
+// The site asks for every 3D model as .glb.gz, but in assets/ most are plain .glb files (scripts/lib/models.js says why)
+function models() {
+  let folder;
+  return {
+    name: "models",
+    configResolved(config) {
+      folder = `${config.build.outDir}/figures_3d`;
+    },
+    // a build compresses them
+    closeBundle() {
+      if (this.environment.mode === "build") packModels(folder);
+    },
+    // the dev server sends the plain one as it is: the site looks at the first bytes
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [, base] = /\/figures_3d\/((?:items\/)?[\w-]+)\.glb\.gz(?:\?|$)/.exec(req.url) ?? [];
+        const file = base && modelFile(`assets/figures_3d/${base}`);
+        if (!file?.endsWith(".glb")) return next();
+        res.setHeader("Content-Type", "model/gltf-binary");
+        res.setHeader("Cache-Control", "no-cache");
+        res.end(readFileSync(file));
+      });
+    }
+  };
+}
+
 export default defineConfig({
   // The site is served from https://uapcent.github.io/Test_cards/
   base: "/Test_cards/",
@@ -323,5 +346,5 @@ export default defineConfig({
   // stale files from an earlier build must not ship
   build: { emptyOutDir: true },
   define: { __FULL_ARTS__: JSON.stringify(fullArts), __THEME_ART__: JSON.stringify(themeArt), __SET_IMAGES__: JSON.stringify(setImages) },
-  plugins: [react(), yaml(), devTools()]
+  plugins: [react(), yaml(), models(), devTools()]
 });

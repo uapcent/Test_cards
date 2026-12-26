@@ -32,7 +32,7 @@ minutes. It needs Python with numpy, scipy and Pillow; the script tries
   ldraw.org. The two were compared on ten figures, and LDraw alone was chosen.
 - **Prints from photos are not free material.** 423 of the 482 models have at least one print
   taken from a BrickLink photo. The owner publishes them knowingly: the site is for personal
-  use, and whatever someone objects to comes down. To take one figure down, delete its `.glb.gz`
+  use, and whatever someone objects to comes down. To take one figure down, delete its `.glb` or `.glb.gz`
   and its entry in `index.json`; its picture then stands on the board, and its card
   is turned over without a build. To take all down, delete
   `assets/figures_3d/`.
@@ -48,7 +48,7 @@ The finished models are in `assets/figures_3d/` (49 MB). What they are built fro
 | Which LDraw file is each part | ldraw.org's search, then `scripts/figures3d.yaml` | `figures-3d/ldraw-search.json`, `plan.json` |
 | The shapes | ldraw.org | `figures-3d/ldraw/` |
 | Photos, for prints LDraw does not have | BrickLink | `figures-3d/photos/` |
-| Build | `scripts/buildFigures3d.py` | `assets/figures_3d/<id>.glb.gz`, `index.json` |
+| Build | `scripts/buildFigures3d.py` | `assets/figures_3d/<id>.glb`, `index.json` |
 
 `scripts/fetchFigures3d.js` does the first four and then runs the builder. It asks one thing
 at a time (ldraw.org allows 60 requests a minute) and stops when a site refuses. What was
@@ -58,9 +58,17 @@ which figures have a card, so after registering a figure, run it with that figur
 
 **Size.** A model is 30 to 200 kB. Prints are WebP, all but the positions of the corners are
 stored in fewer bits (`KHR_mesh_quantization`), and the whole file is gzipped, because GitHub Pages
-does not compress `.glb` files by itself. `src/lib/three/figures.js` looks at the first bytes to see whether
-it still has to unpack one: some servers, `npm run dev` among them, let the browser do it. three.js is a separate 170 kB download, made only when a fight starts, a
+does not compress `.glb` files by itself. `npm run build` does that (`scripts/lib/models.js`), so the site
+always asks for `<id>.glb.gz`. `src/lib/three/figures.js` looks at the first bytes to see whether
+it still has to unpack one: some servers let the browser do it, and `npm run dev` sends a plain `.glb` as it is.
+three.js is a separate 170 kB download, made only when a fight starts, a
 pack holds someone to build, or Versus or a figure's details show one with a model.
+
+**In git the models are plain `.glb` files,** larger in the folder but far smaller in the history. Git stores
+only what changed between two versions, but a small change makes all of a compressed file different: building
+402 models again added 41 MB as `.glb.gz`, and would have added 18 MB as `.glb`. The models from before
+26 December 2026 are still `.glb.gz`. Each becomes a `.glb` the first time it is built differently, and one that comes out
+the same keeps its file (`scripts/models.py`). Do not convert them all at once: that alone would add about 45 MB.
 
 **Prints.** If LDraw has the printed part, its print is real geometry. If not, the print is
 taken from BrickLink's photo of the part. That gives the front, and the back only when the photo shows it.
