@@ -15,16 +15,12 @@ just usually too subtle to notice.
 the figure, so they appear in the large view. Six pictures have one clearly
 detached. Cropping to the main shape would fix this and the sizing issue together.
 
-**Details are mostly empty.** Only 62 of 453 variants have a year and 27 a set
+**Details are mostly empty.** Only 367 of 762 variants have a year and 330 a set
 link, because most were typed in by hand before `npm run register` existed (see
 below). New entries added through it carry both.
 
 **Versus votes and pack progress are per browser.** They live in `localStorage`, so they do
 not follow you to another device, cannot be shared, and go when the browser's data is cleared.
-
-**`njo0031` (Zane ZX) has no picture** in any size, so his card, his seat in the roster and
-his stage are empty. It needs an original in `source_images/`, then `npm run cutouts` and
-`npm run thumbnails`.
 
 **Twenty-five "Add figure cutouts, part N" commits** clutter the history, from
 working around the push problem. Squashing them would need a large push, so they
@@ -33,6 +29,12 @@ stay.
 **Five Ninjago figures have no season**, because nothing said which one their look is from: Master of
 Earth Benton (`njo1011`), Chuck the Carpenter (`njo1014`), the statue (`njo1013`), Young Garmadon
 (`njo1001`) and Young Wu (`njo0999`). They stand last on the page until their `season` is filled in.
+
+**Ninjago has every suit of its eight main characters, not of everyone else.** 220 figures were
+added at once, matched to BrickLink's IDs by their pictures. Versions that differ only in hair, head,
+scabbard or shoulder pad were left out, and so were villains and side characters. The new ones have no
+entry in `data/card-stats.yaml` (`npm run card-stats` fills it) and no 3D figure, and Jay's kimono
+(`njo0079`) has only a small picture of him flying.
 
 ## Planned but not built
 

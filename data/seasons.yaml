@@ -15,21 +15,13 @@
 ninjago:
   first:
     - Kai
-    - Kai ZX
     - Jay
-    - Jay ZX
     - Zane
-    - Zane ZX
     - Cole
-    - Cole ZX
     - Lloyd
-    - Lloyd ZX
     - Nya
-    - Samurai X (Nya)
     - Sensei Wu
-    - Wu Sensei
     - Garmadon
-    - Lord Garmadon
   seasons:
     - { key: golden-weapons, name: The Golden Weapons, about: Pilot, year: 2011 }
     - { key: rise-of-the-snakes, name: Rise of the Snakes, about: Season 1, year: 2012 }

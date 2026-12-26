@@ -118,7 +118,7 @@ Obi-Wan Kenobi appears four times, Luke Skywalker three, Princess Leia twice. Th
 model is the LEGO Star Wars character-select screen, which lists characters in
 episode order and shows the same character many times.
 
-Consequence: 339 of the 384 characters have exactly one variant, so variant lists
+Consequence: 467 of the 592 characters have exactly one variant, so variant lists
 are usually short and the Showcase hides the list when there is only one unnamed
 variant.
 
@@ -126,7 +126,8 @@ variant.
 
 In Ninjago everyone has a new suit, weapon and power every season, so there a character is one
 entry **per season**: `Kai` with `season: skybound` and `Kai` with `season: movie` are two. Looks
-from the same season stay together as variants.
+from the same season stay together as variants, and the suit goes in the label: `Kai` with the label
+`ZX`, not a character `Kai ZX`.
 
 `data/seasons.yaml` lists the seasons in order and the main characters, who come first in each on the
 [Collection page](ui-design.md#a-theme-by-its-seasons). Another theme is shown the same way by being
