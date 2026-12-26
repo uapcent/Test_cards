@@ -425,22 +425,27 @@ files carrying a flag for it; *Show answered* brings them back.
 
 ## 3D figures (local only)
 
-**`#/figures-3d`** shows each figure that has a 3D model beside its picture, with
-buttons for the view, the poses and the moves, and what is missing or replaced in it. It is
-for correcting them, and *Holds* is where you choose what is in each hand, from a list you can
-search. The items are grouped by how they are used, since that decides how it fights. *Idle* says whether it also
-stands that way, or by its personality. See
-[figures-3d.md](figures-3d.md).
+**`#/figures-3d`** is for looking over the 3D models one by one. One screen in three columns, of which only the outer two scroll,
+so the figure is always in sight; under 1100 px they are one above the other.
 
-*Show: marked* lists the ones [marked by hand](#marking-what-is-wrong-local-only), and
-*Textures* gives the prints of a figure to correct; see
-[figures-3d.md](figures-3d.md#correcting-a-print).
+- **The list** searches names, labels, IDs, themes, items and part numbers, and filters by what is left to do. The
+  view is kept in the address: a link opens it, and Back returns to the figure before. A row shows
+  the thumbnail, what it holds, and a sign: ✕ [marked by hand](#marking-what-is-wrong-local-only), ✓ checked, ↻ built again
+  since, ● not exact.
+- **The figure**, with the real one in a corner. *Like picture* looks at it from the same side, standing the same way. Under it
+  are the moves that go with what it holds.
+- **The tools**: *Equip* chooses what is in each hand by its icon, grouped by how items are used, since that decides how
+  it fights. *Animate* tries poses and moves, and saves nothing. *Fix* has the marks, the notes of the build, and the prints to
+  [correct](figures-3d.md#correcting-a-print).
+
+Items lie on a lighter ground than the panels, or the black ones could not be seen. The code is in
+`src/pages/editor/figures3d/`; only `useReviewStage.js` touches the 3D. See [figures-3d.md](figures-3d.md).
 
 ## Marking what is wrong (local only)
 
 Under `npm run dev` the details of every figure end with *Mark what is wrong*, which is also on
 `#/figures-3d`: what is wrong with its picture (badly cropped, blurry...) or its 3D model (texture
-missing, out of place...), what it should hold in its hand, and a note. It is saved as you go in
+missing, out of place...), what it should hold in its hand (on `#/figures-3d` that is in *Equip*, for an item that does not exist yet), and a note. It is saved as you go in
 `scripts/figure-marks.json`. `#/check` lists all of them, and `npm run figures-3d:gaps` adds them to
 [figures-3d-gaps.md](figures-3d-gaps.md). Marking changes nothing on the site by itself; it is
 the list to work from.

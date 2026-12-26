@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  A personal LEGO minifigure checklist: React 19, Vite 8, plain JavaScript, three.js, data in YAML.
+  One owner, no accounts, no server. Published on GitHub Pages under /Test_cards/.
+  Pages under src/pages/editor/ exist only in `npm run dev` and save through /__dev/ endpoints.
+  Read CLAUDE.md first, then the document in docs/ for the area being changed.
+  Images and models are found by BrickLink ID and never referenced by hand.
+  3D shapes come only from ldraw.org or scripts/figures3d-parts/, never from Stud.io.
+  Pushes fail when they are large: keep commits small, and commit rebuilt models in batches.
+
+rules:
+  proposal:
+    - State what is out of scope
+  specs:
+    - Describe what the owner or a visitor sees, not how it is coded
+  tasks:
+    - Each numbered group can be committed on its own and leaves the app working
+    - End each group with how to check it

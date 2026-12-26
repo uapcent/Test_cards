@@ -24,7 +24,7 @@ the sets and the figures disagree and asks which is true; see
 3D figures beside their pictures, to look them over and to correct their prints; see [docs/figures-3d.md](docs/figures-3d.md).
 There you choose what each one holds, which decides how it fights, and whether it also stands that way.
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
-are in `scripts/figure-marks.json`.
+are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.
 
 Image helpers:
 
@@ -38,7 +38,8 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
-npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml
+npm test                    # the checks in tests/
+npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those
 npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars, or a Stud.io file of one built from bricks
 ```
 

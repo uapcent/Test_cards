@@ -91,10 +91,15 @@ y is up and the face looks to +z.
 
 ## Correcting a figure
 
-Open `#/figures-3d`, which exists only under `npm run dev`: each model beside its picture, with the poses, the moves, and a list of
-what is missing or replaced. *Show: not exact* leaves the ones with such a note.
+Open `#/figures-3d`, which exists only under `npm run dev`: each model beside its picture, with a list to search and
+filter (*?* shows its keys). *Not exact* leaves the ones with a part missing or replaced, *Weak print* those whose print
+matches its photo least. *Fix* says what the build noted, and which other figures have the same part.
 Corrections go in `scripts/figures3d.yaml` (its comments explain every field), followed by
-`npm run figures-3d`. It is not in `data/` because everything there ends up in the site.
+`npm run figures-3d`, or *Build this figure* for the open one alone. It is not in `data/` because everything there ends up in the site.
+
+*Looks right, next* remembers in `scripts/figure-checks.json` that you looked at a figure, and goes on to the next; *To check*
+leaves the ones still to go. It keeps the fingerprint of the model too, so a figure whose model changed later is to be checked again,
+and marking one as wrong takes its check away.
 
 What is wrong and not in those notes, you
 [mark by hand](ui-design.md#marking-what-is-wrong-local-only), there or in the figure's details.
@@ -169,7 +174,7 @@ BrickLink would have them. A part it has no number for can have one of its own, 
 
 ### Correcting a print
 
-On `#/figures-3d`, *Textures: Show them* gives the front and the back of each part with a print
+On `#/figures-3d`, *Fix*, *Textures: Show them* gives the front and the back of each part with a print
 from a photo. Download one, correct it in any drawing program, and *Put back*: the model is built again
 in some ten seconds, along with every other figure that has the same part. The picture may be larger
 than it was, for a sharper print, but has to keep its shape. *Undo* deletes the corrected one.
@@ -206,15 +211,19 @@ sheets of today, and nothing uses them. The picture is smaller than the photo, s
 ## What a figure holds
 
 `data/held-items.yaml` says which item is in each hand, by BrickLink ID: `njo0007: { left: katana }`. *Left* and
-*right* are the figure's own. *Holds* on `#/figures-3d` changes it: choose an item for a hand, and the figure takes it, shows
-what it does with it, and its line in the file is saved. Nothing has to be built. The items are models of their own, in
+*right* are the figure's own. *Equip* on `#/figures-3d` changes it: choose an item for a hand by its icon, and the figure takes it, shows
+what it does with it, and its line in the file is saved; *Undo* puts back what it had. Nothing has to be built. The items are models of their own, in
 `assets/figures_3d/items/`, and the browser puts them in the hands (`src/lib/three/grips.js`), so they are wherever the
 figures are: the details, Versus, the battle and the packs.
 
 ```bash
 npm run held-items             # builds every item
 npm run held-items -- katana   # only this one
+npm run held-items -- --icons  # only draws the icons again
 ```
+
+`scripts/itemIcons.py` draws an icon of each item after building it, straight from its model, to
+`assets/figures_3d/items/<item>.webp`. They are drawn the same every time, so only what changed shows up in git.
 
 What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour, and [how it is used](#with-a-weapon). LDraw does not say where
 a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
@@ -270,14 +279,14 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 | `none` | No weapon, such as a cup: its owner stands in their own way. | As with empty hands. |
 
 - With two different weapons they fight with the right one, unless that is only a shield.
-- Each can stand in its own way instead: *Idle* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
+- Each can stand in its own way instead: *Stands by its* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
   in its line of `data/held-items.yaml`. The flying ones keep flying unless it says `idle: weapon`. That is only for while nothing
   happens: attacks, blocks and cheers always go by what they hold.
 - Whoever has no arms to move, like the droids, ignores it.
 - The stances and which moves belong to a `use` are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
   `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
   arms for a weapon in each, and keeps a shield in front.
-- To try one on a figure, give it such an item on `#/figures-3d`. That is saved, so put the old one back afterwards.
+- To try one on a figure, give it such an item on `#/figures-3d`. That is saved, so press *Undo* afterwards.
 
 ## In the battle
 
