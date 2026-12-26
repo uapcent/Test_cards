@@ -1,0 +1,197 @@
+"""Draws the icon of each thing a 3D figure can hold, from its finished model.
+
+    python scripts/itemIcons.py              every item
+    python scripts/itemIcons.py katana mug   only these
+
+`npm run held-items` runs it after building. It reads assets/figures_3d/items/<item>.glb.gz and writes
+<item>.webp beside it, for the picker on #/figures-3d; one without a model any more goes. Only numpy
+and Pillow are needed. It is a small renderer of its own: each triangle is filled in turn, and the nearest wins.
+The same model always gives the same file.
+"""
+import glob
+import gzip
+import io
+import json
+import os
+import struct
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+from PIL import Image
+
+ITEMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d", "items")
+MODEL = ".glb.gz"
+SIZE = 96
+# drawn this many times larger and then made smaller, for smooth edges
+FINER = 3
+# how much of the icon the item takes
+FILLS = 0.9
+# so many times longer than wide, it is laid on the diagonal, or it would be a thin line
+LONG = 1.9
+LIGHT = np.array([-0.45, 0.7, 0.6]) / np.linalg.norm([-0.45, 0.7, 0.6])
+
+TYPES = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def turned(axis, degrees):
+    c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
+    return np.array({
+        "x": [[1, 0, 0], [0, c, -s], [0, s, c]],
+        "y": [[c, 0, s], [0, 1, 0], [-s, 0, c]],
+        "z": [[c, -s, 0], [s, c, 0], [0, 0, 1]],
+    }[axis])
+
+
+def placed(node):
+    """A node's own matrix"""
+    if "matrix" in node:
+        return np.array(node["matrix"], float).reshape(4, 4).T
+    x, y, z, w = node.get("rotation", [0, 0, 0, 1])
+    matrix = np.eye(4)
+    matrix[:3, :3] = np.array([
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ]) * np.array(node.get("scale", [1, 1, 1]))
+    matrix[:3, 3] = node.get("translation", [0, 0, 0])
+    return matrix
+
+
+def read_model(path):
+    """Its triangles, their colours (linear), where their corners are on a picture, which picture (or -1), and the pictures"""
+    with gzip.open(path) as f:
+        data = f.read()
+    length = struct.unpack("<I", data[12:16])[0]
+    gltf, binary = json.loads(data[20:20 + length]), data[28 + length:]
+
+    def numbers(index):
+        accessor = gltf["accessors"][index]
+        view = gltf["bufferViews"][accessor["bufferView"]]
+        kind, width = np.dtype(TYPES[accessor["componentType"]]), WIDTHS[accessor["type"]]
+        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        stride = view.get("byteStride") or kind.itemsize * width
+        found = np.ndarray((accessor["count"], width), kind, binary, start, (stride, kind.itemsize))
+        return found / np.iinfo(kind).max if accessor.get("normalized") else found.astype(float)
+
+    def picture(index):
+        texture = gltf["textures"][index]
+        source = texture.get("source", texture.get("extensions", {}).get("EXT_texture_webp", {}).get("source"))
+        view = gltf["bufferViews"][gltf["images"][source]["bufferView"]]
+        start = view.get("byteOffset", 0)
+        return np.asarray(Image.open(io.BytesIO(binary[start:start + view["byteLength"]])).convert("RGB")) / 255
+
+    corners, colours, places, which, pictures = [], [], [], [], []
+
+    def walk(index, above):
+        node = gltf["nodes"][index]
+        matrix = above @ placed(node)
+        for shape in gltf["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+            at = numbers(shape["attributes"]["POSITION"])
+            order = numbers(shape["indices"]).astype(int).ravel() if "indices" in shape else np.arange(len(at))
+            looks = gltf["materials"][shape["material"]].get("pbrMetallicRoughness", {}) if "material" in shape else {}
+            colour = np.tile(np.array(looks.get("baseColorFactor", [1, 1, 1, 1]), float)[:3], (len(at), 1))
+            if "COLOR_0" in shape["attributes"]:
+                colour = colour * numbers(shape["attributes"]["COLOR_0"])[:, :3]
+            place, number = np.zeros((len(at), 2)), -1
+            if "baseColorTexture" in looks and "TEXCOORD_0" in shape["attributes"]:
+                pictures.append(picture(looks["baseColorTexture"]["index"]))
+                place, number = numbers(shape["attributes"]["TEXCOORD_0"]), len(pictures) - 1
+            corners.append(((matrix[:3, :3] @ at.T).T + matrix[:3, 3])[order].reshape(-1, 3, 3))
+            colours.append(colour[order].reshape(-1, 3, 3).mean(1))
+            places.append(place[order].reshape(-1, 3, 2))
+            which.append(np.full(len(order) // 3, number))
+        for child in node.get("children", []):
+            walk(child, matrix)
+
+    for root in gltf["scenes"][gltf.get("scene", 0)]["nodes"]:
+        walk(root, np.eye(4))
+    return np.concatenate(corners), np.concatenate(colours), np.concatenate(places), np.concatenate(which), pictures
+
+
+def best_side(points):
+    """The turn that brings the broad side to the front, and what is long on the diagonal"""
+    extent = np.ptp(points, axis=0)
+    turn = turned("y", -22) @ turned("y", 90 if extent[2] > extent[0] * 1.15 else 0)
+    wide, high = np.ptp(points @ turn.T, axis=0)[:2]
+    tilt = -45 if high > LONG * wide else 45 if wide > LONG * high else 0
+    return turned("x", 14) @ turned("z", tilt) @ turn
+
+
+def draw(corners, colours, places, which, pictures):
+    side = SIZE * FINER
+    seen = corners @ best_side(corners.reshape(-1, 3)).T
+    low, high = seen[..., :2].min((0, 1)), seen[..., :2].max((0, 1))
+    scale = side * FILLS / max(high - low)
+    x = (seen[..., 0] - (low[0] + high[0]) / 2) * scale + side / 2
+    y = side / 2 - (seen[..., 1] - (low[1] + high[1]) / 2) * scale
+    z = seen[..., 2] * scale
+
+    facing = np.cross(seen[:, 1] - seen[:, 0], seen[:, 2] - seen[:, 0])
+    facing /= np.linalg.norm(facing, axis=1, keepdims=True) + 1e-9
+    facing *= np.where(facing[:, 2:] < 0, -1, 1)
+    shade = 0.38 + 0.72 * np.clip(facing @ LIGHT, 0, 1)
+    plain = np.clip(colours, 0, 1) ** (1 / 2.2)
+
+    image, covered, depth = np.zeros((side, side, 3)), np.zeros((side, side)), np.full((side, side), -np.inf)
+    for i in range(len(corners)):
+        left, right = max(int(x[i].min()), 0), min(int(x[i].max()) + 2, side)
+        top, bottom = max(int(y[i].min()), 0), min(int(y[i].max()) + 2, side)
+        (ax, bx, cx), (ay, by, cy) = x[i], y[i]
+        area = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if left >= right or top >= bottom or abs(area) < 1e-9:
+            continue
+        rows, columns = np.mgrid[top:bottom, left:right] + 0.5
+        a = ((by - cy) * (columns - cx) + (cx - bx) * (rows - cy)) / area
+        b = ((cy - ay) * (columns - cx) + (ax - cx) * (rows - cy)) / area
+        share = np.stack([a, b, 1 - a - b], -1)
+        near = share @ z[i]
+        box = np.s_[top:bottom, left:right]
+        inside = (share >= -1e-6).all(-1) & (near > depth[box])
+        if not inside.any():
+            continue
+        colour = plain[i]
+        if which[i] >= 0:
+            sheet = pictures[which[i]]
+            u, v = (share[inside] @ places[i]).T
+            height, width = sheet.shape[:2]
+            colour = colour * sheet[np.clip((v * height).astype(int), 0, height - 1), np.clip((u * width).astype(int), 0, width - 1)]
+        depth[box][inside] = near[inside]
+        image[box][inside] = np.clip(colour * shade[i] + 0.04, 0, 1)
+        covered[box][inside] = 1
+
+    fine = np.dstack([image, covered]).reshape(SIZE, FINER, SIZE, FINER, 4).mean((1, 3))
+    fine[..., :3] /= np.maximum(fine[..., 3:], 1e-6)
+    return Image.fromarray((np.clip(fine, 0, 1) * 255).round().astype(np.uint8), "RGBA")
+
+
+def draw_item(name):
+    path = os.path.join(ITEMS, name + MODEL)
+    if not os.path.isfile(path):
+        return name, "has no model"
+    try:
+        draw(*read_model(path)).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
+        return name, None
+    except Exception as error:  # one bad item must not stop the others
+        return name, f"{type(error).__name__}: {error}"
+
+
+def main():
+    models = {os.path.basename(path)[:-len(MODEL)] for path in glob.glob(os.path.join(ITEMS, "*" + MODEL))}
+    for path in glob.glob(os.path.join(ITEMS, "*.webp")):
+        if os.path.basename(path)[:-len(".webp")] not in models:
+            os.remove(path)
+    names = sys.argv[1:] or sorted(models)
+    failed = 0
+    with Pool(min(6, os.cpu_count() or 1)) as pool:
+        for name, problem in pool.imap(draw_item, names):
+            if problem:
+                failed += 1
+                print(f"  {name}: {problem}")
+    print(f"{len(names) - failed} of {len(names)} icons drawn")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

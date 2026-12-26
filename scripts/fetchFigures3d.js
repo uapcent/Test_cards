@@ -12,6 +12,7 @@
 //   npm run figures-3d -- --textures njo0009   only write its prints to figures-3d/textures/
 //   npm run held-items                    what they have in their hands, from scripts/held-items.yaml
 //   npm run held-items -- katana          only these items
+//   npm run held-items -- --icons         only draw their icons again, and build nothing
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -171,15 +172,16 @@ async function fetchColours() {
   fs.writeFileSync(config, await response.text());
 }
 
-function runBuilder(...args) {
+function runPython(script, ...args) {
   // the first Python that has what the script needs; several can be installed
   const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);
   if (!python) {
     console.error("No Python with numpy, scipy and Pillow: pip install numpy scipy pillow");
     process.exit(1);
   }
-  return spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...args], { stdio: "inherit" });
+  return spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", script), ...args], { stdio: "inherit" });
 }
+const runBuilder = (...args) => runPython("buildFigures3d.py", ...args);
 
 // ---------- what they hold ----------
 
@@ -192,6 +194,7 @@ if (options.includes("--items")) {
     console.error(`There is no item "${unknown}" in scripts/held-items.yaml.`);
     process.exit(1);
   }
+  if (options.includes("--icons")) process.exit(runPython("itemIcons.py", ...names).status ?? 1);
   // how it is used, so that nobody is left without a stance by an oversight
   const uses = [...Object.keys(STYLES), "none"];
   for (const [name, { use }] of Object.entries(items)) {
@@ -235,7 +238,12 @@ if (options.includes("--items")) {
   await fetchColours();
   writeJson(path.join(OUT, "held-plan.json"), { colours, looks, items: chosenItems, files, all: Object.keys(items) });
   console.log("Building the items");
-  process.exit(runBuilder("--items").status ?? 1);
+  const { status } = runBuilder("--items");
+  if (status !== 0) process.exit(status ?? 1);
+  // for the picker on #/figures-3d
+  console.log("Drawing their icons");
+  const built = names.filter(name => fs.existsSync(path.join(ROOT, "assets", "figures_3d", "items", `${name}.glb.gz`)));
+  process.exit(runPython("itemIcons.py", ...built).status ?? 1);
 }
 
 // ---------- the run ----------
