@@ -29,6 +29,8 @@ export function useReviewStage(figure, { hands, builds }) {
   // a pose stays until another is chosen, also for the next figure
   const [pose, setPose] = useState(null);
   const hold = useRef(null);
+  // whether it stands still only to be like the picture
+  const stilled = useRef(false);
   // another way to stand, tried out on this figure only; again takes it back
   const [idle, setIdle] = useState(null);
   // the hands it has, how it uses its weapon and how it stands without one
@@ -44,14 +46,17 @@ export function useReviewStage(figure, { hands, builds }) {
 
   const choosePose = name => {
     setPose(name);
+    stilled.current = false;
     hold.current = POSES[name] ?? null;
     if (actor.current) actor.current.hold = hold.current;
   };
   const point = from => stage.current?.look(VIEWS[from].map(at => at * further.current), MIDDLE.map(at => at * further.current));
   const lookFrom = from => {
-    // in the picture it stands still; another view lets it go again
-    if (from === "picture") choosePose("stand");
-    else if (view === "picture" && pose === "stand") choosePose(null);
+    // in the picture it stands still; another view lets it go again, also after it was turned by hand
+    if (from === "picture" && hold.current !== POSES.stand) {
+      choosePose("stand");
+      stilled.current = true;
+    } else if (from !== "picture" && stilled.current) choosePose(null);
     setView(from);
     point(from);
   };

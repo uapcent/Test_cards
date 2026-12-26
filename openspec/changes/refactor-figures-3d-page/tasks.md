@@ -1,13 +1,13 @@
 # Tasks
 
-The two left open need three.js running: the rest was checked in Chrome with the 3D drawing replaced by a stand-in.
+First checked in Chrome with the 3D drawing replaced by a stand-in, then with the real 3D.
 
 ## 1. Split the page, with nothing new
 
 - [x] 1.1 Create `src/pages/editor/figures3d/` and move the page there, with the route in `App.jsx`
 - [x] 1.2 Move everything that touches the stage or its actor to `useReviewStage.js`
 - [x] 1.3 Move the list, the hands, the animations and the corrections to their own components
-- [ ] 1.4 Check by hand, with the real 3D: open a figure, turn it, play a move, fall, build, change an item, mark it, show its textures
+- [x] 1.4 Check by hand, with the real 3D: open a figure, turn it, play a move, fall, build, change an item, mark it, show its textures
 
 ## 2. Find a figure
 
@@ -44,7 +44,7 @@ The two left open need three.js running: the rest was checked in Chrome with the
 - [x] 5.4 Put the moves that fit what it holds under the figure
 - [x] 5.5 In Animate, put the poses that are only steps of a move behind "Every pose"
 - [x] 5.6 Check at 1440 × 900 and 1280 × 720 that the figure stays in view in all three tabs, and at 390 px that nothing scrolls sideways
-- [ ] 5.7 Check that the wheel still scrolls the page over the figure in the collection
+- [x] 5.7 Check that the wheel still scrolls the page over the figure in the collection
 
 ## 6. Correct it and keep count
 

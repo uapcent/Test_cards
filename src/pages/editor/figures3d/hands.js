@@ -38,9 +38,10 @@ export function changeHands({ id, name, theme }, change, said) {
       await callDevServer("held-items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...now, name, theme }) });
       saved.set(id, now);
     } catch (problem) {
-      // with a later change waiting, that one says what it holds
-      if (newest.get(id) === now) give(id, saved.get(id));
-      store.set({ undo: null, problem: `${name} (${id}) was not saved: ${problem.message}` });
+      // a later change waiting has all that it holds, so that one decides
+      if (newest.get(id) !== now) return;
+      give(id, saved.get(id));
+      store.set(({ undo }) => ({ undo: undo?.id === id ? null : undo, problem: `${name} (${id}) was not saved: ${problem.message}` }));
     }
   });
   return sending;

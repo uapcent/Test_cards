@@ -98,7 +98,7 @@ Corrections go in `scripts/figures3d.yaml` (its comments explain every field), f
 `npm run figures-3d`, or *Build this figure* for the open one alone. It is not in `data/` because everything there ends up in the site.
 
 *Looks right, next* remembers in `scripts/figure-checks.json` that you looked at a figure, and goes on to the next; *To check*
-leaves the ones still to go. It keeps the fingerprint of the model too, so a figure whose model changed later is to be checked again,
+leaves the ones still to go. Pressing the button again takes the check back; the key *C* only ever goes on. It keeps the fingerprint of the model too, so a figure whose model changed later is to be checked again,
 and marking one as wrong takes its check away.
 
 What is wrong and not in those notes, you

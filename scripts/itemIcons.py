@@ -168,8 +168,6 @@ def draw(corners, colours, places, which, pictures):
 
 def draw_item(name):
     path = os.path.join(ITEMS, name + MODEL)
-    if not os.path.isfile(path):
-        return name, "has no model"
     try:
         draw(*read_model(path)).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
         return name, None
@@ -182,7 +180,10 @@ def main():
     for path in glob.glob(os.path.join(ITEMS, "*.webp")):
         if os.path.basename(path)[:-len(".webp")] not in models:
             os.remove(path)
-    names = sys.argv[1:] or sorted(models)
+    asked = sys.argv[1:] or sorted(models)
+    names = [name for name in asked if name in models]
+    for name in sorted(set(asked) - models):
+        print(f"  {name}: has no model to draw")
     failed = 0
     with Pool(min(6, os.cpu_count() or 1)) as pool:
         for name, problem in pool.imap(draw_item, names):

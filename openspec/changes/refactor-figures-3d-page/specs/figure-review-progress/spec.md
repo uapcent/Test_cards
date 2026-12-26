@@ -13,6 +13,14 @@ The owner SHALL be able to mark a figure as looking right, and the mark SHALL la
 - **WHEN** the owner chooses "Looks right, next"
 - **THEN** the figure is saved as checked and the next one in the list opens
 
+#### Scenario: The key on a checked figure
+- **WHEN** the owner presses `C` on a figure that is checked already
+- **THEN** the next one opens and the check stays
+
+#### Scenario: The key held down
+- **WHEN** the owner keeps `C` pressed
+- **THEN** only the figure that was open is checked
+
 #### Scenario: Carry on another day
 - **WHEN** the owner returns and chooses "To check"
 - **THEN** the list leaves out the figures checked before

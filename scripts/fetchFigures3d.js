@@ -242,8 +242,7 @@ if (options.includes("--items")) {
   if (status !== 0) process.exit(status ?? 1);
   // for the picker on #/figures-3d
   console.log("Drawing their icons");
-  const built = names.filter(name => fs.existsSync(path.join(ROOT, "assets", "figures_3d", "items", `${name}.glb.gz`)));
-  process.exit(runPython("itemIcons.py", ...built).status ?? 1);
+  process.exit(runPython("itemIcons.py", ...names).status ?? 1);
 }
 
 // ---------- the run ----------

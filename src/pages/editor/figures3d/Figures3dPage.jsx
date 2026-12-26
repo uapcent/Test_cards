@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Sheet } from "../../../components/ui/ui.jsx";
 import { heldBy } from "../../../data/heldItems.js";
 import { mark, useFigureMarks } from "../figureMarks.js";
@@ -30,6 +31,8 @@ const KEYS = [
   ["M", "Mark what is wrong"],
   ["Esc", "Empty the search, then leave it"]
 ];
+// held down, only these go on: the others would be done to figures nobody has seen yet
+const GO_ON = ["ArrowUp", "ArrowDown", "+", "-"];
 
 export default function Figures3dPage() {
   const review = useReview();
@@ -62,10 +65,10 @@ export default function Figures3dPage() {
     const { id } = open;
     if ((await checkFigure(id, true)) && next && readView(window.location.hash).id === id) change({ id: next });
   };
-  // what is in a tab is there only after it is drawn
+  // what is in a tab has to be there before it can be focused
   const showTab = (name, then) => {
-    setTab(name);
-    requestAnimationFrame(() => requestAnimationFrame(then));
+    flushSync(() => setTab(name));
+    then();
   };
   const chooseFor = hand => {
     if (!open) return;
@@ -92,7 +95,8 @@ export default function Figures3dPage() {
     "-": () => stage.zoom(1 / 1.3),
     r: () => chooseFor("right"),
     l: () => chooseFor("left"),
-    c: looksRight,
+    // only the button takes a check back, or going through the list would undo the ones there are
+    c: () => (open && isChecked(open) ? go(after) : looksRight()),
     m: () => showTab("fix", () => panel.current?.querySelector(".fm button")?.focus()),
     "?": () => setHelp(true),
     ...Object.fromEntries(Object.keys(VIEWS).map((name, at) => [`${at + 1}`, () => open && stage.lookFrom(name)]))
@@ -109,7 +113,7 @@ export default function Figures3dPage() {
       const act = newest.current[event.key.length === 1 ? event.key.toLowerCase() : event.key];
       if (!act) return;
       event.preventDefault();
-      act();
+      if (!event.repeat || GO_ON.includes(event.key)) act();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

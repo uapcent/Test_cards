@@ -39,7 +39,7 @@ opens large on a click.
 *Instead of* one long page with a sticky figure: the tools would still be 91 buttons in a row, and the figure
 would take the room they need.
 
-Below 1100 px the columns stack, with the list folded behind its search field.
+Below 1100 px the columns stack, with the list in a short box that scrolls.
 
 ### The files
 
@@ -91,6 +91,9 @@ Undo, which sends what was there before to the same endpoint.
 Saves for a figure are sent one after another. If one fails, the hands go back to the last ones that were saved,
 not to those before the click, which may never have been saved either.
 
+The page loads again when somebody else changes `data/held-items.yaml`. When several items are chosen quickly the file is some
+changes behind the page, so `heldItems.js` keeps what the file may say because of the page itself.
+
 *Instead of* a Save button: it would add a step to every figure and could lose work.
 
 ### "Checked" is kept apart from the marks
@@ -126,6 +129,8 @@ The router ignores a change of what follows `?` on the same page, so the page li
 | `?` | show this list |
 
 None works while typing in a field, except `Esc` and the arrows in the figure search.
+Held down, only the arrows and the zoom repeat, or `C` would check figures nobody has seen. On a figure that is
+checked already `C` just goes on; only the button takes a check back.
 
 ### Zoom is an option of the stage
 
