@@ -1731,7 +1731,7 @@ def build_item(job):
         glb.json["nodes"].append(node)
         glb.save(path)
         turn = 0 if item.get("wrist") is False else holding.wrist(parts[0][0])
-        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
+        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"hands": 2} if item.get("hands") == 2 else {}), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
     except Exception as error:  # one bad item must not stop the others
         return name, {"name": item["name"], "use": item["use"], "error": f"{type(error).__name__}: {error}"}
 

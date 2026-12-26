@@ -4,8 +4,9 @@
     python scripts/itemIcons.py katana mug   only these
 
 `npm run held-items` runs it after building. It reads assets/figures_3d/items/<item>.glb.gz and writes
-<item>.webp beside it, for the picker on #/figures-3d; one without a model any more goes. Only numpy
+<item>.webp beside it, for the pickers on #/figures-3d and #/creator; one without a model any more goes. Only numpy
 and Pillow are needed. It is a small renderer of its own: each triangle is filled in turn, and the nearest wins.
+figureParts.py draws with it too.
 The same model always gives the same file.
 """
 import glob
@@ -59,12 +60,17 @@ def placed(node):
     return matrix
 
 
-def read_model(path):
-    """Its triangles, their colours (linear), where their corners are on a picture, which picture (or -1), and the pictures"""
+def open_model(path):
+    """What a model says of itself, and its numbers and pictures"""
     with gzip.open(path) as f:
         data = f.read()
     length = struct.unpack("<I", data[12:16])[0]
-    gltf, binary = json.loads(data[20:20 + length]), data[28 + length:]
+    return json.loads(data[20:20 + length]), data[28 + length:]
+
+
+def shapes_of(gltf, binary):
+    """Every shape of an open model, one after another: the nodes it hangs from by name, its triangles, their colours
+    (linear), where their corners are on its picture, that picture as it is in the file or None, and its material"""
 
     def numbers(index):
         accessor = gltf["accessors"][index]
@@ -80,33 +86,42 @@ def read_model(path):
         source = texture.get("source", texture.get("extensions", {}).get("EXT_texture_webp", {}).get("source"))
         view = gltf["bufferViews"][gltf["images"][source]["bufferView"]]
         start = view.get("byteOffset", 0)
-        return np.asarray(Image.open(io.BytesIO(binary[start:start + view["byteLength"]])).convert("RGB")) / 255
+        return binary[start:start + view["byteLength"]]
 
-    corners, colours, places, which, pictures = [], [], [], [], []
-
-    def walk(index, above):
+    def walk(index, above, names):
         node = gltf["nodes"][index]
         matrix = above @ placed(node)
+        names = (*names, node.get("name") or "")
         for shape in gltf["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
             at = numbers(shape["attributes"]["POSITION"])
             order = numbers(shape["indices"]).astype(int).ravel() if "indices" in shape else np.arange(len(at))
-            looks = gltf["materials"][shape["material"]].get("pbrMetallicRoughness", {}) if "material" in shape else {}
+            material = gltf["materials"][shape["material"]] if "material" in shape else {}
+            looks = material.get("pbrMetallicRoughness", {})
             colour = np.tile(np.array(looks.get("baseColorFactor", [1, 1, 1, 1]), float)[:3], (len(at), 1))
             if "COLOR_0" in shape["attributes"]:
                 colour = colour * numbers(shape["attributes"]["COLOR_0"])[:, :3]
-            place, number = np.zeros((len(at), 2)), -1
+            place, printed = np.zeros((len(at), 2)), None
             if "baseColorTexture" in looks and "TEXCOORD_0" in shape["attributes"]:
-                pictures.append(picture(looks["baseColorTexture"]["index"]))
-                place, number = numbers(shape["attributes"]["TEXCOORD_0"]), len(pictures) - 1
-            corners.append(((matrix[:3, :3] @ at.T).T + matrix[:3, 3])[order].reshape(-1, 3, 3))
-            colours.append(colour[order].reshape(-1, 3, 3).mean(1))
-            places.append(place[order].reshape(-1, 3, 2))
-            which.append(np.full(len(order) // 3, number))
+                place, printed = numbers(shape["attributes"]["TEXCOORD_0"]), picture(looks["baseColorTexture"]["index"])
+            corners = ((matrix[:3, :3] @ at.T).T + matrix[:3, 3])[order].reshape(-1, 3, 3)
+            yield names, corners, colour[order].reshape(-1, 3, 3).mean(1), place[order].reshape(-1, 3, 2), printed, material
         for child in node.get("children", []):
-            walk(child, matrix)
+            yield from walk(child, matrix, names)
 
     for root in gltf["scenes"][gltf.get("scene", 0)]["nodes"]:
-        walk(root, np.eye(4))
+        yield from walk(root, np.eye(4), ())
+
+
+def together(shapes):
+    """Several shapes as one, for draw(): triangles, colours, places, which picture each has (or -1), and the pictures"""
+    corners, colours, places, which, pictures = [], [], [], [], []
+    for _, corner, colour, place, printed, _ in shapes:
+        if printed is not None:
+            pictures.append(np.asarray(Image.open(io.BytesIO(printed)).convert("RGB")) / 255)
+        corners.append(corner)
+        colours.append(colour)
+        places.append(place)
+        which.append(np.full(len(corner), -1 if printed is None else len(pictures) - 1))
     return np.concatenate(corners), np.concatenate(colours), np.concatenate(places), np.concatenate(which), pictures
 
 
@@ -119,9 +134,10 @@ def best_side(points):
     return turned("x", 14) @ turned("z", tilt) @ turn
 
 
-def draw(corners, colours, places, which, pictures):
+def draw(corners, colours, places, which, pictures, view=None):
+    """`view` is the turn it is seen with; without one, whatever shows it best"""
     side = SIZE * FINER
-    seen = corners @ best_side(corners.reshape(-1, 3)).T
+    seen = corners @ (best_side(corners.reshape(-1, 3)) if view is None else view).T
     low, high = seen[..., :2].min((0, 1)), seen[..., :2].max((0, 1))
     scale = side * FILLS / max(high - low)
     x = (seen[..., 0] - (low[0] + high[0]) / 2) * scale + side / 2
@@ -169,7 +185,7 @@ def draw(corners, colours, places, which, pictures):
 def draw_item(name):
     path = os.path.join(ITEMS, name + MODEL)
     try:
-        draw(*read_model(path)).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
+        draw(*together(shapes_of(*open_model(path)))).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
         return name, None
     except Exception as error:  # one bad item must not stop the others
         return name, f"{type(error).__name__}: {error}"
