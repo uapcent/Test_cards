@@ -20,7 +20,8 @@ trading cards' look (see [docs/ui-design.md](docs/ui-design.md#card-editor-local
 It does not exist in a build. These pages save straight into `data/`. Likewise `#/register` (add figures, or a whole set, from a BrickLink code) and `#/check` (what is missing: codes, cutouts, thumbnails); see
 [docs/ui-design.md](docs/ui-design.md#register-and-check-local-only). `#/review-sets` lists where
 the sets and the figures disagree and asks which is true; see
-[docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/figures-3d` shows the
+[docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/rarity` sorts the characters by rarity, two at a time, into
+`data/rarity.yaml`; see [docs/ui-design.md](docs/ui-design.md#rarity-local-only). `#/figures-3d` shows the
 3D figures beside their pictures, to look them over and to correct their prints; see [docs/figures-3d.md](docs/figures-3d.md).
 There you choose what each one holds, which decides how it fights, and whether it also stands that way.
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
@@ -54,7 +55,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `rarity.yaml` how rare each character is, for the battle game. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`, `creator/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
@@ -95,7 +96,7 @@ its cutout, never edited by hand itself.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.
 - [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
 - [docs/game-proposals.md](docs/game-proposals.md) — the battle game now proposed: rarity set by hand per character, roles, factions, and the tactics game to build; not built yet.
-- [docs/game-roster.yaml](docs/game-roster.yaml) — its 335 characters with rarity, role, looks and abilities; a draft to correct by hand, read by nothing yet.
+- [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
 
 ## History in one paragraph
 

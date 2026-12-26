@@ -1,18 +1,15 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { variants } from "../data/collection.js";
 import FigureCredits from "../components/FigureCredits.jsx";
-import { Icon, ThemeIcon } from "../components/icons.jsx";
+import { Icon } from "../components/icons.jsx";
 import { Button, KeyHints, PageHeader } from "../components/ui/ui.jsx";
+import Contender, { entryOf } from "../components/versus/Contender.jsx";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { strike } from "../lib/figureSound.js";
 import { playUi } from "../lib/sound.js";
 import { canDraw3D } from "../lib/webgl.js";
-import "./versus.css";
-
-// It comes with the 3D library, so only when there is a model to show
-const FighterModel = lazy(() => import("../components/FighterModel.jsx"));
 
 const STORAGE_KEY = "ratings";
 const K = 32;
@@ -32,21 +29,7 @@ function buildEntries() {
   const byId = new Map();
   for (const { theme, character, variant } of variants) {
     if (!variant.hasImage) continue;
-    byId.set(variant.id, {
-      id: variant.id,
-      brickLinkId: variant.brickLinkId,
-      name: character.name,
-      label: variant.label,
-      year: variant.year,
-      owned: variant.owned,
-      image: variant.image,
-      cutout: variant.cutout,
-      hasCutout: variant.hasCutout,
-      themeName: theme.name,
-      icon: theme.icon,
-      accent: theme.accent,
-      art: theme.art
-    });
+    byId.set(variant.id, entryOf({ theme, character, variant }));
   }
   return [...byId.values()];
 }
@@ -95,90 +78,6 @@ function Counting({ value }) {
     return () => cancelAnimationFrame(frame);
   }, [value]);
   return Math.round(shown);
-}
-
-// One side of the versus screen. The whole panel is the button. `outcome` is "won" or "lost"
-// while the blow lands, with `change` the points it was worth. `solid` is whether to show the
-// 3D model, of which `next` may come soon; the picture stands there until it has loaded.
-function Contender({ entry, round, side, rank, rating, outcome, change, solid, next, onFail, onPick }) {
-  const [modelOf, setModelOf] = useState(null);
-  const standing = solid && modelOf === entry.brickLinkId;
-  // switched off, and on again: the picture first, once more
-  useEffect(() => {
-    if (!solid) setModelOf(null);
-  }, [solid]);
-  const details = [entry.label || "Standard", entry.year].filter(Boolean).join(" · ");
-  const classes = ["contender", `contender--${side}`];
-  if (!entry.hasCutout) classes.push("contender--photo");
-  if (outcome) classes.push(`contender--${outcome}`);
-  if (standing) classes.push("contender--solid");
-
-  return (
-    <button
-      type="button"
-      className={classes.join(" ")}
-      style={{
-        ...(entry.accent ? { "--theme-accent": entry.accent } : {}),
-        ...(entry.art ? { "--theme-art": `url("${entry.art}")` } : {})
-      }}
-      aria-label={`${entry.name}, ${details}, ${entry.themeName}${rank ? `, ranked ${rank}` : ""}`}
-      data-tick
-      data-sound="none"
-      onClick={onPick}
-    >
-      <span className="contender__backdrop" aria-hidden="true" />
-
-      {/* keyed so each new pair slides in rather than swapping in place; not the 3D stage,
-          which stays for whoever comes next */}
-      <span className="contender__inner">
-        <span className="contender__top" key={`${entry.id}-top`}>
-          <span className="contender__theme">
-            <ThemeIcon name={entry.icon} size={18} />
-            <span>{entry.themeName}</span>
-          </span>
-          <span className="contender__standing">
-            {rank ? (
-              <>
-                <strong>#{rank}</strong> <Counting value={rating} />
-              </>
-            ) : (
-              "Unrated"
-            )}
-          </span>
-        </span>
-
-        <span className="contender__stage">
-          {outcome && <span className="contender__change">{outcome === "won" ? "+" : "−"}{change}</span>}
-          <span className="contender__picture" key={entry.id}>
-            <img className="contender__figure" src={entry.cutout} alt="" />
-            <span className="contender__reflection-clip">
-              <img className="contender__reflection" src={entry.cutout} alt="" />
-            </span>
-          </span>
-          {solid && (
-            <Suspense fallback={null}>
-              <FighterModel id={entry.brickLinkId} round={round} side={side} outcome={outcome} next={next} className="contender__model" onReady={setModelOf} onFail={onFail} />
-            </Suspense>
-          )}
-        </span>
-
-        <span className="contender__plate" key={`${entry.id}-plate`}>
-          <span className="contender__text">
-            <span className="contender__name">{entry.name}</span>
-            <span className="contender__sub">
-              {details}
-              {!entry.owned && (
-                <span className="contender__lock">
-                  <Icon name="lock" size={13} /> Not owned
-                </span>
-              )}
-            </span>
-          </span>
-          <kbd aria-hidden="true">{side === "left" ? "←" : "→"}</kbd>
-        </span>
-      </span>
-    </button>
-  );
 }
 
 // Two figures, one question. Every vote moves both ratings, chess style, and the leaderboard
@@ -275,6 +174,14 @@ export default function VersusPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
+  const standingOf = ({ id }) =>
+    rankOf.has(id) ? (
+      <>
+        <strong>#{rankOf.get(id)}</strong> <Counting value={ratings[id].rating} />
+      </>
+    ) : (
+      "Unrated"
+    );
   const winnerRank = lastRound && rankOf.get(lastRound.winner.id);
 
   return (
@@ -293,8 +200,8 @@ export default function VersusPage() {
             entry={pair[0]}
             round={pair}
             side="left"
-            rank={rankOf.get(pair[0].id)}
-            rating={ratings[pair[0].id].rating}
+            standing={standingOf(pair[0])}
+            note={rankOf.has(pair[0].id) && `ranked ${rankOf.get(pair[0].id)}`}
             outcome={striking && (striking === pair[0].id ? "won" : "lost")}
             change={lastRound?.change}
             solid={inside}
@@ -318,8 +225,8 @@ export default function VersusPage() {
             entry={pair[1]}
             round={pair}
             side="right"
-            rank={rankOf.get(pair[1].id)}
-            rating={ratings[pair[1].id].rating}
+            standing={standingOf(pair[1])}
+            note={rankOf.has(pair[1].id) && `ranked ${rankOf.get(pair[1].id)}`}
             outcome={striking && (striking === pair[1].id ? "won" : "lost")}
             change={lastRound?.change}
             solid={inside}

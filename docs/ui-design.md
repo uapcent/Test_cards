@@ -449,6 +449,25 @@ Like the card editor it edits in memory until you press *Save*. An answer that c
 the browser's `localStorage`, not in the data, so the question stays away without the
 files carrying a flag for it; *Show answered* brings them back.
 
+## Rarity (local only)
+
+**`#/rarity`** sorts the characters of a theme by rarity, two at a time, on the Versus screen: *Who would you rather pull?* It
+writes `data/rarity.yaml`, which the [battle game](game-proposals.md#1-rarity-belongs-to-the-character) is meant to use. The cards do not yet.
+
+- **As few questions as the rarity needs.** Legendaries and Epics get an exact order, by a binary search that starts in the rarity
+  they have now. A Rare is only asked whether it beats the lowest Epic. A Common is a nameless kind, which is a fact and not a contest. That
+  is 400 to 600 questions for all 312 named characters, depending on how good the first draft was; a full order would take about 1,300.
+- **A rarity has so many places,** so whoever climbs into it pushes the lowest one out. The line at the bottom says who, with a button
+  to leave them there and have one place more. **+** and **−** in the list do that at any time. One more Epic asks all the Rares again,
+  because nobody knows which of them is the best.
+- **A new figure comes first,** as *Who is this?* Another look of somebody takes no comparing, a nameless kind neither, and
+  somebody new takes a handful of questions. *Check* lists the figures that are still in no line.
+- **Pictures only, and no blow.** With hundreds of answers in a row, the 0.6 s of Versus would be most of the time.
+- It saves whenever somebody has their place, so there is no *Save* button. *Undo* takes back answer after answer, in the file too.
+
+The code is in `src/pages/editor/rarity/`; `raritySort.js` decides who meets whom and is checked by `tests/raritySort.test.js`. The
+page does not import the file, or each save would load it again.
+
 ## 3D figures (local only)
 
 **`#/figures-3d`** is for looking over the 3D models one by one. One screen in three columns, of which only the outer two scroll,

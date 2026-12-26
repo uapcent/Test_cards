@@ -2,7 +2,8 @@
 
 Nothing here is built, and every number is a first guess. The first version had three games. The owner turned the auto-battler
 down on 26 December 2026 and asked for characters that each feel unique. So this version starts from the characters, and then gives
-the two games that are left. The characters themselves are in [game-roster.yaml](game-roster.yaml), a draft to correct by hand.
+the two games that are left. How rare each character is, is in [data/rarity.yaml](../data/rarity.yaml), and what
+it can do in [game-roster.yaml](game-roster.yaml): both drafts, the first to be sorted on [`#/rarity`](ui-design.md#rarity-local-only).
 
 | Do | Don't |
 | --- | --- |
@@ -201,8 +202,8 @@ the Joker's present are about *places*. Take it if playing soon matters more. Th
 
 ## 5. In what order
 
-1. **Correct the roster.** Move whoever is in the wrong rarity. Start with the Legendaries and Epics; there are 100.
-2. **Use it for the cards**: rarity from the roster, scarcity only for the look, character first in the packs. Useful before there is any game, but it changes the
+1. **Sort the rarities** on [`#/rarity`](ui-design.md#rarity-local-only), two characters at a time. Then correct the abilities of whoever moved.
+2. **Use it for the cards**: rarity from `data/rarity.yaml`, scarcity only for the look, character first in the packs. Useful before there is any game, but it changes the
    rarity of 365 of the 526 cards on the site.
 3. **One board, flat, no 3D:** Vader, Zane, Qui-Gon, Rex, Gonk Droid and the Joker against Uruk-hai and Skeletons. If pushing them into each other is not fun with six, 335 will
    not help.

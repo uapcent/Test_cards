@@ -69,6 +69,10 @@ on the owner's computer that is `py`, not `python`, so use `py scripts/makeCutou
    [references/fix-3d.md](references/fix-3d.md) says. A bad model is worse than none, because the
    picture stands in when there is none.
 
+7. Give it a line in `data/rarity.yaml`. If it is only another look of a character that is there, add its ID to that line; if it is one
+   of a nameless kind (a skeleton, a clone), to that kind under `common`. Somebody new is for the owner to compare, on `#/rarity`
+   under `npm run dev`: say so, and do not choose a rarity for them. They come up there by themselves.
+
 The owner can do the same without you on `#/register`, under `npm run dev`.
 
 ## Add a set

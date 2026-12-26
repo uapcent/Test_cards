@@ -25,8 +25,8 @@ const PAGES = {
 };
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers
-// new figures, the one that checks the collection and the one that reviews the sets. They
-// are added only when import.meta.env.DEV is true; Vite turns that into `false` in a build
+// new figures, the ones that check the collection, the sets, the rarities and the 3D figures.
+// They are added only when import.meta.env.DEV is true; Vite turns that into `false` in a build
 // and drops the dead branch, so they (and the YAML library they need) are never shipped.
 const WORKSHOP = [];
 if (import.meta.env.DEV) {
@@ -35,6 +35,7 @@ if (import.meta.env.DEV) {
     { route: "register", label: "Register", Page: lazy(() => import("./pages/editor/RegisterPage.jsx")) },
     { route: "check", label: "Check", Page: lazy(() => import("./pages/editor/CheckPage.jsx")) },
     { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) },
+    { route: "rarity", label: "Rarity", Page: lazy(() => import("./pages/editor/rarity/RarityPage.jsx")) },
     { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/figures3d/Figures3dPage.jsx")) }
   );
 }

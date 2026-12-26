@@ -1,25 +1,22 @@
-# The characters of the battle game: a draft to correct by hand. Nothing reads this file yet; the reasoning is in
+# What the characters of the battle game can do: a draft to correct by hand. Nothing reads this file yet; the reasoning is in
 # docs/game-proposals.md.
 #
-# To change how rare somebody is, move the entry to another of the four lists. How rare a character is decides how strong
-# and how complex it is. All of its looks count as the same character, whatever they cost or came in.
+# How rare each one is, and which figures are its looks, is in data/rarity.yaml under the same name; sort that on #/rarity.
+# How many lines somebody should have follows from it: a Legendary has a passive, two moves, and one move `once` a fight;
+# an Epic has two lines and a Rare one. A Common is a kind, not a person: one line for all of them.
 #
 #   role    guard      takes hits, holds ground
 #           striker    does damage
 #           helper     makes others better, heals, builds
 #           trickster  moves and stops the enemy, sets traps
-#   looks   BrickLink IDs. To split one off, give it an entry of its own
-#   does    a line for each thing it can do. A Legendary has a passive, two moves, and one move `once` a fight;
-#           an Epic has two lines and a Rare one. A Common is a kind, not a person: one line for all of them
+#   does    a line for each thing it can do
 #
 # Left out, because they have no picture and so no card: Jean Grey, Professor X, The Thing, Groot, Electro, Killer Croc,
 # Mad Hatter, Clayface, Hush, Zatanna, Black Adam and the Orc Warrior.
 
-legendary:
-  # ---------- Marvel ----------
+marvel:
   "Iron Man":
     role: striker
-    looks: [sh0565, sh0232, sh0213, sh0229, sh0164, sh0823]
     does:
       - "Flies over walls and figures"
       - "Repulsor: 2, and pushes 1"
@@ -27,7 +24,6 @@ legendary:
       - "once, Unibeam: 4 to everyone in a line"
   "Hulk":
     role: guard
-    looks: [sh0013]
     does:
       - "Each hit he takes: +1 damage this fight"
       - "Smash: 2, and 1 to all around it"
@@ -35,7 +31,6 @@ legendary:
       - "once, Thunderclap: 2 to everyone near, and pushes them 2"
   "Captain America":
     role: guard
-    looks: [sh0177]
     does:
       - "Friends beside him get Shield 1 each round"
       - "Shield throw: 1, bounces to 2 more"
@@ -43,7 +38,6 @@ legendary:
       - "once, Assemble: every friend strikes right now"
   "Thanos":
     role: striker
-    looks: [sh0504]
     does:
       - "Whoever falls gives him a stone: +1 damage"
       - "Fist: 2, and breaks walls"
@@ -51,16 +45,257 @@ legendary:
       - "once, Snap, with 3 stones: the weaker half of the enemies falls"
   "Spider-Man":
     role: trickster
-    looks: [sh0038]
     does:
       - "Dodges the first strike at him each round, and you see it"
       - "Web: an enemy within 4 cannot move or strike"
       - "Swing: up to 5 tiles, kicks for 2"
       - "once, Web everything: no enemy moves next round"
-  # ---------- DC Comics ----------
+  "Thor":
+    role: striker
+    does:
+      - "Hammer: 2 there, 1 to all it passes on the way back"
+      - "Lightning jumps to wet or metal neighbours"
+  "Doctor Strange":
+    role: trickster
+    does:
+      - "Portal: links two tiles for the whole squad"
+      - "Sees strikes 2 rounds ahead"
+  "Scarlet Witch":
+    role: trickster
+    does:
+      - "Swaps the strikes of two enemies"
+      - "Hex: her target's next hit hurts itself"
+  "Magneto":
+    role: trickster
+    does:
+      - "Moves Robots and whoever holds metal, 3 tiles"
+      - "Shots stop in front of him"
+  "Wolverine":
+    role: striker
+    does:
+      - "Heals 2 each round"
+      - "Two strikes of 1, and 1 more each round he stays beside them"
+  "Deadpool":
+    role: striker
+    does:
+      - "Gets up again, every time, one round later"
+      - "Shoots twice, once at the wrong moment: the enemy's turn"
+  "Black Panther":
+    role: striker
+    does:
+      - "Stores every hit he takes"
+      - "Lets it all out at once around him"
+  "Doctor Doom":
+    role: guard
+    does:
+      - "Doombot: the first to fall was only a copy"
+      - "Shield 1 for each enemy he can see"
+  "Loki":
+    role: trickster
+    does:
+      - "Leaves a double; enemies strike either"
+      - "Takes the look and strike of any figure"
+  "Miles Morales":
+    role: striker
+    does:
+      - "Vanishes after he strikes"
+      - "Venom blast: 2, and no strike"
+  "Venom":
+    role: striker
+    does:
+      - "Eats an enemy with 2 health or less"
+      - "Heals what it had left"
+  "Dr. Octopus":
+    role: guard
+    does:
+      - "Four arms: strikes four different tiles"
+      - "Holds whoever he hits"
+  "Captain Marvel":
+    role: striker
+    does:
+      - "Drinks in shots at her"
+      - "Gives it all back in one line"
+  "Ultron":
+    role: trickster
+    does:
+      - "When he falls he moves into another Robot"
+      - "Robots beside him do 1 more damage"
+  "Hawkeye":
+    role: striker
+    does:
+      - "Chooses an arrow: fire, rope or push"
+  "Black Widow":
+    role: trickster
+    does:
+      - "Enemy strikes beside her hit someone else"
+  "Vision":
+    role: guard
+    does:
+      - "Solid or air, you choose: nothing gets through, or he does"
+  "Falcon":
+    role: helper
+    does:
+      - "Carries a friend 4 tiles"
+  "Moon Knight":
+    role: striker
+    does:
+      - "Hits harder every second round"
+  "Winter Soldier":
+    role: striker
+    does:
+      - "Hits twice whoever is alone"
+  "Daredevil":
+    role: striker
+    does:
+      - "Sees through walls and hiding"
+  "Storm":
+    role: trickster
+    does:
+      - "Wind and rain: 3 by 3 tiles wet, Flyers move 2 more"
+  "Quicksilver":
+    role: striker
+    does:
+      - "Acts before the enemy shows its plan"
+  "Cyclops":
+    role: striker
+    does:
+      - "A beam that bounces off one wall"
+  "Spider-Gwen":
+    role: striker
+    does:
+      - "Strikes twice if she moved 4 tiles"
+  "Spider-Man 2099":
+    role: striker
+    does:
+      - "Claws: his target cannot heal"
+  "Spider-Punk":
+    role: trickster
+    does:
+      - "Loud: all enemies beside him lose Shield"
+  "Peter B. Parker":
+    role: helper
+    does:
+      - "A friend who misses a turn gets his"
+  "Mayday Parker":
+    role: trickster
+    does:
+      - "Too cute: Brutes will not strike her"
+  "Spider-Man India":
+    role: striker
+    does:
+      - "Ties two enemies: what hits one, hits both"
+  "Web-Slinger":
+    role: striker
+    does:
+      - "Ropes an enemy and rides it 3 tiles"
+  "Werewolf Spider-Man":
+    role: striker
+    does:
+      - "Turns wild below half health: +2"
+  "Mr. Fantastic":
+    role: guard
+    does:
+      - "Stands on 3 tiles at once"
+  "Invisible Woman":
+    role: guard
+    does:
+      - "Hides a friend, or puts a wall nobody sees"
+  "Human Torch":
+    role: striker
+    does:
+      - "Burns every tile he flies over"
+  "War Machine":
+    role: striker
+    does:
+      - "Does not move: shoots 3 times"
+  "Kate Bishop":
+    role: striker
+    does:
+      - "An arrow that splits in two"
+  "She-Hulk":
+    role: guard
+    does:
+      - "Throws whoever strikes her"
+  "Nova":
+    role: striker
+    does:
+      - "Flies through a line, 1 each"
+  "Ms. Marvel":
+    role: guard
+    does:
+      - "Big fist: hits 2 by 2 tiles"
+  "Star-Lord":
+    role: helper
+    does:
+      - "Music: friends beside him move 2 more"
+  "Gamora":
+    role: striker
+    does:
+      - "3 to whoever is Marked"
+  "Drax":
+    role: guard
+    does:
+      - "Cannot be moved, tricked or charmed"
+  "Rocket Raccoon":
+    role: striker
+    does:
+      - "Leaves a bomb that goes off next round"
+  "Crossbones":
+    role: striker
+    does:
+      - "Takes a hit to give 3"
+  "Ghost Rider":
+    role: striker
+    does:
+      - "The more his target has hurt you, the more it burns"
+  "Adam Warlock":
+    role: helper
+    does:
+      - "Shares health between two friends"
+  "Green Goblin":
+    role: striker
+    does:
+      - "Pumpkin bomb: 1 on 5 tiles"
+  "Mysterio":
+    role: trickster
+    does:
+      - "Shows enemies a wall that is not there"
+  "Sandman":
+    role: guard
+    does:
+      - "Turns to sand: a tile that holds feet"
+  "Lizard":
+    role: striker
+    does:
+      - "Grows back 1 health each round"
+  "Vulture":
+    role: striker
+    does:
+      - "Drops an enemy on another"
+  "Agatha Harkness":
+    role: trickster
+    does:
+      - "Takes a Wizard's ability for a round"
+  "Nick Fury":
+    role: helper
+    does:
+      - "One friend more in the squad, at its cost"
+  "J. Jonah Jameson":
+    role: trickster
+    does:
+      - "Shouts: an enemy turns to look at him"
+  "Combat Robot":
+    role: striker
+    does:
+      - "Copies the strike of the Robot before it"
+  "Driver":
+    role: striker
+    does:
+      - "Runs over a line, then has to stop"
+
+dc:
   "Batman":
     role: trickster
-    looks: [sh0151, sh0329, sh0402, sh0217, sh0146, coltlbm03, sh0786, tlm090, sh1121, sh1115]
     does:
       - "Beside a wall he cannot be targeted"
       - "Batarang: 1, and a Mark"
@@ -68,7 +303,6 @@ legendary:
       - "once, I'm Batman: all who see him lose their strike"
   "Superman":
     role: guard
-    looks: [sh1055, sh0219]
     does:
       - "Takes one hit a round for a friend within 3"
       - "Heat vision: 2 in a line"
@@ -76,7 +310,6 @@ legendary:
       - "once, Faster than a bullet: 3 to a whole line, pushed to the end"
   "Wonder Woman":
     role: guard
-    looks: [sh0150, sh0456]
     does:
       - "Shots at her go back"
       - "Lasso: holds an enemy within 3 where it is"
@@ -84,16 +317,238 @@ legendary:
       - "once, Amazon: every friend gets Shield 3"
   "The Joker":
     role: trickster
-    looks: [dim017, sh0353]
     does:
       - "Drops a trap beside him when he is hit"
       - "Buzzer: 1, and no strike"
       - "Present: whoever steps on it takes 3"
       - "once, Last laugh: every announced strike turns round"
-  # ---------- Ninjago ----------
+  "Green Lantern (Hal Jordan)":
+    role: trickster
+    does:
+      - "Makes a wall, a bridge or a fist, anywhere"
+      - "They last while he is not hit"
+  "The Flash":
+    role: striker
+    does:
+      - "Moves as far as he likes"
+      - "Strikes for 1 everyone he passes"
+  "Aquaman":
+    role: guard
+    does:
+      - "Floods 6 tiles"
+      - "In water he strikes twice and heals 1"
+  "Harley Quinn":
+    role: trickster
+    does:
+      - "Hammer: 2, and pushes 2"
+      - "Whoever hits something on the way gets a Mark"
+  "Lex Luthor":
+    role: helper
+    does:
+      - "Pays: a Common of yours acts twice"
+      - "Kryptonite: an enemy's abilities stop for a round"
+  "Catwoman":
+    role: trickster
+    does:
+      - "Steals Shield, and what an enemy holds"
+      - "Moves after she strikes"
+  "Bane":
+    role: guard
+    does:
+      - "Venom: +2 damage for 2 rounds, then he rests one"
+      - "Breaks: his target loses half its moves"
+  "Robin (Dick Grayson)":
+    role: helper
+    does:
+      - "Strikes whoever a friend just struck"
+  "Robin (Tim Drake)":
+    role: trickster
+    does:
+      - "Shows where enemies will go next"
+  "Robin (Damian Wayne)":
+    role: striker
+    does:
+      - "+2 if nobody helps him"
+  "Nightwing":
+    role: striker
+    does:
+      - "Two batons: strikes, jumps over, strikes"
+  "Red Hood":
+    role: striker
+    does:
+      - "Comes back once, with 2 more damage"
+  "Batgirl":
+    role: helper
+    does:
+      - "Switches off a turret or a Robot"
+  "Green Lantern (Guy Gardner)":
+    role: striker
+    does:
+      - "A green fist: 2, and pushes 3"
+  "Hawkman":
+    role: striker
+    does:
+      - "Dives: +1 for each tile he flew"
+  "Hawkgirl":
+    role: striker
+    does:
+      - "Mace breaks walls and magic"
+  "Cyborg":
+    role: guard
+    does:
+      - "His arm: cannon or shield, you choose"
+  "Martian Manhunter":
+    role: trickster
+    does:
+      - "Looks like an enemy; they strike each other"
+  "Supergirl":
+    role: guard
+    does:
+      - "Stands in front of a friend within 3"
+  "Superboy":
+    role: guard
+    does:
+      - "Holds a wall, or an enemy, up in the air"
+  "Plastic Man":
+    role: trickster
+    does:
+      - "Becomes a wall, a bridge or a trampoline"
+  "Blue Beetle":
+    role: helper
+    does:
+      - "Picks a new weapon each round"
+  "Jay Garrick":
+    role: helper
+    does:
+      - "Gives a friend his speed: +4 tiles"
+  "Scarecrow":
+    role: guard
+    does:
+      - "Enemies beside him run"
+  "Two Face":
+    role: striker
+    does:
+      - "Coin, shown first: 4 damage or none"
+  "Poison Ivy":
+    role: trickster
+    does:
+      - "Plants grow on 4 tiles and hold feet"
+  "The Penguin":
+    role: trickster
+    does:
+      - "A penguin walks to an enemy and goes off"
+  "Mr Freeze":
+    role: trickster
+    does:
+      - "Freezes one enemy solid for a round"
+  "The Riddler":
+    role: trickster
+    does:
+      - "Hides 3 traps; you know which are real"
+  "Sinestro":
+    role: trickster
+    does:
+      - "Whoever is hurt strikes for 1 less"
+  "Condiment King":
+    role: trickster
+    does:
+      - "Ketchup and mustard: slippery tiles"
+  "Deathstroke":
+    role: striker
+    does:
+      - "Strikes back at everyone who strikes him"
+  "Gorilla Grodd":
+    role: guard
+    does:
+      - "Orders a Brute, yours or theirs, to strike"
+  "Black Manta":
+    role: striker
+    does:
+      - "Eye beams: a line, through walls"
+  "Bizarro":
+    role: guard
+    does:
+      - "Heals from hits, is hurt by healing"
+  "Metamorpho":
+    role: guard
+    does:
+      - "Turns to metal, water or gas"
+  "Reverse Flash":
+    role: striker
+    does:
+      - "Undoes an enemy's heal, and yours"
+  "Captain Cold":
+    role: trickster
+    does:
+      - "Makes the floor in front of him ice"
+  "Commissioner Gordon":
+    role: helper
+    does:
+      - "Lights the signal: Batman or a friend comes at once"
+  "Alfred Pennyworth":
+    role: helper
+    does:
+      - "Tea at the right time: heals a hurt friend 2 each round"
+  "Huntress":
+    role: striker
+    does:
+      - "A crossbow bolt that pins"
+  "Black Canary":
+    role: trickster
+    does:
+      - "Scream: pushes everyone in front 2"
+  "Captain Boomerang":
+    role: striker
+    does:
+      - "Hits on the way out, and on the way back"
+  "Killer Moth":
+    role: trickster
+    does:
+      - "Glue on one enemy: it cannot move"
+  "Ra's Al Ghul":
+    role: helper
+    does:
+      - "Lazarus: a fallen friend returns with 1"
+  "Talia Al Ghul":
+    role: striker
+    does:
+      - "Strikes for 3, from behind only"
+  "General Zod":
+    role: striker
+    does:
+      - "Kneel: a weaker enemy loses its turn"
+  "Shazam":
+    role: striker
+    does:
+      - "Shazam! Small until he says it, then strong"
+  "Brainiac":
+    role: trickster
+    does:
+      - "Shrinks an enemy: 1 damage, 1 health less"
+  "Bruce Wayne":
+    role: helper
+    does:
+      - "Buys a second reward after the fight"
+  "Dick Grayson":
+    role: striker
+    does:
+      - "Acrobat: jumps over anyone"
+  "Clark Kent":
+    role: helper
+    does:
+      - "Weak, until a friend is about to fall"
+  "Lois Lane":
+    role: helper
+    does:
+      - "Finds an enemy's weak spot: a Mark"
+  "Green Arrow":
+    role: striker
+    does:
+      - "Boxing glove arrow: 1, and pushes 3"
+
+ninjago:
   "Kai":
     role: striker
-    looks: [njo0007, njo0009, njo0121, njo0360, njo0492, njo1008, njo0997, njo1015]
     does:
       - "What he hits Burns"
       - "Changes suit once a round: each is another ability"
@@ -101,7 +556,6 @@ legendary:
       - "once, Spinjitzu: through 4 enemies, 2 each"
   "Lloyd":
     role: striker
-    looks: [njo0123, njo0209, njo0853, njo1005]
     does:
       - "His strikes also hit whoever is behind"
       - "Changes suit once a round: each is another ability"
@@ -109,16 +563,208 @@ legendary:
       - "once, Golden power: 2 to every enemy in 3 columns"
   "Sensei Wu":
     role: helper
-    looks: [njo0354, njo0064, njo0996]
     does:
       - "Friends beside him move 1 further"
       - "Tea: heals 3"
       - "Staff: 1, and trips: no move next round"
       - "once, Lesson: a friend's once-a-fight move is ready again"
-  # ---------- Star Wars ----------
+  "Jay":
+    role: striker
+    does:
+      - "Lightning jumps to a second enemy"
+      - "Changes suit once a round"
+  "Zane":
+    role: trickster
+    does:
+      - "Freezes 4 tiles in a line; what is pushed, slides"
+      - "Changes suit once a round"
+  "Cole":
+    role: guard
+    does:
+      - "Raises a wall of earth"
+      - "Changes suit once a round"
+  "Nya":
+    role: helper
+    does:
+      - "Floods 4 tiles, and washes fire off friends"
+      - "Changes suit once a round"
+  "Lord Garmadon":
+    role: striker
+    does:
+      - "Four arms: hits everything beside him"
+      - "Raises a Skeleton from any bricks"
+  "First Spinjitzu Master":
+    role: helper
+    does:
+      - "Gives a friend an element of your choice"
+      - "Spinjitzu: 1 to all he passes"
+  "Samukai":
+    role: striker
+    does:
+      - "Four blades, four strikes of 1"
+      - "Undead beside him do 1 more damage"
+  "Morro":
+    role: trickster
+    does:
+      - "Wind: pushes a whole row 2"
+      - "Takes over an enemy for a round, if it has 2 health or less"
+  "Harumi":
+    role: trickster
+    does:
+      - "Enemies think she is theirs until she strikes"
+      - "The first strike does 4"
+  "Bonezai":
+    role: trickster
+    does:
+      - "Throws his bones: 1, and slows"
+  "Chopov":
+    role: guard
+    does:
+      - "Holds an enemy's weapon"
+  "Frakjaw":
+    role: striker
+    does:
+      - "Flail: hits 3 tiles around him"
+  "Krazi":
+    role: striker
+    does:
+      - "Runs at the nearest enemy, always, for 3"
+  "Nuckal":
+    role: trickster
+    does:
+      - "Laughs, and pushes someone"
+  "Wyplash":
+    role: helper
+    does:
+      - "Watches behind: no surprise for friends"
+  "Dareth":
+    role: guard
+    does:
+      - "Pretends so well that enemies waste a turn"
+  "Ronin":
+    role: striker
+    does:
+      - "Works for bricks: 1 brick, 1 strike more"
+  "Pixal":
+    role: helper
+    does:
+      - "Robots beside her get Shield 1"
+  "Clouse":
+    role: trickster
+    does:
+      - "Opens a hole that moves away whoever enters"
+  "Chen":
+    role: trickster
+    does:
+      - "Copies an element used this round"
+  "Cyren":
+    role: trickster
+    does:
+      - "Sings: an enemy walks to her"
+  "Flintlocke":
+    role: striker
+    does:
+      - "Shoots over walls"
+  "General Vex":
+    role: guard
+    does:
+      - "Freezes himself and the enemy beside him"
+  "Drix":
+    role: guard
+    does:
+      - "Charges in a line, does not stop"
+  "Wildfire":
+    role: striker
+    does:
+      - "Leaves fire where she rode"
+  "Lil' Nelson":
+    role: helper
+    does:
+      - "Brave for one round: any friend's strike"
+  "Master of Earth":
+    role: striker
+    does:
+      - "Shakes the ground: 1 around him"
+  "Maya":
+    role: striker
+    does:
+      - "A wave: pushes 3 side by side"
+  "Ray":
+    role: striker
+    does:
+      - "Sharpens a Blade: +1 for the fight"
+  "Libber, Master of Lightning":
+    role: striker
+    does:
+      - "Shocks everyone holding metal"
+  "Dr. Julien":
+    role: helper
+    does:
+      - "Rebuilds a fallen Robot"
+  "Dr. Sanders Saunders":
+    role: trickster
+    does:
+      - "Not who he seems: changes sides of the board"
+  "Faith":
+    role: striker
+    does:
+      - "Chains an enemy to its tile"
+  "Loyalist Leader":
+    role: striker
+    does:
+      - "Loses 1 health, does 2 more"
+  "Mystake":
+    role: trickster
+    does:
+      - "Tea that makes her look like anyone"
+  "Young Acronix":
+    role: trickster
+    does:
+      - "Skips an enemy one round ahead"
+  "Young Garmadon":
+    role: striker
+    does:
+      - "Stronger beside his brother Wu"
+  "Young Krux":
+    role: trickster
+    does:
+      - "Puts an enemy back where it was"
+  "Young Wu":
+    role: helper
+    does:
+      - "Learns: +1 health for each fight won"
+  "Skeleton":
+    role: striker
+    does:
+      - "Gets up again once"
+  "Serpentine":
+    role: trickster
+    does:
+      - "Its bite hurts for 2 rounds"
+  "Stone Warrior":
+    role: guard
+    does:
+      - "Nothing pushes it"
+  "Beast Warrior":
+    role: striker
+    does:
+      - "+1 for each other one beside its target"
+  "Cultist":
+    role: striker
+    does:
+      - "+1 beside its leader"
+  "Restless Dead":
+    role: trickster
+    does:
+      - "Walks through walls and figures"
+  "Townsfolk":
+    role: helper
+    does:
+      - "In the way: takes one hit for a friend"
+
+star-wars:
   "Darth Vader":
     role: guard
-    looks: [sw1273, sw1483]
     does:
       - "Enemies beside him cannot move away"
       - "Choke: an enemy within 3 loses its strike"
@@ -126,7 +772,6 @@ legendary:
       - "once, No escape: pulls every enemy 2 tiles closer, then 3 to all beside him"
   "Luke Skywalker":
     role: striker
-    looks: [sw0778, sw1203, sw0295, sw1199, sw0971, sw1262]
     does:
       - "+1 damage for each friend who has fallen"
       - "Leap: lands beside anyone within 4, strikes 2"
@@ -134,7 +779,6 @@ legendary:
       - "once, I am a Jedi: nobody strikes this round, friends heal 2"
   "Yoda":
     role: trickster
-    looks: [sw0707]
     does:
       - "Cannot be hit from further than 1 tile"
       - "Lift: moves anyone, or a wall, 3 tiles"
@@ -142,7 +786,6 @@ legendary:
       - "once, Do or do not: every friend may move again"
   "Han Solo":
     role: striker
-    looks: [sw0539, sw1204, sw0356, sw0709, sw0644]
     does:
       - "Shoots first: 1 to whoever is about to hit him"
       - "Quick draw: 2 to two enemies"
@@ -150,7 +793,6 @@ legendary:
       - "once, Never tell me the odds: 2 to every enemy he can see"
   "Chewbacca":
     role: guard
-    looks: [sw0532]
     does:
       - "A friend beside him is hit: he hits back for 2"
       - "Bowcaster: 2, and pushes 1"
@@ -158,7 +800,6 @@ legendary:
       - "once, Let the Wookiee win: an enemy beside him loses its weapon for good"
   "Boba Fett":
     role: striker
-    looks: [sw1245]
     does:
       - "Flies over walls and figures"
       - "Rope: pulls an enemy from 4 tiles away"
@@ -166,7 +807,6 @@ legendary:
       - "once, Bounty: one enemy stays Marked; when it falls, he acts again"
   "Obi-Wan Kenobi":
     role: guard
-    looks: [sw0812, sw1255, sw1424, sw0449, sw0362]
     does:
       - "Blocks the first hit each round on him or a friend beside him"
       - "Mind trick: turns an enemy's strike another way"
@@ -174,16 +814,188 @@ legendary:
       - "once, High ground: 2 rounds on his tile, nothing hurts or moves him"
   "Princess Leia":
     role: helper
-    looks: [sw0337, sw0878, sw0407, sw1389]
     does:
       - "Friends beside her do 1 more damage"
       - "Order: a friend strikes right now"
       - "Stun shot: 1, and no move next round"
       - "once, Only hope: a fallen friend returns at full health"
-  # ---------- Lord of the Rings ----------
+  "Darth Maul":
+    role: striker
+    does:
+      - "Strikes in front and behind at once"
+      - "The first time he would fall, he gets up angrier"
+  "Anakin Skywalker":
+    role: striker
+    does:
+      - "+1 damage each round, for him"
+      - "From round 4, hurts a friend beside him too"
+  "Ahsoka Tano":
+    role: striker
+    does:
+      - "Strikes, moves, strikes again"
+      - "Cannot be held or slowed"
+  "Mace Windu":
+    role: striker
+    does:
+      - "Hits harder the stronger his target is"
+      - "Shatters Shields"
+  "Chancellor Palpatine":
+    role: trickster
+    does:
+      - "Lightning: 1 each round while he holds it"
+      - "An enemy he hurt must strike its own side once"
+  "General Grievous":
+    role: striker
+    does:
+      - "Four sabers: four strikes"
+      - "Takes the blade of whoever he beats: +1"
+  "Count Dooku":
+    role: guard
+    does:
+      - "Duel: one enemy may fight only him"
+      - "Wins every exchange with a Blade"
+  "Ben Kenobi":
+    role: helper
+    does:
+      - "Lets himself be beaten: friends get +2 for the fight"
+      - "Still speaks: heals 1 a round after that"
+  "Qui-Gon Jinn":
+    role: trickster
+    does:
+      - "Pushes or pulls anyone 2 tiles, from 3 away"
+      - "Calm: heals 1 if he did not strike"
+  "R2-D2":
+    role: helper
+    does:
+      - "Repairs a Robot or a wall fully"
+      - "Zap: an enemy Robot skips its turn"
+  "Captain Rex":
+    role: striker
+    does:
+      - "Watches a line: 2 to whoever crosses it"
+      - "Shooters beside him watch too"
+  "Rey":
+    role: striker
+    does:
+      - "Copies the last ability a friend used"
+      - "Staff: 1 to two enemies side by side"
+  "Jango Fett":
+    role: striker
+    does:
+      - "Two pistols, two targets"
+      - "Jetpack: away after he shoots"
+  "Jar Jar Binks":
+    role: trickster
+    does:
+      - "Trips: whoever stands beside him falls, friend or not"
+  "Queen Amidala":
+    role: helper
+    does:
+      - "A handmaid takes the hit instead"
+  "Captain Panaka":
+    role: striker
+    does:
+      - "Protects a Bystander: shoots who targets it"
+  "Padmé Amidala":
+    role: striker
+    does:
+      - "Shoots a rope to a wall and climbs"
+  "Anakin Skywalker, the boy":
+    role: helper
+    does:
+      - "Podracer: takes a friend 6 tiles"
+  "Watto":
+    role: trickster
+    does:
+      - "Tricks do not work on him; trades 1 brick for 1 heal"
+  "Boba Fett, the boy":
+    role: helper
+    does:
+      - "Learns a strike from any Shooter he saw"
+  "C-3PO":
+    role: helper
+    does:
+      - "Knows what every enemy will say: shows all plans"
+  "Plo Koon":
+    role: helper
+    does:
+      - "Shields every trooper within 3"
+  "Ki-Adi-Mundi":
+    role: trickster
+    does:
+      - "Attack! All friends move 2 at once"
+  "Kit Fisto":
+    role: striker
+    does:
+      - "Fights in water as on land: +1 there"
+  "Commander Cody":
+    role: helper
+    does:
+      - "Gives a Shooter a second target"
+  "Jek Porkins":
+    role: striker
+    does:
+      - "When he falls, he goes off: 3 all around"
+  "Lando Calrissian":
+    role: trickster
+    does:
+      - "Changes places with an enemy, just in time"
+  "Wicket":
+    role: striker
+    does:
+      - "Ewok trap: a log rolls down a row"
+  "Gonk Droid":
+    role: helper
+    does:
+      - "A battery: a Robot beside it acts twice"
+  "Droideka":
+    role: guard
+    does:
+      - "Rolls 5, then a Shield 3 that stays"
+  "Jedi Bob":
+    role: striker
+    does:
+      - "Hits whatever nobody else is hitting"
+  "Asajj Ventress":
+    role: striker
+    does:
+      - "Two sabers: 1 and 1, then a jump back"
+  "Astromech":
+    role: helper
+    does:
+      - "Repairs a Robot or a wall 1"
+  "Clone Trooper":
+    role: striker
+    does:
+      - "+1 damage beside another trooper"
+  "Battle Droid":
+    role: striker
+    does:
+      - "Costs nothing to replace: one more comes when it falls"
+  "Stormtrooper":
+    role: striker
+    does:
+      - "Shoots 3 tiles in a row, 1 each"
+  "Mandalorian Commando":
+    role: striker
+    does:
+      - "Flies 3, then shoots"
+  "Rebel Trooper":
+    role: striker
+    does:
+      - "Shoots, then takes cover behind a wall"
+  "Service Droid":
+    role: helper
+    does:
+      - "Brings a friend a brick, or 1 heal"
+  "Crook":
+    role: trickster
+    does:
+      - "Takes a brick or a Shield, and runs"
+
+lord-of-the-rings:
   "Gandalf":
     role: helper
-    looks: [lor001, lor063, lor154]
     does:
       - "Falls once, and returns as the White"
       - "Staff: pushes 3"
@@ -191,7 +1003,6 @@ legendary:
       - "once, You shall not pass: 2 rounds, nobody crosses his row"
   "Frodo":
     role: trickster
-    looks: [lor112]
     does:
       - "Never the target while a friend is closer"
       - "Sting: 1, or 3 from behind"
@@ -199,1694 +1010,524 @@ legendary:
       - "once, Into the fire: the strongest enemy loses half its health"
   "Sauron":
     role: striker
-    looks: [lor139]
     does:
       - "All enemies he can see are Marked"
       - "Mace: 2 to everyone in front, thrown back 2"
       - "Dread: an enemy runs 3 tiles from him"
       - "once, One to rule them: a Common or Rare enemy joins you"
-  # ---------- Harry Potter ----------
-  "Harry Potter":
-    role: helper
-    looks: [hp314, dim036]
-    does:
-      - "The first time he would fall, he stays at 1"
-      - "Expelliarmus: an enemy within 4 loses its strike"
-      - "Cloak: he and a friend beside him cannot be seen"
-      - "once, Patronus: pushes all enemies 3, friends heal 2"
-  # ---------- One Piece ----------
-  "Luffy":
-    role: striker
-    looks: [op016]
-    does:
-      - "Shots do nothing to him"
-      - "Pistol: 2 from 4 tiles away"
-      - "Rocket: slings himself or a friend 5 tiles"
-      - "once, Gatling: 6 hits of 1, wherever you like"
-  # ---------- Dungeons & Dragons ----------
-  "Strahd von Zarovich":
-    role: trickster
-    looks: [coldnd08]
-    does:
-      - "Heals by the damage he does"
-      - "Charm: walks an enemy 3 tiles, where you like"
-      - "Bats: flies to any tile"
-      - "once, Night falls: no Undead friend can fall for 2 rounds"
-  # ---------- Lego City ----------
-  "Emmet":
-    role: helper
-    looks: [tlm096]
-    does:
-      - "The bricks of the fallen come to him"
-      - "Build: a wall or a turret, for 1 brick"
-      - "Repair: heals 2 for each brick"
-      - "once, The Special: builds a mech, Shield 5 and strikes for 3"
-
-epic:
-  # ---------- Marvel ----------
-  "Thor":
-    role: striker
-    looks: [sh0734]
-    does:
-      - "Hammer: 2 there, 1 to all it passes on the way back"
-      - "Lightning jumps to wet or metal neighbours"
-  "Doctor Strange":
-    role: trickster
-    looks: [sh0802]
-    does:
-      - "Portal: links two tiles for the whole squad"
-      - "Sees strikes 2 rounds ahead"
-  "Scarlet Witch":
-    role: trickster
-    looks: [sh0897]
-    does:
-      - "Swaps the strikes of two enemies"
-      - "Hex: her target's next hit hurts itself"
-  "Magneto":
-    role: trickster
-    looks: [sh0031, sh0940]
-    does:
-      - "Moves Robots and whoever holds metal, 3 tiles"
-      - "Shots stop in front of him"
-  "Wolverine":
-    role: striker
-    looks: [sh0017]
-    does:
-      - "Heals 2 each round"
-      - "Two strikes of 1, and 1 more each round he stays beside them"
-  "Deadpool":
-    role: striker
-    looks: [sh0032]
-    does:
-      - "Gets up again, every time, one round later"
-      - "Shoots twice, once at the wrong moment: the enemy's turn"
-  "Black Panther":
-    role: striker
-    looks: [sh1019]
-    does:
-      - "Stores every hit he takes"
-      - "Lets it all out at once around him"
-  "Doctor Doom":
-    role: guard
-    looks: [sh0052]
-    does:
-      - "Doombot: the first to fall was only a copy"
-      - "Shield 1 for each enemy he can see"
-  "Loki":
-    role: trickster
-    looks: [sh0860, colmar06]
-    does:
-      - "Leaves a double; enemies strike either"
-      - "Takes the look and strike of any figure"
-  "Miles Morales":
-    role: striker
-    looks: [colspi01]
-    does:
-      - "Vanishes after he strikes"
-      - "Venom blast: 2, and no strike"
-  "Venom":
-    role: striker
-    looks: [sh0542]
-    does:
-      - "Eats an enemy with 2 health or less"
-      - "Heals what it had left"
-  "Dr. Octopus":
-    role: guard
-    looks: [sh0110]
-    does:
-      - "Four arms: strikes four different tiles"
-      - "Holds whoever he hits"
-  "Captain Marvel":
-    role: striker
-    looks: [sh0639]
-    does:
-      - "Drinks in shots at her"
-      - "Gives it all back in one line"
-  "Ultron":
-    role: trickster
-    looks: [sh1009]
-    does:
-      - "When he falls he moves into another Robot"
-      - "Robots beside him do 1 more damage"
-  # ---------- DC Comics ----------
-  "Green Lantern (Hal Jordan)":
-    role: trickster
-    looks: [sh0145]
-    does:
-      - "Makes a wall, a bridge or a fist, anywhere"
-      - "They last while he is not hit"
-  "The Flash":
-    role: striker
-    looks: [sh0087]
-    does:
-      - "Moves as far as he likes"
-      - "Strikes for 1 everyone he passes"
-  "Aquaman":
-    role: guard
-    looks: [sh0050, colsh03]
-    does:
-      - "Floods 6 tiles"
-      - "In water he strikes twice and heals 1"
-  "Harley Quinn":
-    role: trickster
-    looks: [sh0024]
-    does:
-      - "Hammer: 2, and pushes 2"
-      - "Whoever hits something on the way gets a Mark"
-  "Lex Luthor":
-    role: helper
-    looks: [sh0012, sh1007]
-    does:
-      - "Pays: a Common of yours acts twice"
-      - "Kryptonite: an enemy's abilities stop for a round"
-  "Catwoman":
-    role: trickster
-    looks: [sh0330, sh0595]
-    does:
-      - "Steals Shield, and what an enemy holds"
-      - "Moves after she strikes"
-  "Bane":
-    role: guard
-    looks: [sh0009]
-    does:
-      - "Venom: +2 damage for 2 rounds, then he rests one"
-      - "Breaks: his target loses half its moves"
-  # ---------- Ninjago ----------
-  "Jay":
-    role: striker
-    looks: [njo0004, njo0137, njo0210, njo0986, njo0852, njo0998, njo1017]
-    does:
-      - "Lightning jumps to a second enemy"
-      - "Changes suit once a round"
-  "Zane":
-    role: trickster
-    looks: [njo0018, njo0031, njo0111, njo0266, njo0922, njo0306, njo1003]
-    does:
-      - "Freezes 4 tiles in a line; what is pushed, slides"
-      - "Changes suit once a round"
-  "Cole":
-    role: guard
-    looks: [njo0262, njo0575, njo0900, njo0015, njo1004, njo1027]
-    does:
-      - "Raises a wall of earth"
-      - "Changes suit once a round"
-  "Nya":
-    role: helper
-    looks: [njo0012, njo0050, njo0245, njo1007, njo1002]
-    does:
-      - "Floods 4 tiles, and washes fire off friends"
-      - "Changes suit once a round"
-  "Lord Garmadon":
-    role: striker
-    looks: [njo0013, njo0310, njo1016]
-    does:
-      - "Four arms: hits everything beside him"
-      - "Raises a Skeleton from any bricks"
-  "First Spinjitzu Master":
-    role: helper
-    looks: [njo1000]
-    does:
-      - "Gives a friend an element of your choice"
-      - "Spinjitzu: 1 to all he passes"
-  "Samukai":
-    role: striker
-    looks: [njo0014]
-    does:
-      - "Four blades, four strikes of 1"
-      - "Undead beside him do 1 more damage"
-  "Morro":
-    role: trickster
-    looks: [njo0158]
-    does:
-      - "Wind: pushes a whole row 2"
-      - "Takes over an enemy for a round, if it has 2 health or less"
-  "Harumi":
-    role: trickster
-    looks: [njo1023]
-    does:
-      - "Enemies think she is theirs until she strikes"
-      - "The first strike does 4"
-  # ---------- Star Wars ----------
-  "Darth Maul":
-    role: striker
-    looks: [sw1415, sw1333]
-    does:
-      - "Strikes in front and behind at once"
-      - "The first time he would fall, he gets up angrier"
-  "Anakin Skywalker":
-    role: striker
-    looks: [sw0939, sw0488, sw1398]
-    does:
-      - "+1 damage each round, for him"
-      - "From round 4, hurts a friend beside him too"
-  "Ahsoka Tano":
-    role: striker
-    looks: [sw1396]
-    does:
-      - "Strikes, moves, strikes again"
-      - "Cannot be held or slowed"
-  "Mace Windu":
-    role: striker
-    looks: [sw1205]
-    does:
-      - "Hits harder the stronger his target is"
-      - "Shatters Shields"
-  "Chancellor Palpatine":
-    role: trickster
-    looks: [sw1306]
-    does:
-      - "Lightning: 1 each round while he holds it"
-      - "An enemy he hurt must strike its own side once"
-  "General Grievous":
-    role: striker
-    looks: [sw0515]
-    does:
-      - "Four sabers: four strikes"
-      - "Takes the blade of whoever he beats: +1"
-  "Count Dooku":
-    role: guard
-    looks: [sw0472]
-    does:
-      - "Duel: one enemy may fight only him"
-      - "Wins every exchange with a Blade"
-  "Ben Kenobi":
-    role: helper
-    looks: [sw0552]
-    does:
-      - "Lets himself be beaten: friends get +2 for the fight"
-      - "Still speaks: heals 1 a round after that"
-  "Qui-Gon Jinn":
-    role: trickster
-    looks: [sw1334b, sw1404]
-    does:
-      - "Pushes or pulls anyone 2 tiles, from 3 away"
-      - "Calm: heals 1 if he did not strike"
-  "R2-D2":
-    role: helper
-    looks: [sw0217]
-    does:
-      - "Repairs a Robot or a wall fully"
-      - "Zap: an enemy Robot skips its turn"
-  "Captain Rex":
-    role: striker
-    looks: [sw0450]
-    does:
-      - "Watches a line: 2 to whoever crosses it"
-      - "Shooters beside him watch too"
-  "Rey":
-    role: striker
-    looks: [sw0677]
-    does:
-      - "Copies the last ability a friend used"
-      - "Staff: 1 to two enemies side by side"
-  "Jango Fett":
-    role: striker
-    looks: [sw1406]
-    does:
-      - "Two pistols, two targets"
-      - "Jetpack: away after he shoots"
-  # ---------- Lord of the Rings ----------
   "Aragorn":
     role: helper
-    looks: [lor017, lor163]
     does:
       - "Blades within 2 do 1 more damage"
       - "Calls the dead: 2 ghosts fight for a round"
   "Legolas":
     role: striker
-    looks: [dim008]
     does:
       - "Three arrows at three enemies"
       - "From a wall they do double"
   "Gimli":
     role: striker
-    looks: [dim007]
     does:
       - "Counts: +1 damage for each he has beaten"
       - "A friend may throw him 3 tiles"
   "Saruman":
     role: trickster
-    looks: [lor074]
     does:
       - "Turns a Wizard's ability against its owner"
       - "Raises an Uruk-hai from any bricks"
   "Gollum":
     role: trickster
-    looks: [lor031]
     does:
       - "Steals a once-a-fight move from whoever is beside him"
       - "Climbs walls"
   "Galadriel":
     role: helper
-    looks: [lor103]
     does:
       - "Shows the enemy's next two rounds"
       - "Gift: a friend gets one more use of an ability"
   "Nazgûl":
     role: trickster
-    looks: [lor018]
     does:
       - "Enemies beside it do 1 less damage"
       - "Whoever it hits fades: 1 more each round"
-  # ---------- Harry Potter ----------
+  "Samwise Gamgee":
+    role: helper
+    does:
+      - "Carries a friend who cannot walk; potatoes heal 2"
+  "Merry Brandybuck":
+    role: trickster
+    does:
+      - "Stabs from below: 3 to Undead"
+  "Pippin Took":
+    role: trickster
+    does:
+      - "Touches things: sets off any trap from afar"
+  "Boromir":
+    role: guard
+    does:
+      - "Keeps fighting one round after he falls"
+  "Elrond":
+    role: helper
+    does:
+      - "Heals fully, once a fight"
+  "Arwen":
+    role: helper
+    does:
+      - "Rides in, takes a hurt friend away"
+  "Bilbo":
+    role: trickster
+    does:
+      - "Not there: vanishes when he is alone"
+  "Mouth of Sauron":
+    role: trickster
+    does:
+      - "Lies: an enemy strikes an empty tile"
+  "King of the Dead":
+    role: striker
+    does:
+      - "Undead beside him walk through walls"
+  "Denethor":
+    role: striker
+    does:
+      - "Burns himself and all beside him"
+  "Faramir":
+    role: striker
+    does:
+      - "Shoots from hiding and stays hidden"
+  "Uruk-hai":
+    role: guard
+    does:
+      - "Breaks walls by walking into them"
+  "Guardsman":
+    role: guard
+    does:
+      - "Shield 1 beside another guard"
+
+harry-potter:
+  "Harry Potter":
+    role: helper
+    does:
+      - "The first time he would fall, he stays at 1"
+      - "Expelliarmus: an enemy within 4 loses its strike"
+      - "Cloak: he and a friend beside him cannot be seen"
+      - "once, Patronus: pushes all enemies 3, friends heal 2"
   "Voldemort":
     role: striker
-    looks: [dim037]
     does:
       - "Killing curse: anyone with 3 health or less falls"
       - "Horcrux: he returns while a friend guards it"
-  # ---------- One Piece ----------
+  "Ron Weasley":
+    role: helper
+    does:
+      - "Takes the place of a friend, like a chess piece"
+  "Draco Malfoy":
+    role: trickster
+    does:
+      - "Moves behind the strongest friend when targeted"
+
+one-piece:
+  "Luffy":
+    role: striker
+    does:
+      - "Shots do nothing to him"
+      - "Pistol: 2 from 4 tiles away"
+      - "Rocket: slings himself or a friend 5 tiles"
+      - "once, Gatling: 6 hits of 1, wherever you like"
   "Zoro":
     role: striker
-    looks: [op013]
     does:
       - "Three swords: 1, 1 and 2"
       - "Cuts through walls"
   "Shanks":
     role: helper
-    looks: [op001]
     does:
       - "A look: Common enemies skip their turn"
       - "Takes a hit meant for a friend anywhere"
   "Mihawk":
     role: striker
-    looks: [op017]
     does:
       - "One cut across the whole board"
       - "Only at one enemy, the strongest"
-  # ---------- Monster Fighters ----------
-  "Lord Vampyre":
+  "Young Luffy":
+    role: helper
+    does:
+      - "Believes: a friend beside him cannot be frightened"
+  "Nami":
     role: trickster
-    looks: [mof013]
     does:
-      - "Whoever he beats rises as his Zombie"
-      - "Bat: flies away after he strikes"
-  # ---------- Medieval ----------
-  "Chess Queen":
+      - "Weather: moves rain and lightning 3 tiles"
+  "Sanji":
     role: striker
-    looks: [cas504, cas510]
     does:
-      - "Moves any distance, in a straight line or slanting"
-      - "Strikes whoever she lands on for 3"
-  # ---------- Dungeons & Dragons ----------
+      - "Kicks only: 2, and Burn"
+  "Usopp":
+    role: trickster
+    does:
+      - "Ten kinds of ammunition, one each round"
+  "Buggy the Clown":
+    role: trickster
+    does:
+      - "Blades go through him: 0 damage"
+  "Garp":
+    role: striker
+    does:
+      - "Throws a cannonball by hand: 3"
+
+dungeons-and-dragons:
+  "Strahd von Zarovich":
+    role: trickster
+    does:
+      - "Heals by the damage he does"
+      - "Charm: walks an enemy 3 tiles, where you like"
+      - "Bats: flies to any tile"
+      - "once, Night falls: no Undead friend can fall for 2 rounds"
   "Szass Tam":
     role: helper
-    looks: [coldnd11]
     does:
       - "Raises a Skeleton from bricks each round"
       - "Skeletons that fall heal him 1"
   "Tasha":
     role: trickster
-    looks: [coldnd12]
     does:
       - "Hideous laughter: an enemy only laughs this round"
       - "Cauldron: heals 3 or burns 3, you choose"
   "Mind Flayer":
     role: trickster
-    looks: [coldnd07]
     does:
       - "Mind blast: three enemies in front lose their strike"
       - "Eats the brain of one that did"
   "The Lady of Pain":
     role: trickster
-    looks: [coldnd10]
     does:
       - "Sends an enemy to a maze: gone for 2 rounds"
       - "Nobody may target her twice in a row"
-  # ---------- Lego City ----------
+  "Elf Bard":
+    role: helper
+    does:
+      - "A song: a friend rolls again, or acts first"
+  "Gith Warlock":
+    role: trickster
+    does:
+      - "Steps through the air: 4 tiles, past walls"
+  "Halfling Druid":
+    role: helper
+    does:
+      - "Turns into a bear below half health"
+  "Dwarf Barbarian":
+    role: striker
+    does:
+      - "Rage: takes half, gives double, 2 rounds"
+  "Aarakocra Ranger":
+    role: striker
+    does:
+      - "Shoots from the air, out of reach"
+  "Tiefling Sorcerer":
+    role: striker
+    does:
+      - "Fireball: 2 by 2, friends too"
+  "Dragonborn Paladin":
+    role: guard
+    does:
+      - "Smite: spends a friend's Shield as damage"
+  "Alax Jadescales":
+    role: helper
+    does:
+      - "Tea house: friends who end beside him heal 1"
+  "Dwarf Cleric":
+    role: helper
+    does:
+      - "Blessing: a friend's roll counts 5 more"
+  "Elf Wizard":
+    role: striker
+    does:
+      - "Magic missile: 3 hits of 1, always"
+  "Gnome Fighter":
+    role: guard
+    does:
+      - "Too small: strikes at him pass over"
+  "Merry Rumwell":
+    role: trickster
+    does:
+      - "Two people: changes role each fight"
+  "Myconid":
+    role: trickster
+    does:
+      - "Spores: 4 tiles where nobody strikes"
+  "Orc Rogue":
+    role: striker
+    does:
+      - "Out of hiding: 4 damage"
+  "Colin the Fighter":
+    role: guard
+    does:
+      - "Shield up: the enemy in front hits him"
+  "Kildar the Wizard":
+    role: striker
+    does:
+      - "Lightning along a whole line"
+
+lego-city:
+  "Emmet":
+    role: helper
+    does:
+      - "The bricks of the fallen come to him"
+      - "Build: a wall or a turret, for 1 brick"
+      - "Repair: heals 2 for each brick"
+      - "once, The Special: builds a mech, Shield 5 and strikes for 3"
   "Lord Business":
     role: guard
-    looks: [tlm095, tlm029]
     does:
       - "Kragle: whoever he hits never moves again"
       - "On his stilts he steps over everything"
   "Wyldstyle":
     role: striker
-    looks: [tlm099]
     does:
       - "Builds a motorbike from bricks: moves 6, hits what she passes"
       - "Leaves it behind as a wall"
   "Vitruvius":
     role: helper
-    looks: [tlm021, tlm092]
     does:
       - "Prophecy: a friend's next strike does double"
       - "His ghost stays and does it once more"
   "Benny":
     role: helper
-    looks: [tlm094]
     does:
       - "Spaceship! Carries 2 friends to any tiles"
       - "Needs 2 bricks, or one round"
   "Unikitty":
     role: striker
-    looks: [tlm093, tlm091, tlm077, tlm073]
     does:
       - "Happy: heals friends beside her 1"
       - "Hurt once, she turns angry: strikes for 3"
   "Bad Cop":
     role: striker
-    looks: [tlm098]
     does:
       - "Good cop: heals 2"
       - "Bad cop: hits 3. Turns his head after each"
-  # ---------- Miscellaneous ----------
+  "Johnny Thunder":
+    role: trickster
+    does:
+      - "Finds a treasure on one tile of each board"
+  "Jake Raines":
+    role: striker
+    does:
+      - "Biplane: dynamite on 3 tiles in a row"
+  "Sam Sinister":
+    role: trickster
+    does:
+      - "Steals another's treasure, bricks or Shield"
+  "King Kahuka":
+    role: guard
+    does:
+      - "Drums: Brutes move 2 more"
+  "Pirate Captain":
+    role: striker
+    does:
+      - "A cannonball down one column each round"
+  "Ninja":
+    role: trickster
+    does:
+      - "Throws a rope over a wall: friends can climb"
+  "Chase McCain":
+    role: striker
+    does:
+      - "Changes clothes: any Common's ability"
+  "Steampunk Inventor":
+    role: trickster
+    does:
+      - "Builds a machine; nobody knows which until it is done"
+  "Film Noir Detective":
+    role: trickster
+    does:
+      - "Finds out which enemy strikes last"
+  "Agent Chase":
+    role: striker
+    does:
+      - "Gadget car: moves through enemies"
+  "Saw Fist":
+    role: striker
+    does:
+      - "Cuts a wall down onto whoever is behind"
+  "Jetpack Racer":
+    role: striker
+    does:
+      - "Flies 6, leaves smoke behind"
+  "Ice Planet Explorer":
+    role: trickster
+    does:
+      - "Cuts out an ice block and slides it"
+  "M-Tron Powerlifter":
+    role: guard
+    does:
+      - "Magnet: pulls metal, weapons and Robots"
+  "Blacktron Mutant":
+    role: trickster
+    does:
+      - "Whoever it hits changes: a random look, less health"
+  "Imposter":
+    role: striker
+    does:
+      - "One of the enemies was him all along"
+  "Nurse Android":
+    role: helper
+    does:
+      - "Heals 1 to all friends within 2"
+  "Spacebaby":
+    role: trickster
+    does:
+      - "Cries: nobody beside it can concentrate"
+  "Orion":
+    role: guard
+    does:
+      - "Club and shield: holds a doorway alone"
+  "Robot T. rex":
+    role: guard
+    does:
+      - "Bites, and does not let go"
+  "Bionicle Cosplayer":
+    role: striker
+    does:
+      - "Toa mask: fire for a round, then it falls off"
+  "Monster Hunter":
+    role: striker
+    does:
+      - "Bigger enemy, bigger hit"
+  "Trash Monster":
+    role: guard
+    does:
+      - "Eats bricks: +1 health each"
+  "Mysterious Ronin":
+    role: striker
+    does:
+      - "Waits a round, then cuts for 4"
+  "Wiley Fusebot":
+    role: striker
+    does:
+      - "Rewires one enemy turret, or sets it off"
+  "Fire Crew":
+    role: helper
+    does:
+      - "Hose: wets 3 tiles, puts out fire, pushes 1"
+  "Astronaut":
+    role: trickster
+    does:
+      - "Floats: moves in any direction, never slips"
+  "Alien":
+    role: trickster
+    does:
+      - "Beams itself beside another alien"
+
+monster-fighters:
+  "Lord Vampyre":
+    role: trickster
+    does:
+      - "Whoever he beats rises as his Zombie"
+      - "Bat: flies away after he strikes"
+  "Doctor Rodney Rathbone":
+    role: striker
+    does:
+      - "Double damage to Undead"
+  "Ann Lee":
+    role: striker
+    does:
+      - "Crossbow: 3 to a Flyer"
+  "Lord Vampyre's Bride":
+    role: helper
+    does:
+      - "Shares her health with an Undead friend"
+  "Swamp Creature":
+    role: guard
+    does:
+      - "Pulls an enemy under: gone for a round"
+
+medieval:
+  "Chess Queen":
+    role: striker
+    does:
+      - "Moves any distance, in a straight line or slanting"
+      - "Strikes whoever she lands on for 3"
+  "Vampire Knight":
+    role: striker
+    does:
+      - "Heals 1 for each strike"
+  "Goatherd":
+    role: trickster
+    does:
+      - "The goat runs in a line and hits all"
+  "Wolfpack Beastmaster":
+    role: helper
+    does:
+      - "Two wolves hunt the hurt"
+  "Jester with Quiver":
+    role: trickster
+    does:
+      - "Changes the places of two friends and an enemy"
+  "Chess King":
+    role: guard
+    does:
+      - "Moves 1 tile. While he stands, friends do 1 more"
+  "Dragon Knight":
+    role: striker
+    does:
+      - "Burns a line, then charges down it"
+  "Chess Bishop":
+    role: striker
+    does:
+      - "Moves and strikes slanting only, any distance"
+  "Green Wizard":
+    role: helper
+    does:
+      - "Turns a wall into a tree that heals"
+  "Pawn":
+    role: striker
+    does:
+      - "On the far side of the board it becomes a Queen for the fight"
+
+miscellaneous:
   "The Doctor":
     role: helper
-    looks: [dim009]
     does:
       - "Falls once, and returns as somebody new"
       - "Screwdriver: opens walls, stops Robots"
   "Buzz Lightyear":
     role: guard
-    looks: [toy004]
     does:
       - "Glides from any wall"
       - "Laser marks an enemy for everyone"
   "Woody":
     role: helper
-    looks: [toy003]
     does:
       - "Pulls a friend out of danger with his rope"
       - "Bystanders beside him can strike"
   "Indiana Jones":
     role: trickster
-    looks: [iaj001]
     does:
       - "Whip: takes a weapon, or swings him 3 tiles"
       - "Traps do nothing to him"
   "Marty McFly":
     role: helper
-    looks: [idea001, btf001]
     does:
       - "Takes back a friend's whole turn"
       - "Hoverboard: over water, ice and fire"
   "Doc Brown":
     role: helper
-    looks: [dim015, btf002]
     does:
       - "Sends a friend one round ahead: it acts twice, then rests"
       - "Knows the enemy's next round"
   "Chell":
     role: trickster
-    looks: [dim006]
     does:
       - "Two portals: what goes in one, comes out of the other"
       - "Strikes and shots too"
-
-rare:
-  # ---------- Marvel ----------
-  "Hawkeye":
-    role: striker
-    looks: [sh0034, colmar18]
-    does:
-      - "Chooses an arrow: fire, rope or push"
-  "Black Widow":
-    role: trickster
-    looks: [sh0186]
-    does:
-      - "Enemy strikes beside her hit someone else"
-  "Vision":
-    role: guard
-    looks: [sh0303]
-    does:
-      - "Solid or air, you choose: nothing gets through, or he does"
-  "Falcon":
-    role: helper
-    looks: [sh0261]
-    does:
-      - "Carries a friend 4 tiles"
-  "Moon Knight":
-    role: striker
-    looks: [colmar14]
-    does:
-      - "Hits harder every second round"
-  "Winter Soldier":
-    role: striker
-    looks: [sh0257]
-    does:
-      - "Hits twice whoever is alone"
-  "Daredevil":
-    role: striker
-    looks: [sh0724]
-    does:
-      - "Sees through walls and hiding"
-  "Storm":
-    role: trickster
-    looks: [colmar23]
-    does:
-      - "Wind and rain: 3 by 3 tiles wet, Flyers move 2 more"
-  "Quicksilver":
-    role: striker
-    looks: [sh1072]
-    does:
-      - "Acts before the enemy shows its plan"
-  "Cyclops":
-    role: striker
-    looks: [sh0992]
-    does:
-      - "A beam that bounces off one wall"
-  "Spider-Gwen":
-    role: striker
-    looks: [colspi04]
-    does:
-      - "Strikes twice if she moved 4 tiles"
-  "Spider-Man 2099":
-    role: striker
-    looks: [colspi05]
-    does:
-      - "Claws: his target cannot heal"
-  "Spider-Punk":
-    role: trickster
-    looks: [colspi02]
-    does:
-      - "Loud: all enemies beside him lose Shield"
-  "Peter B. Parker":
-    role: helper
-    looks: [colspi10]
-    does:
-      - "A friend who misses a turn gets his"
-  "Mayday Parker":
-    role: trickster
-    looks: [colspi11]
-    does:
-      - "Too cute: Brutes will not strike her"
-  "Spider-Man India":
-    role: striker
-    looks: [colspi06]
-    does:
-      - "Ties two enemies: what hits one, hits both"
-  "Web-Slinger":
-    role: striker
-    looks: [colspi12]
-    does:
-      - "Ropes an enemy and rides it 3 tiles"
-  "Werewolf Spider-Man":
-    role: striker
-    looks: [colspi13]
-    does:
-      - "Turns wild below half health: +2"
-  "Mr. Fantastic":
-    role: guard
-    looks: [TP285]
-    does:
-      - "Stands on 3 tiles at once"
-  "Invisible Woman":
-    role: guard
-    looks: [TP286]
-    does:
-      - "Hides a friend, or puts a wall nobody sees"
-  "Human Torch":
-    role: striker
-    looks: [TP287]
-    does:
-      - "Burns every tile he flies over"
-  "War Machine":
-    role: striker
-    looks: [sh0819, sh0084]
-    does:
-      - "Does not move: shoots 3 times"
-  "Kate Bishop":
-    role: striker
-    looks: [colmar19]
-    does:
-      - "An arrow that splits in two"
-  "She-Hulk":
-    role: guard
-    looks: [colmar17]
-    does:
-      - "Throws whoever strikes her"
-  "Nova":
-    role: striker
-    looks: [sh0051]
-    does:
-      - "Flies through a line, 1 each"
-  "Ms. Marvel":
-    role: guard
-    looks: [sh0375]
-    does:
-      - "Big fist: hits 2 by 2 tiles"
-  "Star-Lord":
-    role: helper
-    looks: [sh0127, sh0380]
-    does:
-      - "Music: friends beside him move 2 more"
-  "Gamora":
-    role: striker
-    looks: [sh0506]
-    does:
-      - "3 to whoever is Marked"
-  "Drax":
-    role: guard
-    looks: [sh0977]
-    does:
-      - "Cannot be moved, tricked or charmed"
-  "Rocket Raccoon":
-    role: striker
-    looks: [sh0384]
-    does:
-      - "Leaves a bomb that goes off next round"
-  "Crossbones":
-    role: striker
-    looks: [sh0262]
-    does:
-      - "Takes a hit to give 3"
-  "Ghost Rider":
-    role: striker
-    looks: [sh0861]
-    does:
-      - "The more his target has hurt you, the more it burns"
-  "Adam Warlock":
-    role: helper
-    looks: [sh0877]
-    does:
-      - "Shares health between two friends"
-  "Green Goblin":
-    role: striker
-    looks: [sh0695]
-    does:
-      - "Pumpkin bomb: 1 on 5 tiles"
-  "Mysterio":
-    role: trickster
-    looks: [sh0709]
-    does:
-      - "Shows enemies a wall that is not there"
-  "Sandman":
-    role: guard
-    looks: [sh0685]
-    does:
-      - "Turns to sand: a tile that holds feet"
-  "Lizard":
-    role: striker
-    looks: [sh0938]
-    does:
-      - "Grows back 1 health each round"
-  "Vulture":
-    role: striker
-    looks: [sh0618]
-    does:
-      - "Drops an enemy on another"
-  "Agatha Harkness":
-    role: trickster
-    looks: [colmar13]
-    does:
-      - "Takes a Wizard's ability for a round"
-  "Nick Fury":
-    role: helper
-    looks: [sh0585a]
-    does:
-      - "One friend more in the squad, at its cost"
-  "J. Jonah Jameson":
-    role: trickster
-    looks: [sh0710]
-    does:
-      - "Shouts: an enemy turns to look at him"
-  # ---------- DC Comics ----------
-  "Robin (Dick Grayson)":
-    role: helper
-    looks: [sh0315]
-    does:
-      - "Strikes whoever a friend just struck"
-  "Robin (Tim Drake)":
-    role: trickster
-    looks: [sh0195, sh0011]
-    does:
-      - "Shows where enemies will go next"
-  "Robin (Damian Wayne)":
-    role: striker
-    looks: [sh0289]
-    does:
-      - "+2 if nobody helps him"
-  "Nightwing":
-    role: striker
-    looks: [sh0659]
-    does:
-      - "Two batons: strikes, jumps over, strikes"
-  "Red Hood":
-    role: striker
-    looks: [sh0282]
-    does:
-      - "Comes back once, with 2 more damage"
-  "Batgirl":
-    role: helper
-    looks: [sh0305, sh0658]
-    does:
-      - "Switches off a turret or a Robot"
-  "Green Lantern (Guy Gardner)":
-    role: striker
-    looks: [tp302]
-    does:
-      - "A green fist: 2, and pushes 3"
-  "Hawkman":
-    role: striker
-    looks: [sh0154]
-    does:
-      - "Dives: +1 for each tile he flew"
-  "Hawkgirl":
-    role: striker
-    looks: [tp301, sh0461]
-    does:
-      - "Mace breaks walls and magic"
-  "Cyborg":
-    role: guard
-    looks: [sh0155]
-    does:
-      - "His arm: cannon or shield, you choose"
-  "Martian Manhunter":
-    role: trickster
-    looks: [sh0158]
-    does:
-      - "Looks like an enemy; they strike each other"
-  "Supergirl":
-    role: guard
-    looks: [sh0670]
-    does:
-      - "Stands in front of a friend within 3"
-  "Superboy":
-    role: guard
-    looks: [sh0143]
-    does:
-      - "Holds a wall, or an enemy, up in the air"
-  "Plastic Man":
-    role: trickster
-    looks: [sh0142]
-    does:
-      - "Becomes a wall, a bridge or a trampoline"
-  "Blue Beetle":
-    role: helper
-    looks: [sh0278]
-    does:
-      - "Picks a new weapon each round"
-  "Jay Garrick":
-    role: helper
-    looks: [colsh15]
-    does:
-      - "Gives a friend his speed: +4 tiles"
-  "Scarecrow":
-    role: guard
-    looks: [sh0391]
-    does:
-      - "Enemies beside him run"
-  "Two Face":
-    role: striker
-    looks: [sh0007]
-    does:
-      - "Coin, shown first: 4 damage or none"
-  "Poison Ivy":
-    role: trickster
-    looks: [sh0327]
-    does:
-      - "Plants grow on 4 tiles and hold feet"
-  "The Penguin":
-    role: trickster
-    looks: [sh0314]
-    does:
-      - "A penguin walks to an enemy and goes off"
-  "Mr Freeze":
-    role: trickster
-    looks: [sh0049]
-    does:
-      - "Freezes one enemy solid for a round"
-  "The Riddler":
-    role: trickster
-    looks: [sh1081, sh0593]
-    does:
-      - "Hides 3 traps; you know which are real"
-  "Sinestro":
-    role: trickster
-    looks: [sh0144]
-    does:
-      - "Whoever is hurt strikes for 1 less"
-  "Condiment King":
-    role: trickster
-    looks: [sh0488]
-    does:
-      - "Ketchup and mustard: slippery tiles"
-  "Deathstroke":
-    role: striker
-    looks: [sh0194]
-    does:
-      - "Strikes back at everyone who strikes him"
-  "Gorilla Grodd":
-    role: guard
-    looks: [sh0147]
-    does:
-      - "Orders a Brute, yours or theirs, to strike"
-  "Black Manta":
-    role: striker
-    looks: [sh0526]
-    does:
-      - "Eye beams: a line, through walls"
-  "Bizarro":
-    role: guard
-    looks: [sh0043]
-    does:
-      - "Heals from hits, is hurt by healing"
-  "Metamorpho":
-    role: guard
-    looks: [colsh12]
-    does:
-      - "Turns to metal, water or gas"
-  "Reverse Flash":
-    role: striker
-    looks: [sh0471]
-    does:
-      - "Undoes an enemy's heal, and yours"
-  "Captain Cold":
-    role: trickster
-    looks: [sh0148]
-    does:
-      - "Makes the floor in front of him ice"
-  "Commissioner Gordon":
-    role: helper
-    looks: [sh0591, coltlbm07, sh0063]
-    does:
-      - "Lights the signal: Batman or a friend comes at once"
-  "Alfred Pennyworth":
-    role: helper
-    looks: [sh0313]
-    does:
-      - "Tea at the right time: heals a hurt friend 2 each round"
-  "Huntress":
-    role: striker
-    looks: [colsh11]
-    does:
-      - "A crossbow bolt that pins"
-  "Black Canary":
-    role: trickster
-    looks: [coltlbm43]
-    does:
-      - "Scream: pushes everyone in front 2"
-  "Captain Boomerang":
-    role: striker
-    looks: [sh0491, sh0281]
-    does:
-      - "Hits on the way out, and on the way back"
-  "Killer Moth":
-    role: trickster
-    looks: [coltlbm36]
-    does:
-      - "Glue on one enemy: it cannot move"
-  "Ra's Al Ghul":
-    role: helper
-    looks: [sh0290]
-    does:
-      - "Lazarus: a fallen friend returns with 1"
-  "Talia Al Ghul":
-    role: striker
-    looks: [sh0291]
-    does:
-      - "Strikes for 3, from behind only"
-  "General Zod":
-    role: striker
-    looks: [sh0078]
-    does:
-      - "Kneel: a weaker enemy loses its turn"
-  "Shazam":
-    role: striker
-    looks: [sh0586]
-    does:
-      - "Shazam! Small until he says it, then strong"
-  "Brainiac":
-    role: trickster
-    looks: [sh0159]
-    does:
-      - "Shrinks an enemy: 1 damage, 1 health less"
-  "Bruce Wayne":
-    role: helper
-    looks: [sh0308, sh1114]
-    does:
-      - "Buys a second reward after the fight"
-  "Dick Grayson":
-    role: striker
-    looks: [sh0236]
-    does:
-      - "Acrobat: jumps over anyone"
-  "Clark Kent":
-    role: helper
-    looks: [sh0083]
-    does:
-      - "Weak, until a friend is about to fall"
-  "Lois Lane":
-    role: helper
-    looks: [sh0075]
-    does:
-      - "Finds an enemy's weak spot: a Mark"
-  "Green Arrow":
-    role: striker
-    looks: [sh0153, sh0465]
-    does:
-      - "Boxing glove arrow: 1, and pushes 3"
-  # ---------- Ninjago ----------
-  "Bonezai":
-    role: trickster
-    looks: [njo0008]
-    does:
-      - "Throws his bones: 1, and slows"
-  "Chopov":
-    role: guard
-    looks: [njo0005]
-    does:
-      - "Holds an enemy's weapon"
-  "Frakjaw":
-    role: striker
-    looks: [njo0244]
-    does:
-      - "Flail: hits 3 tiles around him"
-  "Krazi":
-    role: striker
-    looks: [njo0017, njo0247]
-    does:
-      - "Runs at the nearest enemy, always, for 3"
-  "Nuckal":
-    role: trickster
-    looks: [njo0003]
-    does:
-      - "Laughs, and pushes someone"
-  "Wyplash":
-    role: helper
-    looks: [njo0028]
-    does:
-      - "Watches behind: no surprise for friends"
-  "Dareth":
-    role: guard
-    looks: [njo0110]
-    does:
-      - "Pretends so well that enemies waste a turn"
-  "Ronin":
-    role: striker
-    looks: [njo0246]
-    does:
-      - "Works for bricks: 1 brick, 1 strike more"
-  "Pixal":
-    role: helper
-    looks: [njo0742]
-    does:
-      - "Robots beside her get Shield 1"
-  "Clouse":
-    role: trickster
-    looks: [njo0112]
-    does:
-      - "Opens a hole that moves away whoever enters"
-  "Chen":
-    role: trickster
-    looks: [njo0126]
-    does:
-      - "Copies an element used this round"
-  "Cyren":
-    role: trickster
-    looks: [njo0211]
-    does:
-      - "Sings: an enemy walks to her"
-  "Flintlocke":
-    role: striker
-    looks: [njo0197]
-    does:
-      - "Shoots over walls"
-  "General Vex":
-    role: guard
-    looks: [njo0523]
-    does:
-      - "Freezes himself and the enemy beside him"
-  "Drix":
-    role: guard
-    looks: [njo0924]
-    does:
-      - "Charges in a line, does not stop"
-  "Wildfire":
-    role: striker
-    looks: [njo0923]
-    does:
-      - "Leaves fire where she rode"
-  "Lil' Nelson":
-    role: helper
-    looks: [njo0263]
-    does:
-      - "Brave for one round: any friend's strike"
-  "Master of Earth":
-    role: striker
-    looks: [njo1011]
-    does:
-      - "Shakes the ground: 1 around him"
-  "Maya":
-    role: striker
-    looks: [njo1010]
-    does:
-      - "A wave: pushes 3 side by side"
-  "Ray":
-    role: striker
-    looks: [njo1009]
-    does:
-      - "Sharpens a Blade: +1 for the fight"
-  "Libber, Master of Lightning":
-    role: striker
-    looks: [njo1006]
-    does:
-      - "Shocks everyone holding metal"
-  "Dr. Julien":
-    role: helper
-    looks: [njo1028]
-    does:
-      - "Rebuilds a fallen Robot"
-  "Dr. Sanders Saunders":
-    role: trickster
-    looks: [njo1026]
-    does:
-      - "Not who he seems: changes sides of the board"
-  "Faith":
-    role: striker
-    looks: [njo1021]
-    does:
-      - "Chains an enemy to its tile"
-  "Loyalist Leader":
-    role: striker
-    looks: [njo1024]
-    does:
-      - "Loses 1 health, does 2 more"
-  "Mystake":
-    role: trickster
-    looks: [njo1012]
-    does:
-      - "Tea that makes her look like anyone"
-  "Young Acronix":
-    role: trickster
-    looks: [njo1018]
-    does:
-      - "Skips an enemy one round ahead"
-  "Young Garmadon":
-    role: striker
-    looks: [njo1001]
-    does:
-      - "Stronger beside his brother Wu"
-  "Young Krux":
-    role: trickster
-    looks: [njo1022]
-    does:
-      - "Puts an enemy back where it was"
-  "Young Wu":
-    role: helper
-    looks: [njo0999]
-    does:
-      - "Learns: +1 health for each fight won"
-  # ---------- Star Wars ----------
-  "Jar Jar Binks":
-    role: trickster
-    looks: [sw0301]
-    does:
-      - "Trips: whoever stands beside him falls, friend or not"
-  "Queen Amidala":
-    role: helper
-    looks: [sw0387]
-    does:
-      - "A handmaid takes the hit instead"
-  "Captain Panaka":
-    role: striker
-    looks: [sw0321]
-    does:
-      - "Protects a Bystander: shoots who targets it"
-  "Padmé Amidala":
-    role: striker
-    looks: [sw1303, sw0490]
-    does:
-      - "Shoots a rope to a wall and climbs"
-  "Anakin Skywalker, the boy":
-    role: helper
-    looks: [sw1332]
-    does:
-      - "Podracer: takes a friend 6 tiles"
-  "Watto":
-    role: trickster
-    looks: [sw0649]
-    does:
-      - "Tricks do not work on him; trades 1 brick for 1 heal"
-  "Boba Fett, the boy":
-    role: helper
-    looks: [sw0844]
-    does:
-      - "Learns a strike from any Shooter he saw"
-  "C-3PO":
-    role: helper
-    looks: [sw0365]
-    does:
-      - "Knows what every enemy will say: shows all plans"
-  "Plo Koon":
-    role: helper
-    looks: [sw1414]
-    does:
-      - "Shields every trooper within 3"
-  "Ki-Adi-Mundi":
-    role: trickster
-    looks: [sw0911]
-    does:
-      - "Attack! All friends move 2 at once"
-  "Kit Fisto":
-    role: striker
-    looks: [sw0422]
-    does:
-      - "Fights in water as on land: +1 there"
-  "Commander Cody":
-    role: helper
-    looks: [sw1233]
-    does:
-      - "Gives a Shooter a second target"
-  "Jek Porkins":
-    role: striker
-    looks: [sw0372]
-    does:
-      - "When he falls, he goes off: 3 all around"
-  "Lando Calrissian":
-    role: trickster
-    looks: [sw0973]
-    does:
-      - "Changes places with an enemy, just in time"
-  "Wicket":
-    role: striker
-    looks: [sw1435]
-    does:
-      - "Ewok trap: a log rolls down a row"
-  "Gonk Droid":
-    role: helper
-    looks: [sw1380]
-    does:
-      - "A battery: a Robot beside it acts twice"
-  "Droideka":
-    role: guard
-    looks: [sw1340]
-    does:
-      - "Rolls 5, then a Shield 3 that stays"
-  "Jedi Bob":
-    role: striker
-    looks: [sw1379]
-    does:
-      - "Hits whatever nobody else is hitting"
-  "Asajj Ventress":
-    role: striker
-    looks: [sw1426]
-    does:
-      - "Two sabers: 1 and 1, then a jump back"
-  # ---------- Lord of the Rings ----------
-  "Samwise Gamgee":
-    role: helper
-    looks: [lor113]
-    does:
-      - "Carries a friend who cannot walk; potatoes heal 2"
-  "Merry Brandybuck":
-    role: trickster
-    looks: [lor124]
-    does:
-      - "Stabs from below: 3 to Undead"
-  "Pippin Took":
-    role: trickster
-    looks: [lor123, lor159]
-    does:
-      - "Touches things: sets off any trap from afar"
-  "Boromir":
-    role: guard
-    looks: [lor126]
-    does:
-      - "Keeps fighting one round after he falls"
-  "Elrond":
-    role: helper
-    looks: [lor128]
-    does:
-      - "Heals fully, once a fight"
-  "Arwen":
-    role: helper
-    looks: [lor121, lor164]
-    does:
-      - "Rides in, takes a hurt friend away"
-  "Bilbo":
-    role: trickster
-    looks: [lor144]
-    does:
-      - "Not there: vanishes when he is alone"
-  "Mouth of Sauron":
-    role: trickster
-    looks: [lor140]
-    does:
-      - "Lies: an enemy strikes an empty tile"
-  "King of the Dead":
-    role: striker
-    looks: [lor071]
-    does:
-      - "Undead beside him walk through walls"
-  "Denethor":
-    role: striker
-    looks: [lor158]
-    does:
-      - "Burns himself and all beside him"
-  "Faramir":
-    role: striker
-    looks: [lor160]
-    does:
-      - "Shoots from hiding and stays hidden"
-  # ---------- Harry Potter ----------
-  "Ron Weasley":
-    role: helper
-    looks: [hp283]
-    does:
-      - "Takes the place of a friend, like a chess piece"
-  "Draco Malfoy":
-    role: trickster
-    looks: [hp254]
-    does:
-      - "Moves behind the strongest friend when targeted"
-  # ---------- One Piece ----------
-  "Young Luffy":
-    role: helper
-    looks: [op003]
-    does:
-      - "Believes: a friend beside him cannot be frightened"
-  "Nami":
-    role: trickster
-    looks: [op005]
-    does:
-      - "Weather: moves rain and lightning 3 tiles"
-  "Sanji":
-    role: striker
-    looks: [op014]
-    does:
-      - "Kicks only: 2, and Burn"
-  "Usopp":
-    role: trickster
-    looks: [op015]
-    does:
-      - "Ten kinds of ammunition, one each round"
-  "Buggy the Clown":
-    role: trickster
-    looks: [op004]
-    does:
-      - "Blades go through him: 0 damage"
-  "Garp":
-    role: striker
-    looks: [op021]
-    does:
-      - "Throws a cannonball by hand: 3"
-  # ---------- Monster Fighters ----------
-  "Doctor Rodney Rathbone":
-    role: striker
-    looks: [mof005]
-    does:
-      - "Double damage to Undead"
-  "Ann Lee":
-    role: striker
-    looks: [mof002]
-    does:
-      - "Crossbow: 3 to a Flyer"
-  "Lord Vampyre's Bride":
-    role: helper
-    looks: [mof008]
-    does:
-      - "Shares her health with an Undead friend"
-  "Swamp Creature":
-    role: guard
-    looks: [mof014]
-    does:
-      - "Pulls an enemy under: gone for a round"
-  # ---------- Medieval ----------
-  "Vampire Knight":
-    role: striker
-    looks: [col426]
-    does:
-      - "Heals 1 for each strike"
-  "Goatherd":
-    role: trickster
-    looks: [col428]
-    does:
-      - "The goat runs in a line and hits all"
-  "Wolfpack Beastmaster":
-    role: helper
-    looks: [col450]
-    does:
-      - "Two wolves hunt the hurt"
-  "Jester with Quiver":
-    role: trickster
-    looks: [cas512]
-    does:
-      - "Changes the places of two friends and an enemy"
-  "Chess King":
-    role: guard
-    looks: [cas511]
-    does:
-      - "Moves 1 tile. While he stands, friends do 1 more"
-  "Dragon Knight":
-    role: striker
-    looks: [cas493]
-    does:
-      - "Burns a line, then charges down it"
-  "Chess Bishop":
-    role: striker
-    looks: [cas507]
-    does:
-      - "Moves and strikes slanting only, any distance"
-  "Green Wizard":
-    role: helper
-    looks: [cas509]
-    does:
-      - "Turns a wall into a tree that heals"
-  # ---------- Dungeons & Dragons ----------
-  "Elf Bard":
-    role: helper
-    looks: [coldnd09]
-    does:
-      - "A song: a friend rolls again, or acts first"
-  "Gith Warlock":
-    role: trickster
-    looks: [coldnd02]
-    does:
-      - "Steps through the air: 4 tiles, past walls"
-  "Halfling Druid":
-    role: helper
-    looks: [coldnd05]
-    does:
-      - "Turns into a bear below half health"
-  "Dwarf Barbarian":
-    role: striker
-    looks: [coldnd01]
-    does:
-      - "Rage: takes half, gives double, 2 rounds"
-  "Aarakocra Ranger":
-    role: striker
-    looks: [coldnd06]
-    does:
-      - "Shoots from the air, out of reach"
-  "Tiefling Sorcerer":
-    role: striker
-    looks: [coldnd03]
-    does:
-      - "Fireball: 2 by 2, friends too"
-  "Dragonborn Paladin":
-    role: guard
-    looks: [coldnd04]
-    does:
-      - "Smite: spends a friend's Shield as damage"
-  "Alax Jadescales":
-    role: helper
-    looks: [idea185]
-    does:
-      - "Tea house: friends who end beside him heal 1"
-  "Dwarf Cleric":
-    role: helper
-    looks: [idea180]
-    does:
-      - "Blessing: a friend's roll counts 5 more"
-  "Elf Wizard":
-    role: striker
-    looks: [idea181]
-    does:
-      - "Magic missile: 3 hits of 1, always"
-  "Gnome Fighter":
-    role: guard
-    looks: [idea182]
-    does:
-      - "Too small: strikes at him pass over"
-  "Merry Rumwell":
-    role: trickster
-    looks: [idea184]
-    does:
-      - "Two people: changes role each fight"
-  "Myconid":
-    role: trickster
-    looks: [idea186]
-    does:
-      - "Spores: 4 tiles where nobody strikes"
-  "Orc Rogue":
-    role: striker
-    looks: [idea183]
-    does:
-      - "Out of hiding: 4 damage"
-  "Colin the Fighter":
-    role: guard
-    looks: [idea187]
-    does:
-      - "Shield up: the enemy in front hits him"
-  "Kildar the Wizard":
-    role: striker
-    looks: [idea188]
-    does:
-      - "Lightning along a whole line"
-  # ---------- Lego City ----------
-  "Johnny Thunder":
-    role: trickster
-    looks: [adv010, cty1765]
-    does:
-      - "Finds a treasure on one tile of each board"
-  "Jake Raines":
-    role: striker
-    looks: [pha009]
-    does:
-      - "Biplane: dynamite on 3 tiles in a row"
-  "Sam Sinister":
-    role: trickster
-    looks: [adv038]
-    does:
-      - "Steals another's treasure, bricks or Shield"
-  "King Kahuka":
-    role: guard
-    looks: [pi068]
-    does:
-      - "Drums: Brutes move 2 more"
-  "Pirate Captain":
-    role: striker
-    looks: [pi148]
-    does:
-      - "A cannonball down one column each round"
-  "Ninja":
-    role: trickster
-    looks: [cas048]
-    does:
-      - "Throws a rope over a wall: friends can climb"
-  "Chase McCain":
-    role: striker
-    looks: [cty0356]
-    does:
-      - "Changes clothes: any Common's ability"
-  "Steampunk Inventor":
-    role: trickster
-    looks: [col460]
-    does:
-      - "Builds a machine; nobody knows which until it is done"
-  "Film Noir Detective":
-    role: trickster
-    looks: [col424]
-    does:
-      - "Finds out which enemy strikes last"
-  "Agent Chase":
-    role: striker
-    looks: [agt004]
-    does:
-      - "Gadget car: moves through enemies"
-  "Saw Fist":
-    role: striker
-    looks: [agt005]
-    does:
-      - "Cuts a wall down onto whoever is behind"
-  "Jetpack Racer":
-    role: striker
-    looks: [col451]
-    does:
-      - "Flies 6, leaves smoke behind"
-  "Ice Planet Explorer":
-    role: trickster
-    looks: [col444]
-    does:
-      - "Cuts out an ice block and slides it"
-  "M-Tron Powerlifter":
-    role: guard
-    looks: [col440]
-    does:
-      - "Magnet: pulls metal, weapons and Robots"
-  "Blacktron Mutant":
-    role: trickster
-    looks: [col448]
-    does:
-      - "Whoever it hits changes: a random look, less health"
-  "Imposter":
-    role: striker
-    looks: [col437]
-    does:
-      - "One of the enemies was him all along"
-  "Nurse Android":
-    role: helper
-    looks: [col441]
-    does:
-      - "Heals 1 to all friends within 2"
-  "Spacebaby":
-    role: trickster
-    looks: [col442]
-    does:
-      - "Cries: nobody beside it can concentrate"
-  "Orion":
-    role: guard
-    looks: [col447]
-    does:
-      - "Club and shield: holds a doorway alone"
-  "Robot T. rex":
-    role: guard
-    looks: [col473]
-    does:
-      - "Bites, and does not let go"
-  "Bionicle Cosplayer":
-    role: striker
-    looks: [col475]
-    does:
-      - "Toa mask: fire for a round, then it falls off"
-  "Monster Hunter":
-    role: striker
-    looks: [col476]
-    does:
-      - "Bigger enemy, bigger hit"
-  "Trash Monster":
-    role: guard
-    looks: [col478]
-    does:
-      - "Eats bricks: +1 health each"
-  "Mysterious Ronin":
-    role: striker
-    looks: [col483]
-    does:
-      - "Waits a round, then cuts for 4"
-  "Wiley Fusebot":
-    role: striker
-    looks: [tlm014]
-    does:
-      - "Rewires one enemy turret, or sets it off"
-  # ---------- Miscellaneous ----------
   "Dalek":
     role: striker
-    looks: [dim014b]
     does:
       - "Exterminate: 3, but only straight ahead"
   "Dr. Peter Venkman":
     role: trickster
-    looks: [dim016]
     does:
       - "Traps an Undead for good"
   "Jessie":
     role: helper
-    looks: [toy008]
     does:
       - "Rides, and brings a friend who fell behind"
-
-common:
-  # ---------- Marvel ----------
-  "Combat Robot":
-    role: striker
-    looks: [sh0166, sh0165, njo0267, njo0268, tlm046, tlm100, tlm048, dim014]
-    does:
-      - "Copies the strike of the Robot before it"
-  "Driver":
-    role: striker
-    looks: [sh0109, sh0149, 4j006, cty1319, cty0357, tlm049, tlm050, trn102, trn102a]
-    does:
-      - "Runs over a line, then has to stop"
-  # ---------- Ninjago ----------
-  "Skeleton":
-    role: striker
-    looks: [gen047]
-    does:
-      - "Gets up again once"
-  "Serpentine":
-    role: trickster
-    looks: [njo0063, njo0062]
-    does:
-      - "Its bite hurts for 2 rounds"
-  "Stone Warrior":
-    role: guard
-    looks: [njo0264, njo0222]
-    does:
-      - "Nothing pushes it"
-  "Beast Warrior":
-    role: striker
-    looks: [njo0854, njo0851, njo0926, njo0983]
-    does:
-      - "+1 for each other one beside its target"
-  "Cultist":
-    role: striker
-    looks: [njo0138, njo0122, njo0113, njo1025]
-    does:
-      - "+1 beside its leader"
-  "Restless Dead":
-    role: trickster
-    looks: [njo0804, lor069, lor070, mof012]
-    does:
-      - "Walks through walls and figures"
-  "Townsfolk":
-    role: helper
-    looks: [coltlnm18, njo0358, gen035, njo1020, njo1014, njo1019, njo1013, op002, tlm047, tlm034, tlm035, tlm037, wtr001, tlm036, tlm051, cre003]
-    does:
-      - "In the way: takes one hit for a friend"
-  # ---------- Star Wars ----------
-  "Astromech":
-    role: helper
-    looks: [sw1221, sw1397, sw0373]
-    does:
-      - "Repairs a Robot or a wall 1"
-  "Clone Trooper":
-    role: striker
-    looks: [sw0442, sw0299, sw0297, sw0298, sw0518, sw0377, sw0378, sw1425, sw1278]
-    does:
-      - "+1 damage beside another trooper"
-  "Battle Droid":
-    role: striker
-    looks: [sw0001c, sw0300, sw0359, sw0092]
-    does:
-      - "Costs nothing to replace: one more comes when it falls"
-  "Stormtrooper":
-    role: striker
-    looks: [sw1327]
-    does:
-      - "Shoots 3 tiles in a row, 1 each"
-  "Mandalorian Commando":
-    role: striker
-    looks: [sw1487, sw1486]
-    does:
-      - "Flies 3, then shoots"
-  "Rebel Trooper":
-    role: striker
-    looks: [sw1328, sw1285, sw1378]
-    does:
-      - "Shoots, then takes cover behind a wall"
-  "Service Droid":
-    role: helper
-    looks: [sw0385, sw0591]
-    does:
-      - "Brings a friend a brick, or 1 heal"
-  "Crook":
-    role: trickster
-    looks: [sw0655, cty0358, trn067]
-    does:
-      - "Takes a brick or a Shield, and runs"
-  # ---------- Lord of the Rings ----------
-  "Uruk-hai":
-    role: guard
-    looks: [lor022]
-    does:
-      - "Breaks walls by walking into them"
-  "Guardsman":
-    role: guard
-    looks: [lor156, lor155, lor161, lor162, cas514, sw0302, lor157, pi066]
-    does:
-      - "Shield 1 beside another guard"
-  # ---------- Medieval ----------
-  "Pawn":
-    role: striker
-    looks: [cas513, cas508]
-    does:
-      - "On the far side of the board it becomes a Queen for the fight"
-  # ---------- Lego City ----------
-  "Fire Crew":
-    role: helper
-    looks: [firec011, cty0022, cty0003, cty0024, cty0023, cty0004, cty0020]
-    does:
-      - "Hose: wets 3 tiles, puts out fire, pushes 1"
-  "Astronaut":
-    role: trickster
-    looks: [col436, lom016, sp039, splc001, mm007, lom014, cty0223]
-    does:
-      - "Floats: moves in any direction, never slips"
-  "Alien":
-    role: trickster
-    looks: [mm001, mm010, col438, col446, toy006]
-    does:
-      - "Beams itself beside another alien"

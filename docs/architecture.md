@@ -87,6 +87,7 @@ Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md
 - `components/FigureDetails.jsx` — everything about a figure, on the Collection's stage;
   `FigureSheet.jsx` is the same in a sheet.
 - `components/FigureToken.jsx` — one round token with its state, badges and count.
+- `components/versus/` — one side of the versus screen, for Versus and the local rarity sorter.
 - `components/icons.jsx` — every icon, drawn as inline SVG. Theme icons and the
   finer sub-theme symbols (skull, rocket, imperial...) share one registry and are drawn
   by the same `ThemeIcon`. They are deliberately generic shapes rather than brand

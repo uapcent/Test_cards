@@ -153,6 +153,7 @@ async function rebuildWith(id, name) {
 //   GET  /__dev/bricklink-set?id=  a set's name, year, theme and minifigures (id 76026-1)
 //   POST /__dev/picture?id=        saves BrickLink's picture into source_images/
 //   POST /__dev/save               { files: [{ name, before, text }] }: writes files in data/
+//   GET  /__dev/rarity             data/rarity.yaml as it is now, { text }
 //   GET  /__dev/figure-marks       what was marked as wrong with the figures
 //   POST /__dev/figure-marks       { id, entry }: changes one, or without entry removes it
 //   GET  /__dev/figure-checks      which 3D figures were looked at: "same", or "changed" since
@@ -195,6 +196,7 @@ function devTools() {
               fullArts: listImages("assets/full_arts")
             });
           }
+          if (url.pathname === "/rarity") return json(res, 200, { text: readFileSync("data/rarity.yaml", "utf8") });
           if (url.pathname === "/figure-marks") {
             if (req.method !== "POST") return json(res, 200, readMarks());
             const { id: figure, entry } = await readJson(req);
