@@ -10,8 +10,6 @@ so that the site can pose it. The index.json beside them says how each one turne
 measures in units of 0.4 mm with y pointing down and the face looking to -z; a .glb has y
 up and the face to +z, and here 40 LDraw units are 1. See docs/figures-3d.md.
 """
-import gzip
-import glob
 import hashlib
 import io
 import json
@@ -27,6 +25,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage, optimize
 
 import holding
+from models import model_names, remove_model, write_model
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
 OUT = os.path.join(ROOT, "..", "assets", "figures_3d")
@@ -1092,7 +1091,8 @@ class Glb:
             "material": self.material(**material),
         }
 
-    def save(self, path):
+    def save(self, folder, name):
+        """Says how large it is to download"""
         self.data.extend(b"\0" * (-len(self.data) % 4))
         self.json["buffers"] = [{"byteLength": len(self.data)}]
         text = json.dumps({k: v for k, v in self.json.items() if v != []}, separators=(",", ":")).encode()
@@ -1100,9 +1100,7 @@ class Glb:
         whole = struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(self.data))
         whole += struct.pack("<II", len(text), 0x4E4F534A) + text
         whole += struct.pack("<II", len(self.data), 0x004E4942) + self.data
-        with open(path, "wb") as f:
-            # without the time, so that a model that did not change is the same file
-            f.write(gzip.compress(whole, 9, mtime=0))
+        return write_model(folder, name, whole)
 
 
 def linear(rgb):
@@ -1577,7 +1575,7 @@ class Figure:
                 self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
         return placed_bricks
 
-    def write(self, path, bones):
+    def write(self, folder, figure_id, bones):
         glb = Glb()
         names = list(bones)
         extras = []
@@ -1602,7 +1600,7 @@ class Figure:
             glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
             glb.json["nodes"].append({"name": name})
             self.mesh(glb, glb.json["nodes"][-1], [piece])
-        glb.save(path)
+        return glb.save(folder, figure_id)
 
     def mesh(self, glb, node, pieces):
         primitives = self.primitives(glb, pieces)
@@ -1659,21 +1657,19 @@ def sheets(job):
 def build(job):
     figure_id, plan = job
     own = plan["notes"].get(figure_id) or {}
-    path = os.path.join(OUT, f"{figure_id}.glb.gz")
     if own.get("flat"):
-        if os.path.exists(path):
-            os.remove(path)
+        remove_model(OUT, figure_id)
         return figure_id, {"flat": own["flat"]}
     try:
         figure = Figure(plan, read_colours())
         bones = figure.assemble(figure_id)
-        figure.write(path, bones)
+        size = figure.write(OUT, figure_id, bones)
         return figure_id, {
             "rig": "skeleton" if bones is SKELETON else "bricks" if bones is BRICKS else "minifigure",
             "notes": figure.notes,
             "authors": sorted(figure.authors),
             "triangles": figure.triangles,
-            "size": os.path.getsize(path),
+            "size": size,
         }
     except Exception as error:  # one bad figure must not stop the others
         return figure_id, {"error": f"{type(error).__name__}: {error}"}
@@ -1682,7 +1678,7 @@ def build(job):
 def build_item(job):
     """A thing to hold, as one piece around the hole of the hand, for the site to put there"""
     name, item, plan = job
-    path = os.path.join(OUT, "items", f"{name}.glb.gz")
+    folder = os.path.join(OUT, "items")
     figure = Figure(plan, read_colours())
 
     def load(entry):
@@ -1719,8 +1715,7 @@ def build_item(job):
         ]
         prints = [flat_print(entry["print"], corners) if "print" in entry else (np.full(len(corners), -1), None, []) for _, entry, (corners, _, _) in parts]
         if not rows:
-            if os.path.exists(path):
-                os.remove(path)
+            remove_model(folder, name)
             return name, {"name": item["name"], "use": item["use"], "error": "LDraw has no model of it"}
         glb, node = Glb(), {"name": "held"}
         if any(textures for _, _, textures in prints):
@@ -1729,7 +1724,7 @@ def build_item(job):
             corners, normals, colours = (np.concatenate(column) for column in zip(*rows))
             figure.mesh(glb, node, [(corners, normals, colours, np.full(len(corners), -1), None, [])])
         glb.json["nodes"].append(node)
-        glb.save(path)
+        glb.save(folder, name)
         turn = 0 if item.get("wrist") is False else holding.wrist(parts[0][0])
         return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"hands": 2} if item.get("hands") == 2 else {}), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
     except Exception as error:  # one bad item must not stop the others
@@ -1756,9 +1751,9 @@ def build_items():
         # only what is still in the file, a line for each
         kept = [(name, index[name]) for name in sorted(index) if name in plan["all"]]
         f.write("{\n" + ",\n".join(json.dumps(name) + ":" + json.dumps(entry, ensure_ascii=False, separators=(",", ":")) for name, entry in kept) + "\n}\n")
-    for path in glob.glob(os.path.join(OUT, "items", "*.glb.gz")):
-        if os.path.basename(path).removesuffix(".glb.gz") not in plan["all"]:
-            os.remove(path)
+    for name in model_names(os.path.join(OUT, "items")):
+        if name not in plan["all"]:
+            remove_model(os.path.join(OUT, "items"), name)
     print(f"{len(plan['items']) - failed} of {len(plan['items'])} items done")
 
 
