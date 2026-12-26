@@ -153,7 +153,7 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
 with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
-coattails, Alfred's collar, a jet pack, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
 
 ### Two torsos, and metal
@@ -161,6 +161,11 @@ Delete it once ldraw.org has the part.
 - `secondTorso: true` on a part puts a short torso on top of the ordinary one, as Jungle Garmadon has. Its arms hold
   things, and those of the torso below follow them (`armR2` and `armL2`). The figure also needs `raise: 24`, and a cape a `move` as far up.
 - `metallic: [Flat Silver]` on a figure makes what has those colours look like metal paint, prints and all, as Zane's.
+
+### A figure without a part list
+
+BrickLink lists no parts for a few figures. `partList` on the figure gives them, each with its `id`, `colour` and `name` as
+BrickLink would have them. A part it has no number for can have one of its own, with a `file` drawn by us, as `trn102a` has for his face.
 
 ### Correcting a print
 

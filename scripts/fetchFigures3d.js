@@ -291,6 +291,13 @@ for (const id of ids) {
     figures[id] = [];
     continue;
   }
+  if (figureNotes[id]?.partList) {
+    figures[id] = figureNotes[id].partList.map(({ id: part, colour, name }) => {
+      if (!colours[colour]) throw new Error(`${id}: no colour "${colour}" in scripts/figures3d.yaml`);
+      return { id: part, colour: colours[colour][0], quantity: 1, name: `${colour} ${name}` };
+    });
+    continue;
+  }
   const file = path.join(OUT, "part-lists", `${id}.json`);
   if (!fs.existsSync(file)) {
     await takeTurn("www.bricklink.com");

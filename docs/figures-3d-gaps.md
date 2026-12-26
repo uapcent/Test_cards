@@ -2,12 +2,12 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 526 figures with a card, 338 have a complete 3D model, 155 have one with something missing or
-replaced, and 33 have none and keep their picture. A figure can be in more than one list.
+Of the 526 figures with a card, 339 have a complete 3D model, 155 have one with something missing or
+replaced, and 32 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 33 | A new LDraw part, or a part list |
+| [No model](#no-model) | 32 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 20 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 130 | A new LDraw part |
@@ -63,7 +63,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | Alien | mm001 | Lego City | LDraw lacks the body |
 | Alien Beetlezoid | col446 | Lego City | LDraw lacks the head |
 | Alien Commander | mm010 | Lego City | LDraw lacks the body |
-| LEGO Loco Station Master | trn102a | Lego City | BrickLink has no part list of it |
 | Tractor Driver | 4j006 | Lego City | BrickLink has no part list of it |
 | Unikitty | tlm091 | Lego City | It is built from small bricks |
 | Buzz Lightyear | toy004 | Miscellaneous | LDraw lacks the head and the suit |
