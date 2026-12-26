@@ -6,7 +6,7 @@ The site has three places, each with a few pages:
 | --- | --- |
 | **Collection** | Figures, Sets |
 | **Packs** | Open, Roster, Album |
-| **Play** | Versus, Battle |
+| **Play** | Versus, Battle, Creator |
 
 It used to be seven separate pages that had grown one at a time, three of them showing the
 same figures. Why and how they were merged is in [frontend-rebuild.md](frontend-rebuild.md).
@@ -132,7 +132,33 @@ because you cannot judge a black shape. A padlock and "Not owned" mark them.
 On a phone the panels stay side by side, since comparing is the point; the theme
 name shrinks to its icon and the leaderboard moves below.
 
-Battle, the other page here, has a document of its own: [battle-design.md](battle-design.md).
+Battle, another page here, has a document of its own: [battle-design.md](battle-design.md).
+
+## Play: Creator
+
+A figure put together from the parts of others: headgear, a head, a torso, something on the torso, legs, and an item in
+each hand. All parts are treated the same, whether the figure they come from is owned or not. It needs 3D; without it
+the page only says so.
+
+**The slots, the figure, the parts.** The slots on the left say what it has on, the parts on the right are those of the
+slot that is open. The figure is always in sight: on a phone it stays at the top with the slots under it, and only the
+parts scroll. Choosing puts a part on at once.
+
+**Some parts rule out others.** A head in a shape of its own, like Yoda's, leaves no room for headgear, and a bow
+takes both hands. The slot that is then blocked says why. Choosing something for a hand empties the other if
+either needs both. An ordinary head brings back the headgear that one like Yoda's took off. A cape or armour may cut through the headgear a
+little: that is allowed by hand, as with the real toy, and only Random keeps away from it.
+The rules are in `recipe.js`, apart from the page, so that `tests/creator.test.js` can try a thousand random figures.
+
+**Random** changes every slot without a lock, and fills those that may be empty about as often as real figures do.
+**Build it** builds the figure from its pieces, as in the packs. The buttons under it are the moves of what it holds.
+
+**Keeping one.** The figure being made is there again after a reload. *Save* keeps it under a name in this browser, and
+*Saved* opens, renames and deletes them; a deleted one can be brought back. *Share* copies a link with the whole recipe in it, so it works in any
+browser. Opening a link saves nothing. A part it names that is not there any more is left out, and the page says which.
+
+**A part goes by a figure that has it**, not by a number of its own, so links and saved characters still work when the
+list of parts is made again ([how](figures-3d.md#the-parts-for-the-creator)).
 
 ## Packs
 

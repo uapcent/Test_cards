@@ -175,9 +175,6 @@
 .f3-choices > span { color: var(--muted); font-size: 13px; }
 .f3-choices .ed-choice button { min-height: 34px; font-family: inherit; }
 
-/* an item, on a ground that a black one shows on too */
-.f3-icon { display: grid; flex: none; place-items: center; border-radius: 6px; background: #3a4153; color: var(--muted); font-style: normal; object-fit: contain; }
-
 .f3-hands { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 42px; position: relative; }
 .f3-hand { position: relative; }
 .f3-hand__choose { display: flex; width: 100%; height: 100%; min-height: 60px; align-items: center; gap: 9px; padding: 7px 22px 7px 8px; border: 1px solid var(--ring); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -192,8 +189,6 @@
 .f3-said .ed-link { display: inline; color: var(--gold); font-size: 13px; }
 
 .f3-picker { display: grid; gap: 10px; }
-.f3-kinds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-.f3-kinds button,
 .f3-recent button,
 .f3-shelf button {
   border: 1px solid transparent;
@@ -204,12 +199,8 @@
   cursor: pointer;
 }
 
-.f3-kinds button { display: grid; min-width: 0; min-height: 48px; justify-items: center; align-content: center; padding: 3px 0; font-size: 11px; }
-.f3-kinds b { height: 26px; line-height: 26px; }
-.f3-kinds button:hover,
 .f3-recent button:hover:not(:disabled),
 .f3-shelf button:hover:not(:disabled) { border-color: var(--text); }
-.f3-kinds button[aria-pressed="true"],
 .f3-recent button[aria-pressed="true"],
 .f3-shelf button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 

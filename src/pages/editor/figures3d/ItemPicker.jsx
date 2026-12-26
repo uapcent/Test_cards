@@ -1,16 +1,11 @@
 import { useMemo, useRef, useState } from "react";
-import { STYLES } from "../../../lib/three/weapons.js";
+import ItemKinds from "../../../components/ItemKinds.jsx";
+import { ItemIcon } from "../../../components/PartIcon.jsx";
+import { searchShelf } from "../../../lib/itemShelf.js";
 import { mark, markOf, useFigureMarks } from "../figureMarks.js";
 import { useRecentItems } from "./hands.js";
-import ItemIcon from "./ItemIcon.jsx";
-import { nameOfUse, searchShelf } from "./itemShelf.js";
 
-const USES = [...Object.keys(STYLES), "none"];
-// the picture of a kind, where the one most figures hold does not say it
-const TYPICAL = { heavy: "hammer", magic: "magic-wand", shield: "round-shield", none: "mug" };
-
-// Everything a figure can hold, by its picture. The kinds are how a thing is used, since that decides
-// how its owner stands and fights.
+// Everything a figure can hold, by its picture
 //   shelf    from shelve()
 //   side     the hand it is for
 //   held     what is in it now
@@ -18,7 +13,6 @@ const TYPICAL = { heavy: "hammer", magic: "magic-wand", shield: "round-shield", 
 export default function ItemPicker({ figure, shelf, side, held, ready, search, onPick }) {
   const [query, setQuery] = useState("");
   const [use, setUse] = useState("all");
-  const kinds = useMemo(() => USES.map(each => [each, shelf.filter(item => item.use === each)]).filter(([, those]) => those.length > 0), [shelf]);
   const found = useMemo(() => searchShelf(shelf, { query, use }), [shelf, query, use]);
   const slugs = useRecentItems();
   const recent = slugs.map(slug => shelf.find(item => item.slug === slug)).filter(Boolean);
@@ -36,18 +30,7 @@ export default function ItemPicker({ figure, shelf, side, held, ready, search, o
         <span className="f3-search__sign" aria-hidden="true">⌕</span>
         <input ref={search} type="search" value={query} placeholder={`Search ${shelf.length} items: green, bow, katana…`} aria-label={`What to put in the ${side} hand`} onChange={event => setQuery(event.target.value)} onKeyDown={onKeyDown} />
       </label>
-      <div className="f3-kinds" role="group" aria-label="Kind">
-        <button type="button" aria-pressed={use === "all"} onClick={() => setUse("all")}>
-          <b>{shelf.length}</b>
-          all
-        </button>
-        {kinds.map(([each, those]) => (
-          <button key={each} type="button" aria-pressed={use === each} title={`${nameOfUse(each)}, ${those.length}`} onClick={() => setUse(use === each ? "all" : each)}>
-            <ItemIcon slug={(those.find(item => item.slug === TYPICAL[each]) ?? those[0]).slug} size={26} />
-            {each === "none" ? "other" : each}
-          </button>
-        ))}
-      </div>
+      <ItemKinds shelf={shelf} value={use} onChange={setUse} />
       {recent.length > 0 && !query && use === "all" && (
         <div className="f3-recent" role="group" aria-label="Used recently">
           <span>Recent</span>

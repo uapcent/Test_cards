@@ -9,8 +9,9 @@ import RosterPage from "./pages/packs/RosterPage.jsx";
 import SetsPage from "./pages/SetsPage.jsx";
 import VersusPage from "./pages/VersusPage.jsx";
 
-// The battle prototype is loaded only when opened, since nothing else needs its code
+// These are loaded only when opened, since nothing else needs their code
 const BattlePage = lazy(() => import("./pages/battle/BattlePage.jsx"));
+const CreatorPage = lazy(() => import("./pages/creator/CreatorPage.jsx"));
 
 const PAGES = {
   collection: CollectionPage,
@@ -19,7 +20,8 @@ const PAGES = {
   roster: RosterPage,
   album: AlbumPage,
   versus: VersusPage,
-  battle: BattlePage
+  battle: BattlePage,
+  creator: CreatorPage
 };
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers

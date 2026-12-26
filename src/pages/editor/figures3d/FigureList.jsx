@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { themes } from "../../../data/collection.js";
-import ItemIcon from "./ItemIcon.jsx";
+import { ItemIcon } from "../../../components/PartIcon.jsx";
 import { FILTERS, ORDERS, isChecked, isExact } from "./reviewFigures.js";
 
 // The figures on the left: what to look for, and who was found.

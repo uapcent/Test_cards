@@ -1,4 +1,4 @@
-// The items as the picker lists them. Like reviewFigures.js, only functions, for tests/.
+// The things a figure can hold, as the pickers of #/figures-3d and #/creator list them. Only functions, for tests/.
 
 export const nameOfUse = use => (use === "none" ? "no weapon" : use);
 

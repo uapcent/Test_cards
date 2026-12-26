@@ -2,15 +2,16 @@
 
 Figures as 3D models, rebuilt from their parts, so that they can take any pose, be seen from
 any side and be taken apart. 482 of the 522 figures with a card have one; the other 40 keep their
-picture ([why](#what-is-not-right-yet)). They are in four places: the details of a figure, where you can turn it; Versus; the battle, which
-has a button for the flat board; and the packs, where a Legendary or Gold card is built in front
-of you.
+picture ([why](#what-is-not-right-yet)). They are in five places: the details of a figure, where you can turn it; Versus; the battle, which
+has a button for the flat board; the packs, where a Legendary or Gold card is built in front
+of you; and the creator, which mixes [their parts](#the-parts-for-the-creator).
 
 ```bash
 npm run figures-3d                        # every figure with a card
 npm run figures-3d -- njo0009             # only these; any BrickLink ID in the collection works
 npm run figures-3d -- --theme star-wars   # one theme, by its key in themes.yaml
 npm run figures-3d -- --fetch             # collect the parts and photos, build nothing
+npm run figures-3d -- --parts             # only list their parts for the creator
 npm run figures-3d:gaps                   # only write the list of what is missing
 npm run dev                               # Play > Battle, and #/figures-3d to look them over
 ```
@@ -230,12 +231,38 @@ a sword is held, but every LEGO handle is a bar of the same thickness, and every
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
 `move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
-What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top.
+What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top. `hands: 2` says that it takes
+both hands, like a bow; only the creator goes by it.
 
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
 well. What it lacks is left out, unless `or` names a similar part. Shields are plain unless LDraw has the print.
 
 Skeletons hold with the clip at the end of their arm, and the droids say where their hands are in `grips.js`.
+
+## The parts for the creator
+
+`#/creator` puts a figure together from the parts of others. `scripts/figureParts.py` lists them, after every
+`npm run figures-3d` or alone with `-- --parts`. It takes the finished models apart into headgear, head, torso, what is on the
+torso, and legs, and counts parts that are the same in shape, colour and print as one. The result is in
+`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,649 parts of 462 figures. It takes some seconds, or
+one or two minutes when all the icons have to be drawn.
+
+In `index.json`, each slot has its parts by ID:
+
+| Field | What |
+| --- | --- |
+| `figures` | Every figure that has the part. |
+| `look` | The fingerprint of how it looks. If it changes, the icon is drawn again. |
+| `bare` | On a head in a shape of its own: it takes no headgear. |
+| `clashes` | On something on the torso: the headgear it would go through. |
+
+**The ID is the BrickLink ID of a figure that has the part**, and stays the same for as long as that figure has it, because
+links and saved characters name it. Skeletons, battle droids, those with four arms and those built from bricks have other
+joints, so they give no parts. Lord Business's cape is left out: it was made for his tall legs, and would lie under the floor on any other.
+
+`createMixed` in `src/lib/three/figures.js` takes the parts from the models of those figures and hangs them on one set of
+joints, so everything else, from the moves to the fall, works as for any figure. The feet decide where the floor
+is, not a long cape. Only what reaches far below them, Dr. Octopus's arms, carries the figure instead.
 
 ## How a figure stands
 

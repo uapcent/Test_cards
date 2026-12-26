@@ -19,8 +19,10 @@ const models = new Map();
 // bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
 // The height is as it stands or, if it flies, as it hangs there.
-function standUp(model, bones) {
+// Its lowest point is on the floor, unless `floor` says how high in the model that is.
+function standUp(model, bones, floor = null) {
   const box = new THREE.Box3().setFromObject(model);
+  if (floor !== null) box.min.y = floor;
   model.position.y -= box.min.y;
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -98,13 +100,19 @@ export function frameFor(figure, shape) {
 // It was built again, so the one here is no longer it
 export const forgetModel = id => void models.delete(id);
 
-// The things a figure holds: [{ side, use, scene, wrist }]. One that is not there or does not load is left out,
+// The things in two hands: [{ side, use, scene, wrist }]. One that is not there or does not load is left out,
 // and the figure stands there without it. One with sides is turned over in the left hand.
-async function loadHeld(id) {
+//   onLost(side)   may throw instead
+async function loadHeld({ right, left }, onLost = () => null) {
   const items = await loadItemIndex();
-  const { right, left } = heldBy(id);
-  const hands = Object.entries({ right, left }).filter(([, name]) => items[name] && !items[name].error);
-  const models = await Promise.all(hands.map(([side, name]) => loadModel(`items/${name}`).then(scene => ({ side, use: items[name].use, scene, wrist: items[name].wrist ?? 0, sides: items[name].sides }), () => null)));
+  const hands = Object.entries({ right, left }).filter(([, name]) => name);
+  const models = await Promise.all(
+    hands.map(async ([side, name]) => {
+      if (!items[name] || items[name].error) return onLost(side);
+      const scene = await loadModel(`items/${name}`).catch(() => onLost(side));
+      return scene && { side, use: items[name].use, scene, wrist: items[name].wrist ?? 0, sides: items[name].sides };
+    })
+  );
   return models.filter(Boolean);
 }
 
@@ -134,26 +142,81 @@ function putInHands(id, { bones, rest }, held) {
 }
 
 // Has it at hand for later
-export const preloadModel = id => void Promise.allSettled([loadModel(id), loadHeld(id)]);
+export const preloadModel = id => void Promise.allSettled([loadModel(id), loadHeld(heldBy(id))]);
 
-export async function createModel(id) {
-  const [scene, held] = await Promise.all([loadModel(id), loadHeld(id)]);
-  const bones = {};
+const JOINTS = ["torso", "head", "armR", "armL", "armR2", "armL2", "handR", "handL", "hips", "legR", "legL"];
+
+function bonesOf(scene) {
+  const named = {};
   scene.traverse(node => {
-    if (node.name) bones[node.name] = node;
+    if (node.name) named[node.name] = node;
   });
-  const { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL } = bones;
-  const joints = { torso, head, armR, armL, armR2, armL2, handR, handL, hips, legR, legL };
-  const figure = standUp(scene, Object.fromEntries(Object.entries(joints).filter(([, bone]) => bone)));
+  return Object.fromEntries(JOINTS.filter(name => named[name]).map(name => [name, named[name]]));
+}
+
+// A figure from a model that is whole, with what it holds
+//   id            the figure its arms are from
+//   personality   how it stands with empty hands, if somebody said
+//   idle          whether it stands with its weapon, if somebody said
+//   floor         as in standUp
+function bringToLife(scene, held, { id, personality, idle, floor }) {
+  const figure = standUp(scene, bonesOf(scene), floor);
+  const { armR, handR } = figure.bones;
   // after it was measured: a staff that reaches the floor should not lift it
   putInHands(id, figure, held);
   // a skeleton's hands are part of its arms, and something built from bricks has neither
-  figure.personality = personalityOf(id) ?? (handR || !armR ? "calm" : "rickety");
+  figure.personality = personality ?? (handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds
   figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use]))) : null;
-  figure.idle = figure.weapon ? (heldBy(id).idle ?? idleBy(figure.personality)) : "personality";
+  figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
   if (figure.personality === "flying" && figure.idle === "personality") figure.height += FLYING;
   return figure;
+}
+
+export async function createModel(id) {
+  const [scene, held] = await Promise.all([loadModel(id), loadHeld(heldBy(id))]);
+  return bringToLife(scene, held, { id, personality: personalityOf(id), idle: heldBy(id).idle });
+}
+
+// ---------- put together from several ----------
+
+const isLoose = bone => node => node.name.startsWith(`${bone}-`);
+// where the soles of ordinary legs are in a model. What goes on the torso and reaches lower than that,
+// like Dr. Octopus's arms, carries whoever wears it
+const SOLES = -1.85;
+
+const lowestOf = (scene, nodes) => {
+  scene.updateMatrixWorld(true);
+  return nodes.reduce((low, node) => Math.min(low, new THREE.Box3().setFromObject(node).min.y), Infinity);
+};
+
+// A figure of the parts of others, { head, torso, legs, headgear, back, right, left }: the ID of a figure that has
+// each part, or nothing, and what goes in the hands (see src/pages/creator/recipe.js). The joints of all of them are in
+// the same places, so the pieces only change figure. If something does not load, the error says its `slot`.
+export async function createMixed({ head, torso, legs, headgear, back, right, left }) {
+  const owners = Object.entries({ torso, head, legs, headgear, back }).filter(([, id]) => id);
+  const lost = slot => {
+    throw Object.assign(new Error(`The ${slot} did not load`), { slot });
+  };
+  // each its own copy, so that taking a piece from one leaves the others whole
+  const [held, ...models] = await Promise.all([loadHeld({ right, left }, lost), ...owners.map(([slot, id]) => loadModel(id).catch(() => lost(slot)))]);
+  const from = Object.fromEntries(owners.map(([slot], at) => [slot, bonesOf(models[at])]));
+  const take = (slot, bone) => from[slot]?.[bone].children.filter(isLoose(bone)) ?? [];
+
+  const scene = models[0];
+  const body = from.torso.torso;
+  body.remove(from.torso.head, from.torso.hips, ...take("torso", "torso"));
+  const itsHead = from.head.head;
+  itsHead.remove(...take("head", "head"));
+  const hat = take("headgear", "head");
+  if (hat.length > 0) itsHead.add(...hat);
+  const onTorso = take("back", "torso");
+  body.add(itsHead, from.legs.hips, ...onTorso);
+
+  // the feet are on the floor, however far down a cape reaches
+  const feet = lowestOf(scene, [from.legs.hips]);
+  const under = lowestOf(scene, onTorso);
+  return bringToLife(scene, held, { id: torso, personality: personalityOf(head), floor: under < SOLES ? Math.min(feet, under) : feet });
 }
 
 // The picture on a stand, for a figure without a model

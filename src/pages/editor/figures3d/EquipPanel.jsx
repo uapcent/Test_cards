@@ -2,11 +2,11 @@ import { useMemo } from "react";
 import { heldBy, everyoneHolds } from "../../../data/heldItems.js";
 import { idleBy } from "../../../lib/three/weapons.js";
 import { Icon } from "../../../components/icons.jsx";
+import PartIcon, { ItemIcon } from "../../../components/PartIcon.jsx";
+import { shelve } from "../../../lib/itemShelf.js";
 import Choices from "./Choices.jsx";
 import { changeHands, emptyHand, putInHand, swapHands, undoHands, useHands } from "./hands.js";
-import ItemIcon from "./ItemIcon.jsx";
 import ItemPicker from "./ItemPicker.jsx";
-import { shelve } from "./itemShelf.js";
 
 const BOTH = ["right", "left"];
 // what somebody with a weapon does while nothing happens
@@ -32,7 +32,7 @@ export default function EquipPanel({ figure, own, items, side: asked, onSide, se
         {sides.map(each => (
           <div key={each} className="f3-hand">
             <button type="button" className="f3-hand__choose" aria-pressed={each === side} onClick={() => onSide(each)}>
-              {hands[each] ? <ItemIcon slug={hands[each]} size={42} /> : <i className="f3-icon" style={{ width: 42, height: 42 }}>+</i>}
+              {hands[each] ? <ItemIcon slug={hands[each]} size={42} /> : <PartIcon size={42} blank="+" />}
               <span>
                 <small>{each === "right" ? "Right hand" : "Left hand"}</small>
                 <b>{hands[each] ? (labels.get(hands[each]) ?? hands[each]) : "Nothing"}</b>

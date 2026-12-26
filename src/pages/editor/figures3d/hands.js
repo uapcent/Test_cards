@@ -1,7 +1,7 @@
 import { heldBy, putInHandsOf } from "../../../data/heldItems.js";
 import { createStore } from "../../../lib/store.js";
 import { callDevServer } from "../registerShared.js";
-import { remember } from "./itemShelf.js";
+import { remember } from "../../../lib/itemShelf.js";
 
 // Changing what a figure has in its hands. It takes it at once and data/held-items.yaml is saved after
 // that, one change after another; if one is refused, the figure goes back to the last that was saved.

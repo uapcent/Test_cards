@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { load } from "js-yaml";
 import { withHands } from "../scripts/lib/heldItems.js";
-import { RECENT, remember, searchShelf, shelve } from "../src/pages/editor/figures3d/itemShelf.js";
+import { RECENT, remember, searchShelf, shelve } from "../src/lib/itemShelf.js";
 
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const items = JSON.parse(read("assets/figures_3d/items/index.json"));

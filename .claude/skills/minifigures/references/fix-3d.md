@@ -18,6 +18,7 @@ those are not free to publish. The authors are credited by themselves.
    `http://localhost:<port>/Test_cards/#/figures-3d?id=<id>`: the model beside its picture, with buttons for the
    sides and its moves; the poses and all other moves are under *Animate*. *kick*, *strike* and *cheer* show whether a part follows the right joint.
    Judge from pictures, not from the numbers.
+   The build also lists the parts again for `#/creator`, in `assets/figures_3d/parts/`: commit what changed there with the model.
 5. No better after a few tries? Put it back as it was, and say so. A figure that cannot be made good gets
    `flat: <why>`, and keeps its picture.
 
@@ -37,7 +38,7 @@ the figure's right hand is at -x. `turn` is applied before `move`. Everything is
 So something under the feet is at y 40 on the `hips` and y 28 on a leg.
 
 **Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
-`njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), and run
+`njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), `hands: 2` if it takes both hands, and run
 `npm run held-items -- <item>`, which also draws its icon. Its handle is found by itself; if it is held by the wrong place, give the part a `grip`, or
 a `turn` and `move` from the hole of the hand. The comments in that file explain every field.
 
