@@ -3,14 +3,13 @@
     python scripts/itemIcons.py              every item
     python scripts/itemIcons.py katana mug   only these
 
-`npm run held-items` runs it after building. It reads assets/figures_3d/items/<item>.glb.gz and writes
+`npm run held-items` runs it after building. It reads assets/figures_3d/items/<item>.glb and writes
 <item>.webp beside it, for the pickers on #/figures-3d and #/creator; one without a model any more goes. Only numpy
 and Pillow are needed. It is a small renderer of its own: each triangle is filled in turn, and the nearest wins.
 figureParts.py draws with it too.
 The same model always gives the same file.
 """
 import glob
-import gzip
 import io
 import json
 import os
@@ -21,8 +20,9 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 
+from models import model_names, read_model
+
 ITEMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d", "items")
-MODEL = ".glb.gz"
 SIZE = 96
 # drawn this many times larger and then made smaller, for smooth edges
 FINER = 3
@@ -60,10 +60,9 @@ def placed(node):
     return matrix
 
 
-def open_model(path):
+def open_model(folder, name):
     """What a model says of itself, and its numbers and pictures"""
-    with gzip.open(path) as f:
-        data = f.read()
+    data = read_model(folder, name)
     length = struct.unpack("<I", data[12:16])[0]
     return json.loads(data[20:20 + length]), data[28 + length:]
 
@@ -183,16 +182,15 @@ def draw(corners, colours, places, which, pictures, view=None):
 
 
 def draw_item(name):
-    path = os.path.join(ITEMS, name + MODEL)
     try:
-        draw(*together(shapes_of(*open_model(path)))).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
+        draw(*together(shapes_of(*open_model(ITEMS, name)))).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
         return name, None
     except Exception as error:  # one bad item must not stop the others
         return name, f"{type(error).__name__}: {error}"
 
 
 def main():
-    models = {os.path.basename(path)[:-len(MODEL)] for path in glob.glob(os.path.join(ITEMS, "*" + MODEL))}
+    models = set(model_names(ITEMS))
     for path in glob.glob(os.path.join(ITEMS, "*.webp")):
         if os.path.basename(path)[:-len(".webp")] not in models:
             os.remove(path)

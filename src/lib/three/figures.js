@@ -35,8 +35,8 @@ function standUp(model, bones, floor = null) {
   return { root, body, bones, rest, height: box.max.y - box.min.y };
 }
 
-// The models are stored compressed. Some servers undo that on the way and some do not, so
-// the first two bytes decide.
+// The models are compressed by the build (scripts/lib/models.js). Some servers undo that on the way, and
+// `npm run dev` sends most as they are, so the first two bytes decide.
 async function fetchModel(id) {
   const response = await fetch(`${FOLDER}${id}.glb.gz`);
   if (!response.ok) throw new Error(`${id}: ${response.status}`);
