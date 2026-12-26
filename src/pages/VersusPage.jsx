@@ -6,6 +6,7 @@ import { Button, KeyHints, PageHeader } from "../components/ui/ui.jsx";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
+import { strike } from "../lib/figureSound.js";
 import { playUi } from "../lib/sound.js";
 import { canDraw3D } from "../lib/webgl.js";
 import "./versus.css";
@@ -20,6 +21,9 @@ const LEADERBOARD_SIZE = 15;
 const STRIKE = 620;
 // in 3D the loser falls to pieces, which has to be seen
 const STRIKE_3D = 950;
+// when it reaches the loser, in seconds: `knocked` in versus.css, and REACHES in FighterModel
+const LANDS = 0.09;
+const LANDS_3D = 0.3;
 const NOBODY = [];
 
 // One entry per picture, keyed the same way the old page keyed them,
@@ -231,7 +235,9 @@ export default function VersusPage() {
     setRatings(next);
     setLastRound({ winner, loser, change: Math.round(change) });
     setStriking(winner.id);
-    playUi("strike", { side: winner === pair[0] ? 1 : -1 });
+    const side = winner === pair[0] ? 1 : -1;
+    const who = entry => ({ id: entry.brickLinkId, name: entry.name });
+    strike({ by: who(winner), on: who(loser), lands: inside ? LANDS_3D : LANDS, side, falls: true, apart: inside }, () => playUi("strike", { side }));
     const following = pickPair(entries, next);
     // already on their way while the blow lands
     for (const entry of following) new Image().src = entry.cutout;

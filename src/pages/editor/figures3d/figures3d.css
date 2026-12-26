@@ -1,0 +1,243 @@
+/* The 3D figures page: one screen in three columns, of which only the list and the tools scroll. Plain, like the
+   other local pages, whose classes (ed-) it uses too. Its own have f3- in front. */
+.f3 {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--bar) - var(--dock));
+  min-height: 560px;
+  padding: 0;
+}
+
+.f3-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.f3-top h1 { font-size: 20px; }
+.f3-top p { margin: 0 0 0 auto; color: var(--muted); font-size: 14px; }
+.f3-top b { color: var(--text); }
+
+.f3-columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 290px minmax(0, 1fr) 420px;
+  min-height: 0;
+}
+
+.f3-columns[hidden] { display: none; }
+
+.f3-columns > section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.f3-columns > section + section { border-left: 1px solid var(--line); }
+
+/* the buttons of this page */
+.f3-button,
+.f3-stage__views button,
+.f3-stage__zoom button,
+.f3-moves button,
+.f3-chips button,
+.f3-swap {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.f3 button:disabled { opacity: 0.45; cursor: default; }
+
+.f3-button:hover:not(:disabled),
+.f3-stage__views button:hover,
+.f3-stage__zoom button:hover,
+.f3-moves button:hover,
+.f3-chips button:hover,
+.f3-swap:hover:not(:disabled) { border-color: var(--text); }
+
+.f3-stage__views button[aria-pressed="true"],
+.f3-chips button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.f3-button--right { border-color: #5fbf7f; color: #8fe0a8; }
+.f3-button--right.is-on { background: #1f3a2a; }
+
+.f3 small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.f3 small.ed-hint--warn { color: var(--gold); }
+
+/* ---------- finding one ---------- */
+.f3-search { position: relative; display: block; }
+.f3 .f3-search input { width: 100%; padding-left: 34px; }
+.f3-search__sign { position: absolute; top: 50%; left: 11px; color: var(--muted); font-size: 18px; translate: 0 -50%; }
+.f3-search kbd { position: absolute; top: 50%; right: 9px; translate: 0 -50%; }
+.f3-search input:focus ~ kbd,
+.f3-search input:not(:placeholder-shown) ~ kbd { display: none; }
+
+.f3 kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--ring);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 11px var(--body);
+}
+
+.f3-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.f3-chips button { min-height: 28px; padding: 0 9px; border-radius: 99px; font-size: 12px; }
+
+.f3-sorting { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.f3 .f3-sorting select { min-width: 0; min-height: 32px; padding: 2px 6px; font-size: 13px; }
+.f3-count { margin: 0; color: var(--muted); font-size: 12px; }
+
+.f3-rows {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 -6px 0 0;
+  padding: 0 6px 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.f3-rows button:not(.ed-link) {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.f3-rows button:not(.ed-link):hover { background: var(--panel); }
+.f3-rows button[aria-current] { border-color: var(--gold); background: var(--panel); }
+.f3-rows button > img:first-child,
+.f3-rows__blank { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--disc-radial); object-fit: contain; }
+.f3-rows span { flex: 1; min-width: 0; }
+.f3-rows b,
+.f3-rows span small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f3-rows b { font-size: 14px; font-weight: 600; }
+
+.f3-sign { display: grid; flex: none; width: 14px; place-items: center; font-size: 13px; font-style: normal; }
+.f3-sign.is-marked { color: #ff7a6b; }
+.f3-sign.is-right { color: #8fe0a8; }
+.f3-sign.is-changed { color: var(--gold); }
+.f3-sign.is-off { color: var(--gold); font-size: 9px; }
+
+.f3-none { padding: 12px 4px; color: var(--muted); font-size: 14px; }
+
+/* ---------- the figure ---------- */
+.f3-head { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.f3-head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-family: var(--display); font-size: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.f3-head h2 small { font-family: var(--body); font-size: 13px; }
+
+.f3-stage { position: relative; flex: 1; min-height: 240px; overflow: hidden; border-radius: 12px; background: radial-gradient(circle at 50% 45%, #59617a, #1b1e26); }
+.f3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.f3-stage canvas:active { cursor: grabbing; }
+.f3-stage__instead { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 16px; justify-items: center; background: #1b1e26; }
+.f3-stage__instead img { max-width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.f3-stage__views { position: absolute; bottom: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 5px; margin-right: 96px; }
+.f3-stage__zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 5px; }
+
+.f3-picture { position: absolute; top: 10px; right: 10px; width: clamp(84px, 18%, 140px); padding: 6px; border: 0; border-radius: 10px; background: var(--disc); color: #33363d; font: inherit; font-size: 11px; cursor: zoom-in; }
+.f3-picture img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: contain; }
+.f3-original { display: block; max-width: 100%; max-height: 80dvh; margin: 0 auto; border-radius: 8px; background: #fff; }
+
+.f3-moves { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-height: 34px; }
+.f3-moves span { margin-right: 4px; color: var(--muted); font-size: 13px; }
+.f3-moves small { margin-left: auto; }
+
+.f3-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---------- the tools ---------- */
+.f3-tools .ed-tabs { flex: none; margin: -6px 0 0; }
+.f3-tools .ed-tabs small { padding: 1px 6px; border-radius: 9px; background: var(--panel-soft); letter-spacing: 0; }
+.f3-panel { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: 12px; margin-right: -8px; padding-right: 8px; overflow-y: auto; }
+.f3-panel h3 { margin: 6px 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+
+.f3-choices { display: grid; gap: 5px; }
+.f3-choices > span { color: var(--muted); font-size: 13px; }
+.f3-choices .ed-choice button { min-height: 34px; font-family: inherit; }
+
+.f3-hands { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 42px; position: relative; }
+.f3-hand { position: relative; }
+.f3-hand__choose { display: flex; width: 100%; height: 100%; min-height: 60px; align-items: center; gap: 9px; padding: 7px 22px 7px 8px; border: 1px solid var(--ring); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.f3-hand__choose[aria-pressed="true"] { border-color: var(--gold); }
+.f3-hand__choose span { min-width: 0; }
+.f3-hand__choose b { display: -webkit-box; overflow: hidden; font-size: 13px; line-height: 1.2; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.f3-hand__empty { position: absolute; top: 3px; right: 3px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.f3-hand__empty:hover { background: var(--panel-soft); color: var(--text); }
+.f3-swap { position: absolute; top: 50%; left: 50%; min-width: 32px; min-height: 32px; padding: 0; translate: -50% -50%; }
+.f3-said { min-height: 18px; margin: 0; color: var(--muted); font-size: 13px; }
+.f3-said.ed-hint--warn { color: var(--gold); }
+.f3-said .ed-link { display: inline; color: var(--gold); font-size: 13px; }
+
+.f3-picker { display: grid; gap: 10px; }
+.f3-recent button,
+.f3-shelf button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #3a4153;
+  color: #dfe2ea;
+  font: inherit;
+  cursor: pointer;
+}
+
+.f3-recent button:hover:not(:disabled),
+.f3-shelf button:hover:not(:disabled) { border-color: var(--text); }
+.f3-recent button[aria-pressed="true"],
+.f3-shelf button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.f3-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.f3-recent span { color: var(--muted); font-size: 12px; }
+.f3-recent button { padding: 3px; }
+
+.f3-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.f3-shelf button { position: relative; display: grid; min-width: 0; min-height: 92px; justify-items: center; align-content: start; gap: 2px; padding: 6px 4px; font-size: 11px; line-height: 1.2; }
+.f3-shelf span { display: -webkit-box; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.f3-shelf small { position: absolute; top: 3px; right: 5px; color: #c3c8d4; font-size: 10px; }
+.f3-shelf .f3-none { grid-column: 1 / -1; }
+.f3-wish { display: grid; gap: 5px; font-size: 13px; }
+
+.f3-notes { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.f3-notes .is-wrong b { color: var(--gold); }
+.f3-notes .ed-link { display: block; }
+.f3-build { align-items: center; margin-top: 8px; }
+.f3-build small { flex: 1; }
+
+.f3-help { padding: 22px 26px; }
+.f3-help h2 { margin: 0 0 16px; }
+.f3-keys { display: grid; gap: 8px; margin: 0 0 14px; }
+.f3-keys div { display: grid; grid-template-columns: 70px 1fr; }
+.f3-keys dd { margin: 0; }
+
+@media (max-width: 1360px) {
+  .f3-columns { grid-template-columns: 250px minmax(0, 1fr) 360px; }
+}
+
+/* one above the other: the page scrolls, and the wheel does so over all but the figure */
+@media (max-width: 1100px) {
+  .f3 { height: auto; }
+  .f3-top { flex-wrap: wrap; }
+  .f3-columns { display: block; }
+  .f3-columns > section + section { border-top: 1px solid var(--line); border-left: 0; }
+  .f3-rows { max-height: 260px; }
+  .f3-stage { flex: none; height: min(60dvh, 520px); }
+  .f3-panel { overflow: visible; }
+}

@@ -16,6 +16,9 @@
 #              shield    with a weapon in the other hand it only covers; alone it is what they fight with
 #              none      no weapon, like a cup: they move as if the hands were empty
 #
+# hands: 2 says that it takes both hands, like a bow; without it, one. Only the creator (#/creator) goes by it,
+# and leaves the other hand empty: on #/figures-3d and in data/held-items.yaml any two things can be held.
+#
 # wrist: false leaves the hand as it is; without it, it turns for what has its handle across, like a shield
 #
 # The parts go by BrickLink number and colour (the colours are those at the top of scripts/figures3d.yaml):
@@ -154,6 +157,7 @@ items:
   black-bow:
     name: "Bow"
     use: bow
+    hands: 2
     parts:
       - { part: "4499", colour: Black }
   black-hammer:
@@ -224,11 +228,13 @@ items:
   bow:
     name: "Bow"
     use: bow
+    hands: 2
     parts:
       - { part: "4499", colour: Tan }
   bow-dark-grey:
     name: "Bow, dark grey"
     use: bow
+    hands: 2
     parts:
       - { part: "93231", colour: Light Bluish Gray }
   brick-hammer:
@@ -351,6 +357,7 @@ items:
   dark-bluish-gray-large-hammer:
     name: "Large hammer"
     use: heavy
+    hands: 2
     parts:
       - { part: "75904", colour: Dark Bluish Gray }
   double-axe:
@@ -364,6 +371,7 @@ items:
   double-lightsaber-red:
     name: "Double lightsaber, red"
     use: double
+    hands: 2
     parts:
       - { part: "66909", colour: Black }
       - { part: "30374", colour: Trans-Red, goes: above }
@@ -506,6 +514,7 @@ items:
   golden-scythe:
     name: "Golden scythe"
     use: heavy
+    hands: 2
     parts:
       - { part: "36017", colour: Pearl Gold }
       - { part: "87994", colour: Pearl Gold, goes: above }
@@ -551,6 +560,7 @@ items:
   green-bow:
     name: "Bow"
     use: bow
+    hands: 2
     parts:
       - { part: "4499", colour: Green }
   green-energy-burst:
@@ -627,6 +637,7 @@ items:
   large-hammer:
     name: "Large hammer"
     use: heavy
+    hands: 2
     parts:
       - { part: "75904", colour: Red }
   lasso:
@@ -698,6 +709,7 @@ items:
   long-blaster-rifle:
     name: "Long blaster rifle"
     use: gun
+    hands: 2
     parts:
       - { part: "57899", colour: Black }
   long-staff:
@@ -851,6 +863,7 @@ items:
   reddish-brown-bow:
     name: "Bow"
     use: bow
+    hands: 2
     parts:
       - { part: "4499", colour: Reddish Brown }
   reddish-brown-staff:
@@ -882,6 +895,7 @@ items:
   rifle:
     name: "Rifle"
     use: gun
+    hands: 2
     parts:
       - { part: "30141", colour: Black }
   round-cookie-tile:
@@ -923,6 +937,7 @@ items:
   scythe:
     name: "Scythe"
     use: heavy
+    hands: 2
     parts:
       - { part: "63965", colour: Reddish Brown }
       - { part: "11089", colour: Light Bluish Gray, goes: side }
@@ -980,6 +995,7 @@ items:
   slingshot:
     name: "Slingshot"
     use: bow
+    hands: 2
     parts:
       - { part: "19900", colour: Bright Green }
   small-blaster:

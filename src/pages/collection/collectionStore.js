@@ -27,4 +27,6 @@ export function showTheme(key) {
   store.set({ theme: key, figure: first.id });
 }
 
+// The variant of a character that is shown, or would be
+export const variantOf = character => character.variants[store.get().variants[character.id] ?? character.displayIndex];
 export const showVariant = (id, index) => store.set(({ variants }) => ({ variants: { ...variants, [id]: index } }));

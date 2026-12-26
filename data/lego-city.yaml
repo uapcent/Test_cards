@@ -412,8 +412,6 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=4667-1
 - name: Astronaut
   variants:
-    # TODO: cty0223: the cutout has bits of the white helmet missing. Fix it by hand, then
-    # add the ID to scripts/manual_cutouts.txt.
     - label: Space Shuttle
       image: cty0223
       owned: true

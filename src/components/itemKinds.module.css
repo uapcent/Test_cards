@@ -1,0 +1,19 @@
+.kinds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.kinds button {
+  display: grid;
+  min-width: 0;
+  min-height: 48px;
+  justify-items: center;
+  align-content: center;
+  padding: 3px 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #3a4153;
+  color: #dfe2ea;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.kinds b { height: 26px; line-height: 26px; }
+.kinds button:hover { border-color: var(--text); }
+.kinds button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }

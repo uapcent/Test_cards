@@ -141,7 +141,7 @@
 - name: Anakin Skywalker
   variants:
     - label: Episode III
-      image: '80564'
+      image: sw1398
       owned: true
 - name: Chancellor Palpatine
   variants:

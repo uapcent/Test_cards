@@ -426,6 +426,8 @@ parts:
   "3626pb2044": { fromPicture: { figure: sh0471, box: [82, 38, 173, 136], within: [98, 76, 157, 120], plain: true } }
   "970c01pb02": { fromPicture: { figure: sw0298, box: [52, 172, 145, 306], within: [53, 202, 145, 306] } }
   "973pb0759c01": { fromPicture: { figure: sw0298, corners: [[67, 125], [131, 125], [143.5, 201], [53, 201]] } }
+  "973c000": { file: 973.dat }     # plain, and its number finds printed ones
+  "3626trn102a": { file: 3626trn102a.dat }     # his face, drawn by us
   "3245cpb032": { file: 3245c.dat, on: hips, print: 3245cpb032 }
   "20683pb01": { file: 20683pb01.dat, on: torso }     # drawn by us
   # cloth capes, in the shape they hang in
@@ -438,6 +440,7 @@ parts:
   "970c00pb0090": { straight: true }
   "970c00pb0589": { straight: true }
   "970c03pb28": { straight: true }
+  "970c00pb1719": { straight: true }
   "973pb1924c01": { photoCorners: [[[86, 71], [186, 71], [205.5, 184.5], [66, 184.5]], [[337.5, 69], [437.5, 69], [457, 180], [318, 180]]] }
   "973pb1438c01": { photoCorners: [[[53, 82], [122, 82], [133, 161], [42, 161]], [[206, 82], [275, 82], [288, 161], [194.5, 161]]] }
   "973pb1126c01": { fromPicture: { figure: sw0385, corners: [[80.4, 116.9], [152.2, 116.9], [166.2, 193.3], [66.5, 193.3]] } }
@@ -521,6 +524,7 @@ parts:
 #   limbs    for a minifigure with something built from bricks on it: by the name of the submodel in
 #            its build, in lower case, the bone it moves with (on), and turn and move from its
 #            place there to its place on the figure, whose torso is at 0, 0, 0
+#   partList for one BrickLink lists no parts of: id, colour and name of each, as BrickLink would have them
 #   metallic the colours that are metal paint on this figure, prints and all, and not plain plastic
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 figures:
@@ -585,7 +589,18 @@ figures:
   sh0658: { add: [{ file: 56630c01.dat, colour: "#1A5A70" }] }
   mof013: { add: [{ file: vampyrecape.dat, colour: Black }] }          # drawn by us, from his card
   sh0461: { add: [{ file: hawkwings.dat, colour: Pearl Gold }] }       # drawn by us, they are in the picture only
-  cas048: { add: [{ file: 21459.dat, colour: Black, turn: [0, 180, 215], move: [-19, -24, 15] }] }
+  # its handle in the clip at the back of his hood
+  cas048: { add: [{ file: 21459.dat, colour: Black, on: head, turn: [-142.4, -90.0, 0.0], move: [6.8, 17.7, 28.4] }] }
+  # the station master as a superhero: BrickLink only says that he has a red plastic cape
+  trn102a:
+    raise: 2
+    parts: { "4524": { move: [0, -2, 0] } }
+    partList:
+      - { id: "3624", colour: Red, name: "Minifigure, Headgear Hat, Police" }
+      - { id: 3626trn102a, colour: Yellow, name: "Minifigure, Head Standard Grin with Pointed Moustache and Red Mask Pattern" }
+      - { id: "4524", colour: Red, name: "Minifigure Cape Plastic" }
+      - { id: 973px128c01, colour: Yellow, name: "Torso Train Logo Large Red Pattern / Yellow Arms / Red Hands" }
+      - { id: 970c00, colour: Yellow, name: "Hips and Legs Plain" }
   agt004: { parts: { "48724": { skip: it is for a jet pack that is not there } } }
   col426:
     add:

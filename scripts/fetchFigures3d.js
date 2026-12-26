@@ -10,8 +10,10 @@
 //                                         Stud.io: keeps its part list and builds it
 //   npm run figures-3d -- --fetch         only collect, and build nothing
 //   npm run figures-3d -- --textures njo0009   only write its prints to figures-3d/textures/
+//   npm run figures-3d -- --parts         only list their parts for the creator, and build nothing
 //   npm run held-items                    what they have in their hands, from scripts/held-items.yaml
 //   npm run held-items -- katana          only these items
+//   npm run held-items -- --icons         only draw their icons again, and build nothing
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -171,15 +173,16 @@ async function fetchColours() {
   fs.writeFileSync(config, await response.text());
 }
 
-function runBuilder(...args) {
+function runPython(script, ...args) {
   // the first Python that has what the script needs; several can be installed
   const python = ["python", "py", "python3"].find(name => spawnSync(name, ["-W", "ignore", "-c", "import numpy, scipy, PIL"]).status === 0);
   if (!python) {
     console.error("No Python with numpy, scipy and Pillow: pip install numpy scipy pillow");
     process.exit(1);
   }
-  return spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", "buildFigures3d.py"), ...args], { stdio: "inherit" });
+  return spawnSync(python, ["-W", "ignore", path.join(ROOT, "scripts", script), ...args], { stdio: "inherit" });
 }
+const runBuilder = (...args) => runPython("buildFigures3d.py", ...args);
 
 // ---------- what they hold ----------
 
@@ -192,11 +195,17 @@ if (options.includes("--items")) {
     console.error(`There is no item "${unknown}" in scripts/held-items.yaml.`);
     process.exit(1);
   }
+  if (options.includes("--icons")) process.exit(runPython("itemIcons.py", ...names).status ?? 1);
   // how it is used, so that nobody is left without a stance by an oversight
   const uses = [...Object.keys(STYLES), "none"];
   for (const [name, { use }] of Object.entries(items)) {
     if (uses.includes(use)) continue;
     console.error(`scripts/held-items.yaml: ${name} ${use ? `cannot have "use: ${use}"` : "does not say its use"}. It is one of: ${uses.join(", ")}.`);
+    process.exit(1);
+  }
+  const handless = Object.entries(items).find(([, { hands }]) => ![undefined, 1, 2].includes(hands));
+  if (handless) {
+    console.error(`scripts/held-items.yaml: ${handless[0]} cannot have "hands: ${handless[1].hands}". It is 1 or 2.`);
     process.exit(1);
   }
   // what is said of a part goes for every item with it, but where one is on another only that counts
@@ -235,11 +244,16 @@ if (options.includes("--items")) {
   await fetchColours();
   writeJson(path.join(OUT, "held-plan.json"), { colours, looks, items: chosenItems, files, all: Object.keys(items) });
   console.log("Building the items");
-  process.exit(runBuilder("--items").status ?? 1);
+  const { status } = runBuilder("--items");
+  if (status !== 0) process.exit(status ?? 1);
+  // for the pickers on #/figures-3d and #/creator
+  console.log("Drawing their icons");
+  process.exit(runPython("itemIcons.py", ...names).status ?? 1);
 }
 
 // ---------- the run ----------
 
+if (options.includes("--parts")) process.exit(runPython("figureParts.py").status ?? 1);
 const fetchOnly = options.includes("--fetch");
 const texturesOnly = options.includes("--textures");
 const themeAt = options.indexOf("--theme");
@@ -289,6 +303,13 @@ for (const id of ids) {
   // these need no part list from BrickLink
   if (figureNotes[id]?.flat || (builds[id] && !figureNotes[id]?.limbs)) {
     figures[id] = [];
+    continue;
+  }
+  if (figureNotes[id]?.partList) {
+    figures[id] = figureNotes[id].partList.map(({ id: part, colour, name }) => {
+      if (!colours[colour]) throw new Error(`${id}: no colour "${colour}" in scripts/figures3d.yaml`);
+      return { id: part, colour: colours[colour][0], quantity: 1, name: `${colour} ${name}` };
+    });
     continue;
   }
   const file = path.join(OUT, "part-lists", `${id}.json`);
@@ -380,4 +401,6 @@ console.log(texturesOnly ? "Writing the prints" : "Building the models");
 const run = runBuilder(...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures));
 // what is still wrong with them, for people: docs/figures-3d-gaps.md
 if (run.status === 0 && !texturesOnly) spawnSync(process.execPath, [path.join(ROOT, "scripts", "listFigureGaps.js")], { stdio: "inherit" });
-process.exit(run.status ?? 1);
+if (run.status !== 0 || texturesOnly) process.exit(run.status ?? 1);
+console.log("Listing their parts for the creator");
+process.exit(runPython("figureParts.py").status ?? 1);

@@ -151,7 +151,9 @@ def read_colours():
             if m:
                 alpha = re.search(r"ALPHA\s+(\d+)", line)
                 rgb = [int(m[2][i : i + 2], 16) / 255 for i in (0, 2, 4)]
-                colours[int(m[1])] = (*rgb, int(alpha[1]) / 255 if alpha else 1.0)
+                # what glows in the dark is a little see-through here, and what is behind it would show
+                clear = int(alpha[1]) / 255 if alpha else 1.0
+                colours[int(m[1])] = (*rgb, clear if clear < 0.9 else 1.0)
                 if re.search(r"\bCHROME\b", line):
                     CHROME.add(tuple(np.round(rgb, 4)))
     return colours
@@ -1729,7 +1731,7 @@ def build_item(job):
         glb.json["nodes"].append(node)
         glb.save(path)
         turn = 0 if item.get("wrist") is False else holding.wrist(parts[0][0])
-        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
+        return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"hands": 2} if item.get("hands") == 2 else {}), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
     except Exception as error:  # one bad item must not stop the others
         return name, {"name": item["name"], "use": item["use"], "error": f"{type(error).__name__}: {error}"}
 

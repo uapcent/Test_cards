@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { playUi } from "../lib/sound.js";
+import { picked } from "../lib/figureSound.js";
 import FigureDetails from "./FigureDetails.jsx";
 import { Sheet } from "./ui/ui.jsx";
 
@@ -25,7 +25,8 @@ export default function FigureSheet({ character, variantIndex, onVariant, onClos
   }, [onClose]);
 
   useEffect(() => {
-    playUi(character.variants[variantIndex]?.owned ? "drop" : "locked");
+    const variant = character.variants[variantIndex];
+    picked({ id: variant?.brickLinkId, name: character.name }, variant?.owned);
   }, [character, variantIndex]);
 
   return (

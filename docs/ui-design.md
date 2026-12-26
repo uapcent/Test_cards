@@ -6,7 +6,7 @@ The site has three places, each with a few pages:
 | --- | --- |
 | **Collection** | Figures, Sets |
 | **Packs** | Open, Roster, Album |
-| **Play** | Versus, Battle |
+| **Play** | Versus, Battle, Creator |
 
 It used to be seven separate pages that had grown one at a time, three of them showing the
 same figures. Why and how they were merged is in [frontend-rebuild.md](frontend-rebuild.md).
@@ -36,6 +36,11 @@ a lower one for closing, air for changing theme or place, a dull knock for someo
 have, and a drop for someone you do. They are played in one place (`src/lib/uiSound.js`), so a
 new button has its click without asking. Sound is on from the start; browsers keep it silent
 until the first press.
+
+On the owner's computer a picked figure also speaks, right after the drop or the knock, and those with
+no voice of their own draw their lightsaber or blaster. In Versus and Battle a blow sounds like the
+weapon, even when the 3D figure happens to kick. The published site keeps its made-up sounds; see
+[architecture.md](architecture.md).
 
 ## Collection: Figures
 
@@ -127,7 +132,33 @@ because you cannot judge a black shape. A padlock and "Not owned" mark them.
 On a phone the panels stay side by side, since comparing is the point; the theme
 name shrinks to its icon and the leaderboard moves below.
 
-Battle, the other page here, has a document of its own: [battle-design.md](battle-design.md).
+Battle, another page here, has a document of its own: [battle-design.md](battle-design.md).
+
+## Play: Creator
+
+A figure put together from the parts of others: headgear, a head, a torso, something on the torso, legs, and an item in
+each hand. All parts are treated the same, whether the figure they come from is owned or not. It needs 3D; without it
+the page only says so.
+
+**The slots, the figure, the parts.** The slots on the left say what it has on, the parts on the right are those of the
+slot that is open. The figure is always in sight: on a phone it stays at the top with the slots under it, and only the
+parts scroll. Choosing puts a part on at once.
+
+**Some parts rule out others.** A head in a shape of its own, like Yoda's, leaves no room for headgear, and a bow
+takes both hands. The slot that is then blocked says why. Choosing something for a hand empties the other if
+either needs both. An ordinary head brings back the headgear that one like Yoda's took off. A cape or armour may cut through the headgear a
+little: that is allowed by hand, as with the real toy, and only Random keeps away from it.
+The rules are in `recipe.js`, apart from the page, so that `tests/creator.test.js` can try a thousand random figures.
+
+**Random** changes every slot without a lock, and fills those that may be empty about as often as real figures do.
+**Build it** builds the figure from its pieces, as in the packs. The buttons under it are the moves of what it holds.
+
+**Keeping one.** The figure being made is there again after a reload. *Save* keeps it under a name in this browser, and
+*Saved* opens, renames and deletes them; a deleted one can be brought back. *Share* copies a link with the whole recipe in it, so it works in any
+browser. Opening a link saves nothing. A part it names that is not there any more is left out, and the page says which.
+
+**A part goes by a figure that has it**, not by a number of its own, so links and saved characters still work when the
+list of parts is made again ([how](figures-3d.md#the-parts-for-the-creator)).
 
 ## Packs
 
@@ -420,22 +451,27 @@ files carrying a flag for it; *Show answered* brings them back.
 
 ## 3D figures (local only)
 
-**`#/figures-3d`** shows each figure that has a 3D model beside its picture, with
-buttons for the view, the poses and the moves, and what is missing or replaced in it. It is
-for correcting them, and *Holds* is where you choose what is in each hand, from a list you can
-search. The items are grouped by how they are used, since that decides how it fights. *Idle* says whether it also
-stands that way, or by its personality. See
-[figures-3d.md](figures-3d.md).
+**`#/figures-3d`** is for looking over the 3D models one by one. One screen in three columns, of which only the outer two scroll,
+so the figure is always in sight; under 1100 px they are one above the other.
 
-*Show: marked* lists the ones [marked by hand](#marking-what-is-wrong-local-only), and
-*Textures* gives the prints of a figure to correct; see
-[figures-3d.md](figures-3d.md#correcting-a-print).
+- **The list** searches names, labels, IDs, themes, items and part numbers, and filters by what is left to do. The
+  view is kept in the address: a link opens it, and Back returns to the figure before. A row shows
+  the thumbnail, what it holds, and a sign: ✕ [marked by hand](#marking-what-is-wrong-local-only), ✓ checked, ↻ built again
+  since, ● not exact.
+- **The figure**, with the real one in a corner. *Like picture* looks at it from the same side, standing the same way. Under it
+  are the moves that go with what it holds.
+- **The tools**: *Equip* chooses what is in each hand by its icon, grouped by how items are used, since that decides how
+  it fights. *Animate* tries poses and moves, and saves nothing. *Fix* has the marks, the notes of the build, and the prints to
+  [correct](figures-3d.md#correcting-a-print).
+
+Items lie on a lighter ground than the panels, or the black ones could not be seen. The code is in
+`src/pages/editor/figures3d/`; only `useReviewStage.js` touches the 3D. See [figures-3d.md](figures-3d.md).
 
 ## Marking what is wrong (local only)
 
 Under `npm run dev` the details of every figure end with *Mark what is wrong*, which is also on
 `#/figures-3d`: what is wrong with its picture (badly cropped, blurry...) or its 3D model (texture
-missing, out of place...), what it should hold in its hand, and a note. It is saved as you go in
+missing, out of place...), what it should hold in its hand (on `#/figures-3d` that is in *Equip*, for an item that does not exist yet), and a note. It is saved as you go in
 `scripts/figure-marks.json`. `#/check` lists all of them, and `npm run figures-3d:gaps` adds them to
 [figures-3d-gaps.md](figures-3d-gaps.md). Marking changes nothing on the site by itself; it is
 the list to work from.
