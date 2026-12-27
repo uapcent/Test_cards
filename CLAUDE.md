@@ -84,6 +84,7 @@ its cutout, never edited by hand itself.
 
 - [docs/architecture.md](docs/architecture.md) — how the app is put together.
 - [docs/data-model.md](docs/data-model.md) — the YAML, field by field, and how to add a figure.
+- [docs/harry-potter-roster.md](docs/harry-potter-roster.md) — the characters of the LEGO Harry Potter games, and the figure that stands for each.
 - [docs/images.md](docs/images.md) — the three image sizes and the scripts that make them.
 - [docs/ui-design.md](docs/ui-design.md) — the layouts, the card packs, and why each one behaves as it does.
 - [docs/battle-design.md](docs/battle-design.md) — the battle prototype: what it is meant to be, its rules, the icons to draw.

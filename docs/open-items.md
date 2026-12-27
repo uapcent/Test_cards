@@ -15,7 +15,7 @@ just usually too subtle to notice.
 the figure, so they appear in the large view. Six pictures have one clearly
 detached. Cropping to the main shape would fix this and the sizing issue together.
 
-**Details are mostly empty.** Only 367 of 762 variants have a year and 330 a set
+**Details are mostly empty.** Only 561 of 956 variants have a year and 524 a set
 link, because most were typed in by hand before `npm run register` existed (see
 below). New entries added through it carry both.
 
@@ -35,6 +35,19 @@ added at once, matched to BrickLink's IDs by their pictures. Versions that diffe
 scabbard or shoulder pad were left out, and so were villains and side characters. The new ones have no
 entry in `data/card-stats.yaml` (`npm run card-stats` fills it) and no 3D figure, and Jay's kimono
 (`njo0079`) has only a small picture of him flying.
+
+**Harry Potter has the characters of the two LEGO games, not every figure.** 194 figures were added at
+once; [harry-potter-roster.md](harry-potter-roster.md) says which one stands for each character, which
+are only the nearest, and who has no figure. They have no entry in `data/card-stats.yaml` and no 3D
+figure yet. The picture of Luna in her lilac dress (`hp227`) is a poor photo, the only one there is.
+
+## To decide
+
+**TODO, Ninjago:**
+
+- Should the villains and side characters be added next?
+- Which seasons do Benton, Chuck, the statue, Young Garmadon and Young Wu belong to? (See above.)
+- Should the 2022 "Core" suits keep a group of their own? They belong to no season.
 
 ## Planned but not built
 

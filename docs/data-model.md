@@ -1,7 +1,7 @@
 # The data
 
 Everything the site shows comes from `data/`. As of this writing: **12 themes,
-384 characters, 453 variants, 270 of them owned.**
+702 characters, 956 variants, 321 of them owned.**
 
 ```
 data/
@@ -118,7 +118,7 @@ Obi-Wan Kenobi appears four times, Luke Skywalker three, Princess Leia twice. Th
 model is the LEGO Star Wars character-select screen, which lists characters in
 episode order and shows the same character many times.
 
-Consequence: 467 of the 592 characters have exactly one variant, so variant lists
+Consequence: 547 of the 702 characters have exactly one variant, so variant lists
 are usually short and the Showcase hides the list when there is only one unnamed
 variant.
 
