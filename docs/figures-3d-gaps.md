@@ -2,14 +2,14 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 526 figures with a card, 339 have a complete 3D model, 155 have one with something missing or
+Of the 526 figures with a card, 342 have a complete 3D model, 152 have one with something missing or
 replaced, and 32 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
 | [No model](#no-model) | 32 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 20 | A new LDraw part |
-| [A piece nobody has placed](#a-piece-nobody-has-placed) | 14 | Working out where it goes |
+| [A piece nobody has placed](#a-piece-nobody-has-placed) | 7 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 130 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 10 | A usable photo, or a new LDraw part |
 | [Marked by hand](#marked-by-hand) | 1 | Correcting it |
@@ -106,18 +106,11 @@ does not say where they go, so each one has to be placed by hand (`on`, `move` a
 | --- | --- | --- | --- | --- |
 | Iron Man | sh0213 | Marvel | The small armour tiles have nothing to sit on | [4085d](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4085d), [54200](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200), [98138pb035](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb035) |
 | Iron Man | sh0232 | Marvel | The armour tile has nothing to sit on | [3070pb094](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070pb094), [3069pb0443](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069pb0443) |
-| Ultron Sentry | sh0165 | Marvel | The antennas on the back | [2569](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2569), [61252](https://www.bricklink.com/v2/catalog/catalogitem.page?P=61252), [3069](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069), [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073) |
-| War Machine | sh0084 | Marvel | The gun on the back | [4081b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4081b) |
-| War Machine | sh0819 | Marvel | The gun on the shoulder | [48729b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48729b), [4081b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4081b), [64567](https://www.bricklink.com/v2/catalog/catalogitem.page?P=64567) |
 | Batgirl | sh0305 | DC Comics | The ponytail has nothing to hang from | [28778](https://www.bricklink.com/v2/catalog/catalogitem.page?P=28778) |
-| Condiment King | sh0488 | DC Comics | The sauce guns on the back | [88704](https://www.bricklink.com/v2/catalog/catalogitem.page?P=88704), [85861](https://www.bricklink.com/v2/catalog/catalogitem.page?P=85861), [15392](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15392), [99781](https://www.bricklink.com/v2/catalog/catalogitem.page?P=99781), [15391](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15391), [3062](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3062), [4081b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4081b), [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [18986](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18986) |
 | Flash - Jay Garrick | colsh15 | DC Comics | The lightning bolts behind the back | [27256](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27256) |
 | Clone ARC Trooper Hammer | sw0377 | Star Wars | The gear on his back | [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [3070](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070), [2540](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2540) |
 | Ann Lee | mof002 | Monster Fighters | The harpoon on the back | [57467a](https://www.bricklink.com/v2/catalog/catalogitem.page?P=57467a) |
 | Agent Chase | agt004 | Lego City | It is for a jet pack that is not there | [48724](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48724) |
-| Jetpack Racer | col451 | Lego City | The jet on the back | [20482](https://www.bricklink.com/v2/catalog/catalogitem.page?P=20482), [85861](https://www.bricklink.com/v2/catalog/catalogitem.page?P=85861), [3386](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3386) |
-| M-Tron Powerlifter | col440 | Lego City | The lifting arm on the back | [3023pb07](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3023pb07), [98138pb175](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb175), [105904pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=105904pb01), [89678](https://www.bricklink.com/v2/catalog/catalogitem.page?P=89678) |
-| Spacewalking Astronaut | col436 | Lego City | The small parts of the backpack | [32828](https://www.bricklink.com/v2/catalog/catalogitem.page?P=32828), [98138](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138), [11090](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11090), [54200pb119](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200pb119), [26603pb416](https://www.bricklink.com/v2/catalog/catalogitem.page?P=26603pb416), [98138pb408](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb408) |
 
 ## Another piece in its place
 

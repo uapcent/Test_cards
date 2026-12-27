@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { load } from "js-yaml";
-import { SLOTS, blockedSlots, buildCatalog, choose, clash, cleanName, partIn, randomise, readLink, resolve, writeLink } from "../src/pages/creator/recipe.js";
+import { SLOTS, blockedSlots, buildCatalog, choose, clash, cleanName, faceOf, partIn, randomise, readLink, resolve, sameRecipe, turnHead, writeLink } from "../src/pages/creator/recipe.js";
 import * as store from "../src/pages/creator/creatorStore.js";
 import { searchParts, shelveParts, suggestName } from "../src/pages/creator/partShelf.js";
 
@@ -12,7 +12,9 @@ const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), "ut
 const parts = JSON.parse(read("assets/figures_3d/parts/index.json"));
 const items = JSON.parse(read("assets/figures_3d/items/index.json"));
 const held = load(read("data/held-items.yaml"));
-const catalog = buildCatalog(parts, items, id => held[id] ?? {});
+const { figures: models } = JSON.parse(read("assets/figures_3d/index.json"));
+const faces = load(read("data/faces.yaml"));
+const catalog = buildCatalog(parts, items, id => held[id] ?? {}, id => (models[id]?.faces === 2 ? (faces[id]?.front ?? 1) : null));
 const figures = new Map();
 for (const { key, name: theme } of load(read("data/themes.yaml")))
   for (const { name, variants } of load(read(`data/${key}.yaml`))) for (const { image, label } of variants) if (image) figures.set(image, { name, label: label ?? "", theme, order: figures.size });
@@ -74,6 +76,35 @@ test("going back to the character before undoes all of a change", () => {
   put(kai, ["left", "katana"], ["right", "green-bow"], ["head", YODA]);
   randomise(catalog, kai);
   assert.deepEqual(kai, before);
+});
+
+test("a head with two faces turns, and only the other face than usual is remembered", () => {
+  // the Queen has the first in front, and Green Lantern the second
+  for (const [head, usual] of [["cas504", 1], ["sh0145", 2]]) {
+    const plain = put(kai, ["head", head]);
+    assert.equal(faceOf(catalog, plain.recipe), usual);
+    const turned = turnHead(catalog, plain);
+    assert.equal(turned.recipe.face, 3 - usual);
+    assert.ok(!sameRecipe(plain.recipe, turned.recipe));
+    assert.deepEqual(turnHead(catalog, turned).recipe, plain.recipe);
+    // it stays with another hat, and in a link
+    assert.equal(put(turned, ["headgear", "cas512"], ["torso", "sh0329"]).recipe.face, 3 - usual);
+    assert.deepEqual(readLink(catalog, writeLink(turned.recipe, "")).recipe, turned.recipe);
+    assert.ok(!writeLink(plain.recipe, "").includes("face"));
+    // and goes with another head, but not with a locked one
+    assert.equal(put(turned, ["head", "njo0007"]).recipe.face, undefined);
+    assert.equal(randomise(catalog, turned, ["head"]).recipe.face, 3 - usual);
+    assert.equal(randomise(catalog, turned).recipe.face, undefined);
+  }
+});
+
+test("a head with one face has no other, whatever a link says", () => {
+  const plain = put(kai, ["head", YODA]);
+  assert.equal(faceOf(catalog, plain.recipe), null);
+  assert.deepEqual(turnHead(catalog, plain).recipe, plain.recipe);
+  assert.equal(resolve(catalog, { ...plain.recipe, face: 2 }).recipe.face, undefined);
+  for (const face of ["7", "x", ""]) assert.equal(resolve(catalog, { ...kai.recipe, head: "cas504", face }).recipe.face, undefined);
+  assert.equal(resolve(catalog, { ...kai.recipe, head: "nobody", face: 2 }).recipe.face, undefined);
 });
 
 const isRight = ({ recipe }) => {

@@ -183,7 +183,9 @@ def draw(corners, colours, places, which, pictures, view=None):
 
 def draw_item(name):
     try:
-        draw(*together(shapes_of(*open_model(ITEMS, name)))).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
+        # its hose is only there for who can connect it
+        shapes = [shape for shape in shapes_of(*open_model(ITEMS, name)) if shape[0][0] != "hose"]
+        draw(*together(shapes)).save(os.path.join(ITEMS, f"{name}.webp"), "WEBP", quality=82, method=6)
         return name, None
     except Exception as error:  # one bad item must not stop the others
         return name, f"{type(error).__name__}: {error}"

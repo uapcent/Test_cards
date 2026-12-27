@@ -215,7 +215,7 @@ if (options.includes("--items")) {
   };
   const chosenItems = Object.fromEntries((names.length > 0 ? names : Object.keys(items)).map(name => [name, { ...items[name], parts: items[name].parts.map(withHints) }]));
   for (const [name, item] of Object.entries(chosenItems)) {
-    const strange = item.parts.find(({ colour }) => !colours[colour]);
+    const strange = [...item.parts, ...(item.hose ? [item.hose] : [])].find(({ colour }) => !colours[colour]);
     if (strange) throw new Error(`scripts/held-items.yaml: ${name} has the colour "${strange.colour}", which is not in scripts/figures3d.yaml`);
   }
   // named in the file, or found by its number, or without its print, or else a similar one. LDraw can
@@ -234,7 +234,7 @@ if (options.includes("--items")) {
     }
     return null;
   };
-  const wanted = [...new Set(Object.values(chosenItems).flatMap(item => item.parts.map(entry => entry.part)))];
+  const wanted = [...new Set(Object.values(chosenItems).flatMap(item => [...item.parts, ...(item.hose ? [item.hose] : [])].map(entry => entry.part)))];
   console.log(`${Object.keys(chosenItems).length} items of ${wanted.length} different parts: looking them up on ldraw.org`);
   const files = {};
   for (const id of wanted) files[id] = await fileOf(id);

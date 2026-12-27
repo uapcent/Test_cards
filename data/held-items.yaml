@@ -6,8 +6,8 @@
 # `{ right: katana, idle: personality }` stands in its own way (personalities.yaml), and `idle: weapon`
 # brings a flying one down to stand with it. They fight with what they hold in any case.
 #
-# Not here, because it is part of their model already: Iron Man's thrusters (sh0164), the candy
-# cane of the gingerbread Darth Vader (sw1483) and the saw that Saw Fist (agt005) has for a hand.
+# Not here, because it is part of their model already: the candy cane of the gingerbread Darth Vader
+# (sw1483) and the saw that Saw Fist (agt005) has for a hand.
 
 # DC Comics
 colsh03: { right: golden-trident } # Aquaman
@@ -59,6 +59,7 @@ sh0402: { right: studded-blaster } # Batman
 sh0456: { right: flat-silver-sword, left: round-shield } # Wonder Woman
 sh0461: { right: flail } # Hawkgirl
 sh0465: { left: green-bow } # Green Arrow
+sh0488: { right: ketchup-gun, left: mustard-gun } # Condiment King
 sh0491: { right: boomerang } # Captain Boomerang
 sh0526: { right: spear-gun } # Black Manta
 sh0586: { right: lightning-bolt } # Shazam
@@ -106,7 +107,7 @@ agt004: { right: black-pistol } # Agent Chase
 col424: { right: magnifying-glass, left: fish } # Film Noir Detective
 col436: { right: wrench } # Spacewalking Astronaut
 col438: { right: camera } # Alien Tourist
-col440: { right: wrench } # M-Tron Powerlifter
+col440: { right: lifting-arm } # M-Tron Powerlifter
 col441: { right: syringe } # Nurse Android
 col444: { right: ice-saw } # Ice Planet Explorer
 col446: { right: studded-blaster } # Alien Beetlezoid
@@ -203,13 +204,14 @@ sh0034: { left: black-bow } # Hawkeye
 sh0038: { right: web, left: web } # Spider-Man
 sh0051: { right: yellow-energy-burst } # Nova
 sh0052: { right: green-energy-burst } # Dr Doom
-sh0084: { right: black-pistol } # War Machine
+sh0084: { right: red-repulsor, left: red-repulsor } # War Machine
 sh0127: { right: black-pistol, left: black-pistol } # Star-Lord
-sh0165: { right: repulsor, left: repulsor } # Ultron Sentry
-sh0166: { right: stud-shooter-with-blue-stud, left: repulsor } # Ultron Sentry
+sh0164: { right: repulsor, left: repulsor } # Iron Man
+sh0165: { right: dark-blue-repulsor, left: dark-blue-repulsor } # Ultron Sentry
+sh0166: { right: stud-shooter-with-blue-stud, left: dark-blue-repulsor } # Ultron Sentry
 sh0177: { right: captain-america-shield } # Captain America
 sh0186: { right: baton, left: baton } # Black Widow
-sh0213: { right: repulsor, left: repulsor } # Iron Man
+sh0213: { right: orange-repulsor, left: orange-repulsor } # Iron Man
 sh0229: { right: repulsor, left: repulsor } # Iron Man
 sh0232: { right: repulsor, left: repulsor } # Iron Man
 sh0257: { right: rifle } # Winter Soldier
@@ -228,7 +230,7 @@ sh0710: { right: sheet-of-paper } # J. Jonah Jameson
 sh0724: { right: red-baton, left: red-baton } # Daredevil
 sh0734: { right: hammer } # Thor
 sh0802: { right: orange-energy-burst, left: orange-energy-burst } # Dr Strange
-sh0819: { right: black-pistol } # War Machine
+sh0819: { right: red-repulsor, left: red-repulsor } # War Machine
 sh0823: { right: repulsor, left: repulsor } # Iron Man
 sh0860: { right: golden-sceptre } # Loki
 sh0861: { right: chain } # Ghost Rider

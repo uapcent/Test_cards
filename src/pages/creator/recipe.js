@@ -4,6 +4,7 @@
 // A character is a recipe with something in each slot, or nothing (null) where that is allowed. A part goes by the
 // BrickLink ID of a figure that has it, and what is in the hands by its name in the files:
 //   { headgear: "cas512", head: "dim017", torso: "njo0009", back: "sh0329", legs: "coltlbm03", right: "green-bow", left: null }
+// If its head has two faces and the other one than usual is in front, it says that too: { ..., face: 2 }
 
 export const SLOTS = [
   { key: "headgear", label: "Headgear", optional: true },
@@ -22,7 +23,8 @@ export const isHand = slot => slot in OTHER;
 //   parts   assets/figures_3d/parts/index.json
 //   items   assets/figures_3d/items/index.json
 //   heldBy  what a figure holds, { right, left }
-export function buildCatalog(parts, items, heldBy) {
+//   frontOf which face of a figure is in front, 1 or 2, or null if its head has only one
+export function buildCatalog(parts, items, heldBy, frontOf = () => null) {
   const held = Object.entries(items).filter(([, item]) => !item.error).map(([id, { hands }]) => ({ id, both: hands === 2 }));
   const lists = { ...Object.fromEntries(Object.entries(parts).map(([slot, all]) => [slot, Object.entries(all).map(([id, part]) => ({ id, ...part }))])), right: held, left: held };
   const found = {};
@@ -38,7 +40,7 @@ export function buildCatalog(parts, items, heldBy) {
     const { right, left } = heldBy(id);
     return { headgear: hats.has(id), back: backs.has(id), right: !!right, left: !!left };
   });
-  return { ...lists, found, fillings };
+  return { ...lists, found, fillings, frontOf };
 }
 
 export const partIn = (catalog, slot, id) => catalog.found[slot].get(id) ?? null;
@@ -52,6 +54,24 @@ export function blockedSlots(catalog, recipe) {
   if (isBare(catalog, recipe)) blocked.headgear = "head";
   for (const hand of ["right", "left"]) if (needsBoth(catalog, recipe[hand])) blocked[OTHER[hand]] = hand;
   return blocked;
+}
+
+// Which face is in front, 1 or 2, or null if there is no other
+export const faceOf = (catalog, { head, face }) => {
+  const usual = catalog.frontOf(head);
+  return usual && (face ?? usual);
+};
+
+// The recipe with this face in front. The usual one is not said
+function withFace(catalog, { face: _, ...recipe }, face) {
+  const usual = catalog.frontOf(recipe.head);
+  return usual && face === 3 - usual ? { ...recipe, face } : recipe;
+}
+
+// Puts the other face in front
+export function turnHead(catalog, { recipe, worn = null }) {
+  const now = faceOf(catalog, recipe);
+  return { recipe: now ? withFace(catalog, recipe, 3 - now) : recipe, worn };
 }
 
 // A recipe with whatever its rules do not allow taken out
@@ -70,6 +90,8 @@ export function choose(catalog, character, slot, id) {
   const next = { ...recipe, [slot]: id };
   if (isHand(slot) && needsBoth(catalog, id)) next[OTHER[slot]] = null;
   if (slot !== "head") return { recipe: next, worn: slot === "headgear" ? null : worn };
+  // another head comes with its own faces
+  delete next.face;
   if (isBare(catalog, next)) return { recipe: { ...next, headgear: null }, worn: next.headgear ?? worn };
   return { recipe: { ...next, headgear: next.headgear ?? worn }, worn: null };
 }
@@ -83,6 +105,7 @@ export function randomise(catalog, { recipe }, locked = [], chance = Math.random
   const willFill = slot => (free(slot) ? filling[slot] : !!recipe[slot]);
   const next = { ...recipe };
 
+  if (free("head")) delete next.face;
   if (free("head")) next.head = pick(willFill("headgear") ? catalog.head.filter(part => !part.bare) : catalog.head);
   for (const slot of ["torso", "legs"]) if (free(slot)) next[slot] = pick(catalog[slot]);
   if (free("back")) next.back = filling.back ? pick(free("headgear") ? catalog.back : catalog.back.filter(part => !clash(catalog, { headgear: next.headgear, back: part.id }))) : null;
@@ -111,10 +134,12 @@ export function resolve(catalog, asked) {
     if (!part && (id || !optional)) lost.push({ slot: key, id });
     recipe[key] = part?.id ?? (optional ? null : catalog[key][0].id);
   }
-  return { recipe: settle(catalog, recipe), lost };
+  // a head that stands in for one that is gone has faces of its own
+  const kept = lost.some(({ slot }) => slot === "head") ? null : Number(asked?.face);
+  return { recipe: withFace(catalog, settle(catalog, recipe), kept), lost };
 }
 
-export const sameRecipe = (a, b) => KEYS.every(key => (a?.[key] ?? null) === (b?.[key] ?? null));
+export const sameRecipe = (a, b) => [...KEYS, "face"].every(key => (a?.[key] ?? null) === (b?.[key] ?? null));
 
 // ---------- as a link ----------
 
@@ -125,6 +150,7 @@ export const cleanName = name => String(name ?? "").replace(/\s+/g, " ").trim().
 export function writeLink(recipe, name) {
   const said = new URLSearchParams();
   for (const key of KEYS) if (recipe[key]) said.set(key, recipe[key]);
+  if (recipe.face) said.set("face", recipe.face);
   if (cleanName(name)) said.set("name", cleanName(name));
   return `#/creator?${said}`;
 }

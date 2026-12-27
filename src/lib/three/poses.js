@@ -2,6 +2,7 @@
 // the joint's own axis (an arm or a leg swings forward when negative), a list is x, y, z.
 //   body: { y, z, turn, lean, tilt }  moves the whole figure: up, forward, spin, bow, sideways
 import * as THREE from "three";
+import { bendHoses } from "./hoses.js";
 
 export const POSES = {
   stand: {},
@@ -132,6 +133,7 @@ export function applyPose(figure, pose) {
     euler.set(...value.map(angle => radians(angle * share)));
     bone.quaternion.copy(figure.rest[name].quaternion).multiply(turned.setFromEuler(euler));
   }
+  bendHoses(figure);
   const { y, z, turn, lean, tilt } = { ...BODY, ...pose.body };
   // tilted, it stands on the edge of one foot; without this the other would go into the floor
   figure.body.position.set(0, y + Math.abs(Math.sin(radians(tilt))) * FOOT, z);

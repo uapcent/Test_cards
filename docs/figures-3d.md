@@ -137,7 +137,7 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
   does not have is left out and noted in [the gaps](figures-3d-gaps.md).
 - What the file has wrong, or cannot have, goes in the figure's notes under `bricks`, by the file it is in
   the build: another `file`, another `colour`, or a `print` that LDraw lacks. A print is a
-  picture of each whole side of the brick, `<print>-1.png` to `-4.png` (front, back, right, left), in
+  picture of each whole side of the brick, `<print>-1.png` to `-5.png` (front, back, right, left, and the top or the slanted side of a slope), in
   `source_images/figures_3d/`; *Textures* on `#/figures-3d` shows them like the others.
 
   ```yaml
@@ -167,7 +167,7 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
 with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
-coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud and the print of a shield, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, and the lifting arm of M-Tron's Powerlifter with its hose, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
 
 ### Two torsos, and metal
@@ -206,7 +206,9 @@ covered it. For a head under a hat, that is 26 units wide and 28 high, down to t
 ```
 
 `within` leaves out what hangs over it, such as hair, and with `plain` that gets the part's own colour. `turned` is for a head
-that looks to one side, and `asItIs` keeps two colours apart that are almost the same. If the picture is no good either, `mirrored: true` uses the half that the photo shows well for both.
+that looks to one side, and `asItIs` keeps two colours apart that are almost the same. The picture shows only one face of a head
+that has two: `back` says which of the two in the photo is the other (1 left, 2 right). `backTurned` and `backAbove` are for when that
+one is seen from the side, or from above or below. If the picture is no good either, `mirrored: true` uses the half that the photo shows well for both.
 
 **A photo too slanted to use.** Photos of loose legs and helmets are often taken from the side, and then the print
 lands crooked. `straight: true` on the part leaves its photo alone: the front becomes a sheet seen straight on, like a
@@ -239,7 +241,7 @@ a sword is held, but every LEGO handle is a bar of the same thickness, and every
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
 `move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
-What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top. `hands: 2` says that it takes
+What must not turn that way has `wrist: false`, and `wrist: 180` brings the palm down, as Iron Man's repulsors have it. A shield's `print` goes on its front, a tile's on its top. `hands: 2` says that it takes
 both hands, like a bow; only the creator goes by it.
 
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
@@ -247,12 +249,39 @@ well. What it lacks is left out, unless `or` names a similar part. Shields are p
 
 Skeletons hold with the clip at the end of their arm, and the droids say where their hands are in `grips.js`.
 
+**A hose from the hand to the back**, like Condiment King's (`sh0488`), cannot be a stiff piece, since the arms move. The
+item has a `hose` in `scripts/held-items.yaml`: LDraw's whip, where it leaves the item. `scripts/hoses.py` lays it out straight and puts it
+in the item's model, beside the item. The figure has `hoses` in `scripts/figures3d.yaml`: where each goes into its back. The
+site bends the hose between the two for every pose (`src/lib/three/hoses.js`), always as long as it is. Only whoever has both
+gets to see it: in the creator, his guns without his bottles have no hoses. M-Tron's lifting arm (`col440`) has one too, drawn by us as a
+straight piece; it is `stiff`, so it bows outwards instead of hanging down.
+
+## Heads with two faces
+
+Almost half of the figures have a face on the back of their head too, under the hair. The models have both, so the
+browser only turns the head: `src/lib/three/faces.js` puts it in a group of its own, apart from what is worn on it. The build says
+`"faces": 2` in `index.json` for heads that BrickLink calls *Dual Sided*, if both faces are on the model.
+
+`data/faces.yaml` says for each which face is where, 1 being the front of the model and 2 the back:
+
+```yaml
+sh0024: { front: 2, fight: 1 } # Harley Quinn
+```
+
+- `front` is the one that is seen. It is 1 unless the file says 2, which is for those whose picture shows the other one.
+- `fight` is the one it turns to when it attacks, blocks or is hit; it goes back a moment after. It is 2 unless the file says 1.
+  When it cheers, it shows the one that is not for fighting.
+- *Face in front* and *Face in fights*, under *Equip* on `#/figures-3d`, change it and save it. Nothing has to be built. The key
+  F puts the other one in front.
+- Under a closed helmet nothing can be seen of it.
+- The creator's icons of heads show the face in front. They are drawn again with the next build, or `npm run figures-3d -- --parts`.
+
 ## The parts for the creator
 
 `#/creator` puts a figure together from the parts of others. `scripts/figureParts.py` lists them, after every
 `npm run figures-3d` or alone with `-- --parts`. It takes the finished models apart into headgear, head, torso, what is on the
 torso, and legs, and counts parts that are the same in shape, colour and print as one. The result is in
-`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,649 parts of 462 figures. It takes some seconds, or
+`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,654 parts of 462 figures. It takes some seconds, or
 one or two minutes when all the icons have to be drawn.
 
 In `index.json`, each slot has its parts by ID:
@@ -261,6 +290,7 @@ In `index.json`, each slot has its parts by ID:
 | --- | --- |
 | `figures` | Every figure that has the part. |
 | `look` | The fingerprint of how it looks. If it changes, the icon is drawn again. |
+| `front` | On a head: 2 if its second face is in front, as in `data/faces.yaml`. |
 | `bare` | On a head in a shape of its own: it takes no headgear. |
 | `clashes` | On something on the torso: the headgear it would go through. |
 
@@ -331,6 +361,7 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 
 - `figures.js` loads models and makes the standing cutouts.
 - `poses.js` has the poses and the moves, as angles per bone.
+- `hoses.js` bends the hoses from the hands to the back.
 - `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too.
 - `build.js` builds a figure out of its pieces.
 

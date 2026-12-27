@@ -10,6 +10,7 @@ so that the site can pose it. The index.json beside them says how each one turne
 measures in units of 0.4 mm with y pointing down and the face looking to -z; a .glb has y
 up and the face to +z, and here 40 LDraw units are 1. See docs/figures-3d.md.
 """
+import glob
 import hashlib
 import io
 import json
@@ -25,6 +26,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage, optimize
 
 import holding
+import hoses
 from models import model_names, remove_model, write_model
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
@@ -479,6 +481,19 @@ def print_texture(shot, colour, camera=None, near=False):
         rgb = to_part_colour(rgb, plain, base, near)
     soft = ndimage.gaussian_filter(inside.astype(float), 0.8)[..., None]
     return rgb * soft + base * (1 - soft)
+
+
+def even_light(shot, colour):
+    """The shot with its plain places all as light as the part's colour: a face half in shadow would look dirty
+    beside the one in front"""
+    rgb, base = shot["rgb"], np.array(colour[:3])
+    share = rgb / (rgb.sum(2, keepdims=True) + 1e-9)
+    plain = shot["solid"] & (np.abs(share - base / base.sum()).max(2) < 0.07) & (rgb.max(2) > base.max() * 0.45)
+    # lines and eyes are narrower than this, and shadows wider
+    wide = (shot["bottom"] - shot["top"]) * 0.07
+    known = sum(ndimage.gaussian_filter(plain.astype(float), wide * times) * much for times, much in ((1, 1), (3, 1e-2)))
+    light = np.stack([sum(ndimage.gaussian_filter(np.where(plain, rgb[..., k], 0), wide * times) * much for times, much in ((1, 1), (3, 1e-2))) for k in range(3)], -1)
+    return {**shot, "rgb": np.clip(rgb * np.clip(base / np.maximum(light / np.maximum(known, 1e-6)[..., None], 1e-3), 0.6, 2.2), 0, 1)}
 
 
 def own_side(corners, index, colour, size=480, edge=20):
@@ -980,11 +995,13 @@ def print_part(corners, kind, shots, cameras, offset):
 
 
 # Which way each side of a brick looks, and which way is right on it: front, back, right, left
-BRICK_SIDES = {1: ("front", (0, 0, -1), (1, 0, 0)), 2: ("back", (0, 0, 1), (-1, 0, 0)), 3: ("right", (1, 0, 0), (0, 0, 1)), 4: ("left", (-1, 0, 0), (0, 0, -1))}
+BRICK_SIDES = {1: ("front", (0, 0, -1), (1, 0, 0)), 2: ("back", (0, 0, 1), (-1, 0, 0)), 3: ("right", (1, 0, 0), (0, 0, 1)), 4: ("left", (-1, 0, 0), (0, 0, -1)), 5: ("top", (0, -1, 0), (1, 0, 0))}
 
 
 def brick_side(corners, side):
     """The triangles of a brick's flat side, where each corner is on it from 0 to 1, and its size"""
+    if side == 5:
+        return brick_top(corners)
     _, outwards, right = BRICK_SIDES[side]
     away, across = corners @ np.array(outwards, float), corners @ np.array(right, float)
     # y points down, and what is above 0 are the studs
@@ -993,6 +1010,23 @@ def brick_side(corners, side):
     left, width = across[on].min(), np.ptp(across[on])
     places = np.stack([(across - left) / width, corners[..., 1] / height], -1)
     return on, np.clip(places, 0, 1), (width, height)
+
+
+def brick_top(corners):
+    """The same for its top, which is the slanted side of a slope. Seen from the front and above: the back is up"""
+    normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    sizes = np.linalg.norm(normals, axis=1)
+    normals = normals / sizes[:, None]
+    planes = np.column_stack([normals, (normals * corners[:, 0]).sum(1)])
+    # the largest flat side that looks up
+    up = np.flatnonzero(normals[:, 1] < -0.5)
+    alike = np.abs(planes[up, None] - planes[None]).max(2) < 0.02
+    best = up[(alike * sizes).sum(1).argmax()]
+    on = np.abs(planes - planes[best]).max(1) < 0.02
+    low, high = corners[on][..., [0, 2]].reshape(-1, 2).min(0), corners[on][..., [0, 2]].reshape(-1, 2).max(0)
+    places = (corners[..., [0, 2]] - low) / (high - low) * [1, -1] + [0, 1]
+    width, depth = high - low
+    return on, np.clip(places, 0, 1), (width, depth / -normals[best, 1])
 
 
 # ---------- writing a .glb ----------
@@ -1128,6 +1162,8 @@ class Figure:
         self.palette = {**palette, **self.looks(palette)}
         self.pieces = {}
         self.notes = []
+        # how many faces its head has
+        self.faces = 1
         self.authors = set()
         self.triangles = 0
         # the colours that are metal on this figure, and the prints on parts of those colours
@@ -1218,6 +1254,9 @@ class Figure:
         if about:
             shot, camera, sheet = own_side(corners, 0, colour)
             shots, cameras, laid = [shot], [camera], [from_picture(open_picture(about["figure"]), about, colour, sheet)]
+            if "back" in about:
+                shot, camera = self.other_face(part, colour, corners, about, pitches)
+                shots, cameras, laid = [*shots, shot], [*cameras, camera], [*laid, print_texture(shot, colour, camera, near)]
         if kind == "torso":
             sides = self.torso_photos(part, rgb, colour, corners, own)
             if sides:
@@ -1236,6 +1275,8 @@ class Figure:
             found = straight_front(rgb, outlines[at], camera, corners, colour, near) if camera and camera["match"] > max(least, 0.92) else None
             if found and (not shots or camera["match"] > cameras[0]["match"]):
                 shots, cameras, laid = [found[0]], [found[1] | {"match": camera["match"], "angles": camera["angles"]}], [found[2]]
+        # a photo that is wide enough shows both faces of a head that has two
+        faces = 2 if kind == "head" and rgb is not None and "Dual Sided" in part["name"] and rgb.shape[1] > rgb.shape[0] * 1.2 else 1
         for separate in SEPARATORS if rgb is not None and kind not in ("legs", "torso") else []:
             if separate is by_rows and best > 0:
                 break
@@ -1251,9 +1292,9 @@ class Figure:
                 continue
             # a second shot is worth a slightly worse outline
             score = min(view["match"] for view in views) + 0.05 * len(views)
-            if score > best:
+            if score > best or len(views) == faces > len(shots):
                 shots, cameras, best = found, views, score
-            if best > 1:
+            if best > 1 and len(shots) >= faces:
                 break
         found = len(shots or [])
         cameras = list(cameras or [None] * found)
@@ -1286,6 +1327,24 @@ class Figure:
         # a photo from the side shows half a head, and the other half is the same
         mirrored = bool(own.get("mirrored")) and found == 1 and fixed[0] is None
         return {"kind": "mirrored" if mirrored else kind, "shots": shots[:sides], "cameras": cameras[:sides], "textures": textures[:sides]}
+
+    def other_face(self, part, colour, corners, about, pitches):
+        """The face that the figure's picture does not show, from the photo of its head: which of the two there
+        it is (`back`), how far that one looks to the side (`backTurned`) and from how far above it is seen, if
+        its outline does not tell (`backAbove`)"""
+        rgb = open_photo(part["id"])
+        best = None
+        for separate in [*SEPARATORS, by_shade(0.45), by_shade(0.6)]:
+            shots = find_shots(rgb, "head", colour, separate) or []
+            if len(shots) < 2:
+                continue
+            shot = shots[about["back"] - 1]
+            camera = find_camera(shot, corners, [180 + about.get("backTurned", 0)], [about["backAbove"]] if "backAbove" in about else pitches)
+            if camera and (not best or camera["match"] > best[1]["match"]):
+                best = shot, camera
+        if not best:
+            raise ValueError(f"the photo of {part['id']} shows no second face")
+        return even_light(best[0], colour), best[1]
 
     def torso_photos(self, part, rgb, colour, corners, own):
         """The front of a torso and its back, if there is a photo of it: for each the photo, where
@@ -1388,6 +1447,9 @@ class Figure:
             corners, _, _ = self.load("3626c.dat", colour)
             prints = self.photo_print(part, "head", colour, corners, [0], range(0, 31, 3))
         self.add("head", file or "3626c.dat", colour, prints=prints)
+        # LDraw draws both faces of those it has
+        if "Dual Sided" in part["name"] and (file or prints and len(prints["shots"]) == 2):
+            self.faces = 2
 
     def legs(self, part, colour, files):
         own = re.match(r"970c(\d+)", part["id"])
@@ -1509,6 +1571,7 @@ class Figure:
         bones = self.bricks(bricks, own.get("facing", 0)) if bricks and not limbs else self.build(self.plan["figures"][figure_id], own.get("parts"))
         if limbs:
             self.limbs(bricks or [], limbs, bones)
+        self.hoses = own.get("hoses", {})
         for extra in own.get("add", []):
             self.add(extra.get("on", "torso"), extra["file"], self.named_colour(extra["colour"], None), placing(extra), loose=True)
         return bones
@@ -1517,17 +1580,23 @@ class Figure:
         """The print of a brick that LDraw lacks: a picture of each side, drawn by hand or None"""
         part = {"id": name, "name": f"{file[:-4]} with the print {name}"}
         corners, _, _ = self.load(file, colour)
+        # two of the same brick have one print, which is listed once
+        again = any(sheet["name"].rsplit("-", 1)[0] == name for sheet in self.sheets)
         sides = []
         for side, (words, _, _) in BRICK_SIDES.items():
             texture = fixed_print(f"{name}-{side}")
             if texture is not None:
                 sides.append((side, texture))
-            elif side > 1:
+            elif side > 1 or fixed_print(f"{name}-5") is not None:
+                continue
+            if again:
                 continue
             _, _, (width, height) = brick_side(corners, side)
             blank = np.ones((round(height * 20), round(width * 20), 3)) * np.array(colour[:3])
             self.sheets.append({"name": f"{name}-{side}", "part": part["name"], "side": words, "source": "blank" if texture is None else "fixed", "picture": blank if texture is None else texture})
-        if sides:
+        if again:
+            pass
+        elif sides:
             self.note(part, "photo", "print drawn by hand")
         else:
             self.note(part, "plain", "nobody has drawn its print yet, so it is plain")
@@ -1600,6 +1669,10 @@ class Figure:
             glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
             glb.json["nodes"].append({"name": name})
             self.mesh(glb, glb.json["nodes"][-1], [piece])
+        # where a hose from each hand goes in, for the site: nothing to see, but loose, so that it goes along with the back
+        for side, place in self.hoses.items():
+            glb.json["nodes"][names.index("torso")].setdefault("children", []).append(len(glb.json["nodes"]))
+            glb.json["nodes"].append({"name": f"torso-hose{side[0].upper()}", **where(placing(place))})
         return glb.save(folder, figure_id)
 
     def mesh(self, glb, node, pieces):
@@ -1626,6 +1699,11 @@ class Figure:
                 on = (colours[:, 3] == alpha) & (shiny == kind)
                 primitives.append(glb.primitive(corners[on], normals[on], linear(colours[on, :3]), alpha=float(alpha), shine=kinds[int(kind)]))
         return primitives
+
+
+def where(matrix):
+    """A place in LDraw's units and axes, as a node has it"""
+    return {"rotation": quaternion(FLIP @ matrix[:3, :3] @ FLIP), "translation": (FLIP @ matrix[:3, 3] * SCALE).tolist()}
 
 
 def quaternion(m):
@@ -1666,6 +1744,7 @@ def build(job):
         size = figure.write(OUT, figure_id, bones)
         return figure_id, {
             "rig": "skeleton" if bones is SKELETON else "bricks" if bones is BRICKS else "minifigure",
+            **({"faces": 2} if figure.faces == 2 else {}),
             "notes": figure.notes,
             "authors": sorted(figure.authors),
             "triangles": figure.triangles,
@@ -1724,11 +1803,33 @@ def build_item(job):
             corners, normals, colours = (np.concatenate(column) for column in zip(*rows))
             figure.mesh(glb, node, [(corners, normals, colours, np.full(len(corners), -1), None, [])])
         glb.json["nodes"].append(node)
+        if "hose" in item:
+            # beside it and not on it: only who has something on the back to connect it to gets to see it
+            glb.json["scenes"][0]["nodes"].append(1)
+            glb.json["nodes"].append(hose(figure, glb, item["hose"], load))
         glb.save(folder, name)
-        turn = 0 if item.get("wrist") is False else holding.wrist(parts[0][0])
+        # said in degrees, or false for not at all; otherwise it goes by the handle
+        turn = int(item["wrist"]) if "wrist" in item else holding.wrist(parts[0][0])
         return name, {"name": item["name"], "use": item["use"], "notes": figure.notes, "authors": sorted(figure.authors), **({"hands": 2} if item.get("hands") == 2 else {}), **({"wrist": turn} if turn else {}), **({"sides": True} if any(entry.get("sides") for entry in item["parts"]) else {})}
     except Exception as error:  # one bad item must not stop the others
         return name, {"name": item["name"], "use": item["use"], "error": f"{type(error).__name__}: {error}"}
+
+
+def hose(figure, glb, entry, load):
+    """The hose of a thing to hold, straight up from where it leaves it. The site bends it"""
+    corners, colours, _ = load(entry)
+    if entry["part"] == hoses.WHIP:
+        corners, long = hoses.straight(corners)
+        handle, end = hoses.HANDLE, hoses.END_LONG
+        for level in np.arange(handle + hoses.STEP, long - end, hoses.STEP):
+            corners, colours = cut_level(corners, colours, -level)
+    else:
+        # drawn by us, straight up from 0 already and in short pieces
+        long, handle, end = -corners[..., 1].min(), entry["handle"], entry["end"]
+    extras = {"long": round(long * SCALE, 4), "handle": round(handle * SCALE, 4), "end": round(end * SCALE, 4), **({"stiff": True} if entry.get("stiff") else {})}
+    node = {"name": "hose", **where(placing(entry)), "extras": extras}
+    figure.mesh(glb, node, [(corners @ FLIP * SCALE, smooth_normals(corners) @ FLIP, colours, np.full(len(corners), -1), None, [])])
+    return node
 
 
 def build_items():

@@ -1,4 +1,4 @@
-// Changes who holds what in the text of data/held-items.yaml, and nothing else in it: every
+// Changes who holds what in the text of data/held-items.yaml, and nothing else in it. Every
 // figure is one line, `sh0011: { right: black-staff } # Robin`, under a heading with its theme.
 
 const LINE = /^("?)([^\s"#:]+)\1: \{.*?\}(.*)$/;
@@ -9,16 +9,21 @@ const oneLine = text => String(text ?? "").replace(/\s+/g, " ").trim();
 //   idle          "weapon" or "personality", if it is not to stand as it would by itself
 //   name, theme   for a figure that had no line yet: what is said after it, and its heading
 export function withHands(text, { id, right, left, idle, name, theme }) {
+  const says = right || left ? [right && `right: ${right}`, left && `left: ${left}`, idle && `idle: ${idle}`].filter(Boolean).join(", ") : "";
+  return withLine(text, { id, says, name, theme });
+}
+
+// The same for any file of such lines (see faces.js): `says` is what is between the braces, and with nothing the line goes
+export function withLine(text, { id, says, name, theme }) {
   const lines = text.replace(/\r\n/g, "\n").replace(/\n*$/, "").split("\n");
   const at = lines.findIndex(line => LINE.exec(line)?.[2] === id);
-  const hands = right || left ? [right && `right: ${right}`, left && `left: ${left}`, idle && `idle: ${idle}`].filter(Boolean).join(", ") : "";
   // a number of a figure alone would be read as a number
-  const entry = `${/^\d+$/.test(id) ? `"${id}"` : id}: { ${hands} }`;
+  const entry = `${/^\d+$/.test(id) ? `"${id}"` : id}: { ${says} }`;
 
   if (at >= 0) {
-    if (hands) lines[at] = entry + LINE.exec(lines[at])[3];
+    if (says) lines[at] = entry + LINE.exec(lines[at])[3];
     else lines.splice(at, 1);
-  } else if (hands) {
+  } else if (says) {
     const heading = `# ${oneLine(theme) || "Miscellaneous"}`;
     let start = lines.indexOf(heading);
     if (start < 0) start = lines.push("", heading) - 1;

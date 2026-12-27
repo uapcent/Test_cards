@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
 import { parseDocument } from "yaml";
+import { withFaces } from "./scripts/lib/faces.js";
 import { withHands } from "./scripts/lib/heldItems.js";
 import { fingerprint, modelFile, packModels } from "./scripts/lib/models.js";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
@@ -124,10 +125,21 @@ function saveHands({ id, right, left, idle, name, theme }) {
   writeFileSync(HELD, text);
 }
 
+// The same for the two faces of a figure
+const FACES = "data/faces.yaml";
+function saveFaces({ id, front, fight, name, theme }) {
+  if (![front, fight].every(face => face === 1 || face === 2)) throw new Error("A face is 1 or 2.");
+  const text = withFaces(readFileSync(FACES, "utf8"), { id, front, fight, name, theme });
+  const document = parseDocument(text);
+  const saved = document.errors.length ? null : { front: 1, fight: 2, ...document.toJS()?.[id] };
+  if (saved?.front !== front || saved.fight !== fight) throw new Error("faces.yaml would not be right. Nothing was saved.");
+  writeFileSync(FACES, text);
+}
+
 // The prints of the 3D figures: as they are now in SHEETS, and the ones corrected by hand
 const SHEETS = "figures-3d/textures";
 const FIXED = "source_images/figures_3d";
-const SHEET_NAME = /^[A-Za-z0-9]+-[1-4]$/;
+const SHEET_NAME = /^[A-Za-z0-9]+-[1-5]$/;
 async function buildFigures(...args) {
   const { ok, output } = await runScript(process.execPath, "scripts/fetchFigures3d.js", args);
   if (!ok) throw new Error(output.split("\n").slice(-3).join(" "));
@@ -159,6 +171,7 @@ async function rebuildWith(id, name) {
 //   POST /__dev/figure-checks      { id, right }: looks right, or takes that back
 //   POST /__dev/figure?id=         builds the model of one figure again
 //   POST /__dev/held-items         { id, right, left, idle, name, theme }: what a figure holds
+//   POST /__dev/faces              { id, front, fight, name, theme }: which of its two faces is where
 //   GET  /__dev/original?id=       the full-size picture from source_images/
 //   POST /__dev/cutout?id=         a cutout corrected by hand (WebP); makes its thumbnail too
 //   GET  /__dev/textures?id=       the prints of a 3D figure: name, side, size
@@ -224,6 +237,12 @@ function devTools() {
             const hands = await readJson(req);
             if (!ID_PATTERN.test(hands.id)) return json(res, 400, { error: "That is not a BrickLink ID." });
             saveHands(hands);
+            return json(res, 200, { ok: true });
+          }
+          if (url.pathname === "/faces" && req.method === "POST") {
+            const faces = await readJson(req);
+            if (!ID_PATTERN.test(faces.id)) return json(res, 400, { error: "That is not a BrickLink ID." });
+            saveFaces(faces);
             return json(res, 200, { ok: true });
           }
           if (url.pathname === "/save" && req.method === "POST") {

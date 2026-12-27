@@ -153,6 +153,9 @@ The rules are in `recipe.js`, apart from the page, so that `tests/creator.test.j
 **Random** changes every slot without a lock, and fills those that may be empty about as often as real figures do.
 **Build it** builds the figure from its pieces, as in the packs. The buttons under it are the moves of what it holds.
 
+**Other face** is there for a head that has two, and turns it round under the headgear. It goes into the link and is saved with the
+character; another head starts with its own usual face.
+
 **Keeping one.** The figure being made is there again after a reload. *Save* keeps it under a name in this browser, and
 *Saved* opens, renames and deletes them; a deleted one can be brought back. *Share* copies a link with the whole recipe in it, so it works in any
 browser. Opening a link saves nothing. A part it names that is not there any more is left out, and the page says which.

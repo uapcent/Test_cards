@@ -6,7 +6,7 @@ import { canDraw3D } from "../../lib/webgl.js";
 import { change, getDraft, rename, save, takeBack, toggleLock, undo, useDraft, useSaved } from "./creatorStore.js";
 import PartPicker from "./PartPicker.jsx";
 import { suggestName } from "./partShelf.js";
-import { NAME_LENGTH, SLOTS, blockedSlots, choose, cleanName, isHand, randomise, readLink, resolve, writeLink } from "./recipe.js";
+import { NAME_LENGTH, SLOTS, blockedSlots, choose, cleanName, faceOf, isHand, randomise, readLink, resolve, turnHead, writeLink } from "./recipe.js";
 import { LinkSheet, NameSheet, SavedSheet } from "./Sheets.jsx";
 import { loadShelves } from "./shelves.js";
 import SlotList from "./SlotList.jsx";
@@ -204,6 +204,18 @@ function Creator({ catalog, shelves, find, hello }) {
         </p>
         <div className="cr-does">
           <Button small primary onClick={random}>Random</Button>
+          {faceOf(catalog, recipe) && (
+            <Button
+              small
+              title="Its head has two faces"
+              onClick={() => {
+                setNote(null);
+                change(turnHead(catalog, { recipe, worn }));
+              }}
+            >
+              Other face
+            </Button>
+          )}
           {!stage.calm && <Button small disabled={stage.building || stage.moves.length === 0} onClick={stage.build}>Build it</Button>}
           <span className="cr-moves" role="group" aria-label="Its moves">
             {stage.moves.map(move => (

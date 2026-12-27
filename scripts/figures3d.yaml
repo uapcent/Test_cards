@@ -121,6 +121,7 @@ colours:
 
 # Colours that look otherwise than LDraw shows them
 looks:
+  Trans-Dark Blue: "#1986E0"   # between BrickLink's photo of the piece and the Dalek's eye; LDraw has navy
   Trans-Purple: "#4A22B8"
   Glitter Trans-Purple: "#1F279E"
 
@@ -152,6 +153,9 @@ looks:
 #            this much of the picture is the part; plain: true gives the rest the part's own colour.
 #            turned: how many degrees a head looks to its right in the picture. asItIs: true leaves its
 #            colours alone, when two of them are alike and end up the same
+#            back: for a head with two faces, which of the two in its photo the picture does not show (1 the
+#            left one, 2 the right one); backTurned: how many degrees that one looks to its right there,
+#            and backAbove: from how many degrees above it is seen (below 0 from under it)
 #   mirrored  true: the photo is from one side, so the other half of the print is its mirror image
 #   photoAngles  how far the photo is turned, and from how far above, if that is not found well
 #   photoBottom  the row of the photo where the part ends, if a shadow hides its edge
@@ -293,14 +297,14 @@ parts:
   "10908pb05": { file: 10908p02.dat, move: [0, -9, -5] }
   "10908pb08": { file: 10908.dat, fromPicture: { figure: sh0213, box: [172, 32, 326, 219] }, move: [0, -9, -5] }
   "3626pb1618": { fromPicture: { figure: sh0282, box: [84, 7, 186, 121] } }
-  "3626pb1698": { fromPicture: { figure: sh0308, box: [103, 31, 195, 130], within: [104, 64, 174, 107], plain: true } }
+  "3626pb1698": { fromPicture: { figure: sh0308, box: [103, 31, 195, 130], within: [104, 64, 174, 107], plain: true, back: 1 } }
   "3626pb0756": { fromPicture: { figure: mof005, box: [86, 36, 156, 111], within: [87, 65, 155, 105], plain: true } }
   "3626pb0648": { fromPicture: { figure: sh0007, box: [87, 50, 187, 158], within: [90, 86, 184, 148], plain: true } }
-  "3626pb1385": { fromPicture: { figure: sh0043, box: [177, 38, 295, 165], within: [183, 76, 290, 150], plain: true } }
-  "3626pb0876": { fromPicture: { figure: sh0063, box: [95, 35, 194, 142], within: [100, 62, 190, 135], plain: true } }
+  "3626pb1385": { fromPicture: { figure: sh0043, box: [177, 38, 295, 165], within: [183, 76, 290, 150], plain: true, back: 2, backAbove: 19 } }
+  "3626pb0876": { fromPicture: { figure: sh0063, box: [95, 35, 194, 142], within: [100, 62, 190, 135], plain: true, back: 2 } }
   "3626pb2160": { fromPicture: { figure: sh0142, box: [78, 29, 171, 129], within: [82, 62, 167, 122], plain: true } }
-  "3626pb1786": { fromPicture: { figure: sh0327, box: [111, 45, 193, 133], within: [130, 60, 180, 121], plain: true } }
-  "3626pb3959": { fromPicture: { figure: op001, box: [221, 47, 371, 208], within: [242, 100, 347, 198], plain: true } }
+  "3626pb1786": { fromPicture: { figure: sh0327, box: [111, 45, 193, 133], within: [130, 60, 180, 121], plain: true, back: 2, backAbove: -25 } }
+  "3626pb3959": { fromPicture: { figure: op001, box: [221, 47, 371, 208], within: [242, 100, 347, 198], plain: true, back: 2 } }
   "3626pb1696": { fromPicture: { figure: sh0313, box: [101, 24, 189, 122], within: [102, 46, 188, 111], plain: true } }
   "80430pb04": { file: 10908.dat, fromPicture: { figure: sh0819, box: [168, 32, 373, 270] }, move: [0, -9, -5], standIn: older Iron Man visor }
   "25266pb01": { skip: the wings have no LDraw model }
@@ -417,13 +421,13 @@ parts:
   "973pb5432c01": { fromPicture: { figure: sw1306, corners: [[128, 195], [241, 195], [250, 371], [99, 366]], asItIs: true } }
   "77263": { file: 77263.dat, on: hips }
   # heads whose photo is from above or the side, and whose figure's picture is not
-  "3626pb1003": { fromPicture: { figure: sw0490, box: [86, 23, 160, 103], within: [86, 44, 160, 100], plain: true } }
-  "3626pb1920": { fromPicture: { figure: sw0878, box: [95, 55, 196, 164], within: [97, 72, 195, 158], plain: true } }
-  "3626pb2134": { fromPicture: { figure: sw0844, box: [140, 51, 262, 182], turned: 23, within: [142, 66, 262, 170], plain: true } }
-  "3626pb2343": { fromPicture: { figure: colsh03, box: [163, 52, 343, 245], within: [200, 80, 311, 238], plain: true } }
-  "3626pb2517": { fromPicture: { figure: colsh11, box: [192, 69, 366, 255], within: [217, 82, 339, 210], plain: true } }
+  "3626pb1003": { fromPicture: { figure: sw0490, box: [86, 23, 160, 103], within: [86, 44, 160, 100], plain: true, back: 2, backAbove: -8 } }
+  "3626pb1920": { fromPicture: { figure: sw0878, box: [95, 55, 196, 164], within: [97, 72, 195, 158], plain: true, back: 2 } }
+  "3626pb2134": { fromPicture: { figure: sw0844, box: [140, 51, 262, 182], turned: 23, within: [142, 66, 262, 170], plain: true, back: 1, backTurned: -28 } }
+  "3626pb2343": { fromPicture: { figure: colsh03, box: [163, 52, 343, 245], within: [200, 80, 311, 238], plain: true, back: 2, backAbove: 22 } }
+  "3626pb2517": { fromPicture: { figure: colsh11, box: [192, 69, 366, 255], within: [217, 82, 339, 210], plain: true, back: 1 } }
   "3626pb3505": { fromPicture: { figure: col424, box: [156, 91, 335, 284], within: [158, 161, 333, 280], plain: true } }
-  "3626pb2044": { fromPicture: { figure: sh0471, box: [82, 38, 173, 136], within: [98, 76, 157, 120], plain: true } }
+  "3626pb2044": { fromPicture: { figure: sh0471, box: [82, 38, 173, 136], within: [98, 76, 157, 120], plain: true, back: 1 } }
   "970c01pb02": { fromPicture: { figure: sw0298, box: [52, 172, 145, 306], within: [53, 202, 145, 306] } }
   "973pb0759c01": { fromPicture: { figure: sw0298, corners: [[67, 125], [131, 125], [143.5, 201], [53, 201]] } }
   "973c000": { file: 973.dat }     # plain, and its number finds printed ones
@@ -527,6 +531,8 @@ parts:
 #   partList for one BrickLink lists no parts of: id, colour and name of each, as BrickLink would have them
 #   metallic the colours that are metal paint on this figure, prints and all, and not plain plastic
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
+#   hoses    where a hose from what is in its right and left hand goes into its back: move to the end of the hose, and
+#            turn from upwards to the way it comes out. Only for things with a `hose` in held-items.yaml
 figures:
   # Garmadon has a second torso, with two more arms, on top of the first: his head and his cape go up with it
   njo0310: { raise: 24, parts: { "34809": { move: [0, -24, 0] } } }
@@ -543,17 +549,25 @@ figures:
   njo0126: { flat: LDraw lacks the head }
   # what is held or hangs behind
   colsh15: { parts: { "27256": { skip: the lightning bolts behind the back } } }
+  # Condiment King: the bottles on his back are from a .io file. The one there has both studs behind in yellow, but
+  # one is red in his picture and on BrickLink's list. His guns are what he holds (held-items.yaml), hoses and all
   sh0488:
+    limbs:
+      bottles: { on: torso, move: [-100, 72, -11.25] }
+    raise: 3     # the bracket on his neck
+    hoses:
+      right: { turn: [0, 0, -90], move: [-10, -10, 22.9] }
+      left: { turn: [0, 0, 90], move: [10, -10, 22.9] }
     parts:
-      "88704": { skip: &sauce the sauce guns on the back }
-      "85861": { skip: *sauce }
-      "15392": { skip: *sauce }
-      "99781": { skip: *sauce }
-      "15391": { skip: *sauce }
-      "3062": { skip: *sauce }
-      "4081b": { skip: *sauce }
-      "4073": { skip: *sauce }
-      "18986": { skip: *sauce }
+      "99781": { skip: &bottles the bottles come from his build, unseen: true }
+      "3062": { skip: *bottles, unseen: true }
+      "4081b": { skip: *bottles, unseen: true }
+      "18986": { skip: *bottles, unseen: true }
+      "15391": { skip: &guns the guns are what he holds, unseen: true }
+      "15392": { skip: *guns, unseen: true }
+      "4073": { skip: *guns, unseen: true }
+      "85861": { skip: *guns, unseen: true }
+      "88704": { skip: *guns, unseen: true }
   # the giants, whose bodies LDraw lacks
   sh0147: { flat: LDraw lacks the body }
   sh0375: { flat: LDraw lacks the torso with the long arms }
@@ -643,35 +657,57 @@ figures:
   sh0232: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
   pi148: { parts: { "64647": { on: head, move: [8, -10, 10] } } }
   tlm048: { parts: { "59230": { on: armR, move: [0, 0, 0], also: [{ file: 59230.dat, on: armL }] } } }
+  # Spacewalking Astronaut: what is on his backpack is from a .io file
   col436:
+    limbs:
+      controls: { on: torso, move: [0, 72, 8.75] }
+    raise: 3     # the bracket on his neck
+    bricks:
+      "26603pb416.dat": { file: 26603.dat, print: 26603pb416 }
+      "54200pb119.dat": { file: 54200.dat, print: 54200pb119 }
+      "98138pb408.dat": { file: 98138.dat, print: 98138pb408 }
     parts:
-      "32828": { skip: &backpack the small parts of the backpack }
-      "98138": { skip: *backpack }
-      "11090": { skip: *backpack }
-      "54200pb119": { skip: *backpack }
-      "26603pb416": { skip: *backpack }
-      "98138pb408": { skip: *backpack }
+      "32828": { skip: &backpack the small parts of the backpack come from his build, unseen: true }
+      "98138": { skip: *backpack, unseen: true }
+      "11090": { skip: *backpack, unseen: true }
+      "54200pb119": { skip: *backpack, unseen: true }
+      "26603pb416": { skip: *backpack, unseen: true }
+      "98138pb408": { skip: *backpack, unseen: true }
+  # M-Tron Powerlifter: a pin in each side of his backpack, one with a gauge and one for the hose of his lifting arm,
+  # which is what he holds (held-items.yaml)
   col440:
+    hoses:
+      right: { turn: [0, 0, -90], move: [-18, 9.5, 20] }
     parts:
-      "3023pb07": { skip: &lifter the lifting arm on the back }
-      "98138pb175": { skip: *lifter }
-      "105904pb01": { skip: *lifter }
-      "89678": { skip: *lifter }
+      "3023pb07": { file: 3023b.dat, on: torso, move: [0, 24, 20], print: 3023pb07 }
+      "98138pb175": { file: 98138.dat, on: torso, turn: [0, -90, 90], move: [28, 9.5, 20], print: 98138pb175 }
+      "105904pb01": { skip: the lifting arm is what he holds, unseen: true }
+      "89678": { file: 89678.dat, on: torso, move: [20, 9.5, 20], also: [{ file: 89678.dat, turn: [0, 180, 0], move: [-20, 9.5, 20] }] }
+  # Jetpack Racer: the jet on his bracket is from a .io file
   col451:
+    limbs:
+      jet: { on: torso, move: [0, 72, 8.75] }
+    raise: 4     # the bracket on his neck
     parts:
-      "20482": { skip: &jet the jet on the back }
-      "85861": { skip: *jet }
-      "4589b": { skip: *jet }
-      "3386": { skip: *jet }
-  # Iron Man's thrusters: one under each foot, that moves with the leg, and one under each hand
-  sh0164:
-    parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } }
-    add:
-      - { file: 6141.dat, colour: Trans-Light Blue, on: handR, move: [0, 6, -10] }
-      - { file: 6141.dat, colour: Trans-Light Blue, on: handL, move: [0, 6, -10] }
+      "20482": { skip: &jet the jet comes from his build, unseen: true }
+      "85861": { skip: *jet, unseen: true }
+      "4589b": { skip: *jet, unseen: true }
+      "3386": { skip: *jet, unseen: true }
+  # Iron Man's thrusters: one under each foot, that moves with the leg. Those of the hands are in data/held-items.yaml
+  sh0164: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
   sh0127: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
   sh0166: { parts: { "4073": { on: legR, move: [-10, 28, 0], also: [{ file: 6141.dat, on: legL, move: [10, 28, 0] }] } } }
-  sh0084: { parts: { "4081b": { skip: the gun on the back } } }
+  # Iron Patriot: the gun on his shoulder is from the .io file of his set, 30168-1, put in a submodel, gun, in
+  # figures3d-builds/sh0084.ldr by hand. The red thrusters, which BrickLink does not list, are the owner's
+  sh0084:
+    limbs:
+      gun: { on: torso, move: [0, 80, -11.25] }
+    raise: 3     # the bracket on his neck
+    parts:
+      "4081b": { skip: the gun comes from his build, unseen: true }
+    add:
+      - { file: 6141.dat, colour: Trans-Red, on: legR, move: [-10, 28, 0] }
+      - { file: 6141.dat, colour: Trans-Red, on: legL, move: [10, 28, 0] }
   sh0380: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
   sh0213:
     parts:
@@ -679,18 +715,31 @@ figures:
       "98138pb035": { skip: &tiles the small armour tiles have nothing to sit on }
       "4085d": { skip: *tiles }
       "54200": { skip: *tiles }
+  # War Machine: the same gun, from a .io file as well. The hilt is black there and in his picture, though
+  # BrickLink has it in Pearl Dark Gray. His bracket is 1 thicker than Iron Patriot's
   sh0819:
+    limbs:
+      gun: { on: torso, move: [0, 80, -10.25] }
     raise: 4     # the bracket on his neck
     parts:
-      "48729b": { skip: &gun the gun on the shoulder }
-      "4081b": { skip: *gun }
-      "64567": { skip: *gun }
+      "48729b": { skip: &gun the gun comes from his build, unseen: true }
+      "4081b": { skip: *gun, unseen: true }
+      "64567": { skip: *gun, unseen: true }
+    # red thrusters like Iron Patriot's
+    add:
+      - { file: 6141.dat, colour: Trans-Red, on: legR, move: [-10, 28, 0] }
+      - { file: 6141.dat, colour: Trans-Red, on: legL, move: [10, 28, 0] }
+  # Ultron Sentry: the antennas on his back are from his .io file, put in a submodel, antennas, in
+  # figures3d-builds/sh0165.ldr by hand. The neck bracket that holds them lifts his head
   sh0165:
+    limbs:
+      antennas: { on: torso, move: [0, 80, -11.25] }
+    raise: 3
     parts:
-      "2569": { skip: &antennas the antennas on the back }
-      "61252": { skip: *antennas }
-      "3069": { skip: *antennas }
-      "4073": { skip: *antennas }
+      "2569": { skip: &antennas the antennas come from his build, unseen: true }
+      "61252": { skip: *antennas, unseen: true }
+      "3069": { skip: *antennas, unseen: true }
+      "4073": { on: legR, move: [-10, 28, 0], also: [{ file: 6141.dat, on: legL, move: [10, 28, 0] }] }
   # Dr. Octopus: a minifigure with the four mechanical arms of his own build. The bracket that holds them
   # lies on his shoulders, under the head; Stud.io has it 8 higher, on top of the neck
   # His .io file has the arms loose: they were put in a submodel, arms, in figures3d-builds/sh0110.ldr by hand

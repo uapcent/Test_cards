@@ -1,6 +1,7 @@
 // A minifigure being built, the way the LEGO games do it: its pieces drop and bounce on the
 // floor, then hop up one after another and click into place, from the feet to the hair.
 import * as THREE from "three";
+import { SKULL } from "./faces.js";
 
 // In seconds. A piece falls, waits its turn hopping on the spot, flies, and is pressed home.
 const DROP = 0.42;
@@ -57,7 +58,7 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
   figure.root.traverse(node => {
     // A mesh of several materials is loaded as a group of meshes. A bone without any shape of
     // its own, as when all of it is bricks, is no piece
-    if (isPiece(node.name) && (node.isMesh || node.children.some(child => child.isMesh && !isPiece(child.name)))) nodes.push(node);
+    if (isPiece(node.name) && (node.isMesh || node.children.some(child => (child.isMesh || child.name === SKULL) && !isPiece(child.name)))) nodes.push(node);
   });
   const homes = nodes.map(node => ({ node, parent: node.parent, position: node.position.clone(), quaternion: node.quaternion.clone() }));
 

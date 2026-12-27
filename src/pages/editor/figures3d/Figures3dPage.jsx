@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Sheet } from "../../../components/ui/ui.jsx";
+import { facesOf } from "../../../data/faces.js";
 import { heldBy } from "../../../data/heldItems.js";
 import { mark, useFigureMarks } from "../figureMarks.js";
 import { callDevServer } from "../registerShared.js";
 import AnimatePanel from "./AnimatePanel.jsx";
 import EquipPanel from "./EquipPanel.jsx";
+import FaceChoice from "./FaceChoice.jsx";
+import { changeFaces, useFaces } from "./faces.js";
 import { checkFigure, useFigureChecks } from "./figureChecks.js";
 import FigureList from "./FigureList.jsx";
 import FigureStage from "./FigureStage.jsx";
@@ -27,6 +30,7 @@ const KEYS = [
   ["1 to 5", "Front, back, side, above, like the picture"],
   ["+ −", "Closer, further away"],
   ["R L", "Choose for the right hand, the left hand"],
+  ["F", "The other face in front, if its head has two"],
   ["C", "Looks right, next"],
   ["M", "Mark what is wrong"],
   ["Esc", "Empty the search, then leave it"]
@@ -38,7 +42,7 @@ export default function Figures3dPage() {
   const review = useReview();
   const { ready, figures, items, parts, view, change, open, before, after, builds, rebuilt } = review;
   const { right, left, idle } = heldBy(open?.id);
-  const stage = useReviewStage(open, { hands: `${right} ${left} ${idle}`, builds });
+  const stage = useReviewStage(open, { hands: `${right} ${left} ${idle}`, builds, faces: useFaces().version });
   const { marks } = useFigureMarks();
   const { error: unchecked } = useFigureChecks();
   const [tab, setTab] = useState("equip");
@@ -95,6 +99,7 @@ export default function Figures3dPage() {
     "-": () => stage.zoom(1 / 1.3),
     r: () => chooseFor("right"),
     l: () => chooseFor("left"),
+    f: () => open?.faces === 2 && changeFaces(open, { front: 3 - facesOf(open.id).front }),
     // only the button takes a check back, or going through the list would undo the ones there are
     c: () => (open && isChecked(open) ? go(after) : looksRight()),
     m: () => showTab("fix", () => panel.current?.querySelector(".fm button")?.focus()),
@@ -181,6 +186,7 @@ export default function Figures3dPage() {
             ))}
           </div>
           <div ref={panel} className="f3-panel" id="f3-panel" role="tabpanel" aria-labelledby={`f3-tab-${tab}`}>
+            {open && tab === "equip" && <FaceChoice figure={open} onFight={stage.strike} />}
             {open && tab === "equip" && <EquipPanel figure={open} own={stage.own} items={items} side={side} onSide={hand => setAsked({ id: open.id, side: hand })} search={itemSearch} />}
             {open && tab === "animate" && <AnimatePanel stage={stage} />}
             {open && tab === "fix" && (

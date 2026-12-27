@@ -4,6 +4,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { turnSkull } from "./faces.js";
+import { forgetHoses } from "./hoses.js";
 import { applyPose, movePose } from "./poses.js";
 import { idleOf } from "./weapons.js";
 
@@ -59,7 +61,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, last, hold }
+  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until }
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
@@ -97,6 +99,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         applyPose(actor.figure, rest);
         actor.last = rest;
       }
+      turnSkull(actor, seconds, timer.getDelta(), calm);
     }
     for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
     controls.update();
@@ -124,6 +127,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     }
     if (fall.age >= FALL_SECONDS) {
       for (const piece of fall.pieces) scene.remove(piece.node);
+      forgetHoses(fall.figure);
       falling.delete(fall);
     }
   }
@@ -136,7 +140,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       figure.root.position.set(...position);
       figure.root.rotation.y = facing;
       scene.add(figure.root);
-      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null };
+      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0 };
       actors.add(actor);
       return actor;
     },
@@ -147,6 +151,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     remove(actor) {
       actors.delete(actor);
       scene.remove(actor.figure.root);
+      forgetHoses(actor.figure);
     },
     breakApart(actor) {
       if (calm) return stage.remove(actor);
@@ -166,7 +171,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         };
       });
       scene.remove(root);
-      falling.add({ age: 0, pieces });
+      falling.add({ age: 0, pieces, figure: actor.figure });
     },
     onFrame(listener) {
       listeners.add(listener);
@@ -192,6 +197,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     // Everything goes: a page leaves nothing on the graphics card but the shared models
     dispose() {
       cancelAnimationFrame(request);
+      for (const { figure } of [...actors, ...falling]) forgetHoses(figure);
       watcher.disconnect();
       timer.dispose();
       controls.dispose();

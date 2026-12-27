@@ -1,0 +1,102 @@
+# The figures whose head has two faces: which one is in front, and which one they turn to when they fight. Read by
+# src/data/faces.js: change a line and the site shows it, without building anything, or choose it on #/figures-3d.
+#
+# 1 is the face at the front of the model and 2 the one at the back, under the hair. Who is not here has the first in
+# front and fights with the second. When they cheer they show the one that is not for fighting.
+
+# DC Comics
+colsh11: { fight: 1 } # Huntress
+sh0024: { front: 2, fight: 1 } # Harley Quinn
+sh0043: { fight: 1 } # Bizarro
+sh0145: { front: 2 } # Green Lantern
+sh0195: { fight: 1 } # Robin - Tim Drake
+sh0289: { fight: 1 } # Robin - Damian Wayne
+sh0308: { fight: 1 } # Bruce Wayne
+sh0327: { fight: 1 } # Poison Ivy
+sh0329: { front: 2 } # Batman
+sh0471: { fight: 1 } # Reverse Flash
+sh0658: { fight: 1 } # Batgirl
+sh0786: { front: 2 } # Batman
+
+# Dungeons & Dragons
+coldnd05: { fight: 1 } # Halfling Druid
+coldnd09: { fight: 1 } # Elf Bard
+coldnd12: { fight: 1 } # Tasha the Witch
+idea181: { front: 2, fight: 1 } # Elf Wizard
+idea182: { fight: 1 } # Gnome Fighter
+
+# Lego City
+col440: { front: 2 } # M-Tron Powerlifter
+col476: { fight: 1 } # Monster Hunter
+col483: { front: 2 } # Mysterious Ronin
+tlm094: { front: 2, fight: 1 } # Benny
+tlm098: { fight: 1 } # Bad Cop
+tlm099: { front: 2 } # Wyldstyle
+
+# Lord of the Rings
+lor069: { front: 2 } # Soldier of the Dead
+lor071: { front: 2 } # King of the Dead
+lor113: { fight: 1 } # Samwise Gamgee
+lor121: { fight: 1 } # Arwen
+lor124: { fight: 1 } # Merry Brandybuck
+lor126: { front: 2, fight: 1 } # Boromir
+lor161: { fight: 1 } # Soldier of Gondor
+lor164: { fight: 1 } # Arwen
+
+# Marvel
+colmar06: { front: 2, fight: 1 } # Loki
+colmar13: { fight: 1 } # Agatha Harkness
+colmar14: { fight: 1 } # Moon Knight
+colmar17: { fight: 1 } # She-Hulk
+colspi01: { front: 2 } # Spider-Man - Miles Morales
+colspi02: { fight: 1 } # Spider-Punk - Hobart Brown
+sh0017: { front: 2 } # Wolverine
+sh0110: { front: 2 } # Dr. Octopus (Otto Octavius)
+sh0257: { front: 2 } # Winter Soldier
+sh0639: { front: 2 } # Captain Marvel
+sh0710: { fight: 1 } # J. Jonah Jameson
+sh0860: { fight: 1 } # Loki
+sh0877: { front: 2, fight: 1 } # Adam Warlock
+sh1072: { front: 2 } # Quicksilver
+
+# Medieval
+cas510: { front: 2 } # Chess Queen
+col450: { fight: 1 } # Wolfpack Beastmaster
+
+# Miscellaneous
+btf002: { front: 2, fight: 1 } # Doc Brown
+
+# Ninjago
+njo0211: { front: 2 } # Cyren
+njo0262: { fight: 1 } # Cole
+njo0360: { front: 2 } # Kai
+njo0492: { front: 2 } # Kai
+njo0575: { front: 2 } # Cole
+njo0997: { front: 2 } # Kai ZX
+njo0998: { front: 2 } # Jay ZX
+njo1002: { fight: 1 } # Samurai X (Nya)
+njo1004: { front: 2 } # Cole ZX
+njo1005: { front: 2 } # Lloyd ZX
+njo1007: { fight: 1 } # Nya
+njo1008: { front: 2 } # Kai
+njo1015: { front: 2 } # Kai ZX
+njo1017: { front: 2 } # Jay ZX
+njo1022: { fight: 1 } # Young Krux
+njo1026: { front: 2, fight: 1 } # Dr. Sanders Saunders
+njo1027: { front: 2 } # Cole ZX
+
+# One Piece
+op002: { fight: 1 } # Makino
+op014: { fight: 1 } # Sanji
+op016: { fight: 1 } # Luffy
+
+# Star Wars
+sw0337: { front: 2, fight: 1 } # Princess Leia
+sw0709: { front: 2 } # Han Solo
+sw0778: { front: 2, fight: 1 } # Luke Skywalker
+sw0973: { front: 2 } # Lando Calrissian
+sw1199: { fight: 1 } # Luke Skywalker
+sw1203: { front: 2, fight: 1 } # Luke Skywalker
+sw1255: { fight: 1 } # Obi-Wan Kenobi
+sw1262: { front: 2, fight: 1 } # Luke Skywalker
+sw1379: { front: 2, fight: 1 } # Jedi Bob

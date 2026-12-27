@@ -1,6 +1,7 @@
 import { variants } from "../../data/collection.js";
+import { facesOf } from "../../data/faces.js";
 import { everyoneHolds, heldBy } from "../../data/heldItems.js";
-import { loadItemIndex } from "../../lib/figureIndex.js";
+import { loadFigureIndex, loadItemIndex } from "../../lib/figureIndex.js";
 import { shelve } from "../../lib/itemShelf.js";
 import { shelveParts } from "./partShelf.js";
 import { buildCatalog } from "./recipe.js";
@@ -19,9 +20,9 @@ let loading = null;
 //   find(slot, id)  one of them
 export function loadShelves() {
   loading ??= (async () => {
-    const [response, items] = await Promise.all([fetch(`${FOLDER}parts/index.json`, { cache: "no-cache" }), loadItemIndex()]);
+    const [response, items, models] = await Promise.all([fetch(`${FOLDER}parts/index.json`, { cache: "no-cache" }), loadItemIndex(), loadFigureIndex()]);
     if (!response.headers.get("content-type")?.includes("json")) throw new Error("There is no list of parts.");
-    const catalog = buildCatalog(await response.json(), items, heldBy);
+    const catalog = buildCatalog(await response.json(), items, heldBy, id => (models[id]?.faces === 2 ? facesOf(id).front : null));
     const hands = shelve(items, everyoneHolds()).map(item => ({ ...item, id: item.slug, name: items[item.slug].name, icon: `${FOLDER}items/${item.slug}.webp` }));
     const shelves = { right: hands, left: hands };
     for (const slot of ["headgear", "head", "torso", "back", "legs"]) {

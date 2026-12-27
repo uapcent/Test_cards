@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { facesOf } from "../../../data/faces.js";
 import { heldBy } from "../../../data/heldItems.js";
 import { prefersReducedMotion } from "../../../lib/hooks.js";
 import { buildUp } from "../../../lib/three/build.js";
@@ -19,7 +20,8 @@ const MIDDLE = [0, 1.6, 0];
 //   figure   the open one, or null
 //   hands    changes with what it holds, so that it comes back with that
 //   builds   changes when models were built again
-export function useReviewStage(figure, { hands, builds }) {
+//   faces    changes with the faces chosen for it: its head turns
+export function useReviewStage(figure, { hands, builds, faces }) {
   const canvas = useRef(null);
   const stage = useRef(null);
   const actor = useRef(null);
@@ -147,6 +149,10 @@ export function useReviewStage(figure, { hands, builds }) {
     };
   }, [id, error, flat, falls, builds, hands]);
 
+  useEffect(() => {
+    if (actor.current?.figure.faces) actor.current.figure.faces = facesOf(id);
+  }, [id, faces]);
+
   return {
     canvas,
     // null until this figure is there
@@ -162,6 +168,8 @@ export function useReviewStage(figure, { hands, builds }) {
     idle,
     tryIdle,
     play,
+    // what it does first in a fight
+    strike: () => actor.current && play(attacksOf(actor.current.figure)[0]),
     build,
     fall
   };

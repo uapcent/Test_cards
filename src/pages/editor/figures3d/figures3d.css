@@ -172,6 +172,7 @@
 .f3-panel h3 { margin: 6px 0; color: var(--muted); font-size: 13px; font-weight: 500; }
 
 .f3-choices { display: grid; gap: 5px; }
+.f3-faces { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .f3-choices > span { color: var(--muted); font-size: 13px; }
 .f3-choices .ed-choice button { min-height: 34px; font-family: inherit; }
 

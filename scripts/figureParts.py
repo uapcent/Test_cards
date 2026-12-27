@@ -18,6 +18,7 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
+import yaml
 
 from itemIcons import draw, open_model, shapes_of, together, turned
 from models import model_names
@@ -25,6 +26,7 @@ from models import model_names
 FIGURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d")
 PARTS = os.path.join(FIGURES, "parts")
 INDEX = os.path.join(PARTS, "index.json")
+FACES = os.path.join(os.path.dirname(os.path.dirname(FIGURES)), "data", "faces.yaml")
 SLOTS = ["headgear", "head", "torso", "back", "legs"]
 
 # the joints of an ordinary minifigure, each where it hangs from the one before. A skeleton's arms are elsewhere, and
@@ -50,6 +52,8 @@ STEPS = 6
 
 FRONT = turned("x", 10) @ turned("y", -22)
 BEHIND = turned("x", 10) @ turned("y", 158)
+# a head whose other face is in front
+TURNED = FRONT @ turned("y", 180)
 
 
 def slot_of(piece):
@@ -160,8 +164,8 @@ def icon_of(slot, name):
 
 
 def draw_part(job):
-    slot, name, shapes = job
-    draw(*together(shapes), BEHIND if slot == "back" else FRONT).save(icon_of(slot, name), "WEBP", quality=82, method=6)
+    slot, name, shapes, front = job
+    draw(*together(shapes), BEHIND if slot == "back" else TURNED if front == 2 else FRONT).save(icon_of(slot, name), "WEBP", quality=82, method=6)
     return slot
 
 
@@ -174,16 +178,21 @@ def main():
         split_up = dict(pool.imap(split, model_names(FIGURES)))
         figures = {figure: parts for figure, parts in split_up.items() if not isinstance(parts, str)}
         listed = list_parts(figures, before)
+        with open(FACES, encoding="utf8") as f:
+            faces = yaml.safe_load(f) or {}
+        for name, (entry, _) in listed["head"].items():
+            if faces.get(name, {}).get("front") == 2:
+                entry["front"] = 2
         os.makedirs(PARTS, exist_ok=True)
         icons = {icon_of(slot, name) for slot in SLOTS for name in listed[slot]}
         for path in glob.glob(os.path.join(PARTS, "*.webp")):
             if path not in icons:
                 os.remove(path)
         jobs = [
-            (slot, name, shapes)
+            (slot, name, shapes, entry.get("front"))
             for slot in SLOTS
             for name, (entry, shapes) in listed[slot].items()
-            if before.get(slot, {}).get(name, {}).get("look") != entry["look"] or not os.path.isfile(icon_of(slot, name))
+            if any(before.get(slot, {}).get(name, {}).get(key) != entry.get(key) for key in ("look", "front")) or not os.path.isfile(icon_of(slot, name))
         ]
         drawn = collections.Counter(pool.imap(draw_part, jobs, chunksize=4))
     # last, so that a stopped run draws again what it had not drawn. A line for each part

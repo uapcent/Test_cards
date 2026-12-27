@@ -76,7 +76,7 @@ export function useCreatorStage(recipe, onFail) {
     stage.current.look(next.position, next.target);
   };
 
-  const show = figure => {
+  const show = (figure, next) => {
     if (stopBuild.current) cut();
     stopBuild.current?.();
     stopBuild.current = null;
@@ -85,6 +85,8 @@ export function useCreatorStage(recipe, onFail) {
     if (before) stage.current.remove(before);
     frame(figure);
     actor.current = stage.current.add(figure);
+    // the same head, so it turns to its other face from the one it had
+    if (before?.figure.skull && figure.skull && shown.current?.head === next.head) figure.skull.rotation.y = before.figure.skull.rotation.y;
     if (before && manner(before.figure) === manner(figure)) Object.assign(actor.current, { since: before.since, last: before.last });
     // given another weapon, it shows what it does with it
     else if (before && figure.weapon) stage.current.play(actor.current, attacksOf(figure)[0]);
@@ -98,7 +100,7 @@ export function useCreatorStage(recipe, onFail) {
     createMixed(recipe).then(
       figure => {
         if (left || !stage.current) return;
-        show(figure);
+        show(figure, recipe);
         shown.current = recipe;
         setBusy(false);
       },

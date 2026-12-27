@@ -1,10 +1,13 @@
 // The 3D figures, made by `npm run figures-3d`. See docs/figures-3d.md.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { facesOf } from "../../data/faces.js";
 import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
 import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
+import { faceFront, freeSkull } from "./faces.js";
 import { gripsOf } from "./grips.js";
+import { connectHoses } from "./hoses.js";
 import { FLYING } from "./personalities.js";
 import { idleBy, weaponOf } from "./weapons.js";
 
@@ -14,10 +17,11 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, idle }
+//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
+// Only a head with two faces has a skull that turns, and `faces` says which one is where (see faces.js).
 // The height is as it stands or, if it flies, as it hangs there.
 // Its lowest point is on the floor, unless `floor` says how high in the model that is.
 function standUp(model, bones, floor = null) {
@@ -119,6 +123,7 @@ async function loadHeld({ right, left }, onLost = () => null) {
 const WRIST = new THREE.Vector3(0, 0, 1);
 
 function putInHands(id, { bones, rest }, held) {
+  const inHands = [];
   for (const { side, scene, wrist, sides } of held) {
     const hand = side === "right" ? "handR" : "handL";
     if (wrist && bones[hand]) {
@@ -137,8 +142,10 @@ function putInHands(id, { bones, rest }, held) {
         if (node.isMesh) node.castShadow = node.receiveShadow = true;
       });
       bone.add(item);
+      inHands.push({ side, scene, node: item });
     }
   }
+  return inHands;
 }
 
 // Has it at hand for later
@@ -159,11 +166,15 @@ function bonesOf(scene) {
 //   personality   how it stands with empty hands, if somebody said
 //   idle          whether it stands with its weapon, if somebody said
 //   floor         as in standUp
-function bringToLife(scene, held, { id, personality, idle, floor }) {
-  const figure = standUp(scene, bonesOf(scene), floor);
+//   faces         { front, fight }, if its head has two
+function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
+  const skull = faces && freeSkull(bonesOf(scene).head);
+  const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, faces });
+  faceFront(figure);
   const { armR, handR } = figure.bones;
   // after it was measured: a staff that reaches the floor should not lift it
-  putInHands(id, figure, held);
+  const inHands = putInHands(id, figure, held);
+  figure.hoses = connectHoses(figure.bones.torso, inHands);
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personality ?? (handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds
@@ -173,9 +184,12 @@ function bringToLife(scene, held, { id, personality, idle, floor }) {
   return figure;
 }
 
+// The faces of a figure whose head has two, or null
+const twoFaces = async id => ((await loadFigureIndex())[id]?.faces === 2 ? facesOf(id) : null);
+
 export async function createModel(id) {
-  const [scene, held] = await Promise.all([loadModel(id), loadHeld(heldBy(id))]);
-  return bringToLife(scene, held, { id, personality: personalityOf(id), idle: heldBy(id).idle });
+  const [scene, held, faces] = await Promise.all([loadModel(id), loadHeld(heldBy(id)), twoFaces(id)]);
+  return bringToLife(scene, held, { id, personality: personalityOf(id), idle: heldBy(id).idle, faces });
 }
 
 // ---------- put together from several ----------
@@ -192,8 +206,9 @@ const lowestOf = (scene, nodes) => {
 
 // A figure of the parts of others, { head, torso, legs, headgear, back, right, left }: the ID of a figure that has
 // each part, or nothing, and what goes in the hands (see src/pages/creator/recipe.js). The joints of all of them are in
-// the same places, so the pieces only change figure. If something does not load, the error says its `slot`.
-export async function createMixed({ head, torso, legs, headgear, back, right, left }) {
+// the same places, so the pieces only change figure. `face` is the one in front of a head with two, 1 or 2, if somebody
+// said. If something does not load, the error says its `slot`.
+export async function createMixed({ head, torso, legs, headgear, back, right, left, face }) {
   const owners = Object.entries({ torso, head, legs, headgear, back }).filter(([, id]) => id);
   const lost = slot => {
     throw Object.assign(new Error(`The ${slot} did not load`), { slot });
@@ -215,8 +230,9 @@ export async function createMixed({ head, torso, legs, headgear, back, right, le
 
   // the feet are on the floor, however far down a cape reaches
   const feet = lowestOf(scene, [from.legs.hips]);
+  const faces = await twoFaces(head);
   const under = lowestOf(scene, onTorso);
-  return bringToLife(scene, held, { id: torso, personality: personalityOf(head), floor: under < SOLES ? Math.min(feet, under) : feet });
+  return bringToLife(scene, held, { id: torso, personality: personalityOf(head), floor: under < SOLES ? Math.min(feet, under) : feet, faces: faces && face ? { ...faces, front: face } : faces });
 }
 
 // The picture on a stand, for a figure without a model

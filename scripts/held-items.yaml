@@ -19,7 +19,8 @@
 # hands: 2 says that it takes both hands, like a bow; without it, one. Only the creator (#/creator) goes by it,
 # and leaves the other hand empty: on #/figures-3d and in data/held-items.yaml any two things can be held.
 #
-# wrist: false leaves the hand as it is; without it, it turns for what has its handle across, like a shield
+# wrist: false leaves the hand as it is; without it, it turns for what has its handle across, like a shield. A number
+# turns it that many degrees: 180 brings the palm down, with what is on it under the hand
 #
 # The parts go by BrickLink number and colour (the colours are those at the top of scripts/figures3d.yaml):
 #   goes     how a part goes on those before it: above, below, clip, side or front
@@ -31,6 +32,10 @@
 #   print    the print on top of a tile: <print>-1.png in source_images/figures_3d/, seen straight on
 #   middle   true: held by its middle and not by its edge or handle
 #   sides    true: turned over in the left hand, because it is different on the outside of the arm
+#
+# hose: a part, its colour, and turn and move to where it leaves the thing, going up. It is only seen on a figure that has
+# `hoses` in figures3d.yaml, and bends with the arms. The part is LDraw's whip, 88704, which is laid out straight, or one drawn by us straight up from 0. That one
+# says how far it is straight at either end (handle at the thing, end at the back), and stiff: true if it does not hang down
 
 # LDraw's file for a part whose number does not lead to it, or the numbers of similar parts to try if
 # LDraw does not have it, by its name or in its keywords. grip, turn, move and middle can be here as well, for every item with the part
@@ -44,6 +49,8 @@ parts:
   "3068pb0313": { file: 3068b.dat }
   "59": { file: 59.dat }
   "64567": { file: 64567a.dat }
+  "105904pb01": { file: 105904pb01.dat, turn: [0, 0, 0], move: [0, 0, 0] }    # drawn by us, around the bar the hand holds
+  "105904hose": { file: 105904hose.dat }
   "92747pb17": { file: 92747pb17.dat }        # drawn by us, as LDraw has it without the print
   "25375": { file: 25375-f1.dat }
   "5083": { or: [88001] }
@@ -541,6 +548,30 @@ items:
     use: shield
     parts:
       - { part: "2586", colour: Dark Brown }
+  ketchup-gun:
+    name: "Ketchup gun"
+    use: gun
+    parts:
+      - { part: "15391", colour: Light Bluish Gray, turn: [14.4, 0, 0], move: [0, 2.8, 0.7] }
+      - { part: "15392", colour: Dark Bluish Gray, turn: [1.4, 0, 0], move: [0, -29.1, -18.5] }
+      - { part: "85861", colour: Black, turn: [-98.1, 0, 0], move: [0, -19.2, 15.4] }
+      - { part: "4073", colour: Red, turn: [-98.4, 0, 0], move: [0, -26.2, -32.2] }
+    hose: { part: "88704", colour: Black, turn: [-98.1, 0, 0], move: [0, -19.2, 15.4] }
+  lifting-arm:
+    name: "Powerlifter arm"
+    use: gun
+    parts:
+      - { part: "105904pb01", colour: Red }
+    hose: { part: "105904hose", colour: Black, turn: [-90, 0, 0], move: [-10.6, 0, 11.5], handle: 3, end: 8, stiff: true }
+  mustard-gun:
+    name: "Mustard gun"
+    use: gun
+    parts:
+      - { part: "15391", colour: Light Bluish Gray, turn: [14.4, 0, 0], move: [0, 2.8, 0.7] }
+      - { part: "15392", colour: Dark Bluish Gray, turn: [1.4, 0, 0], move: [0, -29.1, -18.5] }
+      - { part: "85861", colour: Black, turn: [-98.1, 0, 0], move: [0, -19.2, 15.4] }
+      - { part: "4073", colour: Yellow, turn: [-98.4, 0, 0], move: [0, -26.2, -32.2] }
+    hose: { part: "88704", colour: Black, turn: [-98.1, 0, 0], move: [0, -19.2, 15.4] }
   studded-blaster:
     name: "Blaster with studs"
     use: gun
@@ -882,11 +913,32 @@ items:
     parts:
       - { part: "63965", colour: Reddish Brown }
       - { part: "10178", colour: Trans-Neon Orange, goes: above, into: 4 }
+  # on the palm and pointing away from it, as in the .io file of the Ultron Sentry sh0165. Its colour is that of the
+  # thrusters under the feet
   repulsor:
     name: "Repulsor"
     use: magic
+    wrist: 180
     parts:
-      - { part: "4073", colour: Trans-Light Blue }
+      - { part: "4073", colour: Trans-Light Blue, turn: [15.25, 0, 0], move: [0, -11, -3] }
+  dark-blue-repulsor:
+    name: "Repulsor"
+    use: magic
+    wrist: 180
+    parts:
+      - { part: "4073", colour: Trans-Dark Blue, turn: [15.25, 0, 0], move: [0, -11, -3] }
+  orange-repulsor:
+    name: "Repulsor"
+    use: magic
+    wrist: 180
+    parts:
+      - { part: "4073", colour: Trans-Neon Orange, turn: [15.25, 0, 0], move: [0, -11, -3] }
+  red-repulsor:
+    name: "Repulsor"
+    use: magic
+    wrist: 180
+    parts:
+      - { part: "4073", colour: Trans-Red, turn: [15.25, 0, 0], move: [0, -11, -3] }
   revolver:
     name: "Revolver"
     use: gun
@@ -1048,7 +1100,7 @@ items:
     use: gun
     parts:
       - { part: "15391", colour: Light Bluish Gray }
-      - { part: "4073", colour: Trans-Light Blue, turn: [67.6, 0, 0], move: [0, -27, -24.5] }
+      - { part: "4073", colour: Trans-Dark Blue, turn: [67.6, 0, 0], move: [0, -27, -24.5] }
   stud-shooter-with-red-stud:
     name: "Stud shooter with red stud"
     use: gun
