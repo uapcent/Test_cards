@@ -273,15 +273,31 @@ sh0024: { front: 2, fight: 1 } # Harley Quinn
   When it cheers, it shows the one that is not for fighting.
 - *Face in front* and *Face in fights*, under *Equip* on `#/figures-3d`, change it and save it. Nothing has to be built. The key
   F puts the other one in front.
-- Under a closed helmet nothing can be seen of it.
+- Under a closed helmet nothing can be seen of it, unless it has a visor that opens.
 - The creator's icons of heads show the face in front. They are drawn again with the next build, or `npm run figures-3d -- --parts`.
+
+## Visors that open
+
+A visor goes up for 5 seconds and stays shut for 20. It falls shut when its figure attacks, blocks or is hit, and opens when it cheers. This
+belongs to the part, so it goes for whoever wears it, in the creator too, and no figure is named for it:
+
+- `visors` in `scripts/figures3d.yaml` says which LDraw files are visors, where their pins are and how far they open:
+
+  ```yaml
+  "89159": { hinge: [9.5, -3], opens: 60 }
+  ```
+- The build puts the origin of that piece on its hinge and writes `opens` in the model, for every figure with the part.
+- `src/lib/three/visors.js` turns whatever piece on a head has `opens`, and says when.
+
+A visor opens if BrickLink counts it as a part of its own. One moulded on its helmet, like the Jetpack Racer's or a clone's, is the helmet, and
+stays shut. For a new kind of visor, add its number to `visors` and build the figures that have it.
 
 ## The parts for the creator
 
 `#/creator` puts a figure together from the parts of others. `scripts/figureParts.py` lists them, after every
 `npm run figures-3d` or alone with `-- --parts`. It takes the finished models apart into headgear, head, torso, what is on the
 torso, and legs, and counts parts that are the same in shape, colour and print as one. The result is in
-`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,654 parts of 462 figures. It takes some seconds, or
+`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,640 parts of 462 figures. It takes some seconds, or
 one or two minutes when all the icons have to be drawn.
 
 In `index.json`, each slot has its parts by ID:

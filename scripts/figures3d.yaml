@@ -125,6 +125,16 @@ looks:
   Trans-Purple: "#4A22B8"
   Glitter Trans-Purple: "#1F279E"
 
+# Visors that open, on whatever helmet, by the number of their LDraw file without a print's
+#   hinge  where the pins are: y and z in that file
+#   opens  how far it goes up, in degrees
+# Only a visor that is a part of its own opens. One moulded on its helmet is not a part in a part list
+visors:
+  "2447": { hinge: [6.5, 0], opens: 60 }
+  "2447b": { hinge: [0, 0], opens: 60 }
+  "89159": { hinge: [9.5, -3], opens: 60 }
+  "10908": { hinge: [1, 3.5], opens: 100 }   # Iron Man's: at the top
+
 # One entry per BrickLink part that the script does not get right by itself:
 #   file     the LDraw file to use
 #   standIn  why the shape is not the real one; shown on the review page

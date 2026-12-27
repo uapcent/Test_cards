@@ -9,6 +9,7 @@ import { faceFront, freeSkull } from "./faces.js";
 import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
 import { FLYING } from "./personalities.js";
+import { visorsOf } from "./visors.js";
 import { idleBy, weaponOf } from "./weapons.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
@@ -17,11 +18,12 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces }
+//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces, visors }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
 // Only a head with two faces has a skull that turns, and `faces` says which one is where (see faces.js).
+// Its visors are the pieces on its head that open (see visors.js).
 // The height is as it stands or, if it flies, as it hangs there.
 // Its lowest point is on the floor, unless `floor` says how high in the model that is.
 function standUp(model, bones, floor = null) {
@@ -171,6 +173,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   const skull = faces && freeSkull(bonesOf(scene).head);
   const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, faces });
   faceFront(figure);
+  figure.visors = visorsOf(figure.bones.head);
   const { armR, handR } = figure.bones;
   // after it was measured: a staff that reaches the floor should not lift it
   const inHands = putInHands(id, figure, held);

@@ -154,7 +154,7 @@ The rules are in `recipe.js`, apart from the page, so that `tests/creator.test.j
 **Build it** builds the figure from its pieces, as in the packs. The buttons under it are the moves of what it holds.
 
 **Other face** is there for a head that has two, and turns it round under the headgear. It goes into the link and is saved with the
-character; another head starts with its own usual face.
+character; another head starts with its own usual face. A helmet whose visor opens does so here too, over any head.
 
 **Keeping one.** The figure being made is there again after a reload. *Save* keeps it under a name in this browser, and
 *Saved* opens, renames and deletes them; a deleted one can be brought back. *Share* copies a link with the whole recipe in it, so it works in any

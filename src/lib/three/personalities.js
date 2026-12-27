@@ -5,7 +5,7 @@
 import { mixPoses } from "./poses.js";
 
 export const wave = (s, speed, shift = 0) => Math.sin(s * speed + shift);
-const ease = t => t * t * (3 - 2 * t);
+export const ease = t => t * t * (3 - 2 * t);
 // how far along something is that happens now and then: 0 to 1, and null in between
 export function now(s, { first, every, lasts }) {
   if (s < first) return null;

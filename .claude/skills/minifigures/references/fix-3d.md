@@ -40,6 +40,8 @@ So something under the feet is at y 40 on the `hips` and y 28 on a leg.
 **The wrong face in front**, on a head with two, does not go here either: `data/faces.yaml` says `front: 2`, and needs no build.
 See "Heads with two faces" in `docs/figures-3d.md`.
 
+**A visor that should open** needs no figure named: add its LDraw number to `visors` in `scripts/figures3d.yaml`, and build those that have it.
+
 **Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
 `njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), `hands: 2` if it takes both hands, and run
 `npm run held-items -- <item>`, which also draws its icon. Its handle is found by itself; if it is held by the wrong place, give the part a `grip`, or

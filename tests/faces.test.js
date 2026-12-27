@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { load } from "js-yaml";
 import * as THREE from "three";
 import { withFaces } from "../scripts/lib/faces.js";
-import { faceDuring, faceFront, freeSkull, turnSkull } from "../src/lib/three/faces.js";
+import { faceDuring, faceFront, freeSkull, noteMove, turnSkull } from "../src/lib/three/faces.js";
 import { STYLES } from "../src/lib/three/weapons.js";
 
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
@@ -72,7 +72,10 @@ test("the face turns and the hair stays", () => {
     const actor = { figure, move: "slash", shows: null, until: 0 };
     let seconds = 0;
     const pass = time => {
-      for (let left = time; left > 0; left -= 0.016) turnSkull(actor, (seconds += 0.016), 0.016, false);
+      for (let left = time; left > 0; left -= 0.016) {
+        noteMove(actor, (seconds += 0.016));
+        turnSkull(actor, 0.016, false);
+      }
     };
     pass(0.05);
     assert.ok(skull.rotation.y > 0 && skull.rotation.y < Math.PI);

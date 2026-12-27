@@ -4,9 +4,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { turnSkull } from "./faces.js";
+import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
 import { applyPose, movePose } from "./poses.js";
+import { liftVisors } from "./visors.js";
 import { idleOf } from "./weapons.js";
 
 const GRAVITY = 14;
@@ -61,7 +62,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until }
+  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted }
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
@@ -99,7 +100,9 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         applyPose(actor.figure, rest);
         actor.last = rest;
       }
-      turnSkull(actor, seconds, timer.getDelta(), calm);
+      noteMove(actor, seconds);
+      turnSkull(actor, timer.getDelta(), calm);
+      liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
     }
     for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
     controls.update();
@@ -140,7 +143,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       figure.root.position.set(...position);
       figure.root.rotation.y = facing;
       scene.add(figure.root);
-      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0 };
+      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0 };
       actors.add(actor);
       return actor;
     },

@@ -156,6 +156,10 @@ def read_colours():
                 clear = int(alpha[1]) / 255 if alpha else 1.0
                 colours[int(m[1])] = (*rgb, clear if clear < 0.9 else 1.0)
                 if re.search(r"\bCHROME\b", line):
+                    if any(np.allclose(rgb, other[:3]) for number, other in colours.items() if number != int(m[1])):
+                        # chrome is told by its value, and chrome black has that of plain black: a hair's breadth apart
+                        rgb[0] += 1 / 255
+                        colours[int(m[1])] = (*rgb, 1.0)
                     CHROME.add(tuple(np.round(rgb, 4)))
     return colours
 
@@ -1160,6 +1164,7 @@ class Figure:
     def __init__(self, plan, palette):
         self.plan = plan
         self.palette = {**palette, **self.looks(palette)}
+        # by bone: (whether it comes off, its shape, its hinge if it is a visor that opens)
         self.pieces = {}
         self.notes = []
         # how many faces its head has
@@ -1206,7 +1211,11 @@ class Figure:
         self.authors |= authors
         return corners, colours, missing
 
-    def add(self, bone, file, colour, matrix=None, prints=None, loose=False, below=None, inside=None):
+    def visor(self, file):
+        """How a visor opens, if this file is one. A print on it changes nothing: 10908p02 is 10908"""
+        return self.plan.get("visors", {}).get(re.sub(r"(p\w+)?\.dat$", "", file))
+
+    def add(self, bone, file, colour, matrix=None, prints=None, loose=False, below=None, inside=None, visor=None):
         corners, colours, missing = self.load(file, colour)
         if missing:
             self.notes.append({"part": file, "name": file, "kind": "missing", "text": f"files not on ldraw.org: {', '.join(sorted(missing))}"})
@@ -1238,11 +1247,14 @@ class Figure:
             textures = prints["textures"]
         if tuple(np.round(colour[:3], 4)) in self.metal:
             self.metal_prints += textures
+        hinge = np.array([0, *visor["hinge"]], float) if visor else None
         if matrix is not None:
+            if visor:
+                hinge = matrix[:3, :3] @ hinge + matrix[:3, 3]
             corners = corners @ matrix[:3, :3].T + matrix[:3, 3]
             normals = normals @ matrix[:3, :3].T
         self.triangles += len(corners)
-        self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures)))
+        self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures), visor and (hinge @ FLIP * SCALE, visor["opens"])))
 
     def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8, near=False):
         """A print from BrickLink's photo, or None, with a note either way"""
@@ -1396,7 +1408,7 @@ class Figure:
         """A short torso on top of the ordinary one, whose arms become the lower pair, hands and all"""
         for side, hangs, place in (("R", ARM_R, HAND_R), ("L", ARM_L, HAND_L)):
             own = np.linalg.inv(hangs) @ place
-            hands = [(loose, (corners @ FLIP @ own[:3, :3].T @ FLIP + FLIP @ own[:3, 3] * SCALE, normals @ FLIP @ own[:3, :3].T @ FLIP, *rest)) for loose, (corners, normals, *rest) in self.pieces.pop(f"hand{side}", [])]
+            hands = [(loose, (corners @ FLIP @ own[:3, :3].T @ FLIP + FLIP @ own[:3, 3] * SCALE, normals @ FLIP @ own[:3, :3].T @ FLIP, *rest), None) for loose, (corners, normals, *rest), _ in self.pieces.pop(f"hand{side}", [])]
             self.pieces[f"arm{side}2"] = self.pieces.pop(f"arm{side}", []) + hands
         # LDraw draws it with its back to the front
         matrix = move(0, -HIGHER, 0) @ turn("y", 180)
@@ -1533,7 +1545,8 @@ class Figure:
         loose = not re.search(r"Head,|Skeleton|Lower Body|Brick, Round|Legs Mech|Torso Mech|Arm Mech|Leg Mech|Slope 65|^Cone|Legs Short", part["name"])
         bone = fix.get("on") or ("hips" if skirt or short else "head" if on_head else "torso")
         for place in fix.get("at", [[0, 0, 0]]):
-            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"))
+            # one that is moulded on its helmet is in `also`, and stays shut
+            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, visor=self.visor(files[0]) if bone == "head" else None, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"))
         for extra in fix.get("also", []):
             self.add(extra.get("on", bone), extra["file"], self.named_colour(extra.get("colour", ""), colour), placing(extra), loose=loose)
         return None
@@ -1657,18 +1670,24 @@ class Figure:
             node = {"name": name, "rotation": quaternion(rotation), "translation": whole[:3, 3].tolist()}
             children = [names.index(child) for child in names if bones[child][0] == name]
             pieces = self.pieces.get(name, [])
-            fixed = [piece for loose, piece in pieces if not loose]
-            for number, piece in enumerate([piece for loose, piece in pieces if loose]):
-                extras.append((name, f"{name}-{number + 1}", piece))
+            fixed = [piece for loose, piece, _ in pieces if not loose]
+            for number, (_, piece, hinge) in enumerate([each for each in pieces if each[0]]):
+                extras.append((name, f"{name}-{number + 1}", piece, hinge))
             if children:
                 node["children"] = children
             self.mesh(glb, node, fixed)
             glb.json["nodes"].append(node)
         # what can come off is a node of its own, so that a figure can be built piece by piece
-        for bone, name, piece in extras:
+        for bone, name, piece, hinge in extras:
             glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
-            glb.json["nodes"].append({"name": name})
-            self.mesh(glb, glb.json["nodes"][-1], [piece])
+            node = {"name": name}
+            if hinge:
+                # it turns about its own origin, and the site only has to turn it (src/lib/three/visors.js)
+                place, opens = hinge
+                node.update(translation=place.tolist(), extras={"opens": opens})
+                piece = (piece[0] - place, *piece[1:])
+            glb.json["nodes"].append(node)
+            self.mesh(glb, node, [piece])
         # where a hose from each hand goes in, for the site: nothing to see, but loose, so that it goes along with the back
         for side, place in self.hoses.items():
             glb.json["nodes"][names.index("torso")].setdefault("children", []).append(len(glb.json["nodes"]))
