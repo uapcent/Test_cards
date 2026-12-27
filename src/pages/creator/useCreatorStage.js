@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../../lib/hooks.js";
 import { buildUp } from "../../lib/three/build.js";
 import { createMixed, frameFor } from "../../lib/three/figures.js";
-import { applyPose } from "../../lib/three/poses.js";
 import { createStage } from "../../lib/three/stage.js";
-import { attacksOf, cheerOf, guardOf, idleOf } from "../../lib/three/weapons.js";
+import { attacksOf, cheerOf, guardOf } from "../../lib/three/weapons.js";
 import { cut, play as playSound } from "../../lib/unlockSound.js";
 
 // The figure on the stage. The rest of the page never sees the stage or the figure's actor, only what this returns.
@@ -60,8 +59,6 @@ export function useCreatorStage(recipe, onFail) {
   }, []);
 
   const frame = figure => {
-    // as it is going to stand, or a spear held up would reach out of the picture
-    applyPose(figure, idleOf(figure)(0, 0));
     const next = frameFor(figure, place.current.clientWidth / place.current.clientHeight);
     const { camera } = stage.current;
     const far = Math.hypot(...next.position.map((at, axis) => at - next.target[axis]));

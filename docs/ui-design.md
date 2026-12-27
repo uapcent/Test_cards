@@ -39,7 +39,8 @@ until the first press.
 
 On the owner's computer a picked figure also speaks, right after the drop or the knock, and those with
 no voice of their own draw their lightsaber or blaster. In Versus and Battle a blow sounds like the
-weapon, even when the 3D figure happens to kick. The published site keeps its made-up sounds; see
+weapon, even when the 3D figure happens to kick. A 3D figure with
+[thrusters](figures-3d.md#thrusters-that-burn) or a [lightsaber](figures-3d.md#lightsabers) hums softly for as long as it is shown in the details or in Versus. The published site keeps its made-up sounds; see
 [architecture.md](architecture.md).
 
 ## Collection: Figures

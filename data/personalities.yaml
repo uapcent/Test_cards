@@ -49,6 +49,8 @@ flying:
   - sh0146 # Batman, with his space wings
   - Watto
   - Jetpack Racer
+  - Ultron Sentry
+  - sh0127 # Star-Lord with his mask, and thrusters under his feet
   - Ghost Archer
 
 brave:
@@ -186,7 +188,6 @@ brute:
 
 robot:
   - Ultron
-  - Ultron Sentry
   - Cyborg
   - Nindroid
   - Pixal

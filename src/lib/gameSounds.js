@@ -136,6 +136,8 @@ const WEAPONS = {
   heavy: { swing: ["WPN_AXE_SWING_01", "WPN_AXE_SWING_02"], hit: HEAVY },
   magic: { shot: ["FORCELIGHTNING2"], hit: HEAVY },
   throw: { swing: ["THROWDET"], hit: HEAVY },
+  // it goes off with the site's own sound (figureSound.js)
+  repulsor: { hit: BLASTED },
   bare: { swing: HANDS, hit: PUNCHES }
 };
 const BLOCKED = ["RICOCHETHARD1", "RICOCHETHARD2"];
@@ -149,7 +151,8 @@ const ITEMS = [
   [/crossbow|spear-gun/, "bow"],
   [/pistol|revolver/, "pistol"],
   [/^rifle$/, "rifle"],
-  [/whip|^lasso|^web$/, "whip"]
+  [/whip|^lasso|^web$/, "whip"],
+  [/(^|-)repulsor$/, "repulsor"]
 ];
 // The others go by how they are used
 const USES = { blade: "blade", gun: "blaster", bow: "bow", polearm: "heavy", heavy: "heavy", double: "blade", magic: "magic", throw: "throw", shield: "bare" };
@@ -265,14 +268,17 @@ export function speak(figure) {
 
 // A blow of `by` on `on`, each { id, name }.
 //   lands     when, in seconds from now
+//   shots     when a gun goes off, if that is seen; without it, once, just before it lands
 //   side      where to: -1 left, 1 right
 //   outcome   "hit", "block", or null if it reached nobody
 //   falls     whether the other one is beaten; `apart` if it is also seen falling to pieces
-export function strike({ by, on, lands, side = 0, outcome = "hit", falls = false, apart = false }) {
+export function strike({ by, on, lands, shots, side = 0, outcome = "hit", falls = false, apart = false }) {
   const weapon = weaponOf(by);
   const pan = side * 0.4;
   play(weapon.swing, { at: lands - 0.07, by: "peak", level: 0.13, pan: -pan });
-  play(weapon.shot, { at: lands - 0.06, level: 0.17, pan: -pan });
+  // a spell and an arrow go only once
+  const once = weapon === WEAPONS.magic || weapon === WEAPONS.bow;
+  for (const at of (!once && shots) || [lands - 0.06]) play(weapon.shot, { at, level: 0.17, pan: -pan });
   if (outcome === "block") play(BLOCKED, { at: lands, level: 0.14, pan });
   if (outcome === "hit") play(weapon.clash && on && weaponOf(on).clash ? weapon.clash : weapon.hit, { at: lands, level: 0.18, pan });
   if (falls && on) play(voiceOf(on)?.fall, { at: lands + 0.08, level: 0.19, pan });

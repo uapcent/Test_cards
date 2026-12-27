@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { hum } from "../lib/figureSound.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { createModel, frameFor, preloadModel } from "../lib/three/figures.js";
 import { createStage } from "../lib/three/stage.js";
@@ -25,6 +26,7 @@ export default function FighterModel({ id, round, side, outcome, next, className
   const stage = useRef(null);
   const actor = useRef(null);
   const facing = useRef(0);
+  const quiet = useRef(null);
   const tell = useRef({});
   tell.current = { onReady, onFail };
 
@@ -65,12 +67,15 @@ export default function FighterModel({ id, round, side, outcome, next, className
         stage.current.look([0, position[1], Math.hypot(position[0], position[2])], target);
         facing.current = TOWARDS[side];
         actor.current = stage.current.add(figure, { facing: facing.current, seed: side === "left" ? 0 : 1.6 });
+        quiet.current = hum(figure, side === "left" ? -0.5 : 0.5);
         tell.current.onReady(id);
       },
       () => !left && tell.current.onFail(id)
     );
     return () => {
       left = true;
+      quiet.current?.();
+      quiet.current = null;
       if (actor.current) stage.current?.remove(actor.current);
       actor.current = null;
     };
@@ -87,6 +92,8 @@ export default function FighterModel({ id, round, side, outcome, next, className
     const timer = setTimeout(() => {
       if (!actor.current || !stage.current) return;
       stage.current.breakApart(actor.current);
+      quiet.current?.();
+      quiet.current = null;
       actor.current = null;
     }, REACHES);
     return () => clearTimeout(timer);

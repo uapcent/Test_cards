@@ -177,7 +177,7 @@ unlock plays the real game's recordings and music if they are in
 `docs/prototypes/unlock/game-audio/`. They are copyrighted: git ignores the folder and a build
 does not look for it.
 
-In the same way, `src/lib/figureSound.js` makes the sounds of a figure being picked and of a blow
+In the same way, `src/lib/figureSound.js` makes the sounds of thrusters and lightsabers, of a figure being picked and of a blow
 in Versus and Battle, and under `npm run dev` hands them to `gameSounds.js`: figures then speak,
 and strike with the sound of the weapon in `data/held-items.yaml`. Who has which voice and which
 weapon sounds like what are the tables in that file. It reads `game-audio/figures/`, which needs

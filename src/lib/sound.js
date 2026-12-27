@@ -320,12 +320,43 @@ const UI = {
     snap({ at: 0.15, gain: 0.24, pitch: 1150 });
     thud({ at: 0.15, gain: 0.2, low: 120 });
   },
-  // Versus: the winner strikes
-  strike: ({ side = 1 } = {}) => {
-    noise({ length: 0.1, from: 900, to: 3200, gain: 0.12, q: 0.7, pan: -0.5 * side, panTo: 0.5 * side });
-    noise({ at: 0.09, length: 0.14, from: 2400, to: 300, gain: 0.3, type: "lowpass" });
-    thud({ at: 0.09, gain: 0.42, low: 135 });
-    crinkle({ at: 0.1, count: 7, span: 0.16, gain: 0.07, low: 1800, high: 5200 });
+  // Versus: the winner strikes. `lands` is when, in seconds from now
+  strike: ({ side = 1, lands = 0.09 } = {}) => {
+    noise({ at: lands - 0.09, length: 0.1, from: 900, to: 3200, gain: 0.12, q: 0.7, pan: -0.5 * side, panTo: 0.5 * side });
+    noise({ at: lands, length: 0.14, from: 2400, to: 300, gain: 0.3, type: "lowpass" });
+    thud({ at: lands, gain: 0.42, low: 135 });
+    crinkle({ at: lands + 0.01, count: 7, span: 0.16, gain: 0.07, low: 1800, high: 5200 });
+  },
+  // a repulsor charges and goes off; what it hits is another sound. `lands` is when, in seconds from now
+  repulsor: ({ side = 1, lands = 0.3 } = {}) => {
+    const pan = -0.4 * side;
+    tone({ freq: 240, glideTo: 1500, length: lands, gain: 0.05, attack: lands * 0.9 });
+    noise({ length: lands, from: 500, to: 3600, gain: 0.06, q: 3, rise: true, pan });
+    tone({ freq: 760, glideTo: 70, at: lands, length: 0.42, gain: 0.2, attack: 0.004, wet: 0.35 });
+    noise({ at: lands, length: 0.38, from: 5200, to: 260, gain: 0.24, type: "lowpass", pan, panTo: 0.5 * side });
+  },
+  // a blaster: a note that falls as fast as the bolt flies off
+  blaster: ({ side = 1, at = 0 } = {}) => {
+    tone({ freq: 1750, glideTo: 170, at, length: 0.2, gain: 0.13, attack: 0.002, type: "triangle", wet: 0.2 });
+    tone({ freq: 2600, glideTo: 320, at, length: 0.12, gain: 0.05, attack: 0.002 });
+    noise({ at, length: 0.12, from: 4200, to: 700, gain: 0.13, q: 0.8, pan: -0.4 * side, panTo: 0.4 * side });
+  },
+  // a gun with powder: a crack, and the air after it
+  gunshot: ({ side = 1, at = 0 } = {}) => {
+    noise({ at, length: 0.05, from: 7000, to: 1800, gain: 0.3, type: "lowpass", pan: -0.4 * side });
+    noise({ at: at + 0.02, length: 0.26, from: 1500, to: 180, gain: 0.2, type: "lowpass", pan: -0.4 * side });
+    thud({ at, gain: 0.3, low: 170 });
+  },
+  // a lightsaber swings, its note bending as it goes by, and crackles where it lands
+  saber: ({ side = 1, lands = 0.3 } = {}) => {
+    const from = Math.max(0, lands - 0.2);
+    for (const [freq, gain] of [[105, 0.13], [211, 0.08], [318, 0.04]]) {
+      tone({ freq, glideTo: freq * 1.9, at: from, length: 0.24, gain, attack: 0.12 });
+      tone({ freq: freq * 1.9, glideTo: freq * 0.9, at: from + 0.16, length: 0.3, gain: gain * 0.8, attack: 0.05 });
+    }
+    noise({ at: from, length: 0.34, from: 500, to: 1900, gain: 0.1, q: 2.2, pan: -0.5 * side, panTo: 0.5 * side });
+    noise({ at: lands, length: 0.2, from: 6000, to: 900, gain: 0.12, q: 0.8, pan: 0.4 * side });
+    crinkle({ at: lands, count: 14, span: 0.2, gain: 0.1, low: 1500, high: 6500 });
   },
   // Battle
   act: () => noise({ length: 0.12, from: 700, to: 2800, gain: 0.09, q: 0.7 }),
@@ -346,6 +377,99 @@ const UI = {
   },
   defeat: () => [392, 329.63, 261.63].forEach((freq, i) => tone({ freq, at: i * 0.2, length: 0.7, gain: 0.1, wet: 0.4, attack: 0.02 }))
 };
+
+// What hums for as long as it is there to see: thrusters light with a rush and settle low, a lightsaber comes on
+// and stays a clear, wavering note.
+//   burns   noise, from how it starts to how it settles; the first one wavers
+//   notes   [frequency, how loud]; two a little apart beat slowly
+//   rises   how much lower the notes start
+//   waver   how often a second, and how much
+const HUMS = {
+  jets: {
+    burns: [
+      { type: "lowpass", from: 1100, to: 320, loud: 0.2, quiet: 0.07 },
+      { type: "bandpass", from: 2600, to: 900, loud: 0.06, quiet: 0.014 }
+    ],
+    // the higher ones are for speakers too small for the others
+    notes: [[73.4, 0.022], [74.1, 0.022], [147.2, 0.01], [220.5, 0.01]],
+    rises: 0.6,
+    waver: [5.3, 0.014]
+  },
+  saber: {
+    burns: [{ type: "bandpass", from: 3400, to: 420, loud: 0.1, quiet: 0.012 }],
+    notes: [[92, 0.024], [93.3, 0.024], [184.6, 0.014], [277.4, 0.008], [369, 0.004]],
+    rises: 0.45,
+    waver: [7.1, 0.004]
+  }
+};
+const NO_HUM = () => {};
+const LOOP = 3;
+//   kind    one of HUMS
+//   level   how strong, 1 for thrusters in the air
+//   pan     where from, -1 left to 1 right
+// Returns what puts it out. Before the first press the browser would refuse it, and there is none.
+export function startHum(kind, { level = 1, pan = 0 } = {}) {
+  if (navigator.userActivation?.hasBeenActive === false || !context()) return NO_HUM;
+  const { burns, notes, rises, waver } = HUMS[kind];
+  const start = ctx.currentTime;
+  const out = ctx.createGain();
+  const place = ctx.createStereoPanner();
+  place.pan.value = pan;
+  out.connect(place).connect(master);
+  const loudness = () => {
+    out.gain.cancelScheduledValues(ctx.currentTime);
+    out.gain.setTargetAtTime(document.hidden ? 0 : level, ctx.currentTime, 0.12);
+  };
+  out.gain.value = 0;
+  loudness();
+
+  const sources = [];
+  const burning = burns.map(({ type, from, to, loud, quiet }) => {
+    const source = ctx.createBufferSource();
+    source.buffer = noiseBuffer(LOOP);
+    source.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = type;
+    filter.Q.value = 0.7;
+    filter.frequency.setValueAtTime(from, start);
+    filter.frequency.setTargetAtTime(to, start + 0.1, 0.35);
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(loud, start);
+    amp.gain.setTargetAtTime(quiet, start + 0.15, 0.5);
+    source.connect(filter).connect(amp).connect(out);
+    source.start(start, Math.random() * LOOP);
+    sources.push(source);
+    return amp;
+  });
+  for (const [freq, loud] of notes) {
+    const osc = ctx.createOscillator();
+    const amp = ctx.createGain();
+    osc.frequency.setValueAtTime(freq * rises, start);
+    osc.frequency.setTargetAtTime(freq, start, 0.15);
+    amp.gain.value = loud;
+    osc.connect(amp).connect(out);
+    osc.start(start);
+    sources.push(osc);
+  }
+  const [often, much] = waver;
+  const wave = ctx.createOscillator();
+  const depth = ctx.createGain();
+  wave.frequency.value = often;
+  depth.gain.value = much;
+  wave.connect(depth).connect(burning[0].gain);
+  wave.start(start);
+  sources.push(wave);
+
+  // nothing is seen of it in another tab, so nothing is heard either
+  document.addEventListener("visibilitychange", loudness);
+  return () => {
+    document.removeEventListener("visibilitychange", loudness);
+    out.gain.cancelScheduledValues(ctx.currentTime);
+    out.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+    for (const source of sources) source.stop(ctx.currentTime + 0.5);
+    sources[0].onended = () => place.disconnect();
+  };
+}
 
 let lastTick = 0;
 

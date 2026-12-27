@@ -1,0 +1,65 @@
+# What comes out of the guns of the 3D figures. Read by src/data/shots.js: change a line and the site shows it, without
+# building anything. Every item with `use: gun` in scripts/held-items.yaml has to be here.
+#
+#   a colour         a glowing bolt, in one of the colours below
+#   several colours  one after another, shot by shot
+#   bullet           a gun with powder: a yellow flash and a short streak
+#   nothing          it shoots something else, or no bolt: nothing is seen of it yet
+
+colours:
+  red: "#ff2412"
+  blue: "#2a86ff"
+  green: "#35ff30"
+  orange: "#ff8a1c"
+  ice: "#8fe6ff"
+
+items:
+  blaster: red
+  blaster-light-grey: red
+  blaster-with-clip: red
+  small-blaster: red
+  long-blaster-rifle: red
+  crossbow-bowcaster: red # Chewbacca's shoots bolts, unlike the other crossbows
+  studded-blaster: blue
+  megaphone-blaster: green
+  launcher-with-green-stud: green
+  stud-shooter-with-blue-stud: blue
+  stud-shooter-with-red-stud: red
+  shoulder-cannon-black-with-red-tip: red
+  freeze-gun: ice
+  portal-gun: [blue, orange]
+  black-pistol: bullet
+  pistol: bullet
+  pistol-two-barrels: bullet
+  revolver: bullet
+  rifle: bullet
+  crossbow: nothing
+  crossbow-shooter-black-with-reddish-brown-trigger: nothing
+  spear-gun: nothing
+  grappling-gun: nothing
+  flamethrower: nothing
+  hose-nozzle: nothing
+  ketchup-gun: nothing
+  mustard-gun: nothing
+  lifting-arm: nothing
+
+# Who shoots something else than their gun does by itself. A name is a character's, as in the theme files, and covers all of
+# its variants; a BrickLink ID is one variant, and goes before the name.
+figures:
+  blue:
+    - Clone
+    - Clone ARC Trooper Hammer
+    - Clone ARF Trooper
+    - Clone ARF Trooper Razor
+    - Clone Bomb Squad Trooper
+    - Clone Scout Trooper
+    - Clone Trooper, Horn Company
+    - Clone Trooper Pilot (Phase 1)
+    - Clone Trooper, 501st Legion, 332nd Company (Phase 2)
+    - Captain Rex
+    - Commander Cody
+    - Jango Fett
+    - Star-Lord # his pistols are no ordinary ones
+  orange:
+    - Rocket Raccoon
+    - Dr. Peter Venkman

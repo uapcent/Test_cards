@@ -6,7 +6,10 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
+import { burnJets, douseJets, lightJets } from "./jets.js";
 import { applyPose, movePose } from "./poses.js";
+import { igniteSabers, swingSabers, switchOffSabers } from "./sabers.js";
+import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
 import { liftVisors } from "./visors.js";
 import { idleOf } from "./weapons.js";
 
@@ -103,6 +106,9 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       noteMove(actor, seconds);
       turnSkull(actor, timer.getDelta(), calm);
       liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
+      burnJets(actor, seconds, timer.getDelta(), calm);
+      swingSabers(actor, seconds, timer.getDelta(), calm);
+      fireGuns(actor, seconds);
     }
     for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
     controls.update();
@@ -143,6 +149,9 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       figure.root.position.set(...position);
       figure.root.rotation.y = facing;
       scene.add(figure.root);
+      lightJets(figure);
+      igniteSabers(figure);
+      loadGuns(figure);
       const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0 };
       actors.add(actor);
       return actor;
@@ -154,11 +163,17 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     remove(actor) {
       actors.delete(actor);
       scene.remove(actor.figure.root);
+      douseJets(actor.figure);
+      switchOffSabers(actor.figure);
+      unloadGuns(actor.figure);
       forgetHoses(actor.figure);
     },
     breakApart(actor) {
       if (calm) return stage.remove(actor);
       actors.delete(actor);
+      douseJets(actor.figure);
+      switchOffSabers(actor.figure);
+      unloadGuns(actor.figure);
       const { root, bones, body } = actor.figure;
       root.updateMatrixWorld(true);
       // children first, or a leg would leave with the hips it hangs from
@@ -200,7 +215,12 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     // Everything goes: a page leaves nothing on the graphics card but the shared models
     dispose() {
       cancelAnimationFrame(request);
-      for (const { figure } of [...actors, ...falling]) forgetHoses(figure);
+      for (const { figure } of [...actors, ...falling]) {
+        forgetHoses(figure);
+        douseJets(figure);
+        switchOffSabers(figure);
+        unloadGuns(figure);
+      }
       watcher.disconnect();
       timer.dispose();
       controls.dispose();

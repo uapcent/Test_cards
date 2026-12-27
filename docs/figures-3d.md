@@ -292,6 +292,44 @@ belongs to the part, so it goes for whoever wears it, in the creator too, and no
 A visor opens if BrickLink counts it as a part of its own. One moulded on its helmet, like the Jetpack Racer's or a clone's, is the helmet, and
 stays shut. For a new kind of visor, add its number to `visors` and build the figures that have it.
 
+## Thrusters that burn
+
+Iron Man, War Machine, the Ultron Sentries, the masked Star-Lord and the Jetpack Racer hover and have a flame and a glow at their thrusters.
+Nothing has to be built or listed for it: `src/lib/three/jets.js` finds them in the finished model. A see-through piece against
+a sole is a thruster, with whatever see-through piece is under it, and so is a narrow upright one in the middle of the back. The colour
+is that of the piece. `tests/jets.test.js` names everyone who has them, so a new figure with thrusters makes it fail until it is added there.
+
+- A flame reaches the floor and no further. Whoever stands on their thrusters only glows, until they leave the floor. To make somebody
+  hover, put them under `flying` in `data/personalities.yaml`.
+- An item whose name ends in `repulsor` glows in the hand, and flashes when its owner attacks with it.
+- They are lit when a figure comes on a stage and put out when it leaves or falls apart, so it is measured, and built out of its
+  pieces, without them. With reduced motion they burn without flickering.
+- Their hum is heard in the details of a figure and in Versus. It is made in `src/lib/sound.js`, and so is the blast of a repulsor.
+
+## Lightsabers
+
+Every item with `lightsaber` in its name in `scripts/held-items.yaml` glows, in `src/lib/three/sabers.js`: its see-through piece is
+the blade, whose length and colour are read from the model. A new colour only needs its item.
+
+- The light runs up the blade when the figure comes on a stage. As with thrusters, it is put out when the figure leaves or falls apart.
+- A fast swing leaves a trail for a sixth of a second. It is drawn through where the blade really was, so every move has one without
+  being told. `SLOW` and `FAST` say from what speed.
+- With reduced motion the blade glows evenly.
+- It hums in the details and in Versus. A blow has a sound of its own, unless the game's recordings are there, which have theirs.
+
+## Shots
+
+A gun flashes at its muzzle and its bolt flies on until it is out of sight, twice in a `shoot`. What each gun shoots is in
+`data/shots.yaml`: a coloured bolt, a bullet with a yellow flash, or nothing, for crossbows, fire hoses and the like. Under `figures` it says
+who shoots something else than their gun does by itself, like the blue bolts of the clones. A change there needs no building.
+
+- `src/lib/three/shots.js` finds the muzzle: it is the front end of the model. Every item with `use: gun` has to be in the file, or a test fails.
+- When the shots go off is `SHOTS` in `src/lib/shiningItems.js`, for the picture and the sound. A test compares it with the move in `poses.js`.
+- With reduced motion nobody attacks, so nothing is shot.
+- The published site has a blaster and a gunshot made in code. With the game's recordings those are heard, at the same moments.
+
+What thrusters, lightsabers and shots share is in `glow.js`, and which items give light in `src/lib/shiningItems.js`.
+
 ## The parts for the creator
 
 `#/creator` puts a figure together from the parts of others. `scripts/figureParts.py` lists them, after every
@@ -378,6 +416,8 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 - `figures.js` loads models and makes the standing cutouts.
 - `poses.js` has the poses and the moves, as angles per bone.
 - `hoses.js` bends the hoses from the hands to the back.
+- `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `shots.js` what guns
+  shoot, and `glow.js` what they all need.
 - `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too.
 - `build.js` builds a figure out of its pieces.
 
@@ -418,4 +458,4 @@ its line in the corrections file.
 
 ## Not built yet
 
-**Shots, arrows and thrown things that fly.** A weapon only moves with the hand that holds it.
+**Arrows, spells and thrown things that fly.** Only guns shoot something that is seen. Any other weapon only moves with the hand that holds it.

@@ -4,13 +4,18 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { facesOf } from "../../data/faces.js";
 import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
+import { shotOf } from "../../data/shots.js";
 import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
 import { faceFront, freeSkull } from "./faces.js";
 import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
+import { jetsOf, palmsOf } from "./jets.js";
 import { FLYING } from "./personalities.js";
+import { applyPose } from "./poses.js";
+import { sabersOf } from "./sabers.js";
+import { gunsOf } from "./shots.js";
 import { visorsOf } from "./visors.js";
-import { idleBy, weaponOf } from "./weapons.js";
+import { idleBy, idleOf, weaponOf } from "./weapons.js";
 
 const FOLDER = `${import.meta.env.BASE_URL}figures_3d/`;
 const loader = new GLTFLoader();
@@ -18,12 +23,15 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces, visors }
+//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces, visors, jets, palms, sabers, guns }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
 // Only a head with two faces has a skull that turns, and `faces` says which one is where (see faces.js).
 // Its visors are the pieces on its head that open (see visors.js).
+// The jets are the thrusters under its feet, and the palms the repulsors in its hands (see jets.js);
+// the sabers are the blades of its lightsabers (see sabers.js), and the guns
+// what shoots (see shots.js).
 // The height is as it stands or, if it flies, as it hangs there.
 // Its lowest point is on the floor, unless `floor` says how high in the model that is.
 function standUp(model, bones, floor = null) {
@@ -91,6 +99,8 @@ const HALF_VIEW = Math.tan(THREE.MathUtils.degToRad(16));
 const FILLS = 0.8;
 const FEET = 0.13;
 export function frameFor(figure, shape) {
+  // as it is going to stand, or a weapon held up would reach out of the picture
+  applyPose(figure, idleOf(figure)(0, 0));
   const box = new THREE.Box3().setFromObject(figure.root);
   // wide wings may reach out of the picture, or the one who wears them would be tiny
   const reach = Math.min(1.9, Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) * 1.05);
@@ -106,7 +116,7 @@ export function frameFor(figure, shape) {
 // It was built again, so the one here is no longer it
 export const forgetModel = id => void models.delete(id);
 
-// The things in two hands: [{ side, use, scene, wrist }]. One that is not there or does not load is left out,
+// The things in two hands: [{ side, name, use, scene, wrist }]. One that is not there or does not load is left out,
 // and the figure stands there without it. One with sides is turned over in the left hand.
 //   onLost(side)   may throw instead
 async function loadHeld({ right, left }, onLost = () => null) {
@@ -116,7 +126,7 @@ async function loadHeld({ right, left }, onLost = () => null) {
     hands.map(async ([side, name]) => {
       if (!items[name] || items[name].error) return onLost(side);
       const scene = await loadModel(`items/${name}`).catch(() => onLost(side));
-      return scene && { side, use: items[name].use, scene, wrist: items[name].wrist ?? 0, sides: items[name].sides };
+      return scene && { side, name, use: items[name].use, scene, wrist: items[name].wrist ?? 0, sides: items[name].sides };
     })
   );
   return models.filter(Boolean);
@@ -126,7 +136,7 @@ const WRIST = new THREE.Vector3(0, 0, 1);
 
 function putInHands(id, { bones, rest }, held) {
   const inHands = [];
-  for (const { side, scene, wrist, sides } of held) {
+  for (const { side, name, scene, wrist, sides } of held) {
     const hand = side === "right" ? "handR" : "handL";
     if (wrist && bones[hand]) {
       // the poses start from how it rests, so it stays turned in all of them
@@ -144,7 +154,7 @@ function putInHands(id, { bones, rest }, held) {
         if (node.isMesh) node.castShadow = node.receiveShadow = true;
       });
       bone.add(item);
-      inHands.push({ side, scene, node: item });
+      inHands.push({ side, name, scene, node: item });
     }
   }
   return inHands;
@@ -178,6 +188,10 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   // after it was measured: a staff that reaches the floor should not lift it
   const inHands = putInHands(id, figure, held);
   figure.hoses = connectHoses(figure.bones.torso, inHands);
+  figure.jets = jetsOf(figure.bones);
+  figure.palms = palmsOf(inHands);
+  figure.sabers = sabersOf(inHands);
+  figure.guns = gunsOf(inHands, item => shotOf(id, item));
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personality ?? (handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds

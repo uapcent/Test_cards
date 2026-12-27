@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { hum } from "../lib/figureSound.js";
 import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { createModel, frameFor } from "../lib/three/figures.js";
@@ -49,6 +50,7 @@ export default function FigureModel({ id, name, onReady, onFail }) {
   useEffect(() => {
     let left = false;
     let actor = null;
+    let quiet = null;
     setReady(false);
     const timer = setTimeout(() => {
       createModel(id).then(
@@ -57,6 +59,7 @@ export default function FigureModel({ id, name, onReady, onFail }) {
           const { position, target } = frameFor(figure, place.current.clientWidth / place.current.clientHeight);
           stage.current.look(position, target);
           actor = stage.current.add(figure);
+          quiet = hum(figure);
           setReady(true);
           tell.current.onReady(id);
         },
@@ -66,6 +69,7 @@ export default function FigureModel({ id, name, onReady, onFail }) {
     return () => {
       left = true;
       clearTimeout(timer);
+      quiet?.();
       if (actor) stage.current?.remove(actor);
     };
   }, [id]);

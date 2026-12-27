@@ -7,6 +7,7 @@ import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { strike } from "../lib/figureSound.js";
+import { SHOTS } from "../lib/shiningItems.js";
 import { playUi } from "../lib/sound.js";
 import { canDraw3D } from "../lib/webgl.js";
 import "./versus.css";
@@ -237,7 +238,8 @@ export default function VersusPage() {
     setStriking(winner.id);
     const side = winner === pair[0] ? 1 : -1;
     const who = entry => ({ id: entry.brickLinkId, name: entry.name });
-    strike({ by: who(winner), on: who(loser), lands: inside ? LANDS_3D : LANDS, side, falls: true, apart: inside }, () => playUi("strike", { side }));
+    const lands = inside ? LANDS_3D : LANDS;
+    strike({ by: who(winner), on: who(loser), lands, shots: inside && !prefersReducedMotion() ? SHOTS : undefined, side, falls: true, apart: inside }, () => playUi("strike", { side, lands }));
     const following = pickPair(entries, next);
     // already on their way while the blow lands
     for (const entry of following) new Image().src = entry.cutout;
