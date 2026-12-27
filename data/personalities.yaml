@@ -9,6 +9,7 @@
 #   afraid    trembles, looks over its shoulder, hides behind its hands
 #   brave     chest out, and a fist in the air now and then
 #   flying    hangs in the air and moves its legs
+#   jetpack   hangs in the air, steering with both hands
 #   sinister  hunched, slowly swaying; now and then it laughs
 #   brute     breathes heavily, and beats its chest
 #   robot     moves one joint at a time, in steps
@@ -52,6 +53,9 @@ flying:
   - Ultron Sentry
   - sh0127 # Star-Lord with his mask, and thrusters under his feet
   - Ghost Archer
+
+jetpack:
+  - agt004 # Agent Chase
 
 brave:
   - Captain America

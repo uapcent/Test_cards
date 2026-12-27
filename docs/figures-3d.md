@@ -254,7 +254,8 @@ item has a `hose` in `scripts/held-items.yaml`: LDraw's whip, where it leaves th
 in the item's model, beside the item. The figure has `hoses` in `scripts/figures3d.yaml`: where each goes into its back. The
 site bends the hose between the two for every pose (`src/lib/three/hoses.js`), always as long as it is. Only whoever has both
 gets to see it: in the creator, his guns without his bottles have no hoses. M-Tron's lifting arm (`col440`) has one too, drawn by us as a
-straight piece; it is `stiff`, so it bows outwards instead of hanging down.
+straight piece; it is `stiff`, so it bows outwards instead of hanging down. So are the two of Agent Chase's jetpack (`agt004`), which come up
+out of his back: LDraw's own ribbed hose has 20,000 triangles, too many to bend for every pose, so we drew a lighter one (`73590hose`).
 
 ## Heads with two faces
 
@@ -368,6 +369,7 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `afraid` | Trembles, looks over its shoulder, and hides behind its hands. |
 | `brave` | Chest out, and now and then a fist in the air. |
 | `flying` | Hangs in the air, moving its legs. |
+| `jetpack` | Hangs in the air with both hands up in front, steering. For whoever holds the hoses of a jetpack. |
 | `sinister` | Leans forward, rubs its hands and laughs. |
 | `brute` | Stands wide, breathes heavily and shows its strength. |
 | `robot` | Turns in jerks. |

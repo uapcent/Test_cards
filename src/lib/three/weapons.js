@@ -1,7 +1,7 @@
 // How the figures use what they hold. Each item says itself in which way, as `use` in scripts/held-items.yaml.
 // Everything here is for a weapon in the right hand: `wield` in poses.js gives it to the left, or
 // to both. A hand is tilted, so a blade is upright and a gun level with the arm at -45.
-import { now, PERSONALITIES, swell, wave } from "./personalities.js";
+import { hovers, now, PERSONALITIES, swell, wave } from "./personalities.js";
 import { wield } from "./poses.js";
 
 // Standing ready: a pose at a moment, like the personalities
@@ -165,7 +165,7 @@ export const standWith = weapon => (s, seed) => wield(STYLES[weapon.style].stand
 
 // Whether somebody with a weapon stands ready with it ("weapon") or in their own way ("personality"),
 // unless data/held-items.yaml says so: the flying ones keep flying. How they fight does not depend on it
-export const idleBy = personality => (personality === "flying" ? "personality" : "weapon");
+export const idleBy = personality => (hovers(personality) ? "personality" : "weapon");
 
 // How a figure stands when nothing is happening
 export function idleOf({ weapon, idle, personality }) {

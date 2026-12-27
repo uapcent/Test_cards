@@ -192,6 +192,11 @@
 - name: Agent Chase
   variants:
     - label: Agents
+      image: agt001
+      owned: false
+      year: 2008
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=agt001
+    - label: Agents, Jetpack
       image: agt004
       owned: true
       year: 2008

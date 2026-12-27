@@ -10,7 +10,7 @@ import { faceFront, freeSkull } from "./faces.js";
 import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
 import { jetsOf, palmsOf } from "./jets.js";
-import { FLYING } from "./personalities.js";
+import { FLYING, hovers } from "./personalities.js";
 import { applyPose } from "./poses.js";
 import { sabersOf } from "./sabers.js";
 import { gunsOf } from "./shots.js";
@@ -197,7 +197,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   // something without arms cannot use what it holds
   figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use]))) : null;
   figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
-  if (figure.personality === "flying" && figure.idle === "personality") figure.height += FLYING;
+  if (hovers(figure.personality) && figure.idle === "personality") figure.height += FLYING;
   return figure;
 }
 

@@ -10,6 +10,7 @@
 # middling rather than rare or common.
 adv010: {sets: 20, lots: 587, year: 1998, date: '2026-09-30'}
 adv038: {sets: 9, lots: 247, year: 1998, date: '2026-09-30'}
+agt001: {sets: 3, lots: 191, year: 2008, date: '2026-12-27'}
 agt004: {sets: 1, lots: 47, year: 2008, date: '2026-09-30'}
 agt005: {sets: 1, lots: 129, year: 2008, date: '2026-09-30'}
 cas048: {sets: 10, lots: 347, year: 1998, date: '2026-09-30'}

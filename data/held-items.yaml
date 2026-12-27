@@ -103,7 +103,8 @@ hp314: { right: wand } # Harry Potter
 # Lego City
 adv010: { right: revolver } # Johnny Thunder
 adv038: { right: rifle } # Slyboots / Sam Sinister
-agt004: { right: black-pistol } # Agent Chase
+agt001: { right: black-pistol } # Agent Chase
+agt004: { right: jetpack-hose, left: jetpack-hose } # Agent Chase
 col424: { right: magnifying-glass, left: fish } # Film Noir Detective
 col436: { right: wrench } # Spacewalking Astronaut
 col438: { right: camera } # Alien Tourist

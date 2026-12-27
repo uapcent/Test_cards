@@ -94,6 +94,20 @@ function flying(s, seed) {
   };
 }
 
+// Hangs from a jetpack and steers it with both hands: they stay up in front, where its hoses come down to them
+function jetpack(s, seed) {
+  const bob = wave(s, 1.5, seed);
+  const steer = wave(s, 0.55, seed * 2);
+  return {
+    armR: -50 + bob * 2 - steer * 7,
+    armL: -50 + bob * 2 + steer * 7,
+    legR: 10 + wave(s, 1.9, seed) * 9,
+    legL: 10 - wave(s, 1.9, seed) * 9,
+    head: [-6, steer * 14, 0],
+    body: { y: FLYING * (0.78 + bob * 0.14), lean: 7 + wave(s, 0.8, seed) * 2, tilt: -steer * 5, turn: steer * 10 }
+  };
+}
+
 function sinister(s, seed) {
   const sway = wave(s, 0.9, seed);
   const laugh = swell(now(s + seed * 1.8, { first: 4, every: 12, lasts: 2.8 }), 0.18);
@@ -154,4 +168,6 @@ function wise(s, seed) {
 
 const still = () => ({});
 
-export const PERSONALITIES = { calm, rickety, afraid, brave, flying, sinister, brute, robot, waddle, wise, still };
+export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, robot, waddle, wise, still };
+// the ones that never touch the floor
+export const hovers = personality => personality === "flying" || personality === "jetpack";

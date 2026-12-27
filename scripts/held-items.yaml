@@ -51,6 +51,7 @@ parts:
   "64567": { file: 64567a.dat }
   "105904pb01": { file: 105904pb01.dat, turn: [0, 0, 0], move: [0, 0, 0] }    # drawn by us, around the bar the hand holds
   "105904hose": { file: 105904hose.dat }
+  "73590hose": { file: 73590hose.dat }        # drawn by us, as LDraw's 73590b has too many corners to bend
   "92747pb17": { file: 92747pb17.dat }        # drawn by us, as LDraw has it without the print
   "25375": { file: 25375-f1.dat }
   "5083": { or: [88001] }
@@ -644,6 +645,15 @@ items:
     use: polearm
     parts:
       - { part: "93789", colour: Trans-Light Blue }
+  jetpack-hose:
+    name: "Jetpack hose"
+    use: gun
+    wrist: false
+    parts:
+      # a tap held by its spout, like a pistol, with half a pin in front, as in his .io file
+      - { part: 4599a, colour: Black, turn: [-75.6, 0, 0], move: [0, -16.9, -0.2] }
+      - { part: "4274", colour: Light Bluish Gray, turn: [0, -75.6, -90], move: [0, -10.9, -23.4] }
+    hose: { part: "73590hose", colour: Black, turn: [-75.6, 0, 0], move: [0, -16.9, -0.2], handle: 16, end: 50, stiff: true }
   jagged-scimitar:
     name: "Jagged scimitar"
     use: blade

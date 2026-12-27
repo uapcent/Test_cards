@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 526 figures with a card, 342 have a complete 3D model, 152 have one with something missing or
+Of the 527 figures with a card, 344 have a complete 3D model, 151 have one with something missing or
 replaced, and 32 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
 | [No model](#no-model) | 32 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 20 | A new LDraw part |
-| [A piece nobody has placed](#a-piece-nobody-has-placed) | 7 | Working out where it goes |
+| [A piece nobody has placed](#a-piece-nobody-has-placed) | 6 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 130 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 10 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 1 | Correcting it |
+| [Marked by hand](#marked-by-hand) | 0 | Correcting it |
 
 ## When there is a solution
 
@@ -31,7 +31,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 
 | Figure | BrickLink | Theme | Wrong | Should hold | Note |
 | --- | --- | --- | --- | --- | --- |
-| Agent Chase | agt004 | Lego City | – |  | Missing a brick-built jetpack. Suggestion: Separate into two figures, with jetpack and without. |
 
 ## No model
 
@@ -110,7 +109,6 @@ does not say where they go, so each one has to be placed by hand (`on`, `move` a
 | Flash - Jay Garrick | colsh15 | DC Comics | The lightning bolts behind the back | [27256](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27256) |
 | Clone ARC Trooper Hammer | sw0377 | Star Wars | The gear on his back | [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [3070](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070), [2540](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2540) |
 | Ann Lee | mof002 | Monster Fighters | The harpoon on the back | [57467a](https://www.bricklink.com/v2/catalog/catalogitem.page?P=57467a) |
-| Agent Chase | agt004 | Lego City | It is for a jet pack that is not there | [48724](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48724) |
 
 ## Another piece in its place
 
