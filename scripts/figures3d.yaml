@@ -627,9 +627,11 @@ figures:
       - { id: 970c00, colour: Yellow, name: "Hips and Legs Plain" }
   # Agent Chase: his jetpack is from a .io file, put in a submodel, jetpack, in figures3d-builds/agt004.ldr by hand.
   # The hoses are straight up there; here they go to the taps he holds (held-items.yaml). Stud.io has the bracket 8 higher
+  # The wings with their stickers were put in that file by hand; they and the propeller's are drawn by us
   agt004:
     limbs:
       jetpack: { on: torso, move: [-40, 24, -131] }
+    bricks: { "15790.dat": { file: 30332pb001.dat } }
     raise: 3     # the bracket on his neck
     hoses:
       right: { move: [-20, 47, 71] }

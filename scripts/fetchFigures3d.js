@@ -370,7 +370,8 @@ for (const id of ids) {
   for (const limb of Object.keys(figureNotes[id]?.limbs ?? {})) if (!builds[id]?.some(part => part.group === limb)) console.log(`  ${id}: there is no submodel "${limb}" in its build`);
   if (unknown.length > 0) console.log(`  ${id}: there is no ${unknown.join(" or ")} in its build to correct`);
 }
-const printOf = file => file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/);
+// one drawn by us goes before what ldraw.org has
+const printOf = file => (fs.existsSync(path.join(DRAWN, file)) ? null : file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/));
 const prints = await search([...new Set(built.map(part => printOf(part.file)).filter(Boolean).map(([, number, , print]) => number + print))]);
 for (const part of built) {
   const print = printOf(part.file);

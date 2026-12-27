@@ -134,7 +134,7 @@ npm run figures-3d -- "C:/Users/me/Downloads/sw1380.io"
 - Where it stands in Stud.io does not matter, but its front should be the front there. If it is not,
   `facing: 180` in the figure's notes turns it.
 - Stud.io has BrickLink's numbers for prints (`3070bpb174`), which are looked up on ldraw.org. A print it
-  does not have is left out and noted in [the gaps](figures-3d-gaps.md).
+  does not have is left out and noted in [the gaps](figures-3d-gaps.md), unless it is [drawn by us](#a-part-ldraw-lacks) under that number.
 - What the file has wrong, or cannot have, goes in the figure's notes under `bricks`, by the file it is in
   the build: another `file`, another `colour`, or a `print` that LDraw lacks. A print is a
   picture of each whole side of the brick, `<print>-1.png` to `-5.png` (front, back, right, left, and the top or the slanted side of a slope), in
@@ -167,7 +167,7 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
 with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
-coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, and the lifting arm of M-Tron's Powerlifter with its hose, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, the lifting arm of M-Tron's Powerlifter with its hose, and the wings and propeller of Agent Chase's jetpack with their stickers, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
 
 ### Two torsos, and metal
