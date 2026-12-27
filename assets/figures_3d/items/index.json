@@ -92,6 +92,7 @@
 "ice-saw":{"name":"Ice saw","use":"blade","notes":[],"authors":["Alex Taylor","Chris Dee","Donald Sutter","Gerald Lasser","James Jessiman","Magnus Forsberg","Mark Kennedy","Orion Pobursky","Philippe Hurbain","Steve Bliss","Willy Tschager"]},
 "ice-spear":{"name":"Ice spear","use":"polearm","notes":[],"authors":["James Jessiman","Michael Heidemann","Philippe Hurbain"]},
 "jagged-scimitar":{"name":"Jagged scimitar","use":"blade","notes":[],"authors":["Alex Taylor","Chris Dee","Donald Sutter","El'dar Ismagilov","James Jessiman","Niels Karsdorp"]},
+"jetpack-hose":{"name":"Jetpack hose","use":"gun","notes":[],"authors":["Alex Taylor","James Jessiman","Magnus Forsberg","Mark Kennedy","Niels Karsdorp","Philippe Hurbain","Steve Bliss","Willy Tschager"]},
 "katana":{"name":"Katana","use":"blade","notes":[],"authors":["Christian Neumann","Franklin W. Cain","Gerald Lasser","James Jessiman","Mark Kennedy","Massimo Maso","Max Martin Richter","Niels Karsdorp","Philippe Hurbain","Willy Tschager"]},
 "ketchup-gun":{"name":"Ketchup gun","use":"gun","notes":[],"authors":["Alex Taylor","Christian Neumann","Donald Sutter","James Jessiman","Magnus Forsberg","Mark Kennedy","Philippe Hurbain","Willy Tschager"]},
 "knife":{"name":"Knife","use":"blade","notes":[],"authors":["James Jessiman","John Van Zwieten","Mark Kennedy"]},
