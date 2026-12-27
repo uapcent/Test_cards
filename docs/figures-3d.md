@@ -2,15 +2,16 @@
 
 Figures as 3D models, rebuilt from their parts, so that they can take any pose, be seen from
 any side and be taken apart. 482 of the 522 figures with a card have one; the other 40 keep their
-picture ([why](#what-is-not-right-yet)). They are in four places: the details of a figure, where you can turn it; Versus; the battle, which
-has a button for the flat board; and the packs, where a Legendary or Gold card is built in front
-of you.
+picture ([why](#what-is-not-right-yet)). They are in five places: the details of a figure, where you can turn it; Versus; the battle, which
+has a button for the flat board; the packs, where a Legendary or Gold card is built in front
+of you; and the creator, which mixes [their parts](#the-parts-for-the-creator).
 
 ```bash
 npm run figures-3d                        # every figure with a card
 npm run figures-3d -- njo0009             # only these; any BrickLink ID in the collection works
 npm run figures-3d -- --theme star-wars   # one theme, by its key in themes.yaml
 npm run figures-3d -- --fetch             # collect the parts and photos, build nothing
+npm run figures-3d -- --parts             # only list their parts for the creator
 npm run figures-3d:gaps                   # only write the list of what is missing
 npm run dev                               # Play > Battle, and #/figures-3d to look them over
 ```
@@ -31,7 +32,7 @@ minutes. It needs Python with numpy, scipy and Pillow; the script tries
   ldraw.org. The two were compared on ten figures, and LDraw alone was chosen.
 - **Prints from photos are not free material.** 423 of the 482 models have at least one print
   taken from a BrickLink photo. The owner publishes them knowingly: the site is for personal
-  use, and whatever someone objects to comes down. To take one figure down, delete its `.glb.gz`
+  use, and whatever someone objects to comes down. To take one figure down, delete its `.glb` or `.glb.gz`
   and its entry in `index.json`; its picture then stands on the board, and its card
   is turned over without a build. To take all down, delete
   `assets/figures_3d/`.
@@ -47,7 +48,7 @@ The finished models are in `assets/figures_3d/` (49 MB). What they are built fro
 | Which LDraw file is each part | ldraw.org's search, then `scripts/figures3d.yaml` | `figures-3d/ldraw-search.json`, `plan.json` |
 | The shapes | ldraw.org | `figures-3d/ldraw/` |
 | Photos, for prints LDraw does not have | BrickLink | `figures-3d/photos/` |
-| Build | `scripts/buildFigures3d.py` | `assets/figures_3d/<id>.glb.gz`, `index.json` |
+| Build | `scripts/buildFigures3d.py` | `assets/figures_3d/<id>.glb`, `index.json` |
 
 `scripts/fetchFigures3d.js` does the first four and then runs the builder. It asks one thing
 at a time (ldraw.org allows 60 requests a minute) and stops when a site refuses. What was
@@ -57,9 +58,17 @@ which figures have a card, so after registering a figure, run it with that figur
 
 **Size.** A model is 30 to 200 kB. Prints are WebP, all but the positions of the corners are
 stored in fewer bits (`KHR_mesh_quantization`), and the whole file is gzipped, because GitHub Pages
-does not compress `.glb` files by itself. `src/lib/three/figures.js` looks at the first bytes to see whether
-it still has to unpack one: some servers, `npm run dev` among them, let the browser do it. three.js is a separate 170 kB download, made only when a fight starts, a
+does not compress `.glb` files by itself. `npm run build` does that (`scripts/lib/models.js`), so the site
+always asks for `<id>.glb.gz`. `src/lib/three/figures.js` looks at the first bytes to see whether
+it still has to unpack one: some servers let the browser do it, and `npm run dev` sends a plain `.glb` as it is.
+three.js is a separate 170 kB download, made only when a fight starts, a
 pack holds someone to build, or Versus or a figure's details show one with a model.
+
+**In git the models are plain `.glb` files,** larger in the folder but far smaller in the history. Git stores
+only what changed between two versions, but a small change makes all of a compressed file different: building
+402 models again added 41 MB as `.glb.gz`, and would have added 18 MB as `.glb`. The models from before
+26 December 2026 are still `.glb.gz`. Each becomes a `.glb` the first time it is built differently, and one that comes out
+the same keeps its file (`scripts/models.py`). Do not convert them all at once: that alone would add about 45 MB.
 
 **Prints.** If LDraw has the printed part, its print is real geometry. If not, the print is
 taken from BrickLink's photo of the part. That gives the front, and the back only when the photo shows it.
@@ -91,10 +100,15 @@ y is up and the face looks to +z.
 
 ## Correcting a figure
 
-Open `#/figures-3d`, which exists only under `npm run dev`: each model beside its picture, with the poses, the moves, and a list of
-what is missing or replaced. *Show: not exact* leaves the ones with such a note.
+Open `#/figures-3d`, which exists only under `npm run dev`: each model beside its picture, with a list to search and
+filter (*?* shows its keys). *Not exact* leaves the ones with a part missing or replaced, *Weak print* those whose print
+matches its photo least. *Fix* says what the build noted, and which other figures have the same part.
 Corrections go in `scripts/figures3d.yaml` (its comments explain every field), followed by
-`npm run figures-3d`. It is not in `data/` because everything there ends up in the site.
+`npm run figures-3d`, or *Build this figure* for the open one alone. It is not in `data/` because everything there ends up in the site.
+
+*Looks right, next* remembers in `scripts/figure-checks.json` that you looked at a figure, and goes on to the next; *To check*
+leaves the ones still to go. Pressing the button again takes the check back; the key *C* only ever goes on. It keeps the fingerprint of the model too, so a figure whose model changed later is to be checked again,
+and marking one as wrong takes its check away.
 
 What is wrong and not in those notes, you
 [mark by hand](ui-design.md#marking-what-is-wrong-local-only), there or in the figure's details.
@@ -169,7 +183,7 @@ BrickLink would have them. A part it has no number for can have one of its own, 
 
 ### Correcting a print
 
-On `#/figures-3d`, *Textures: Show them* gives the front and the back of each part with a print
+On `#/figures-3d`, *Fix*, *Textures: Show them* gives the front and the back of each part with a print
 from a photo. Download one, correct it in any drawing program, and *Put back*: the model is built again
 in some ten seconds, along with every other figure that has the same part. The picture may be larger
 than it was, for a sharper print, but has to keep its shape. *Undo* deletes the corrected one.
@@ -206,27 +220,57 @@ sheets of today, and nothing uses them. The picture is smaller than the photo, s
 ## What a figure holds
 
 `data/held-items.yaml` says which item is in each hand, by BrickLink ID: `njo0007: { left: katana }`. *Left* and
-*right* are the figure's own. *Holds* on `#/figures-3d` changes it: choose an item for a hand, and the figure takes it, shows
-what it does with it, and its line in the file is saved. Nothing has to be built. The items are models of their own, in
+*right* are the figure's own. *Equip* on `#/figures-3d` changes it: choose an item for a hand by its icon, and the figure takes it, shows
+what it does with it, and its line in the file is saved; *Undo* puts back what it had. Nothing has to be built. The items are models of their own, in
 `assets/figures_3d/items/`, and the browser puts them in the hands (`src/lib/three/grips.js`), so they are wherever the
 figures are: the details, Versus, the battle and the packs.
 
 ```bash
 npm run held-items             # builds every item
 npm run held-items -- katana   # only this one
+npm run held-items -- --icons  # only draws the icons again
 ```
+
+`scripts/itemIcons.py` draws an icon of each item after building it, straight from its model, to
+`assets/figures_3d/items/<item>.webp`. They are drawn the same every time, so only what changed shows up in git.
 
 What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour, and [how it is used](#with-a-weapon). LDraw does not say where
 a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
 `move`, correct it. Shields have their handle across, so the hand that holds one turns at the wrist, and it stands upright.
-What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top.
+What must not turn that way has `wrist: false`. A shield's `print` goes on its front, a tile's on its top. `hands: 2` says that it takes
+both hands, like a bow; only the creator goes by it.
 
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
 well. What it lacks is left out, unless `or` names a similar part. Shields are plain unless LDraw has the print.
 
 Skeletons hold with the clip at the end of their arm, and the droids say where their hands are in `grips.js`.
+
+## The parts for the creator
+
+`#/creator` puts a figure together from the parts of others. `scripts/figureParts.py` lists them, after every
+`npm run figures-3d` or alone with `-- --parts`. It takes the finished models apart into headgear, head, torso, what is on the
+torso, and legs, and counts parts that are the same in shape, colour and print as one. The result is in
+`assets/figures_3d/parts/`: `index.json`, and an icon of each part. There are 1,649 parts of 462 figures. It takes some seconds, or
+one or two minutes when all the icons have to be drawn.
+
+In `index.json`, each slot has its parts by ID:
+
+| Field | What |
+| --- | --- |
+| `figures` | Every figure that has the part. |
+| `look` | The fingerprint of how it looks. If it changes, the icon is drawn again. |
+| `bare` | On a head in a shape of its own: it takes no headgear. |
+| `clashes` | On something on the torso: the headgear it would go through. |
+
+**The ID is the BrickLink ID of a figure that has the part**, and stays the same for as long as that figure has it, because
+links and saved characters name it. Skeletons, battle droids, those with four arms and those built from bricks have other
+joints, so they give no parts. Lord Business's cape is left out: it was made for his tall legs, and would lie under the floor on any other.
+
+`createMixed` in `src/lib/three/figures.js` takes the parts from the models of those figures and hangs them on one set of
+joints, so everything else, from the moves to the fall, works as for any figure. The feet decide where the floor
+is, not a long cape. Only what reaches far below them, Dr. Octopus's arms, carries the figure instead.
 
 ## How a figure stands
 
@@ -270,14 +314,14 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 | `none` | No weapon, such as a cup: its owner stands in their own way. | As with empty hands. |
 
 - With two different weapons they fight with the right one, unless that is only a shield.
-- Each can stand in its own way instead: *Idle* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
+- Each can stand in its own way instead: *Stands by its* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
   in its line of `data/held-items.yaml`. The flying ones keep flying unless it says `idle: weapon`. That is only for while nothing
   happens: attacks, blocks and cheers always go by what they hold.
 - Whoever has no arms to move, like the droids, ignores it.
 - The stances and which moves belong to a `use` are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
   `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
   arms for a weapon in each, and keeps a shield in front.
-- To try one on a figure, give it such an item on `#/figures-3d`. That is saved, so put the old one back afterwards.
+- To try one on a figure, give it such an item on `#/figures-3d`. That is saved, so press *Undo* afterwards.
 
 ## In the battle
 

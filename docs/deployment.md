@@ -9,7 +9,7 @@ The site is published to GitHub Pages from GitHub Actions. Repository
 `.github/workflows/deploy.yml` runs on every push to `main` and on demand:
 
 1. `npm ci`
-2. `npm run build` — writes `dist/`, about 15 MB
+2. `npm run build` — writes `dist/`, about 100 MB, and compresses the 3D models in it
 3. uploads `dist/` as a Pages artifact and deploys it
 
 A run takes roughly half a minute. Pages is set to **build from GitHub Actions**,
@@ -44,6 +44,9 @@ What has worked:
 - **Split image-heavy work** into several commits and push them one at a time.
   This is why the history contains twenty-five commits named "Add figure cutouts,
   part N".
+- **3D models are plain `.glb` files in git,** so a rebuilt one pushes only what changed. See *Size* in
+  [figures-3d.md](figures-3d.md#from-a-bricklink-id-to-a-model). Still try a change on a few figures first, and
+  commit the rebuild of all of them once.
 - **Try again later.** The same push that failed repeatedly one evening went
   through the next day, which suggests the problem is transient.
 

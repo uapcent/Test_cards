@@ -9,8 +9,9 @@ import RosterPage from "./pages/packs/RosterPage.jsx";
 import SetsPage from "./pages/SetsPage.jsx";
 import VersusPage from "./pages/VersusPage.jsx";
 
-// The battle prototype is loaded only when opened, since nothing else needs its code
+// These are loaded only when opened, since nothing else needs their code
 const BattlePage = lazy(() => import("./pages/battle/BattlePage.jsx"));
+const CreatorPage = lazy(() => import("./pages/creator/CreatorPage.jsx"));
 
 const PAGES = {
   collection: CollectionPage,
@@ -19,7 +20,8 @@ const PAGES = {
   roster: RosterPage,
   album: AlbumPage,
   versus: VersusPage,
-  battle: BattlePage
+  battle: BattlePage,
+  creator: CreatorPage
 };
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers
@@ -33,7 +35,7 @@ if (import.meta.env.DEV) {
     { route: "register", label: "Register", Page: lazy(() => import("./pages/editor/RegisterPage.jsx")) },
     { route: "check", label: "Check", Page: lazy(() => import("./pages/editor/CheckPage.jsx")) },
     { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) },
-    { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/Figures3dPage.jsx")) }
+    { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/figures3d/Figures3dPage.jsx")) }
   );
 }
 

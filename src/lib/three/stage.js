@@ -17,8 +17,10 @@ const VIEW_ANGLE = 32;
 //   wide            the shape (width / height) the view was set up for; a narrower canvas
 //                   sees the same width, from further away as it were
 //   turns           whether the pointer turns the camera
+//   zoom            whether the pointer brings it closer too: the wheel towards where it points, and the
+//                   right button moves it. Only for a page that does not scroll
 //   calm            nothing moves by itself, for who asked for less motion
-export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, turns = true, calm = false }) {
+export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, turns = true, zoom = false, calm = false }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -48,13 +50,14 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(...target);
   controls.enabled = turns;
-  controls.enablePan = false;
+  controls.enablePan = zoom;
   controls.enableDamping = !calm;
   controls.maxPolarAngle = Math.PI / 2 - 0.04;
-  controls.minDistance = 4;
+  controls.minDistance = zoom ? 1.5 : 4;
   controls.maxDistance = 60;
-  // the wheel is for scrolling the page
-  controls.enableZoom = false;
+  // elsewhere the wheel is for scrolling the page
+  controls.enableZoom = zoom;
+  controls.zoomToCursor = zoom;
 
   // actor: { figure, idle, since, seed, move, began, last, hold }
   const actors = new Set();
@@ -177,6 +180,13 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     // the camera goes round what it looks at, by an angle in radians
     turn(angle) {
       camera.position.sub(controls.target).applyAxisAngle(camera.up, -angle).add(controls.target);
+      controls.update();
+    },
+    // as many times closer, or further away below 1
+    zoom(times) {
+      const from = camera.position.clone().sub(controls.target);
+      const distance = THREE.MathUtils.clamp(from.length() / times, controls.minDistance, controls.maxDistance);
+      camera.position.copy(controls.target).add(from.setLength(distance));
       controls.update();
     },
     // Everything goes: a page leaves nothing on the graphics card but the shared models

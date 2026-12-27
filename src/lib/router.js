@@ -28,7 +28,8 @@ export const PLACES = [
     icon: "play",
     pages: [
       { route: "versus", label: "Versus" },
-      { route: "battle", label: "Battle" }
+      { route: "battle", label: "Battle" },
+      { route: "creator", label: "Creator" }
     ]
   }
 ];

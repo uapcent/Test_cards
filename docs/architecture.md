@@ -71,10 +71,11 @@ reading this model and deciding how to draw it.
 | Packs: Album | `#/album` | The cards pulled. |
 | Play: Versus | `#/versus` | Elo voting between two figures, in 3D if both have a model. |
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
+| Play: Creator | `#/creator` | A figure put together from the parts of others. `#/creator?head=…&torso=…` opens a shared one. Rules in `src/pages/creator/recipe.js`, plain JS. |
 
 The local tools are added in `src/App.jsx` only under `npm run dev`. The battle's 3D board
 and three.js are a separate file, fetched when a fight starts, a pack holds a legendary
-figure to build, or Versus or the details show a figure that has a model. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
+figure to build, the creator is opened, or Versus or the details show a figure that has a model. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 
@@ -121,6 +122,8 @@ browser. Nothing is written back to the YAML from the browser.
 | `sound` | muted, volume, music | `lib/soundSettings.js` |
 | `packs` | the cards pulled, packs opened, the last booster | `lib/packStore.js` |
 | `ratings` | the Elo ratings of Versus, by image ID | `pages/VersusPage.jsx` |
+| `creator-draft` | the character being made in the creator, and its locks | `pages/creator/creatorStore.js` |
+| `creator-saved` | the characters saved there | `pages/creator/creatorStore.js` |
 
 These are per browser: they do not sync between devices. The keys of `ratings` have been kept
 stable across refactors on purpose, so older votes still count. The cards in `packs` are saved

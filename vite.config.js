@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import yaml from "@rollup/plugin-yaml";
 import { parseDocument } from "yaml";
 import { withHands } from "./scripts/lib/heldItems.js";
+import { fingerprint, modelFile, packModels } from "./scripts/lib/models.js";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
 // The image files in a folder, or none if it does not exist
@@ -56,6 +57,27 @@ const inTurn = job => (running = running.then(job, job));
 const MARKS = "scripts/figure-marks.json";
 const WRONG = { picture: ["cropped", "blurry", "figure", "other"], model: ["missing", "print", "offset", "colour", "part", "place", "other"] };
 const readMarks = () => (existsSync(MARKS) ? JSON.parse(readFileSync(MARKS, "utf8")) : {});
+
+// Which 3D figures were looked at and are right, apart from the marks since those are a list of what
+// to correct. Each has the day and what its model was: once that is another, it is to be looked at again
+const CHECKS = "scripts/figure-checks.json";
+const readChecks = () => (existsSync(CHECKS) ? JSON.parse(readFileSync(CHECKS, "utf8")) : {});
+const modelOf = id => fingerprint(`assets/figures_3d/${id}`);
+const statesOf = checks => Object.fromEntries(Object.entries(checks).map(([id, { model }]) => [id, model === modelOf(id) ? "same" : "changed"]));
+function saveCheck(id, right) {
+  const checks = readChecks();
+  if (!right && !checks[id]) return checks;
+  delete checks[id];
+  if (right) {
+    const model = modelOf(id);
+    if (!model) throw new Error(`${id} has no 3D model.`);
+    checks[id] = { on: new Date().toLocaleDateString("sv"), model };
+  }
+  const sorted = Object.fromEntries(Object.entries(checks).sort(([a], [b]) => a.localeCompare(b)));
+  // a line for each
+  writeFileSync(CHECKS, `{\n${Object.entries(sorted).map(([key, entry]) => `  ${JSON.stringify(key)}: ${JSON.stringify(entry)}`).join(",\n")}\n}\n`);
+  return sorted;
+}
 
 // A page of another site cannot send any of these types without asking first, which it may not
 async function readBody(req, type, most) {
@@ -133,6 +155,9 @@ async function rebuildWith(id, name) {
 //   POST /__dev/save               { files: [{ name, before, text }] }: writes files in data/
 //   GET  /__dev/figure-marks       what was marked as wrong with the figures
 //   POST /__dev/figure-marks       { id, entry }: changes one, or without entry removes it
+//   GET  /__dev/figure-checks      which 3D figures were looked at: "same", or "changed" since
+//   POST /__dev/figure-checks      { id, right }: looks right, or takes that back
+//   POST /__dev/figure?id=         builds the model of one figure again
 //   POST /__dev/held-items         { id, right, left, idle, name, theme }: what a figure holds
 //   GET  /__dev/original?id=       the full-size picture from source_images/
 //   POST /__dev/cutout?id=         a cutout corrected by hand (WebP); makes its thumbnail too
@@ -186,7 +211,14 @@ function devTools() {
             }
             const sorted = Object.fromEntries(Object.entries(marks).sort(([a], [b]) => a.localeCompare(b)));
             writeFileSync(MARKS, `${JSON.stringify(sorted, null, 2)}\n`);
+            if (entry) saveCheck(figure, false);
             return json(res, 200, sorted);
+          }
+          if (url.pathname === "/figure-checks") {
+            if (req.method !== "POST") return json(res, 200, statesOf(readChecks()));
+            const { id: figure, right } = await readJson(req);
+            if (!ID_PATTERN.test(figure)) return json(res, 400, { error: "That is not a BrickLink ID." });
+            return json(res, 200, statesOf(saveCheck(figure, !!right)));
           }
           if (url.pathname === "/held-items" && req.method === "POST") {
             const hands = await readJson(req);
@@ -236,6 +268,12 @@ ${result.output}
             return json(res, 200, await fetchSet(id));
           }
           if (!ID_PATTERN.test(id)) return json(res, 400, { error: "That is not a BrickLink ID." });
+          if (url.pathname === "/figure" && req.method === "POST") {
+            // nothing in it is used, but a page of another site cannot send it
+            await readJson(req);
+            await inTurn(() => buildFigures(id));
+            return json(res, 200, { rebuilt: [id] });
+          }
           if (url.pathname === "/textures") return json(res, 200, { sheets: await inTurn(() => sheetsOf(id)) });
           if (url.pathname === "/original") {
             const file = listImages("source_images").find(each => each.replace(/\.original/, "").replace(/\.[^.]+$/, "") === id);
@@ -274,6 +312,32 @@ ${result.output}
   };
 }
 
+// The site asks for every 3D model as .glb.gz, but in assets/ most are plain .glb files (scripts/lib/models.js says why)
+function models() {
+  let folder;
+  return {
+    name: "models",
+    configResolved(config) {
+      folder = `${config.build.outDir}/figures_3d`;
+    },
+    // a build compresses them
+    closeBundle() {
+      if (this.environment.mode === "build") packModels(folder);
+    },
+    // the dev server sends the plain one as it is: the site looks at the first bytes
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [, base] = /\/figures_3d\/((?:items\/)?[\w-]+)\.glb\.gz(?:\?|$)/.exec(req.url) ?? [];
+        const file = base && modelFile(`assets/figures_3d/${base}`);
+        if (!file?.endsWith(".glb")) return next();
+        res.setHeader("Content-Type", "model/gltf-binary");
+        res.setHeader("Cache-Control", "no-cache");
+        res.end(readFileSync(file));
+      });
+    }
+  };
+}
+
 export default defineConfig({
   // The site is served from https://uapcent.github.io/Test_cards/
   base: "/Test_cards/",
@@ -282,5 +346,5 @@ export default defineConfig({
   // stale files from an earlier build must not ship
   build: { emptyOutDir: true },
   define: { __FULL_ARTS__: JSON.stringify(fullArts), __THEME_ART__: JSON.stringify(themeArt), __SET_IMAGES__: JSON.stringify(setImages) },
-  plugins: [react(), yaml(), devTools()]
+  plugins: [react(), yaml(), models(), devTools()]
 });

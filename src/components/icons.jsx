@@ -237,6 +237,12 @@ const UI_PATHS = {
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
     </g>
   ),
+  unlock: (
+    <g {...stroke} strokeWidth="2.2">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 7.700-1.500" />
+    </g>
+  ),
   star: <path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="currentColor" />,
   warning: (
     <g {...stroke} strokeWidth="2.2">
