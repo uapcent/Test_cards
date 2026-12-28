@@ -145,7 +145,7 @@ export default function MinikitsPage() {
         ) : (
           <>
             {flat ? (
-              <span className={styles.still}>{finished ? <img src={`${ICONS}${kit.id}.webp`} alt="" /> : <Canister of={canisterOfTheme(kit.theme)} size={170} />}</span>
+              <span className={styles.still}>{finished ? <img src={`${ICONS}${kit.id}.webp`} alt="" /> : <Canister of={canisterOfTheme(kit.theme)} size={260} />}</span>
             ) : (
               <KitRow kits={row} move={move} places={places} held={held} onFail={() => setFlat(true)} />
             )}
@@ -153,7 +153,7 @@ export default function MinikitsPage() {
               {finished ? (
                 <b>{kit.name}</b>
               ) : (
-                <b className={styles.count}><Canister of={canisterOfTheme(kit.theme)} size={54} /> {have}/{GROUPS}</b>
+                <b className={styles.count}><Canister of={canisterOfTheme(kit.theme)} size={64} /> {have}/{GROUPS}</b>
               )}
               <span>{finished ? kit.themeName : `${kit.name} · ${kit.themeName}`}</span>
             </div>

@@ -352,8 +352,8 @@ An unfinished one shrinks into the corner. A finished one bursts into its pieces
 brick. A press, Space, Enter or Escape goes to the end. When everything happens is in `src/lib/minikitShow.js`,
 which the tests also read.
 
-**The gallery** (`MinikitsPage.jsx`) is the row outside the Cantina: stands on a floor that reflects, five in sight and three on
-a phone, with the chosen one in the middle. The arrows, the arrow keys and the tiles below move it. It goes
+**The gallery** (`MinikitsPage.jsx`) is the row outside the Cantina: stands on a floor that reflects, five in sight at most and one on
+a phone, with the chosen one in the middle, much larger than the others. It takes what the window has left. The arrows, the arrow keys and the tiles below move it. It goes
 round, unless the theme has fewer kits than places, since one would be there twice. The one that leaves shrinks away at the end of the row. A kit without pieces is an
 empty stand and a "?", so it does not give away what it looks like. Dragging turns the chosen one.
 

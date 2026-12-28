@@ -250,6 +250,16 @@ export function playShow(canvas, kit, { had, added, calm = false, corner, onFram
 // ---------- the row ----------
 
 const APART = 2.3;
+// The chosen one is much larger than the others, which make room for it. On a narrow canvas it is as wide as that is, and
+// a tall one is no higher than there is place
+const CHOSEN = 2.8;
+const CHOSEN_NARROW = 2.2;
+const TALLEST = 3.2;
+const OTHERS = 1.1;
+const ROOM = 1.9;
+// how far they float above their stands, and at least how much of its size a flat one is taken to go down
+const FLOATS = 0.3;
+const FLAT = 0.45;
 const STAND = -1.18;
 const FLOOR = STAND - 0.06;
 // how much of what stands on it the floor swallows
@@ -314,19 +324,19 @@ export function createRow(canvas, { calm = false, onStep, onLost }) {
     const off = left();
     row.forEach(({ id, step }, at) => {
       const seat = seatOf(step, off, count, places);
-      const x = seat.at * APART;
+      const x = seat.at * APART + THREE.MathUtils.clamp(seat.at, -1, 1) * ROOM;
+      const nearness = 1 - Math.min(1, Math.abs(seat.at));
       const stand = stands.children[at];
       stand.position.set(x, STAND, 0);
-      stand.scale.setScalar(Math.max(0.001, seat.size));
+      stand.scale.setScalar(Math.max(0.001, seat.size * (1 + 0.6 * nearness)));
       stand.visible = seat.size > 0;
       const { kit, holder, shown } = known.get(id);
       if (!kit) return;
       holder.visible = seat.size > 0;
-      const nearness = 1 - Math.min(1, Math.abs(seat.at));
       const seed = id.length + id.charCodeAt(0);
       const wave = (every, of) => (calm ? 0 : of * sway(seconds, every, seed));
-      const size = THREE.MathUtils.lerp(0.72, 1, nearness) * Math.max(0.001, seat.size);
-      holder.position.set(x, 0.12 + wave(4.5, 0.025), 0);
+      const size = THREE.MathUtils.lerp(OTHERS, Math.min(places > 3 ? CHOSEN : CHOSEN_NARROW, TALLEST / (-2 * kit.floor)), nearness) * Math.max(0.001, seat.size);
+      holder.position.set(x, STAND + FLOATS + Math.max(-kit.floor, FLAT) * size + wave(4.5, 0.025), 0);
       holder.scale.setScalar(size);
       const own = id === chosenId ? turned : { x: 0, y: 0 };
       holder.rotation.set(rad(wave(8, 5) + own.x), rad(-28 + wave(9, 5) + own.y), rad(wave(11, 5)));
@@ -334,10 +344,10 @@ export function createRow(canvas, { calm = false, onStep, onLost }) {
     });
     // the lean is let go of, the turn stays
     if (!turned.held) turned.x -= turned.x * Math.min(1, delta * 4);
-    // all of the row fits on a wide canvas; a narrow one has the chosen kit, and the edges of the next
-    const wide = places > 3 ? 5.7 : 1.75;
-    camera.position.set(0, 0.7, Math.max(places > 3 ? 8.6 : 7.5, wide / HALF_VIEW / camera.aspect));
-    camera.lookAt(0, -0.25, 0);
+    // a wide canvas has the chosen kit, the ones next to it, and what fits of the others; a narrow one only the chosen kit
+    const wide = places > 3 ? 5.3 : 2.3;
+    camera.position.set(0, 1.1, Math.max(8.9, wide / HALF_VIEW / camera.aspect));
+    camera.lookAt(0, 0.15, 0);
   };
   // the floor reflects them: everything upside down, then the floor over that, then everything as it is
   const render = (renderer, view) => {
