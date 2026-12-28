@@ -55,7 +55,7 @@ remembers which one you use.
 
 **"All" is the first theme**, with every theme under its own heading; a heading opens that
 theme. A theme can be divided further: Harry Potter is in *Years 1-4* and *Years 5-7*, and Star Wars in the *Prequel Trilogy*, the
-*Original Trilogy* and *Others*, each with its own count, here and
+*Original Trilogy* and *Others*, and Ninjago in the seasons of the show, each with its own count, here and
 on the packs' Roster (`section` in the theme file). Q and E step through the themes, as the shoulder buttons do in the games. Choosing a theme
 puts someone from it on the stage, the first one you own.
 

@@ -184,6 +184,10 @@ parts:
   "25379": { file: 30608.dat, standIn: older flat-top hair }
   "25411": { file: 98385.dat, standIn: other spiked hair }
   "40925pb05": { file: 30177.dat, standIn: older ninja wrap }
+  "4910pb02": { file: 19857.dat, colour: Green, standIn: older ninja wrap in one colour }
+  "4910pb03": { file: 19857.dat, colour: Pearl Gold, standIn: older ninja wrap in one colour }
+  "4910pb04": { file: 19857.dat, colour: Red, standIn: older ninja wrap in one colour }
+  "4910pb05": { file: 19857.dat, colour: White, standIn: older ninja wrap in one colour }
   "4910pb06": { file: 19857p03.dat, standIn: older ninja wrap }
   "4910pb07": { file: 19857.dat, standIn: older ninja wrap }
   "69562pb02": { file: 61183.dat, standIn: the same hair without its headband }
@@ -505,6 +509,8 @@ parts:
   # hair, hats and heads
   "18987": { file: 55704.dat, standIn: other Batman cowl }
   "69560pb01": { file: 98385.dat, standIn: other spiked hair }
+  "15705": { file: 98385.dat, standIn: other spiked hair }
+  "25750pb01": { file: 61183.dat, standIn: other tousled hair without the top knot and the headband }
   "98118pb01": { file: 2446.dat, colour: Reddish Brown, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Black, move: [0, 6.5, 0] }] }
   "5753pb01": { file: 6093a.dat, standIn: other ponytail }
   "13768": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }

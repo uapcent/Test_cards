@@ -132,6 +132,17 @@ character in each `section`, with their outfits as variants. The sections are `Y
 - Everybody else is there once, with all their outfits, where they first appear. Fred, George and Katie Bell are in
   `Years 5-7`, since the only figures we have of them are from the sixth film.
 
+**Ninjago is in a section for each season** of the show, from `The Golden Weapons` (the pilot) to `Dragons Rising Season 4`, and in it
+every suit of a ninja is a character of its own, unlike in Harry Potter. So the seats show at once who has a DX suit and who still lacks one:
+
+- The name is the ninja's alone (`Kai`), and the suit goes first in the `label`: `DX`, `ZX`, `Jungle Robe`.
+- Variants are only the same suit again: its remake in a Legacy set, or with hair in place of the wrap.
+- A Legacy figure goes in the season its suit is from, not in one of its own. The `ZX, Legacy` of 2026 is in `Rise of the Snakes`.
+- Everybody else is in the season their figure is from, which is how BrickLink files them. Someone who only has a Legacy figure is where
+  they appear in the show, and has no `section` while that is not known.
+- *Day of the Departed* brought old characters back, so they are in the season they come from, as a variant of the original if we have
+  it (Krazi). Only the suits the ninja first wore there, Zane's Honor Robe and Cole's RX, are under its name.
+
 Consequence: 339 of the 384 characters have exactly one variant, so variant lists
 are usually short and the Showcase hides the list when there is only one unnamed
 variant.

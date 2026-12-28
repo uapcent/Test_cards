@@ -180,7 +180,7 @@ export default function CollectionPage() {
       <KeyHints hints={[["Arrows", "Move"], ["Enter", "Choose"], ["Q E", "Theme"]]}>
         {named && (
           <>
-            <b>{named.name}</b> · {named.themeName}{named.section && `, ${named.section}`} · {named.ownedCount} of {named.variants.length} owned
+            <b>{named.name}</b>{named.variants.length === 1 && named.variants[0].label && `, ${named.variants[0].label}`} · {named.themeName}{named.section && `, ${named.section}`} · {named.ownedCount} of {named.variants.length} owned
           </>
         )}
       </KeyHints>

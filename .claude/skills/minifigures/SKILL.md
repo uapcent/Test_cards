@@ -36,7 +36,8 @@ on the owner's computer that is `py`, not `python`, so use `py scripts/makeCutou
 2. Decide between a new character and a variant of one that is there. A visibly different version is its
    own character, even with the same name: Obi-Wan Kenobi is there several times on purpose. Only close
    versions of the same look share an entry. Harry Potter is the exception: there an outfit is a variant of its person
-   in the same `section` (`docs/data-model.md`). If the user did not say and both are reasonable, ask.
+   in the same `section` (`docs/data-model.md`). In Ninjago every suit is a character, in the `section` of the season it is from,
+   and only its Legacy remake is a variant. If the user did not say and both are reasonable, ask.
 
 3. Write the entry with an edit of `data/<theme>.yaml`, next to the figures it belongs with, and touch no
    other line (the files have comments, and git shows the owner what changed):

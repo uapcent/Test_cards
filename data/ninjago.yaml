@@ -1,142 +1,133 @@
+# Each section is a season, in the order they came out, and each suit of a ninja is a character of its own:
+# see "Characters versus variants" in docs/data-model.md.
 # TODO: These pictures are in source_images/ but have no entry here: njo0990, njo0991.
 # Register them, or remove them (npm run images:unused lists them).
 - name: Kai
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0007
       owned: true
-    - label: DX
-      image: njo0009
-      owned: true
-    - label: Tournament of Elements
-      image: njo0121
-    - label: The Lego Ninjago Movie
-      image: njo0360
-      owned: true
-    - label: Legacy
+    - label: The Golden Weapons, Legacy
       image: njo0492
       owned: true
-    - label: Blacksmith, Dark Orange Apron
-      image: njo1008
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
 - name: Jay
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0004
       owned: true
-    - label: Tournament of Elements
-      image: njo0137
-      owned: true
-    - label: Skybound
-      image: njo0210
-      owned: true
-    - label: Rogue (Jay)
-      image: njo0986
-      owned: false
-    - label: Dragons Rising Season 2
-      image: njo0852
-      owned: true
 - name: Zane
+  section: The Golden Weapons
   variants:
-    - label: DX
-      image: njo0018
-      owned: true
-    # TODO: njo0031 has no picture: nothing in source_images/, cutouts/ or thumbnails/.
-    - label: ZX
-      image: njo0031
-      owned: true
-    - label: Tournament of Elements
-      image: njo0111
-      owned: true
-      year: 2015
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70748-1
-    # TODO: the label of njo0266 has stray brackets around "Honor Robe". njo0306 below
-    # has the same label without them, so the two also need telling apart.
-    - label: (Honor Robe) - Day of the Departed
-      image: njo0266
-      owned: true
-    - label: Dragons Rising
-      image: njo0922
-      owned: true
-    - label: Honor Robe - Day of the Departed
-      image: njo0306
-      owned: true
-- name: Cole
-  variants:
-    - label: RX
-      image: njo0262
-      owned: true
-    - label: Legacy Rebooted
-      image: njo0575
-      owned: true
-    - label: Dragons Rising - Mech
-      image: njo0900
-      owned: true
-- name: Lloyd
-  variants:
-    # TODO: njo0123 is labelled "The Golden Weapons", but it comes from set 70755-1
-    # (Tournament of Elements).
     - label: The Golden Weapons
-      image: njo0123
-      owned: true
-    - label: Skybound
-      image: njo0209
-      owned: true
-    - label: Dragons Rising Season 2
-      image: njo0853
-      owned: true
+      image: njo0001
+      owned: false
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0001
+- name: Cole
+  section: The Golden Weapons
+  variants:
+    - label: The Golden Weapons
+      image: njo0006
+      owned: false
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0006
 - name: Nya
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0012
       owned: true
-    - label: Samurai X - Rise of the Snakes
-      image: njo0050
-      owned: true
-    - label: Skybound
-      image: njo0245
-      owned: true
-      year: 2016
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
     - label: The Golden Weapons, Legacy
       image: njo1007
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
-- name: Sensei Wu
+- name: Kai
+  section: The Golden Weapons
   variants:
-    - label: Lego Ninjago Movie
-      image: njo0354
+    - label: DX
+      image: njo0009
       owned: true
-      year: 2017
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
-    - label: Lego Ninjago Movie
-      image: njo0064
+- name: Jay
+  section: The Golden Weapons
+  variants:
+    - label: DX
+      image: njo0016
+      owned: false
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0016
+- name: Zane
+  section: The Golden Weapons
+  variants:
+    - label: DX
+      image: njo0018
       owned: true
-      year: 2012
-- name: Garmadon
+- name: Cole
+  section: The Golden Weapons
+  variants:
+    - label: DX
+      image: njo0015
+      owned: true
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=2170-1
+- name: Lloyd
+  section: The Golden Weapons
+  variants:
+    - label: DX
+      image: njo0108
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0108
+- name: Kai
+  section: The Golden Weapons
+  variants:
+    - label: Blacksmith, Dark Orange Apron
+      image: njo1008
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Sensei Wu
+  section: The Golden Weapons
+  variants:
+    - label: The Golden Weapons, Legacy
+      image: njo0996
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Lord Garmadon
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0013
       owned: true
-    - label: Lego Ninjago Movie
-      image: njo0310
-      owned: true
-      year: 2017
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+    - label: Legacy, Pearl Dark Gray Helmet
+      image: njo1016
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Samukai (Skulkin)
+  section: The Golden Weapons
+  variants:
+    - label: The Golden Weapons
+      image: njo0014
+      owned: false
 - name: Bonezai (Skulkin)
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0008
       owned: true
 - name: Chopov (Skulkin)
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0005
       owned: true
 - name: Frakjaw (Skulkin)
+  section: The Golden Weapons
   variants:
     - label: Day of the Departed
       image: njo0244
@@ -144,6 +135,7 @@
       year: 2016
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
 - name: Krazi (Skulkin)
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
       image: njo0017
@@ -154,45 +146,159 @@
       year: 2016
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
 - name: Nuckal
+  section: The Golden Weapons
   variants:
     - image: njo0003
       owned: false
 - name: Wyplash
+  section: The Golden Weapons
   variants:
     - image: njo0028
       owned: false
-- name: Samukai (Skulkin)
+- name: Dummy, Training
+  section: The Golden Weapons
   variants:
     - label: The Golden Weapons
-      image: njo0014
+      image: gen035
+      owned: true
+- name: Kai
+  section: Rise of the Snakes
+  variants:
+    - label: ZX, Legacy, Head Wrap
+      image: njo0997
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: ZX, Legacy, Hair
+      image: njo1015
       owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Jay
+  section: Rise of the Snakes
+  variants:
+    - label: ZX, Legacy
+      image: njo0998
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: ZX, Legacy, Aviator Cap
+      image: njo1017
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Zane
+  section: Rise of the Snakes
+  variants:
+    # TODO: njo0031 has no picture: nothing in source_images/, cutouts/ or thumbnails/.
+    - label: ZX
+      image: njo0031
+      owned: true
+    # TODO: njo1003: the cutout has a small bite out of the white head wrap. Fix it by
+    # hand, then add the ID to scripts/manual_cutouts.txt.
+    - label: ZX, Legacy
+      image: njo1003
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Cole
+  section: Rise of the Snakes
+  variants:
+    - label: ZX, Legacy
+      image: njo1004
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: ZX, Legacy, Hair
+      image: njo1027
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Lloyd
+  section: Rise of the Snakes
+  variants:
+    - label: ZX, Legacy
+      image: njo1005
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Nya
+  section: Rise of the Snakes
+  variants:
+    - label: ZX, Legacy
+      image: njo1056
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo1056
+- name: Nya
+  section: Rise of the Snakes
+  variants:
+    - label: Samurai X
+      image: njo0050
+      owned: true
+    - label: Samurai X, Legacy
+      image: njo1002
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Sensei Wu
+  section: Rise of the Snakes
+  variants:
+    - label: Pearl Gold Hat
+      image: njo0064
+      owned: true
+      year: 2012
 - name: Snike
+  section: Rise of the Snakes
   variants:
     - label: Rise of the Snakes
       image: njo0063
       owned: true
 - name: Bytar
+  section: Rise of the Snakes
   variants:
     - label: Rise of the Snakes
       image: njo0062
       owned: true
+- name: Mystake
+  section: Rise of the Snakes
+  variants:
+    - label: Light Bluish Gray Sweater
+      image: njo1012
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Dr. Julien
+  section: Rise of the Snakes
+  variants:
+    - image: njo1028
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Stone Army Scout
+  section: The Final Battle
+  variants:
+    - label: Day of the Departed
+      image: njo0264
+      owned: true
+- name: Stone Army Swordsman
+  section: The Final Battle
+  variants:
+    - label: Day of the Departed
+      image: njo0222
+      owned: true
 - name: Dareth
+  section: Rebooted
   variants:
     - image: njo0110
       owned: true
-- name: Ronin
-  variants:
-    - label: Day of the Departed
-      image: njo0246
-      owned: true
-      year: 2016
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
-- name: Pixal
-  variants:
-    - image: njo0742
-      owned: false
-      wishlist: true
 - name: Nindroid
+  section: Rebooted
   variants:
     - label: Day of the Departed
       image: njo0267
@@ -202,142 +308,320 @@
       owned: true
       year: 2016
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70588-1
-- name: Ghost Archer
+- name: Kai
+  section: Tournament of Elements
   variants:
-    - label: Legacy
-      image: njo0804
-      owned: true
-- name: Morro
+    - label: Tournament Robe
+      image: njo0117
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0117
+- name: Jay
+  section: Tournament of Elements
   variants:
-    - label: Possession
-      image: njo0158
+    - label: Tournament Robe
+      image: njo0137
       owned: true
-- name: Chope
+- name: Zane
+  section: Tournament of Elements
+  variants:
+    - label: Tournament Robe, Battle Damage
+      image: njo0228
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0228
+- name: Cole
+  section: Tournament of Elements
+  variants:
+    # BrickLink calls this one Rebooted, but the robe is the one of the tournament (njo0114).
+    - label: Tournament Robe, Legacy
+      image: njo0575
+      owned: true
+- name: Lloyd
+  section: Tournament of Elements
+  variants:
+    - label: Tournament Robe
+      image: njo0123
+      owned: true
+- name: Kai
+  section: Tournament of Elements
+  variants:
+    - label: Jungle Robe
+      image: njo0121
+- name: Jay
+  section: Tournament of Elements
+  variants:
+    - label: Jungle Robe
+      image: njo0128
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0128
+- name: Zane
+  section: Tournament of Elements
+  variants:
+    - label: Titanium Zane, Jungle Robe
+      image: njo0111
+      owned: true
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70748-1
+- name: Cole
+  section: Tournament of Elements
+  variants:
+    - label: Jungle Robe
+      image: njo0124
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0124
+- name: Lloyd
+  section: Tournament of Elements
+  variants:
+    - label: Jungle Robe
+      image: njo0129
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0129
+- name: Chen
+  section: Tournament of Elements
   variants:
     - label: Tournament of Elements
-      image: njo0138
+      image: njo0126
       owned: true
-- name: Kapau
-  variants:
-    - label: Tournament of Elements
-      image: njo0122
-      owned: true
+      replica: true
 - name: Clouse
+  section: Tournament of Elements
   variants:
     - label: Tournament of Elements
       image: njo0112
       owned: true
       year: 2015
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70748-1
+- name: Chope
+  section: Tournament of Elements
+  variants:
+    - label: Tournament of Elements
+      image: njo0138
+      owned: true
+- name: Kapau
+  section: Tournament of Elements
+  variants:
+    - label: Tournament of Elements
+      image: njo0122
+      owned: true
 - name: Chop'rai
+  section: Tournament of Elements
   variants:
     - label: Tournament of Elements
       image: njo0113
       owned: true
-- name: Chen
-  variants:
-    - label: Tournament of Elements
-      image: njo0126
-      owned: true
-      replica: true
-- name: Cyren
-  variants:
-    - label: Skybound
-      image: njo0211
-      owned: true
-- name: Flintlocke
-  variants:
-    - label: Skybound
-      image: njo0197
-      owned: true
-- name: General Vex
-  variants:
-    - label: Secrets of the Forbidden Spinjitzu
-      image: njo0523
-      owned: true
-- name: Drix
-  variants:
-    - label: Dragons Rising Season 3
-      image: njo0924
-      owned: true
-- name: Wildfire
-  variants:
-    # TODO: BrickLink spells this character "Wyldfyre", not "Wildfire".
-    - label: Dragons Rising Season 3
-      image: njo0923
-      owned: true
-- name: Wolf Mask Guard
-  variants:
-    - label: Dragons Rising Season 2
-      image: njo0854
-      owned: true
-- name: Wolf Mask Claw Warrior
-  variants:
-    - label: Dragons Rising Season 2
-      image: njo0851
-      owned: true
-- name: Dragonian Scout
-  variants:
-    - label: Dragons Rising Season 3
-      image: njo0926
-      owned: true
-- name: Spectral Dragonian Scout
-  variants:
-    - label: Dragons Rising Season 3
-      image: njo0983
-      owned: true
-- name: Lil' Nelson
-  variants:
-    - label: Day of the Departed
-      image: njo0263
-      owned: true
-- name: Stone Army Scout
-  variants:
-    - label: Day of the Departed
-      image: njo0264
-      owned: true
-- name: Stone Army Swordsman
-  variants:
-    - label: Day of the Departed
-      image: njo0222
-      owned: true
-- name: GPL Tech
-  variants:
-    - label: The Lego Ninjago Movie
-      image: coltlnm18
-      owned: false
-- name: Ham
-  variants:
-    - label: The Lego Ninjago Movie
-      image: njo0358
-      owned: true
-- name: Dummy, Training
-  variants:
-    - label: The Golden Weapons
-      image: gen035
-      owned: true
-- name: Cole
-  variants:
-    - label: DX
-      image: njo0015
-      owned: true
-      year: 2011
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=2170-1
-- name: Skeleton
-  variants:
-    - label: The Lego Ninjago Movie
-      image: gen047
-      owned: true
-      year: 2017
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
 - name: Master of Earth
+  section: Tournament of Elements
   variants:
+    # TODO: Benton and Libber are here for the earlier Elemental Masters; the season is not confirmed.
     - label: Benton
       image: njo1011
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
+- name: Master of Lightning
+  section: Tournament of Elements
+  variants:
+    - label: Libber
+      image: njo1006
+      owned: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Morro
+  section: Possession
+  variants:
+    - label: Possession
+      image: njo0158
+      owned: true
+- name: Ronin
+  section: Possession
+  variants:
+    - label: Day of the Departed
+      image: njo0246
+      owned: true
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
+- name: Ghost Archer
+  section: Possession
+  variants:
+    - label: Legacy
+      image: njo0804
+      owned: true
+- name: Postman (Mailman)
+  section: Possession
+  variants:
+    - label: Legacy
+      image: njo1019
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0198
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0198
+- name: Jay
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0210
+      owned: true
+- name: Zane
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0189
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0189
+- name: Cole
+  section: Skybound
+  variants:
+    - label: Skybound, Ghost
+      image: njo0201
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0201
+- name: Lloyd
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0209
+      owned: true
+- name: Nya
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0245
+      owned: true
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
+- name: Flintlocke
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0197
+      owned: true
+- name: Cyren
+  section: Skybound
+  variants:
+    - label: Skybound
+      image: njo0211
+      owned: true
+- name: Lil' Nelson
+  section: Skybound
+  variants:
+    - label: Day of the Departed
+      image: njo0263
+      owned: true
+- name: Kai
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe
+      image: njo0265
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0265
+- name: Jay
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe
+      image: njo0258
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0258
+- name: Zane
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe, White Mask
+      image: njo0266
+      owned: true
+    - label: Honor Robe, Gold Shoulder Armor
+      image: njo0306
+      owned: true
+- name: Cole
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe
+      image: njo0256
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0256
+- name: Lloyd
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe
+      image: njo0226
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0226
+- name: Nya
+  section: Day of the Departed
+  variants:
+    - label: Honor Robe
+      image: njo0227
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0227
+- name: Cole
+  section: Day of the Departed
+  variants:
+    - label: RX
+      image: njo0262
+      owned: true
+- name: Young Wu
+  section: The Hands of Time
+  variants:
+    - label: Black Master Tunic
+      image: njo0999
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Garmadon
+  section: The Hands of Time
+  variants:
+    - label: Black Master Tunic
+      image: njo1001
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Acronix
+  section: The Hands of Time
+  variants:
+    - image: njo1018
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Young Krux
+  section: The Hands of Time
+  variants:
+    - label: Hair
+      image: njo1022
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Dr. Sanders Saunders
+  section: The Hands of Time
+  variants:
+    - label: Krux Disguise
+      image: njo1026
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
 - name: Maya
+  section: The Hands of Time
   variants:
     - label: Legacy
       image: njo1010
@@ -345,98 +629,311 @@
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
 - name: Ray
+  section: The Hands of Time
   variants:
     - label: Legacy
       image: njo1009
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
-- name: Wu Sensei
+- name: Kai
+  section: The Lego Ninjago Movie
   variants:
-    # TODO: "Wu Sensei" here, "Sensei Wu" elsewhere in this file.
-    - label: Golden Weapons Legacy
-      image: njo0996
+    - label: The Lego Ninjago Movie
+      image: njo0360
       owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71858-1
-- name: Cole ZX
+- name: Jay
+  section: The Lego Ninjago Movie
   variants:
-    # TODO: the character is named "Cole ZX", but "Cole" already exists.
+    - label: The Lego Ninjago Movie
+      image: njo0314
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0314
+- name: Zane
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: njo0319
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0319
+- name: Cole
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: njo0323
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0323
+- name: Lloyd
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: njo0311
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0311
+- name: Nya
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: njo0321
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0321
+- name: Sensei Wu
+  section: The Lego Ninjago Movie
+  variants:
+    - label: Lego Ninjago Movie
+      image: njo0354
+      owned: true
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: Garmadon
+  section: The Lego Ninjago Movie
+  variants:
+    - label: Lego Ninjago Movie
+      image: njo0310
+      owned: true
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: GPL Tech
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: coltlnm18
+      owned: false
+- name: Ham
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: njo0358
+      owned: true
+- name: Skeleton
+  section: The Lego Ninjago Movie
+  variants:
+    - label: The Lego Ninjago Movie
+      image: gen047
+      owned: true
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: Harumi
+  section: Sons of Garmadon
+  variants:
+    # TODO: njo1023: the cutout has pieces of the white hair missing. Fix it by hand, then
+    # add the ID to scripts/manual_cutouts.txt.
     - label: Legacy
-      image: njo1004
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-    - label: Legacy, Hair
-      image: njo1027
+      image: njo1023
       owned: false
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Jay ZX
+- name: Faith
+  section: Hunted
   variants:
-    # TODO: the character is named "Jay ZX", but "Jay" already exists.
     - label: Legacy
-      image: njo0998
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-    - label: Legacy, Aviator Cap, Neck Bracket
-      image: njo1017
+      image: njo1021
       owned: false
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Kai ZX
+- name: General Vex
+  section: Secrets of the Forbidden Spinjitzu
   variants:
-    # TODO: the character is named "Kai ZX", but "Kai" already exists.
-    - label: Legacy, Shoulder Armor, Head Wrap
-      image: njo0997
+    - label: Secrets of the Forbidden Spinjitzu
+      image: njo0523
       owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-    - label: Legacy, Shoulder Armor, Hair
-      image: njo1015
+- name: Pixal
+  section: Crystalized
+  variants:
+    - image: njo0742
       owned: false
       wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Lloyd ZX
+- name: Kai
+  section: Dragons Rising Season 1
   variants:
-    # TODO: the character is named "Lloyd ZX", but "Lloyd" already exists.
-    - label: Legacy
-      image: njo1005
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-- name: Master of Lightning
+    - label: Dragons Rising
+      image: njo0811
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0811
+- name: Jay
+  section: Dragons Rising Season 1
   variants:
-    - label: Libber
-      image: njo1006
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-- name: Samurai X (Nya)
+    - label: Dragons Rising
+      image: njo0814
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0814
+- name: Zane
+  section: Dragons Rising Season 1
   variants:
-    - label: Legacy
-      image: njo1002
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
-- name: Zane ZX
+    - label: Dragons Rising
+      image: njo0819
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0819
+- name: Cole
+  section: Dragons Rising Season 1
   variants:
-    # TODO: the character is named "Zane ZX", but "Zane" already exists. Zane already has
-    # a ZX label (njo0031).
-    # TODO: njo1003: the cutout has a small bite out of the white head wrap. Fix it by
-    # hand, then add the ID to scripts/manual_cutouts.txt.
-    - label: Legacy
-      image: njo1003
-      owned: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+    - label: Dragons Rising
+      image: njo0816
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0816
+- name: Lloyd
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dragons Rising
+      image: njo0813
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0813
+- name: Nya
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dragons Rising
+      image: njo0824
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0824
 - name: Administration Agent
+  section: Dragons Rising Season 1
   variants:
     - image: njo1020
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0858
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0858
+- name: Jay
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0852
+      owned: true
+- name: Zane
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0859
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0859
+- name: Cole
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0863
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0863
+- name: Lloyd
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0860
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0860
+- name: Nya
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0865
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0865
+- name: Lloyd
+  section: Dragons Rising Season 2
+  variants:
+    - label: Master Lloyd
+      image: njo0853
+      owned: true
+- name: Cole
+  section: Dragons Rising Season 2
+  variants:
+    - label: Mech Cole
+      image: njo0900
+      owned: true
+- name: Wolf Mask Guard
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0854
+      owned: true
+- name: Wolf Mask Claw Warrior
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dragons Rising Season 2
+      image: njo0851
+      owned: true
+- name: Jay
+  section: Dragons Rising Season 3
+  variants:
+    - label: Rogue (Jay)
+      image: njo0986
+      owned: false
+- name: Zane
+  section: Dragons Rising Season 3
+  variants:
+    - label: Titanium
+      image: njo0922
+      owned: true
+- name: Wildfire
+  section: Dragons Rising Season 3
+  variants:
+    # TODO: BrickLink spells this character "Wyldfyre", not "Wildfire".
+    - label: Dragons Rising Season 3
+      image: njo0923
+      owned: true
+- name: Drix
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0924
+      owned: true
+- name: Dragonian Scout
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0926
+      owned: true
+- name: Spectral Dragonian Scout
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0983
+      owned: true
+- name: Loyalist Leader
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dr. LaRow
+      image: njo1024
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Loyalist
+  section: Dragons Rising Season 4
+  variants:
+    - image: njo1025
+      owned: false
+      wishlist: true
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: First Spinjitzu Master
+  variants:
+    # TODO: the season of these three is not known: BrickLink files them under Legacy, without one.
+    - image: njo1000
       owned: false
       wishlist: true
       year: 2026
@@ -448,121 +945,10 @@
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Dr. Julien
-  variants:
-    - image: njo1028
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Dr. Sanders Saunders
-  variants:
-    - label: Krux Disguise
-      image: njo1026
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Faith
-  variants:
-    - label: Legacy
-      image: njo1021
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: First Spinjitzu Master
-  variants:
-    - image: njo1000
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Harumi
-  variants:
-    # TODO: njo1023: the cutout has pieces of the white hair missing. Fix it by hand, then
-    # add the ID to scripts/manual_cutouts.txt.
-    - label: Legacy
-      image: njo1023
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Lord Garmadon
-  variants:
-    # TODO: "Lord Garmadon" here, "Garmadon" elsewhere in this file.
-    - label: Legacy, Pearl Dark Gray Helmet
-      image: njo1016
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Loyalist
-  variants:
-    - image: njo1025
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Loyalist Leader
-  variants:
-    - label: Dr. LaRow
-      image: njo1024
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Mystake
-  variants:
-    - label: Light Bluish Gray Sweater
-      image: njo1012
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Postman (Mailman)
-  variants:
-    - label: Legacy
-      image: njo1019
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
 - name: Statue
   variants:
     - label: Pearl Gold Conical Hat
       image: njo1013
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Young Acronix
-  variants:
-    - image: njo1018
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Young Garmadon
-  variants:
-    - label: Black Master Tunic
-      image: njo1001
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Young Krux
-  variants:
-    - label: Hair
-      image: njo1022
-      owned: false
-      wishlist: true
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
-- name: Young Wu
-  variants:
-    - label: Black Master Tunic
-      image: njo0999
       owned: false
       wishlist: true
       year: 2026
