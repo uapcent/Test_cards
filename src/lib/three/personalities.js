@@ -336,22 +336,52 @@ function robot(s, seed) {
   };
 }
 
-// Walks on the spot on two short legs, rocking from one to the other, and rests now and then
+// On two short legs, or none: rocks from one to the other, loses its way, and hops. Everything is told by the whole of it
+const TIPS = { body: { tilt: 0 } };
+const WADDLE = [
+  [0.3, 2.6, { ...TIPS, walks: 1 }],
+  // stops short, and has to rock back
+  [0.12, 0.6, { body: { lean: 7, z: 0.08 } }],
+  // where am I?
+  [0.35, 0.7, { body: { turn: 34, tilt: -3 } }],
+  [0.4, 0.7, { body: { turn: -34, tilt: 3 } }],
+  [0.3, 1.8, { ...TIPS, walks: 1 }],
+  // sits down on its feet, and up it hops
+  [0.3, 0.1, { body: { lean: -5, turn: 8 }, gonks: 1 }],
+  [0.3, 0.5, TIPS]
+];
 function waddle(s, seed) {
-  const walking = 1 - swell(now(s + seed * 1.3, { first: 4, every: 7, lasts: 2.2 }), 0.2);
-  const step = wave(s, 5.2, seed * 2);
-  return { body: { tilt: step * 6 * walking, turn: wave(s, 5.2, seed * 2 + 1.2) * 7 * walking, y: 0.03 * Math.abs(step) * walking, lean: wave(s, 1.6, seed) } };
+  const { walks = [0], gonks = [0], ...pose } = actOut(WADDLE, s + seed * 2.9);
+  const step = wave(s, 5.6, seed * 2);
+  // it tips over quickly and hangs there, instead of swinging like a bell
+  const rock = Math.sign(step) * Math.abs(step) ** 0.55 * walks[0];
+  return onTop(pose, {
+    body: { tilt: rock * 9, turn: wave(s, 5.6, seed * 2 + 1.2) * 13 * walks[0], y: Math.abs(step) * 0.05 * walks[0] + Math.max(0, gonks[0]) * 0.16, z: wave(s, 0.7, seed) * 0.1 * walks[0], lean: Math.abs(rock) * 2 }
+  });
 }
 
+// Upright and unhurried, both hands folded. Nothing about it is sudden. The left hand does the talking: what somebody
+// holds is mostly in the right
+const SERENE = { armR: right(42, -35), armL: left(36, -35), legR: 0, legL: 0, head: looks(0), body: {}, chest: { lean: 1 } };
+const WISE = [
+  [1.4, 2, SERENE],
+  // strokes a beard, whether there is one or not
+  [1.1, 2.6, { ...SERENE, armL: left(80, -30), armR: right(20, -28), head: looks(16, 3, -5), chest: { lean: -4, turn: 9, tilt: -3 }, strokes: 1 }],
+  [1.1, 0.7, SERENE],
+  // one finger up: mark my words
+  [0.8, 2, { ...SERENE, armL: left(118, 16), head: looks(-12), chest: { lean: 4, turn: -7, tilt: 3 }, marks: 1 }],
+  [1.1, 0.9, SERENE],
+  // and a bow, all the way from the hips
+  [1.2, 1.3, { ...SERENE, head: looks(0, 7), body: { lean: 14 }, chest: { lean: 20 } }]
+];
 function wise(s, seed) {
+  const { strokes = [0], marks = [0], ...pose } = actOut(WISE, s + seed * 3.4);
   const breath = wave(s, 1.1, seed);
-  const bow = swell(now(s + seed * 1.6, { first: 3.5, every: 12, lasts: 2.6 }), 0.35);
-  return {
-    armR: -56 + breath * 2,
-    armL: -56 + breath * 2,
-    head: [3 + breath + bow * 10, wave(s, 0.35, seed) * 9, 0],
-    body: { lean: bow * 17 }
-  };
+  return onTop(pose, {
+    armR: right(breath),
+    armL: left(breath + wave(s, 3.2) * 10 * strokes[0] + Math.max(0, wave(s, 5)) * 9 * marks[0]),
+    chest: { lean: -breath * 1.6, y: breath * 0.008 }
+  });
 }
 
 const still = () => ({});

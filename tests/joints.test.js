@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as THREE from "three";
 import { measureJoints } from "../src/lib/three/joints.js";
-import { actOut } from "../src/lib/three/motion.js";
+import { actOut, angles } from "../src/lib/three/motion.js";
 import { PERSONALITIES } from "../src/lib/three/personalities.js";
-import { applyPose, movePose, MOVES, POSES } from "../src/lib/three/poses.js";
+import { applyPose, movePose, MOVES, POSES, unturned } from "../src/lib/three/poses.js";
 import { STYLES, standWith } from "../src/lib/three/weapons.js";
 
 // A figure with the joints and the sizes of an ordinary one, of boxes: [joint, hangs from, where, lowest corner, highest corner]
@@ -88,4 +88,19 @@ test("acting begins in the first pose, and nothing ever jumps", () => {
     const [a, b] = [at(s), at(s + 0.002)];
     assert.ok(Math.abs(a.armR[0] - b.armR[0]) < 4 && Math.abs(a.body.x - b.body.x) < 0.02, `${s}`);
   }
+});
+
+test("a move sets off from wherever somebody is, ends as they stand, and never jumps on the way", () => {
+  const [start, end] = [unturned(movePose("spinjitzu", 0.4, PERSONALITIES.brave(2, 0), {}, null)), standWith(weapon)(3, 0)];
+  const far = (a, b, joint) => Math.max(...[0, 1, 2].map(axis => Math.abs(angles(a[joint])[axis] - angles(b[joint])[axis])));
+  for (const [name, { seconds, from }] of Object.entries(MOVES)) {
+    const at = elapsed => movePose(name, elapsed, start, end, weapon);
+    for (const joint of ["armR", "armL", "legR", "legL", "head"]) {
+      if (!from) assert.ok(far(at(0), start, joint) < 0.01, `${name} begins with another ${joint}`);
+      assert.ok(far(at(seconds - 1e-6), end, joint) < 0.01, `${name} ends with another ${joint}`);
+      // 240 degrees in a tenth of a second is as fast as an arm goes
+      for (let t = 0; t < seconds - 0.002; t += 0.002) assert.ok(far(at(t), at(t + 0.002), joint) < 9, `${name} jumps at ${t.toFixed(3)}: ${joint}`);
+    }
+  }
+  assert.ok(Math.abs(start.body.turn) < 360);
 });

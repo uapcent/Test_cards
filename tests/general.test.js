@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import * as THREE from "three";
 import { gripsOf } from "../src/lib/three/grips.js";
+import { angles } from "../src/lib/three/motion.js";
 import { applyPose, movePose, MOVES, POSES, stalk } from "../src/lib/three/poses.js";
 import { attacksOf, cheerOf, guardOf, idleOf, weaponOf } from "../src/lib/three/weapons.js";
 
@@ -50,6 +51,25 @@ test("however far he bows, his lower foot is on the floor and he stays above it"
       return Math.min(...[-0.5, 0.5].map(z => foot(z).applyAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(lean)).y + body.y));
     });
     assert.ok(Math.abs(Math.min(...lowest)) < 1e-6, `${lean}`);
+  }
+});
+
+test("in all of his moves his lower foot stays on the floor, unless he leaps", () => {
+  const weapon = weaponOf({ right: "blade", left: "blade" }, true);
+  const idle = idleOf({ weapon, idle: "weapon", personality: "robot" });
+  const [start, end] = [idle(1, 0), idle(9, 0)];
+  // how high he is above where he would stand with these legs
+  const above = ({ legR, legL, body }) => body.y - stalk(body.lean, angles(legR)[0] + body.lean, angles(legL)[0] + body.lean).body.y;
+  for (const [name, { four, seconds }] of Object.entries(MOVES)) {
+    if (!four) continue;
+    let highest = 0;
+    for (let at = 0; at < seconds; at += 0.01) {
+      const pose = movePose(name, at, start, end, weapon);
+      const now = above(pose);
+      assert.ok(now > -1e-6, `${name} is in the floor at ${at.toFixed(2)}`);
+      highest = Math.max(highest, now);
+    }
+    assert.ok(name === "pounce" ? highest > 1 : highest < 0.35, `${name}: ${highest}`);
   }
 });
 

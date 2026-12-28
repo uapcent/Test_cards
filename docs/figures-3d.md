@@ -421,8 +421,8 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `brute` | Low and wide; stamps, beats its chest and roars. |
 | `hyper` | Never still: bounces, runs on the spot, taps a foot, darts to the sides. For speedsters. |
 | `robot` | Moves one motor at a time, stops dead, and gets stuck now and then. |
-| `waddle` | Walks on the spot, rocking from one short leg to the other. For one built from bricks. |
-| `wise` | Hands together, nods. |
+| `waddle` | Rocks along from one short leg to the other, stops short, looks about and hops. For one built from bricks. |
+| `wise` | Upright, hands folded: strokes a beard, raises a finger, bows. |
 | `still` | Does not move, like a statue. |
 
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
@@ -436,11 +436,11 @@ motion nobody moves.
   through every stance and move to see that the head stays on.
 - Bigfigs such as the Hulk, and some droids, have arms that are part of the body, so theirs do not move; the waist and the legs have to tell it.
 - *Timing* on `#/figures-3d` holds each pose for two or three pictures of a film, as in a brickfilm (`src/lib/figureTiming.js`). The browser remembers it
-  for every page. The site itself is `smooth` until `TIMING` there says otherwise.
+  for every page. The site itself is `smooth` until `TIMING` there says otherwise: fast blows and turns take only a few tenths of a second, and are easier to follow like that.
 
-The animations are being redone in batches. `#/animations`, a **temporary** local page, shows those of a batch side by side, as they were and as they are now.
-Drafts of the later ones are in `src/pages/editor/animations/drafts/`, which nothing uses. When the last batch is done, that whole folder goes, with its line
-in `src/App.jsx`, `apply` in `stage.js` and this paragraph.
+- A move is a list of poses in `poses.js` with the moment each is reached. The figure swings through them in the same way, and hops back. **A blow
+  lands 0.3 seconds after it began**, because the sounds and whoever falls by it on Versus go by that. Guns go off by `SHOTS` in
+  `shiningItems.js`, repulsors by `GOES_OFF` in `jets.js`; the tests see to both. Whoever is hit staggers, and whoever comes on the board lands with a fist on the floor.
 
 ### With a weapon
 
@@ -449,26 +449,30 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 
 | `use` | Stands | Attacks |
 | --- | --- | --- |
-| `blade` | With it upright in front, and tries its weight now and then. | Cuts, stabs, kicks. |
-| `gun` | Aims, and lowers it now and then to look around. | Shoots twice, from its place. |
-| `hip` | A gun that goes through the hand like a sword, so it is level with the arm back: low at the side. | Shoots twice from the hip, from its place. |
-| `bow` | Draws it now and then. | Draws and lets go, from its place. |
-| `polearm` | With it upright beside them. | Stabs, sweeps. |
-| `double` | A blade at each end: across the body, and spun now and then. | Spins it like a propeller, turns round with it. |
-| `heavy` | With it over the shoulder: axes, hammers, scythes, whips. | Jumps and smashes, sweeps. |
-| `magic` | Holds it up, floating. | Casts, from its place. |
-| `throw` | Spins it in the hand. | Throws, from its place; it stays in the hand. |
-| `shield` | Behind it, for who has nothing else. | Bashes, kicks. |
-| `none` | No weapon, such as a cup: its owner stands in their own way. | As with empty hands. |
+| `blade` | En garde, light on its feet: steps closer, raises it high and cuts, looks behind. | Cuts from high to low, stabs in one long lunge, kicks from a leap. |
+| `gun` | Aims to one side and the other, ducks, and waits with the barrel up. | Shoots twice, from its place, thrown back each time; then the barrel goes up. |
+| `hip` | A gun that goes through the hand like a sword, so it is level with the arm back: low at the side. It kicks, and drags its owner from side to side. | Shoots twice from the hip, from its place, and can hardly hold it. |
+| `bow` | Takes an arrow from the back, draws, lets go, and looks where it went. | Draws to the cheek and lets go, from its place. |
+| `polearm` | A sentry with it upright: looks about, leans on it, and lowers the point. | Stabs, sweeps. |
+| `double` | A blade at each end: low and wide behind it, whirls it, and turns right round. | Drives it into them like a wheel, turns round low with it. |
+| `heavy` | With it over the shoulder: axes, hammers, scythes, whips. It weighs: nearly falls over backwards, and wipes the forehead. | Leaps and smashes, cuts. |
+| `magic` | Conducts with both hands, gathers it low, and lets it loose. | Gathers it behind the head and lets it go, from its place. Two hands full of light push straight ahead. |
+| `throw` | Spins it in the hand, pretends to throw it, and hides it behind the back. | From its place, and it leaves the hand: batarangs and shuriken one after another (`volley`), a boomerang comes back and is caught (`fetch`), anything else goes in a high arc and the next one comes from behind the back (`throw`). Dynamite goes off where it lands. |
+| `shield` | Behind it, for who has nothing else: peeps out on both sides, knocks on it, shows itself. | Rams them with the shoulder and shoves, kicks. |
+| `none` | No weapon, such as a cup: its owner stands in their own way. | As with empty hands: a jab and a punch, a kick, and for ninja spinjitzu. |
 
+- They cheer by what they hold too: `raise` thrusts a blade, a bow, a hammer or an axe into the sky, `hoist` thumps the floor twice with a spear and lifts it
+  over the head, `flourish` whirls a blade with two ends overhead, and `salute` goes to attention with a gun up. All others leap for joy (`cheer`). A ninja built
+  from a pack does `twirl` instead, which ends on one leg. The show of a pack looks at whoever it built for 2.3 seconds (`ADMIRE` in `BuildShow.jsx`), so a cheer has to be shorter.
 - With two different weapons they fight with the right one, unless that is only a shield.
 - Each can stand in its own way instead: *Stands by its* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
   in its line of `data/held-items.yaml`. The flying ones keep flying unless it says `idle: weapon`. That is only for while nothing
   happens: attacks, blocks and cheers always go by what they hold.
 - Whoever has no arms to move, like the battle droids, ignores it.
-- General Grievous has moves of his own, `four-blade`, as long as he has a blade on each side. He prowls, bowed, with the outer blades going round
-  now and then, and has to cough. He attacks with `buzzsaw`, `crosscut` and `pounce`, blocks with `cage` and cheers with `gloat`. These are marked `four`
-  in `poses.js`, where `stalk` keeps his feet on the floor however far he bows. With anything else in his hands he does what others do with it, with his first arms.
+- General Grievous has moves of his own, `four-blade`, as long as he has a blade on each side. He prowls, bowed, crouches and rears up with the outer
+  blades going round, and then has to cough. He attacks with `buzzsaw` (step by step, lower each time, with the outer blades as saws: `whirls`),
+  `crosscut` (all four open like claws, shut, and torn open again) and `pounce` (leaps, and lands like a spider); blocks with `cage`, and cheers with `gloat`, where he laughs
+  until he coughs. These are marked `four` in `poses.js`, where `stalk` keeps his feet on the floor however far he bows, also between two poses. With anything else in his hands he does what others do with it, with his first arms.
 - The stances and which moves belong to a `use` are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
   `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
   arms for a weapon in each, and keeps a shield in front.
@@ -483,7 +487,7 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 - `figures.js` loads models and makes the standing cutouts.
 - `poses.js` has the poses and the moves, as angles per bone; `motion.js` goes from one pose to another, and `joints.js` puts them on a figure.
 - `hoses.js` bends the hoses from the hands to the back.
-- `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `shots.js` what guns
+- `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `throws.js` what is thrown: which item is thrown in which way (`THROWN`) and how each flies (`FLIGHTS`), `shots.js` what guns
   shoot, and `glow.js` what they all need.
 - `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too.
 - `build.js` builds a figure out of its pieces.

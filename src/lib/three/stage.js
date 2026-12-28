@@ -8,10 +8,11 @@ import { atLeast, figureTiming, heldAt, TIMINGS } from "../figureTiming.js";
 import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
 import { burnJets, douseJets, lightJets } from "./jets.js";
-import { applyPose, movePose } from "./poses.js";
+import { applyPose, movePose, unturned } from "./poses.js";
 import { spinPropellers } from "./propellers.js";
 import { igniteSabers, swingSabers, switchOffSabers } from "./sabers.js";
 import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
+import { putDown, takeUp, throwThings } from "./throws.js";
 import { liftVisors } from "./visors.js";
 import { idleOf } from "./weapons.js";
 
@@ -69,8 +70,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted, power, turned }, and `apply` where the poses are put
-  // on it in another way, to compare
+  // actor: { figure, idle, since, seed, move, began, pose, last, hold, shows, until, lifted, power, turned }, and `apply` and `moves` where the
+  // poses are put on it, or its moves are made, in another way, to compare
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
@@ -100,7 +101,6 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     const seconds = timer.getElapsed();
     const [idling, moving] = TIMINGS[figureTiming.get().timing] ?? TIMINGS.smooth;
     for (const actor of actors) {
-      const { apply = applyPose } = actor;
       actor.since ??= seconds;
       // only the figures are held: the camera, the light and what they shoot go on
       const posed = since => Math.max(0, heldAt(seconds, actor.move ? moving : atLeast(idling, actor.idle.fast)) - since);
@@ -114,7 +114,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       } else {
         actor.last = rest;
       }
-      apply(actor.figure, pose);
+      applyPose(actor.figure, pose);
+      actor.pose = pose;
       noteMove(actor, seconds);
       turnSkull(actor, timer.getDelta(), calm);
       liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
@@ -122,6 +123,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       burnJets(actor, seconds, timer.getDelta(), calm);
       swingSabers(actor, seconds, timer.getDelta(), calm);
       fireGuns(actor, seconds);
+      throwThings(actor, seconds);
     }
     for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
     controls.update();
@@ -165,13 +167,15 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       lightJets(figure);
       igniteSabers(figure);
       loadGuns(figure);
+      takeUp(figure);
       const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0, power: 0, turned: 0 };
       actors.add(actor);
       return actor;
     },
     play(actor, move) {
       if (calm) return;
-      Object.assign(actor, { move, began: null });
+      // one that comes during another goes on from where that was
+      Object.assign(actor, { move, began: null, last: actor.pose && unturned(actor.pose) });
     },
     remove(actor) {
       actors.delete(actor);
@@ -179,6 +183,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       douseJets(actor.figure);
       switchOffSabers(actor.figure);
       unloadGuns(actor.figure);
+      putDown(actor.figure);
       forgetHoses(actor.figure);
     },
     breakApart(actor) {
@@ -187,6 +192,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       douseJets(actor.figure);
       switchOffSabers(actor.figure);
       unloadGuns(actor.figure);
+      putDown(actor.figure);
       const { root, bones, body } = actor.figure;
       root.updateMatrixWorld(true);
       // children first, or a leg would leave with the hips it hangs from
@@ -233,6 +239,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         douseJets(figure);
         switchOffSabers(figure);
         unloadGuns(figure);
+        putDown(figure);
       }
       watcher.disconnect();
       timer.dispose();
