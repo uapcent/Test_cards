@@ -185,6 +185,10 @@ Delete it once ldraw.org has the part.
 BrickLink lists no parts for a few figures. `partList` on the figure gives them, each with its `id`, `colour` and `name` as
 BrickLink would have them. A part it has no number for can have one of its own, with a `file` drawn by us, as `trn102a` has for his face.
 
+Stan Lee (`stanlee01`) was never made, so there is not even a photo. His parts have numbers of ours, such as `3626pb0lee1`, and their prints are
+only in `source_images/figures_3d/`, drawn by us after how he looks in the game. A number of ours needs a digit after the `pb`, or it is taken for a part without a print.
+His hair is half white: `inside` can also colour what is `under` a line on both sides.
+
 ### Correcting a print
 
 On `#/figures-3d`, *Fix*, *Textures: Show them* gives the front and the back of each part with a print

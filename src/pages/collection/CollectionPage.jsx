@@ -37,7 +37,7 @@ const Tile = memo(function Tile({ character, selected, tabIndex, index, onPrevie
       data-tick
       data-sound="none"
       aria-pressed={selected}
-      aria-label={`${character.name}, ${character.ownedCount} of ${character.variants.length} owned${character.replica ? ", replica" : ""}`}
+      aria-label={`${character.name}, ${haveOf(character)}${character.replica ? ", replica" : ""}`}
       onFocus={() => onPreview(character.id)}
       onBlur={() => onPreview(null)}
       onClick={() => onOpen(character.id)}
@@ -50,6 +50,9 @@ const Tile = memo(function Tile({ character, selected, tabIndex, index, onPrevie
     </button>
   );
 });
+
+// How many of someone's figures you have, in words
+const haveOf = character => (character.digital ? "only in the video games" : `${character.ownedCount} of ${character.ownable} owned`);
 
 const countOf = key => {
   const { ownedVariants, totalVariants } = themesByKey.get(key) ?? {
@@ -90,7 +93,7 @@ export default function CollectionPage() {
       const chosen = charactersById.get(id);
       show({ figure: id });
       // the sheet makes the same sound itself, when it comes up
-      if (wide) picked({ id: variantOf(chosen).brickLinkId, name: chosen.name }, chosen.ownedCount);
+      if (wide) picked({ id: variantOf(chosen).brickLinkId, name: chosen.name }, chosen.ownedCount || chosen.digital);
       else setSheet(true);
     },
     [wide]
@@ -99,7 +102,7 @@ export default function CollectionPage() {
   const changeVariant = useCallback(
     index => {
       const variant = character.variants[index];
-      if (wide) picked({ id: variant.brickLinkId, name: character.name }, variant.owned);
+      if (wide) picked({ id: variant.brickLinkId, name: character.name }, variant.owned || variant.digital);
       showVariant(character.id, index);
     },
     [character, wide]
@@ -146,7 +149,7 @@ export default function CollectionPage() {
                     <h3>
                       {name}
                       <small>
-                        {characters.reduce((sum, entry) => sum + entry.ownedCount, 0)} / {characters.reduce((sum, entry) => sum + entry.variants.length, 0)} owned
+                        {characters.reduce((sum, entry) => sum + entry.ownedCount, 0)} / {characters.reduce((sum, entry) => sum + entry.ownable, 0)} owned
                       </small>
                     </h3>
                   )}
@@ -180,7 +183,7 @@ export default function CollectionPage() {
       <KeyHints hints={[["Arrows", "Move"], ["Enter", "Choose"], ["Q E", "Theme"]]}>
         {named && (
           <>
-            <b>{named.name}</b>{named.variants.length === 1 && named.variants[0].label && `, ${named.variants[0].label}`} · {named.themeName}{named.section && `, ${named.section}`} · {named.ownedCount} of {named.variants.length} owned
+            <b>{named.name}</b>{named.variants.length === 1 && named.variants[0].label && `, ${named.variants[0].label}`} · {named.themeName}{named.section && `, ${named.section}`} · {haveOf(named)}
           </>
         )}
       </KeyHints>

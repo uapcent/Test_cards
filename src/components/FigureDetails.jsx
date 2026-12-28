@@ -62,15 +62,17 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
         </span>
         <Title className={character.name.length > 18 ? styles.long : undefined}>{character.name}</Title>
         <span className={styles.owned}>
-          <span className={styles.bars} aria-hidden="true">
-            {character.variants.map(each => <i key={each.id} className={each.owned ? styles.have : undefined} />)}
-          </span>
-          {several ? `${character.ownedCount} of ${character.variants.length} owned` : variant.owned ? "Owned" : "Not owned"}
+          {!character.digital && (
+            <span className={styles.bars} aria-hidden="true">
+              {character.variants.filter(each => !each.digital).map(each => <i key={each.id} className={each.owned ? styles.have : undefined} />)}
+            </span>
+          )}
+          {character.digital ? "Only in the video games" : several ? `${character.ownedCount} of ${character.ownable} owned` : variant.owned ? "Owned" : "Not owned"}
         </span>
         {character.appears && <Appearances appears={character.appears} />}
       </header>
 
-      <div className={`${styles.stage}${variant.owned ? "" : ` ${styles.missing}`}${variant.hasCutout ? "" : ` ${styles.photo}`}`}>
+      <div className={`${styles.stage}${variant.owned || variant.digital ? "" : ` ${styles.missing}`}${variant.hasCutout ? "" : ` ${styles.photo}`}`}>
         {variant.hasImage ? (
           <span key={variant.id} className={`${styles.figure}${standing ? ` ${styles.away}` : ""}`} style={{ "--figure-scale": variant.scale }}>
             <img src={variant.cutout} alt={`${character.name}, ${variant.label || "standard"}`} />
@@ -110,7 +112,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
                 <button type="button" aria-pressed={index === variantIndex} data-tick data-sound="none" onClick={() => onVariant(index)}>
                   <span>{each.label || "Standard"}</span>
                   {each.wishlist && <Icon name="star" size={15} title="On the wishlist" />}
-                  {!each.owned && <Icon name="lock" size={16} title="Not owned" />}
+                  {!each.owned && !each.digital && <Icon name="lock" size={16} title="Not owned" />}
                 </button>
               </li>
             ))}
@@ -122,7 +124,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
         <dl className={styles.facts}>
           {!several && variant.label && <Fact name="Version">{variant.label}</Fact>}
           <Fact name="Status">
-            {variant.owned ? "Owned" : "Not owned"}
+            {variant.digital ? "Never made as a figure" : variant.owned ? "Owned" : "Not owned"}
             {variant.wishlist && ", on the wishlist"}
           </Fact>
           {variant.replica && <Fact name="Kind">Replica, not official LEGO</Fact>}

@@ -261,7 +261,7 @@ export default function PackOpening({ pack, booster, contents }) {
               {TIER_INFO[current.tier].label}
             </span>
             <span className="stage__owned">
-              {current.card.owned ? <><Icon name="star" size={13} /> In your collection</> : "Not in your collection yet"}
+              {current.card.owned ? <><Icon name="star" size={13} /> In your collection</> : current.card.digital ? "Only in the video games" : "Not in your collection yet"}
             </span>
           </>
         ) : (

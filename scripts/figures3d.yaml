@@ -155,6 +155,8 @@ visors:
 #   also     more LDraw files for the same part: file, colour (a name from above), on, turn, move
 #   inside   a corner of it in another colour, as glasses in one piece with the hair: colour, and the box
 #            it is in, from and to, in the units of LDraw's file
+#            Or what is below a line on both sides, like white temples: under, the points of that line as
+#            [z, y] from the front to the back, and beyond, how far from the middle it starts
 #   photo    the BrickLink part whose photo has the print, for a skull that is not a plain head
 #   photoCorners  for a torso photographed from above, below or the side: the corners of its flat
 #            front in the photo (top left, top right, bottom right, bottom left), then of its back.
@@ -652,6 +654,16 @@ figures:
   sh0461: { add: [{ file: hawkwings.dat, colour: Pearl Gold }] }       # drawn by us, they are in the picture only
   # its handle in the clip at the back of his hood
   cas048: { add: [{ file: 21459.dat, colour: Black, on: head, turn: [-142.4, -90.0, 0.0], move: [6.8, 17.7, 28.4] }] }
+  # Stan Lee is only in the video games, so BrickLink has nothing of him. His prints are drawn by us, after how he
+  # looks there, and are in source_images/figures_3d/. The line in his hair follows a groove of the mould
+  stanlee01:
+    parts:
+      "64798": { inside: { colour: White, beyond: 9, under: [[-9, 2.2], [-7, 1.2], [-4, -0.6], [-1, -1.5], [1, -1.7], [3.4, -1.2], [6, -0.3], [11.7, 2.8], [15.2, 4.5], [20, 7]] } }
+    partList:
+      - { id: "64798", colour: Light Bluish Gray, name: "Minifigure, Hair Swept Back with Widow's Peak with White Sides" }
+      - { id: 3626pb0lee1, colour: Light Nougat, name: "Minifigure, Head Dual Sided Gray Eyebrows and Moustache, Gold Glasses with Tinted Lenses, Open Smile / Closed Mouth" }
+      - { id: 973pb0lee1c01, colour: Tan, name: "Torso Jacket Open over White Shirt with Buttons / Tan Arms / Light Nougat Hands" }
+      - { id: 970c00pb0lee1, colour: Dark Brown, name: "Hips and Legs with Belt with Silver Buckle" }
   # the station master as a superhero: BrickLink only says that he has a red plastic cape
   trn102a:
     raise: 2

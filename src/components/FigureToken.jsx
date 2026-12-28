@@ -4,12 +4,13 @@ const STATE_LABELS = {
   owned: "owned",
   partial: "some variants owned",
   missing: "not owned",
-  unknown: "no picture yet"
+  unknown: "no picture yet",
+  digital: "only in the video games"
 };
 
 export default function FigureToken({ character, selected, tabIndex, index = 0, onPreview, onOpen }) {
   const variant = character.displayVariant;
-  const owned = `${character.ownedCount} of ${character.variants.length}`;
+  const owned = `${character.ownedCount} of ${character.ownable}`;
 
   const classes = ["token", `token--${character.state}`];
   if (selected) classes.push("token--selected");
@@ -24,7 +25,7 @@ export default function FigureToken({ character, selected, tabIndex, index = 0, 
       data-tick
       data-sound="none"
       aria-pressed={selected}
-      style={{ "--i": Math.min(index, 60), "--owned-share": `${(character.ownedCount / character.variants.length) * 100}%` }}
+      style={{ "--i": Math.min(index, 60), "--owned-share": `${(character.ownedCount / (character.ownable || 1)) * 100}%` }}
       onFocus={() => onPreview(character.id)}
       onBlur={() => onPreview(null)}
       onClick={() => onOpen(character.id)}

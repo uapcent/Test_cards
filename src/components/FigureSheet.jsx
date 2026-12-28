@@ -26,7 +26,7 @@ export default function FigureSheet({ character, variantIndex, onVariant, onClos
 
   useEffect(() => {
     const variant = character.variants[variantIndex];
-    picked({ id: variant?.brickLinkId, name: character.name }, variant?.owned);
+    picked({ id: variant?.brickLinkId, name: character.name }, variant?.owned || variant?.digital);
   }, [character, variantIndex]);
 
   return (

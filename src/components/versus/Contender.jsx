@@ -13,6 +13,7 @@ export const entryOf = ({ theme, character, variant }) => ({
   label: variant.label,
   year: variant.year,
   owned: variant.owned,
+  digital: variant.digital,
   image: variant.image,
   cutout: variant.cutout,
   hasCutout: variant.hasCutout,
@@ -85,7 +86,7 @@ export default function Contender({ entry, round, side, standing: corner, note, 
             <span className="contender__name">{entry.name}</span>
             <span className="contender__sub">
               {details}
-              {!entry.owned && (
+              {!entry.owned && !entry.digital && (
                 <span className="contender__lock">
                   <Icon name="lock" size={13} /> Not owned
                 </span>

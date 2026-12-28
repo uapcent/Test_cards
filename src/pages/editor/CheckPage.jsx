@@ -84,7 +84,7 @@ function checkVariants(rows, files, marks, ranked) {
     if (variant?.favourite && favourites.get(row.characterKey) > 1) issues.push("two-favourites");
     if (variant && typeof variant.owned !== "boolean") issues.push("no-owned");
     if (variant && !variant.year) issues.push("no-year");
-    if (variant && !variant.set) issues.push("no-set");
+    if (variant && !variant.set && !variant.digital) issues.push("no-set");
     return { ...row, id: id && !isRemote(id) ? id : null, issues };
   });
 }

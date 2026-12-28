@@ -1266,7 +1266,13 @@ class Figure:
         if inside:
             # so is what is in this box, like glasses in one piece with the hair
             middles = corners.mean(1)
-            own = ((middles > inside["from"]) & (middles < inside["to"])).all(1) & (np.abs(colours - np.array(colour)).max(1) < 1e-6)
+            if "under" in inside:
+                # or what is under a line, on both sides, like white temples
+                along, down = np.array(inside["under"], float).T
+                own = (np.abs(middles[:, 0]) > inside["beyond"]) & (middles[:, 1] > np.interp(middles[:, 2], along, down))
+            else:
+                own = ((middles > inside["from"]) & (middles < inside["to"])).all(1)
+            own &= np.abs(colours - np.array(colour)).max(1) < 1e-6
             colours[own] = self.named_colour(inside["colour"], None)
         if bone == "head" and self.raised:
             # on top of a bow tie or a collar

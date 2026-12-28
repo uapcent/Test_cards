@@ -59,6 +59,7 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | `owned` | Whether you have it. Always written out. |
 | `wishlist` | Optional; marks it with a star. |
 | `replica` | Optional. The figure is not official LEGO: either a lesser copy of a real figure (the Dungeons & Dragons and Tudor Corner ones) or a design of its own (the Fantastic Four). Both kinds are one flag, since what matters is that it isn't LEGO. Drawn with a dashed lilac ring and a lilac warning mark. It was called `defective` until the sets work; the 14 figures that had it were renamed. |
+| `digital` | Optional. The figure is only in the video games and was never made, like Stan Lee. It has a code of ours in `image` (`stanlee01`), so there is no link to BrickLink, and it counts neither as owned nor as missing. Its picture is drawn from its 3D model. |
 | `year` | Optional release year. |
 | `set` | Optional link to the set or figure on BrickLink. |
 | `description` | Optional. The part of a long name that does not fit in the label: `Hammerhead - Space Suit` next to the label `Mark 45`. Shown with the figure's details. |

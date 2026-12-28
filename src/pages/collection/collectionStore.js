@@ -14,7 +14,7 @@ export const show = store.set;
 export const FILTERS = [
   { key: "all", label: "All", matches: () => true },
   { key: "owned", label: "Owned", matches: character => character.ownedCount > 0 },
-  { key: "missing", label: "Not owned", matches: character => character.ownedCount < character.variants.length },
+  { key: "missing", label: "Not owned", matches: character => character.ownedCount < character.ownable },
   { key: "wishlist", label: "Wishlist", matches: character => character.wishlist }
 ];
 

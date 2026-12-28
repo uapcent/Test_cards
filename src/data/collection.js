@@ -42,7 +42,9 @@ function buildVariant(raw, characterId, index) {
     cutout: localId ? `${CUTOUTS}${localId}.webp` : resolveImage(image),
     hasCutout: !!localId,
     brickLinkId: localId,
-    catalogUrl: localId ? catalogUrl(localId) : null,
+    // someone who is only in the video games has a code of ours, which BrickLink does not know
+    catalogUrl: localId && !raw.digital ? catalogUrl(localId) : null,
+    digital: !!raw.digital,
     owned: !!raw.owned,
     wishlist: !!raw.wishlist,
     // not official LEGO: a lesser copy of a real figure, or a design of its own (see
@@ -76,6 +78,8 @@ function buildCharacter(raw, themeKey, themeName, index) {
   const id = `${themeKey}-${index}`;
   const variants = raw.variants.map((variant, i) => buildVariant(variant, id, i));
   const ownedCount = variants.filter(variant => variant.owned).length;
+  // how many there are to own: what was never made does not count
+  const ownable = variants.filter(variant => !variant.digital).length;
   const withImage = variants.find(variant => variant.hasImage);
   const displayVariant = pickDisplayVariant(variants);
 
@@ -90,6 +94,8 @@ function buildCharacter(raw, themeKey, themeName, index) {
     appears: raw.appears ?? null,
     variants,
     ownedCount,
+    ownable,
+    digital: ownable === 0,
     // Shown on the token or tile, and the one a page starts on
     displayVariant,
     displayIndex: variants.indexOf(displayVariant),
@@ -98,11 +104,13 @@ function buildCharacter(raw, themeKey, themeName, index) {
     replica: variants.some(variant => variant.replica),
     state: !withImage
       ? "unknown"
-      : ownedCount === 0
-        ? "missing"
-        : ownedCount < variants.length
-          ? "partial"
-          : "owned"
+      : ownable === 0
+        ? "digital"
+        : ownedCount === 0
+          ? "missing"
+          : ownedCount < ownable
+            ? "partial"
+            : "owned"
   };
 }
 
@@ -111,7 +119,7 @@ export const themes = themeIndex.map(theme => {
   if (!characters) throw new Error(`No data file for theme ${theme.key}`);
 
   const built = characters.map((character, i) => buildCharacter(character, theme.key, theme.name, i));
-  const variants = built.flatMap(character => character.variants);
+  const variants = built.flatMap(character => character.variants).filter(variant => !variant.digital);
 
   return {
     ...theme,

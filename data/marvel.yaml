@@ -344,3 +344,9 @@
   variants:
     - image: sh0109
       owned: true
+- name: Stan Lee
+  variants:
+    - image: stanlee01
+      digital: true
+      owned: false
+      source: LEGO Marvel Super Heroes

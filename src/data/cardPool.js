@@ -151,6 +151,7 @@ function buildPool() {
       year: variant.year,
       bricklinkId: variant.brickLinkId,
       owned: variant.owned,
+      digital: variant.digital,
       themeKey: theme.key,
       themeName: theme.name,
       // what the card looks like: its sub-theme's icon, colour and backdrop, and
