@@ -84,6 +84,8 @@ function buildCharacter(raw, themeKey, themeName, index) {
     themeKey,
     themeName,
     name: raw.name,
+    // the part of its theme it is listed under, if that is divided
+    section: raw.section ?? null,
     // where they appear, for Star Wars: see appearances.js
     appears: raw.appears ?? null,
     variants,
@@ -120,6 +122,20 @@ export const themes = themeIndex.map(theme => {
     totalVariants: variants.length
   };
 });
+
+// Characters by the section of their theme, in the order these come: [{ name, characters }].
+// A theme that is not divided is one section without a name, and in one that is, whoever has
+// none comes last.
+export function sectionsOf(list) {
+  const sections = new Map();
+  for (const character of list) {
+    if (!sections.has(character.section)) sections.set(character.section, []);
+    sections.get(character.section).push(character);
+  }
+  const named = [...sections].filter(([name]) => name).map(([name, characters]) => ({ name, characters }));
+  if (sections.has(null)) named.push({ name: named.length ? "Others" : null, characters: sections.get(null) });
+  return named;
+}
 
 export const themesByKey = new Map(themes.map(theme => [theme.key, theme]));
 

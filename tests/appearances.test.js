@@ -22,3 +22,13 @@ test("the marks of the book are always shown, and a sequel only for who is in it
   assert.deepEqual(marksOf(["I", "CW"]).filter(each => each.on).map(each => each.mark), ["I", "CW"]);
   assert.deepEqual(marksOf(["VII"]).map(each => each.mark), [...book.slice(0, 6), "VII", "CW", "EU"]);
 });
+
+test("the Star Wars characters are under a trilogy they appear in, or under none", () => {
+  const trilogies = { "Prequel Trilogy": ["I", "II", "III", "CW"], "Original Trilogy": ["IV", "V", "VI"] };
+  const characters = loadCharacters(loadThemes().find(theme => theme.key === "star-wars"));
+  for (const { name, section, appears } of characters) {
+    if (section === undefined) continue;
+    assert.ok(trilogies[section], `${name}: ${section}`);
+    if (appears) assert.ok(appears.some(mark => trilogies[section].includes(mark)), name);
+  }
+});

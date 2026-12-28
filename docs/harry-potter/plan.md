@@ -44,7 +44,8 @@ Take them through steps 3 to 7 before doing the rest. Pale and white figures are
 **3. Data,** in `data/harry-potter.yaml`. First the 99 new ones of Years 1-4, then the 78 that only Years 5-7 has, then the 9.
 
 - In the order of the lists, which is close to the game's.
-- Each outfit is a character of its own with the name repeated, as [data-model.md](../data-model.md) asks. The outfit goes in `label`
+- Each outfit is a character of its own with the name repeated. (Changed later: they are now variants of one character for each
+  `section`, Years 1-4 and Years 5-7; see [data-model.md](../data-model.md#characters-versus-variants).) The outfit goes in `label`
   and the film in `source`:
 
   ```yaml

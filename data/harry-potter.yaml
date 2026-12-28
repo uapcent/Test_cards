@@ -1,22 +1,10 @@
 - name: Harry Potter
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp314
       owned: true
       scale: child
-    - label: Lego Dimensions
-      image: dim036
-      owned: true
-- name: Harry Potter
-  variants:
-    - label: Blue Shirt
-      image: hp059
-      owned: false
-      year: 2004
-      source: Prisoner of Azkaban
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp059
-- name: Harry Potter
-  variants:
     - label: Hogwarts Robe, Black Tie
       image: hp470
       owned: false
@@ -24,8 +12,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp470
       scale: child
-- name: Harry Potter
-  variants:
     - label: Quidditch, White Legs
       image: hp138
       owned: false
@@ -33,8 +19,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp138
       scale: child
-- name: Harry Potter
-  variants:
     - label: Pyjamas
       image: colhp15
       owned: false
@@ -42,8 +26,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp15
       scale: child
-- name: Harry Potter
-  variants:
     - label: Disguised as Goyle
       image: hp285
       owned: false
@@ -51,67 +33,13 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp285
       scale: child
-- name: Harry Potter
-  variants:
-    - label: Dragon Task
-      image: hp176
-      owned: false
-      year: 2019
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp176
-- name: Harry Potter
-  variants:
-    - label: Lake Task
-      image: hp413
-      owned: false
-      year: 2023
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp413
-- name: Harry Potter
-  variants:
-    - label: Maze Task
-      image: hp195
-      owned: false
-      year: 2019
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp195
-- name: Harry Potter
-  variants:
-    - label: Yule Ball
-      image: hp184
-      owned: false
-      year: 2019
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp184
-- name: Harry Potter
-  variants:
-    - label: Gryffindor Robe, Older
-      image: hp300
-      owned: false
-      year: 2021
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp300
-- name: Harry Potter
-  variants:
-    - label: Slughorn's Party
-      image: hp232
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp232
-- name: Harry Potter
-  variants:
-    - label: Brown Jacket
-      image: hp597
-      owned: false
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp597
 - name: Ron Weasley
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp283
       owned: true
-- name: Ron Weasley
-  variants:
+      scale: child
     - label: Hogwarts Robe, Black Tie
       image: hp319
       owned: false
@@ -119,8 +47,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp319
       scale: child
-- name: Ron Weasley
-  variants:
     - label: Disguised as Crabbe
       image: hp287
       owned: false
@@ -128,31 +54,8 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp287
       scale: child
-- name: Ron Weasley
-  variants:
-    - label: Yule Ball
-      image: hp185
-      owned: false
-      year: 2019
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp185
-- name: Ron Weasley
-  variants:
-    - label: Red Sweater
-      image: hp214
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp214
-- name: Ron Weasley
-  variants:
-    - label: Disguised as Dragomir Despard
-      image: hp447
-      owned: false
-      year: 2023
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp447
 - name: Hermione Granger
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp315
@@ -160,8 +63,6 @@
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp315
       scale: child
-- name: Hermione Granger
-  variants:
     - label: Hogwarts Robe, Black Tie
       image: hp378
       owned: false
@@ -169,8 +70,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp378
       scale: child
-- name: Hermione Granger
-  variants:
     - label: Cat Face
       image: hp617
       owned: false
@@ -178,45 +77,8 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp617
       scale: child
-- name: Hermione Granger
-  variants:
-    - label: Grey Sweater
-      image: hp121
-      owned: false
-      year: 2011
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp121
-- name: Hermione Granger
-  variants:
-    - label: Yule Ball
-      image: hp186
-      owned: false
-      year: 2019
-      source: Goblet of Fire
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp186
-- name: Hermione Granger
-  variants:
-    - label: Gryffindor Robe, Older
-      image: hp656
-      owned: false
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp656
-- name: Hermione Granger
-  variants:
-    - label: Slughorn's Party
-      image: hp225
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp225
-- name: Hermione Granger
-  variants:
-    - label: Scarf
-      image: hp588
-      owned: false
-      year: 2025
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp588
 - name: Albus Dumbledore
+  section: Years 1-4
   variants:
     - label: Lavender Robe
       image: hp643
@@ -225,26 +87,27 @@
       source: Order of the Phoenix
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp643
 - name: Minerva McGonagall
+  section: Years 1-4
   variants:
     - label: Dark Green Robe
       image: hp274
       owned: false
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp274
-- name: Minerva McGonagall
-  variants:
     - label: Robe over Blue Dress
       image: hp293
       owned: false
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp293
 - name: Severus Snape
+  section: Years 1-4
   variants:
     - image: hp266
       owned: false
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp266
 - name: Rubeus Hagrid
+  section: Years 1-4
   variants:
     - image: hp144
       owned: false
@@ -252,6 +115,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp144
       scale: 1.225
 - name: Mad-Eye Moody
+  section: Years 1-4
   variants:
     - label: Nougat Jacket
       image: hp329
@@ -259,8 +123,6 @@
       year: 2022
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp329
-- name: Mad-Eye Moody
-  variants:
     - label: Brown Jacket
       image: hp642
       owned: false
@@ -268,6 +130,7 @@
       source: Order of the Phoenix
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp642
 - name: Quirinus Quirrell
+  section: Years 1-4
   variants:
     - image: hp146
       owned: false
@@ -275,6 +138,7 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp146
 - name: Remus Lupin
+  section: Years 1-4
   variants:
     - label: Olive Green Suit
       image: hp603
@@ -282,14 +146,13 @@
       year: 2026
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp603
-- name: Remus Lupin
-  variants:
     - label: Grey Cardigan
       image: hp420
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp420
 - name: Madam Hooch
+  section: Years 1-4
   variants:
     - label: Dark Blue Outfit
       image: hp296
@@ -297,14 +160,13 @@
       year: 2021
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp296
-- name: Madam Hooch
-  variants:
     - label: Large Whistle
       image: hp541
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp541
 - name: Gilderoy Lockhart
+  section: Years 1-4
   variants:
     - label: Lilac Suit
       image: hp243
@@ -312,8 +174,6 @@
       year: 2020
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp243
-- name: Gilderoy Lockhart
-  variants:
     - label: Green Suit
       image: hp028
       owned: false
@@ -321,18 +181,21 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp028
 - name: Madam Pomfrey
+  section: Years 1-4
   variants:
     - image: hp325
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp325
 - name: Madam Pince
+  section: Years 1-4
   variants:
     - image: hp355
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp355
 - name: Pomona Sprout
+  section: Years 1-4
   variants:
     - image: hp270
       owned: false
@@ -340,6 +203,7 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp270
 - name: Sybill Trelawney
+  section: Years 1-4
   variants:
     - image: hp332
       owned: false
@@ -347,18 +211,21 @@
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp332
 - name: Aurora Sinistra
+  section: Years 1-4
   variants:
     - image: hp310
       owned: false
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp310
 - name: Septima Vector
+  section: Years 1-4
   variants:
     - image: hp485
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp485
 - name: Filius Flitwick
+  section: Years 1-4
   variants:
     - label: Olive Green Suit
       image: hp524
@@ -366,37 +233,21 @@
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp524
       scale: child
-- name: Horace Slughorn
-  variants:
-    - label: Orange Jacket
-      image: hp230
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp230
-- name: Dolores Umbridge
-  variants:
-    - label: Pink Dress
-      image: hp648
-      owned: false
-      year: 2026
-      source: Order of the Phoenix
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp648
 - name: Argus Filch
+  section: Years 1-4
   variants:
     - label: Brown Coat
       image: hp621
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp621
-- name: Argus Filch
-  variants:
     - label: Printed Legs
       image: hp353
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp353
 - name: Neville Longbottom
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp299
@@ -404,8 +255,6 @@
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp299
       scale: child
-- name: Neville Longbottom
-  variants:
     - label: Teddy Bear Pyjamas
       image: hp555
       owned: false
@@ -413,30 +262,8 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp555
       scale: child
-- name: Neville Longbottom
-  variants:
-    - label: Gryffindor Robe, Older
-      image: hp398
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp398
-- name: Neville Longbottom
-  variants:
-    - label: Grey Cardigan
-      image: hp566
-      owned: false
-      year: 2025
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp566
-- name: Neville Longbottom
-  variants:
-    - label: Waiter at Slughorn's Party
-      image: hp228
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp228
 - name: Ginny Weasley
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp305
@@ -445,23 +272,8 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp305
       scale: child
-- name: Fred Weasley
-  variants:
-    - label: Joke Shop
-      image: hp433
-      owned: false
-      year: 2023
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp433
-- name: George Weasley
-  variants:
-    - label: Joke Shop
-      image: hp435
-      owned: false
-      year: 2023
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp435
 - name: Percy Weasley
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp375
@@ -469,6 +281,7 @@
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp375
 - name: Seamus Finnigan
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp491
@@ -477,6 +290,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp491
       scale: child
 - name: Dean Thomas
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp557
@@ -485,6 +299,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp557
       scale: child
 - name: Colin Creevey
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp304
@@ -494,6 +309,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp304
       scale: child
 - name: Lee Jordan
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp441
@@ -502,43 +318,29 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp441
       scale: child
 - name: Parvati Patil
+  section: Years 1-4
   variants:
     - label: Gryffindor Robe
       image: hp334
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp334
-- name: Parvati Patil
-  variants:
     - label: Yule Ball
       image: hp261
       owned: false
       year: 2020
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp261
-- name: Lavender Brown
-  variants:
-    - label: Aqua Cardigan
-      image: hp432
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp432
 - name: Oliver Wood
+  section: Years 1-4
   variants:
     - label: Quidditch
       image: hp137
       owned: false
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp137
-- name: Katie Bell
-  variants:
-    - label: Black Legs
-      image: hp581
-      owned: false
-      year: 2025
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp581
 - name: Angelina Johnson
+  section: Years 1-4
   variants:
     - label: Quidditch
       image: hp397
@@ -546,6 +348,7 @@
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp397
 - name: Alicia Spinnet
+  section: Years 1-4
   variants:
     - label: Quidditch
       image: hp575
@@ -553,11 +356,12 @@
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp575
 - name: Draco Malfoy
+  section: Years 1-4
   variants:
-    - image: hp254
+    - label: Slytherin Robe
+      image: hp254
       owned: true
-- name: Draco Malfoy
-  variants:
+      scale: child
     - label: Hogwarts Robe, Black Tie
       image: hp321
       owned: false
@@ -565,37 +369,8 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp321
       scale: child
-- name: Draco Malfoy
-  variants:
-    - label: Quidditch
-      image: hp548
-      owned: false
-      year: 2024
-      source: Chamber of Secrets
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp548
-- name: Draco Malfoy
-  variants:
-    - label: Slytherin Robe, Older
-      image: hp616
-      owned: false
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp616
-- name: Draco Malfoy
-  variants:
-    - label: Slytherin Sweater
-      image: hp221
-      owned: false
-      year: 2020
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp221
-- name: Draco Malfoy
-  variants:
-    - label: Black Suit
-      image: hp385
-      owned: false
-      year: 2022
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp385
 - name: Vincent Crabbe
+  section: Years 1-4
   variants:
     - label: Slytherin Sweater, 2002
       image: hp027
@@ -604,6 +379,7 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp027
 - name: Gregory Goyle
+  section: Years 1-4
   variants:
     - label: Slytherin Sweater
       image: hp132
@@ -611,6 +387,7 @@
       year: 2011
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp132
 - name: Marcus Flint
+  section: Years 1-4
   variants:
     - label: Quidditch
       image: hp136
@@ -618,6 +395,7 @@
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp136
 - name: Millicent Bulstrode
+  section: Years 1-4
   variants:
     - image: hp626
       owned: false
@@ -625,28 +403,8 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp626
       scale: child
-- name: Blaise Zabini
-  variants:
-    - image: hp410
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp410
-- name: Luna Lovegood
-  variants:
-    - label: Lion Hat
-      image: colhp27
-      owned: false
-      year: 2020
-      source: Half-Blood Prince
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp27
-- name: Luna Lovegood
-  variants:
-    - label: Ravenclaw Robe
-      image: hp403
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp403
 - name: Cho Chang
+  section: Years 1-4
   variants:
     - label: Ravenclaw Sweater
       image: hp263a
@@ -654,14 +412,8 @@
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp263a
       scale: child
-- name: Cho Chang
-  variants:
-    - label: Sweater without Crest
-      image: hp223
-      owned: false
-      year: 2020
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp223
 - name: Padma Patil
+  section: Years 1-4
   variants:
     - label: Yule Ball
       image: hp260
@@ -670,19 +422,15 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp260
 - name: Penelope Clearwater
+  section: Years 1-4
   variants:
     - image: hp600
       owned: false
       year: 2026
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp600
-- name: Michael Corner
-  variants:
-    - image: hp404
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp404
 - name: Ravenclaw Student
+  section: Years 1-4
   variants:
     - image: hp391
       owned: false
@@ -690,6 +438,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp391
       scale: child
 - name: Cedric Diggory
+  section: Years 1-4
   variants:
     - label: Dragon Task
       image: hp179a
@@ -697,16 +446,12 @@
       year: 2019
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp179a
-- name: Cedric Diggory
-  variants:
     - label: Lake Task
       image: hp507
       owned: false
       year: 2024
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp507
-- name: Cedric Diggory
-  variants:
     - label: Maze Task
       image: colhp12
       owned: false
@@ -714,6 +459,7 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp12
 - name: Susan Bones
+  section: Years 1-4
   variants:
     - label: Hufflepuff Sweater
       image: hp149a
@@ -721,28 +467,21 @@
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp149a
       scale: child
-- name: Susan Bones
-  variants:
-    - label: Hufflepuff Cardigan
-      image: hp406
-      owned: false
-      year: 2023
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp406
 - name: Hannah Abbott
+  section: Years 1-4
   variants:
     - label: Hufflepuff Sweater
       image: hp222
       owned: false
       year: 2020
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp222
-- name: Hannah Abbott
-  variants:
     - label: Hufflepuff Robe
       image: hp407
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp407
 - name: Justin Finch-Fletchley
+  section: Years 1-4
   variants:
     - image: hp306
       owned: false
@@ -751,6 +490,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp306
       scale: child
 - name: Ernie Macmillan
+  section: Years 1-4
   variants:
     - image: hp558
       owned: false
@@ -758,12 +498,14 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp558
       scale: child
 - name: Hufflepuff Student
+  section: Years 1-4
   variants:
     - image: hp393
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp393
 - name: Sirius Black
+  section: Years 1-4
   variants:
     - label: Azkaban, Grey Jacket
       image: hp174
@@ -771,16 +513,12 @@
       year: 2019
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp174
-- name: Sirius Black
-  variants:
     - label: Azkaban
       image: hp345
       owned: false
       year: 2022
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp345
-- name: Sirius Black
-  variants:
     - label: Olive Green Jacket
       image: hp639
       owned: false
@@ -788,18 +526,21 @@
       source: Order of the Phoenix
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp639
 - name: James Potter
+  section: Years 1-4
   variants:
     - image: colhp30
       owned: false
       year: 2020
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp30
 - name: Lily Potter
+  section: Years 1-4
   variants:
     - image: colhp29
       owned: false
       year: 2020
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp29
 - name: Arthur Weasley
+  section: Years 1-4
   variants:
     - label: Sand Green Jacket
       image: hp514
@@ -807,16 +548,12 @@
       year: 2024
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp514
-- name: Arthur Weasley
-  variants:
     - label: Cardigan
       image: hp211
       owned: false
       year: 2020
       source: Half-Blood Prince
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp211
-- name: Arthur Weasley
-  variants:
     - label: Suit
       image: hp645
       owned: false
@@ -824,6 +561,7 @@
       source: Order of the Phoenix
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp645
 - name: Molly Weasley
+  section: Years 1-4
   variants:
     - label: Floral Robe
       image: hp508
@@ -831,61 +569,13 @@
       year: 2024
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp508
-- name: Molly Weasley
-  variants:
     - label: Brown Coat
       image: hp423
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp423
-- name: Bill Weasley
-  variants:
-    - image: hp510
-      owned: false
-      year: 2024
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp510
-- name: Charlie Weasley
-  variants:
-    - image: hp511
-      owned: false
-      year: 2024
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp511
-- name: Nymphadora Tonks
-  variants:
-    - label: Lavender Hair
-      image: hp336
-      owned: false
-      year: 2022
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp336
-- name: Kingsley Shacklebolt
-  variants:
-    - label: Purple Robe
-      image: hp650
-      owned: false
-      year: 2026
-      source: Order of the Phoenix
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp650
-- name: Aberforth Dumbledore
-  variants:
-    - image: hp587
-      owned: false
-      year: 2025
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp587
-- name: Arabella Figg
-  variants:
-    - image: hp651
-      owned: false
-      year: 2026
-      source: Order of the Phoenix
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp651
-- name: Xenophilius Lovegood
-  variants:
-    - image: hp598
-      owned: false
-      year: 2026
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp598
 - name: Voldemort
+  section: Years 1-4
   variants:
     - label: Lego Dimensions
       image: dim037
@@ -896,14 +586,13 @@
       year: 2019
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp197
-- name: Voldemort
-  variants:
     - label: Dark Green Robe
       image: hp531
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp531
 - name: Tom Riddle
+  section: Years 1-4
   variants:
     - label: Slytherin Robe
       image: hp620
@@ -911,49 +600,32 @@
       year: 2026
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp620
-- name: Tom Riddle
-  variants:
     - label: Black Coat
       image: hp242
       owned: false
       year: 2020
       source: Half-Blood Prince
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp242
-- name: Bellatrix Lestrange
-  variants:
-    - label: Black Robe
-      image: hp533
-      owned: false
-      year: 2025
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp533
 - name: Lucius Malfoy
+  section: Years 1-4
   variants:
     - label: Black Robe
       image: hp501
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp501
-- name: Lucius Malfoy
-  variants:
     - label: Black Suit
       image: hp526
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp526
-- name: Lucius Malfoy
-  variants:
     - label: Death Eater
       image: hp638
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp638
-- name: Narcissa Malfoy
-  variants:
-    - image: hp527
-      owned: false
-      year: 2025
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp527
 - name: Peter Pettigrew
+  section: Years 1-4
   variants:
     - label: Black Suit
       image: hp351
@@ -961,42 +633,14 @@
       year: 2022
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp351
-- name: Peter Pettigrew
-  variants:
     - label: Silver Hand
       image: hp196
       owned: false
       year: 2019
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp196
-- name: Fenrir Greyback
-  variants:
-    - image: hp636
-      owned: false
-      year: 2026
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp636
-- name: Antonin Dolohov
-  variants:
-    - image: hp640
-      owned: false
-      year: 2026
-      source: Order of the Phoenix
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp640
-- name: Yaxley
-  variants:
-    - image: hp357
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp357
-- name: Scabior
-  variants:
-    - image: hp426
-      owned: false
-      year: 2023
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp426
 - name: Death Eater
+  section: Years 1-4
   variants:
     - label: Wizard Hat
       image: hp198
@@ -1004,14 +648,13 @@
       year: 2019
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp198
-- name: Death Eater
-  variants:
     - label: Black Hood
       image: hp599
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp599
 - name: Walden Macnair
+  section: Years 1-4
   variants:
     - label: Executioner
       image: hp183
@@ -1019,21 +662,14 @@
       year: 2019
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp183
-- name: Gellert Grindelwald
-  variants:
-    - image: hp168
-      owned: false
-      year: 2018
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp168
 - name: Cornelius Fudge
+  section: Years 1-4
   variants:
     - label: Dark Green Tie
       image: hp182a
       owned: false
       year: 2019
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp182a
-- name: Cornelius Fudge
-  variants:
     - label: Dark Blue Tie
       image: hp654
       owned: false
@@ -1041,68 +677,35 @@
       source: Order of the Phoenix
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp654
 - name: Barty Crouch Senior
+  section: Years 1-4
   variants:
     - image: hp494
       owned: false
       year: 2024
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp494
-- name: Pius Thicknesse
-  variants:
-    - image: hp358
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp358
-- name: Albert Runcorn
-  variants:
-    - image: hp360
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp360
-- name: Mafalda Hopkirk
-  variants:
-    - image: hp361
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp361
-- name: Reg Cattermole
-  variants:
-    - image: hp362
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp362
-- name: Mary Cattermole
-  variants:
-    - image: hp344
-      owned: false
-      year: 2022
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp344
 - name: Ollivander
+  section: Years 1-4
   variants:
     - image: hp504
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp504
 - name: Madam Malkin
+  section: Years 1-4
   variants:
     - image: hp506
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp506
 - name: Madam Rosmerta
+  section: Years 1-4
   variants:
     - label: Grey Legs
       image: hp463
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp463
-- name: Madam Rosmerta
-  variants:
     - label: Black Skirt
       image: hp583
       owned: false
@@ -1110,6 +713,7 @@
       source: Half-Blood Prince
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp583
 - name: Stan Shunpike
+  section: Years 1-4
   variants:
     - image: hp546
       owned: false
@@ -1117,6 +721,7 @@
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp546
 - name: Ernie Prang
+  section: Years 1-4
   variants:
     - image: hp545
       owned: false
@@ -1124,6 +729,7 @@
       source: Prisoner of Azkaban
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp545
 - name: Rita Skeeter
+  section: Years 1-4
   variants:
     - image: hp442
       owned: false
@@ -1131,99 +737,98 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp442
 - name: Trolley Witch
+  section: Years 1-4
   variants:
     - image: hp158
       owned: false
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp158
 - name: Station Guard
+  section: Years 1-4
   variants:
     - image: hp440
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp440
 - name: Witch
+  section: Years 1-4
   variants:
     - image: hp502
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp502
 - name: Wizard
+  section: Years 1-4
   variants:
     - label: Dark Red Suit
       image: hp301
       owned: false
       year: 2021
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp301
-- name: Wizard
-  variants:
     - label: No. 2
       image: hp503
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp503
 - name: Nearly Headless Nick
+  section: Years 1-4
   variants:
     - image: hp562
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp562
 - name: Bloody Baron
+  section: Years 1-4
   variants:
     - image: hp623
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp623
 - name: Fat Friar
+  section: Years 1-4
   variants:
     - image: hp484
       owned: false
       year: 2024
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp484
 - name: Grey Lady
+  section: Years 1-4
   variants:
     - label: Swept Back Hair
       image: hp601
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp601
-- name: Grey Lady
-  variants:
-    - image: hp411
+    - label: Long Hair
+      image: hp411
       owned: false
       year: 2023
       source: Deathly Hallows
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp411
 - name: Moaning Myrtle
+  section: Years 1-4
   variants:
-    - image: hp618
+    - label: Light Grey Robe
+      image: hp618
       owned: false
       year: 2026
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp618
-- name: Moaning Myrtle
-  variants:
     - label: Dark Robe
       image: hp372
       owned: false
       year: 2022
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp372
-- name: Peeves
-  variants:
-    - image: hp010
-      owned: false
-      year: 2001
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp010
 - name: Dobby
+  section: Years 1-4
   variants:
-    - image: hp224
+    - label: Bare Feet
+      image: hp224
       owned: false
       year: 2020
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp224
       scale: 0.875
-- name: Dobby
-  variants:
     - label: Reddish Brown Boots
       image: hp534
       owned: false
@@ -1231,14 +836,8 @@
       source: Deathly Hallows
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp534
       scale: 0.875
-- name: Kreacher
-  variants:
-    - image: hp341
-      owned: false
-      year: 2022
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp341
-      scale: 0.875
 - name: Griphook
+  section: Years 1-4
   variants:
     - label: Dark Red Jacket
       image: hp318
@@ -1247,8 +846,6 @@
       source: Philosopher's Stone
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp318
       scale: child
-- name: Griphook
-  variants:
     - label: Pinstripe Vest
       image: hp445
       owned: false
@@ -1256,21 +853,8 @@
       source: Deathly Hallows
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp445
       scale: child
-- name: Bogrod
-  variants:
-    - image: hp455
-      owned: false
-      year: 2023
-      source: Deathly Hallows
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp455
-      scale: child
-- name: Skeleton
-  variants:
-    - image: gen174a
-      owned: false
-      year: 2005
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=gen174a
 - name: Fleur Delacour
+  section: Years 1-4
   variants:
     - label: Beauxbatons Uniform
       image: hp497
@@ -1278,8 +862,6 @@
       year: 2024
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp497
-- name: Fleur Delacour
-  variants:
     - label: Dragon Task
       image: hp178
       owned: false
@@ -1287,6 +869,7 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp178
 - name: Gabrielle Delacour
+  section: Years 1-4
   variants:
     - image: hp203
       owned: false
@@ -1295,6 +878,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp203
       scale: child
 - name: Viktor Krum
+  section: Years 1-4
   variants:
     - label: Shark
       image: hp414
@@ -1302,24 +886,18 @@
       year: 2023
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp414
-- name: Viktor Krum
-  variants:
     - label: Durmstrang Uniform
       image: hp498
       owned: false
       year: 2024
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp498
-- name: Viktor Krum
-  variants:
     - label: Dragon Task
       image: hp177
       owned: false
       year: 2019
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp177
-- name: Viktor Krum
-  variants:
     - label: Yule Ball
       image: hp189
       owned: false
@@ -1327,6 +905,7 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp189
 - name: Igor Karkaroff
+  section: Years 1-4
   variants:
     - label: White Jacket
       image: hp500
@@ -1335,34 +914,33 @@
       source: Goblet of Fire
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp500
 - name: Vernon Dursley
+  section: Years 1-4
   variants:
     - label: Nougat Sweater
       image: hp215
       owned: false
       year: 2020
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp215
-- name: Vernon Dursley
-  variants:
     - label: Tan Sweater
       image: hp564
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp564
 - name: Petunia Dursley
+  section: Years 1-4
   variants:
     - label: White Blouse, Red Lips
       image: hp217
       owned: false
       year: 2020
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp217
-- name: Petunia Dursley
-  variants:
     - label: White Blouse, Necklace
       image: hp567
       owned: false
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp567
 - name: Dudley Dursley
+  section: Years 1-4
   variants:
     - image: hp216
       owned: false
@@ -1370,25 +948,453 @@
       source: Chamber of Secrets
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp216
       scale: child
+- name: Harry Potter
+  section: Years 5-7
+  variants:
+    - label: Lego Dimensions
+      image: dim036
+      owned: true
+    - label: Blue Shirt
+      image: hp059
+      owned: false
+      year: 2004
+      source: Prisoner of Azkaban
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp059
+    - label: Dragon Task
+      image: hp176
+      owned: false
+      year: 2019
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp176
+    - label: Lake Task
+      image: hp413
+      owned: false
+      year: 2023
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp413
+    - label: Maze Task
+      image: hp195
+      owned: false
+      year: 2019
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp195
+    - label: Yule Ball
+      image: hp184
+      owned: false
+      year: 2019
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp184
+    - label: Gryffindor Robe, Older
+      image: hp300
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp300
+    - label: Slughorn's Party
+      image: hp232
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp232
+    - label: Brown Jacket
+      image: hp597
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp597
+- name: Ron Weasley
+  section: Years 5-7
+  variants:
+    - label: Yule Ball
+      image: hp185
+      owned: false
+      year: 2019
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp185
+    - label: Red Sweater
+      image: hp214
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp214
+    - label: Disguised as Dragomir Despard
+      image: hp447
+      owned: false
+      year: 2023
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp447
+- name: Hermione Granger
+  section: Years 5-7
+  variants:
+    - label: Grey Sweater
+      image: hp121
+      owned: false
+      year: 2011
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp121
+    - label: Yule Ball
+      image: hp186
+      owned: false
+      year: 2019
+      source: Goblet of Fire
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp186
+    - label: Gryffindor Robe, Older
+      image: hp656
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp656
+    - label: Slughorn's Party
+      image: hp225
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp225
+    - label: Scarf
+      image: hp588
+      owned: false
+      year: 2025
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp588
+- name: Horace Slughorn
+  section: Years 5-7
+  variants:
+    - label: Orange Jacket
+      image: hp230
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp230
+- name: Dolores Umbridge
+  section: Years 5-7
+  variants:
+    - label: Pink Dress
+      image: hp648
+      owned: false
+      year: 2026
+      source: Order of the Phoenix
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp648
+- name: Neville Longbottom
+  section: Years 5-7
+  variants:
+    - label: Gryffindor Robe, Older
+      image: hp398
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp398
+    - label: Grey Cardigan
+      image: hp566
+      owned: false
+      year: 2025
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp566
+    - label: Waiter at Slughorn's Party
+      image: hp228
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp228
+- name: Fred Weasley
+  section: Years 5-7
+  variants:
+    - label: Joke Shop
+      image: hp433
+      owned: false
+      year: 2023
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp433
+- name: George Weasley
+  section: Years 5-7
+  variants:
+    - label: Joke Shop
+      image: hp435
+      owned: false
+      year: 2023
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp435
+- name: Lavender Brown
+  section: Years 5-7
+  variants:
+    - label: Aqua Cardigan
+      image: hp432
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp432
+- name: Katie Bell
+  section: Years 5-7
+  variants:
+    - label: Black Legs
+      image: hp581
+      owned: false
+      year: 2025
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp581
+- name: Draco Malfoy
+  section: Years 5-7
+  variants:
+    - label: Quidditch
+      image: hp548
+      owned: false
+      year: 2024
+      source: Chamber of Secrets
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp548
+    - label: Slytherin Robe, Older
+      image: hp616
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp616
+    - label: Slytherin Sweater
+      image: hp221
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp221
+    - label: Black Suit
+      image: hp385
+      owned: false
+      year: 2022
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp385
+- name: Blaise Zabini
+  section: Years 5-7
+  variants:
+    - image: hp410
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp410
+- name: Luna Lovegood
+  section: Years 5-7
+  variants:
+    - label: Lion Hat
+      image: colhp27
+      owned: false
+      year: 2020
+      source: Half-Blood Prince
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=colhp27
+    - label: Ravenclaw Robe
+      image: hp403
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp403
+- name: Cho Chang
+  section: Years 5-7
+  variants:
+    - label: Sweater without Crest
+      image: hp223
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp223
+- name: Michael Corner
+  section: Years 5-7
+  variants:
+    - image: hp404
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp404
+- name: Susan Bones
+  section: Years 5-7
+  variants:
+    - label: Hufflepuff Cardigan
+      image: hp406
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp406
+- name: Bill Weasley
+  section: Years 5-7
+  variants:
+    - image: hp510
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp510
+- name: Charlie Weasley
+  section: Years 5-7
+  variants:
+    - image: hp511
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp511
+- name: Nymphadora Tonks
+  section: Years 5-7
+  variants:
+    - label: Lavender Hair
+      image: hp336
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp336
+- name: Kingsley Shacklebolt
+  section: Years 5-7
+  variants:
+    - label: Purple Robe
+      image: hp650
+      owned: false
+      year: 2026
+      source: Order of the Phoenix
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp650
+- name: Aberforth Dumbledore
+  section: Years 5-7
+  variants:
+    - image: hp587
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp587
+- name: Arabella Figg
+  section: Years 5-7
+  variants:
+    - image: hp651
+      owned: false
+      year: 2026
+      source: Order of the Phoenix
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp651
+- name: Xenophilius Lovegood
+  section: Years 5-7
+  variants:
+    - image: hp598
+      owned: false
+      year: 2026
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp598
+- name: Bellatrix Lestrange
+  section: Years 5-7
+  variants:
+    - label: Black Robe
+      image: hp533
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp533
+- name: Narcissa Malfoy
+  section: Years 5-7
+  variants:
+    - image: hp527
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp527
+- name: Fenrir Greyback
+  section: Years 5-7
+  variants:
+    - image: hp636
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp636
+- name: Antonin Dolohov
+  section: Years 5-7
+  variants:
+    - image: hp640
+      owned: false
+      year: 2026
+      source: Order of the Phoenix
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp640
+- name: Yaxley
+  section: Years 5-7
+  variants:
+    - image: hp357
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp357
+- name: Scabior
+  section: Years 5-7
+  variants:
+    - image: hp426
+      owned: false
+      year: 2023
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp426
+- name: Gellert Grindelwald
+  section: Years 5-7
+  variants:
+    - image: hp168
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp168
+- name: Pius Thicknesse
+  section: Years 5-7
+  variants:
+    - image: hp358
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp358
+- name: Albert Runcorn
+  section: Years 5-7
+  variants:
+    - image: hp360
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp360
+- name: Mafalda Hopkirk
+  section: Years 5-7
+  variants:
+    - image: hp361
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp361
+- name: Reg Cattermole
+  section: Years 5-7
+  variants:
+    - image: hp362
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp362
+- name: Mary Cattermole
+  section: Years 5-7
+  variants:
+    - image: hp344
+      owned: false
+      year: 2022
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp344
+- name: Peeves
+  section: Years 5-7
+  variants:
+    - image: hp010
+      owned: false
+      year: 2001
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp010
+- name: Kreacher
+  section: Years 5-7
+  variants:
+    - image: hp341
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp341
+      scale: 0.875
+- name: Bogrod
+  section: Years 5-7
+  variants:
+    - image: hp455
+      owned: false
+      year: 2023
+      source: Deathly Hallows
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp455
+      scale: child
+- name: Skeleton
+  section: Years 5-7
+  variants:
+    - image: gen174a
+      owned: false
+      year: 2005
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=gen174a
 - name: Godric Gryffindor
+  section: Years 5-7
   variants:
     - image: hp159
       owned: false
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp159
 - name: Helga Hufflepuff
+  section: Years 5-7
   variants:
     - image: hp160
       owned: false
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp160
 - name: Rowena Ravenclaw
+  section: Years 5-7
   variants:
     - image: hp162
       owned: false
       year: 2018
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=hp162
 - name: Salazar Slytherin
+  section: Years 5-7
   variants:
     - image: hp161
       owned: false

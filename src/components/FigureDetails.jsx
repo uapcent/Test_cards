@@ -58,6 +58,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
         <span className={styles.theme}>
           <ThemeIcon name={theme.icon} size={18} />
           {theme.name}
+          {character.section && ` · ${character.section}`}
         </span>
         <Title className={character.name.length > 18 ? styles.long : undefined}>{character.name}</Title>
         <span className={styles.owned}>

@@ -70,7 +70,8 @@ its cutout, never edited by hand itself.
 ## Rules worth knowing before changing things
 
 - **A character is not the same as a variant.** Visibly different versions of a
-  figure are separate characters, and repeated names are intentional. See
+  figure are separate characters, and repeated names are intentional; only in Harry Potter are
+  someone's outfits variants, one character for each `section`. See
   [docs/data-model.md](docs/data-model.md).
 - **The game's own sounds never leave this computer.** `docs/prototypes/unlock/game-audio/`
   is ignored by git and never part of a build; the site makes its sounds in code.

@@ -46,6 +46,7 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | Field | Meaning |
 | --- | --- |
 | `name` | Shown everywhere. Duplicates across the file are expected — see below. |
+| `section` | Optional. Divides a theme under headings on the Collection and Roster pages: `Years 1-4`. The sections come in the order of the file, and whoever has none goes last, under *Others*. |
 | `appears` | Optional, Star Wars only. Where the character appears, as the *LEGO Star Wars Character Encyclopedia* marks it: `[IV, V, VI]`, out of `I` to `VI`, `CW` (The Clone Wars) and `EU` (Expanded Universe). `VII`, `VIII` and `IX` are ours, for the sequels the book is too old for. It is for the character and not for each variant, as in the book, and Anakin from Episode I and from Episode III are two characters here, each with its own. Leave it out when you are not sure. The list is in `src/data/appearances.js`. |
 | `variants` | At least one. A figure with a single version still has a one-entry list. |
 
@@ -117,6 +118,19 @@ Repeated names are therefore expected and are **not** a defect to clean up:
 Obi-Wan Kenobi appears four times, Luke Skywalker three, Princess Leia twice. The
 model is the LEGO Star Wars character-select screen, which lists characters in
 episode order and shows the same character many times.
+
+**Star Wars is in sections too,** `Prequel Trilogy` and `Original Trilogy`, but only to divide the page: a character is still one
+look. *The Clone Wars* counts as prequel. Whoever is in both trilogies goes where they are most, or where the look is from: Yoda, R2-D2 and
+C-3PO are prequel, Chewbacca, Darth Vader and the Emperor original. Everything else has no `section` and so comes under *Others*: the
+sequels, the Expanded Universe, the series set after the films, *Rebuild the Galaxy* and the holiday figures.
+
+**Harry Potter is the exception.** Its figures are mostly the same few people in other clothes, so there everybody is one
+character in each `section`, with their outfits as variants. The sections are `Years 1-4` and `Years 5-7`, after the two LEGO games:
+
+- The students who have a child version are in both, split by their legs and not by the film: short legs in `Years 1-4`, any
+  longer ones in `Years 5-7`, so the Yule Ball outfits are there too.
+- Everybody else is there once, with all their outfits, where they first appear. Fred, George and Katie Bell are in
+  `Years 5-7`, since the only figures we have of them are from the sixth film.
 
 Consequence: 339 of the 384 characters have exactly one variant, so variant lists
 are usually short and the Showcase hides the list when there is only one unnamed

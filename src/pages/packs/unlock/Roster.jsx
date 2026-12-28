@@ -1,5 +1,6 @@
-import { memo } from "react";
+import { Fragment, memo } from "react";
 import { Icon, ThemeIcon } from "../../../components/icons.jsx";
+import { sectionsOf } from "../../../data/collection.js";
 import { looks } from "../../../lib/unlock.js";
 import "./unlock.css";
 
@@ -43,7 +44,8 @@ const Seat = memo(function Seat({ character, unlocked, fresh, onOpen }) {
 });
 
 // A theme's roster: a seat for everyone a pack can hold, a "?" until they are unlocked. It
-// fits its seats into `area`, or with none given keeps them at `pitch` and grows downwards.
+// fits its seats into `area`, or with none given keeps them at `pitch` and grows downwards. Only
+// then are the sections of the theme apart: in the show everyone stands in one block.
 export default function Roster({ roster, unlocked, fresh, area, pitch: fixed, rosterRef, onOpen }) {
   const total = roster.characters.length;
   const have = roster.characters.filter(character => unlocked.has(character.id)).length;
@@ -60,11 +62,21 @@ export default function Roster({ roster, unlocked, fresh, area, pitch: fixed, ro
         {roster.name}
         <span className="roster__count"><b key={have}>{have}</b> / {total}</span>
       </h2>
-      <ul style={{ gridTemplateColumns: `repeat(${columns ?? "auto-fill"}, ${pitch}px)` }} data-columns={columns ?? undefined}>
-        {roster.characters.map(character => (
-          <Seat key={character.id} character={character} unlocked={unlocked.get(character.id)} fresh={!!fresh?.has(character.id)} onOpen={onOpen} />
-        ))}
-      </ul>
+      {(fixed ? sectionsOf(roster.characters) : [{ name: null, characters: roster.characters }]).map(({ name, characters }) => (
+        <Fragment key={name ?? ""}>
+          {name && (
+            <h3>
+              {name}
+              <small>{characters.filter(character => unlocked.has(character.id)).length} / {characters.length}</small>
+            </h3>
+          )}
+          <ul style={{ gridTemplateColumns: `repeat(${columns ?? "auto-fill"}, ${pitch}px)` }} data-columns={columns ?? undefined}>
+            {characters.map(character => (
+              <Seat key={character.id} character={character} unlocked={unlocked.get(character.id)} fresh={!!fresh?.has(character.id)} onOpen={onOpen} />
+            ))}
+          </ul>
+        </Fragment>
+      ))}
     </section>
   );
 }

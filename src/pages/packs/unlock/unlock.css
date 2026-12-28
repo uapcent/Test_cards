@@ -125,6 +125,10 @@
 .roster__count { color: var(--muted); letter-spacing: 0.02em; }
 .roster__count b { display: inline-block; color: var(--gold); font-size: 24px; animation: pop 0.25s cubic-bezier(0.2, 1.8, 0.4, 1); }
 
+.roster h3 { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 0 0 6px; font: 600 var(--t-3) var(--display); letter-spacing: 0.06em; }
+.roster h3 small { color: var(--muted); font: 400 var(--t-2) var(--body); letter-spacing: 0; }
+.roster ul + h3 { margin-top: 18px; }
+
 .roster ul {
   display: grid;
   justify-content: center;

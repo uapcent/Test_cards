@@ -1,10 +1,10 @@
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useCallback, useMemo, useRef, useState } from "react";
 import FigureDetails from "../../components/FigureDetails.jsx";
 import FigureSheet from "../../components/FigureSheet.jsx";
 import FigureToken from "../../components/FigureToken.jsx";
 import { Icon } from "../../components/icons.jsx";
 import { FilterBar, KeyHints, PageHeader, ThemeTabs } from "../../components/ui/ui.jsx";
-import { charactersById, collection, themes, themesByKey } from "../../data/collection.js";
+import { charactersById, collection, sectionsOf, themes, themesByKey } from "../../data/collection.js";
 import { picked } from "../../lib/figureSound.js";
 import { moveFocus } from "../../lib/gridNav.js";
 import { useMediaQuery } from "../../lib/hooks.js";
@@ -73,7 +73,7 @@ export default function CollectionPage() {
   const filter = FILTERS.find(entry => entry.key === filterKey);
   const inTheme = useMemo(() => themes.filter(entry => theme === "all" || entry.key === theme), [theme]);
   const groups = useMemo(
-    () => inTheme.map(entry => ({ theme: entry, visible: entry.characters.filter(filter.matches) })).filter(group => group.visible.length),
+    () => inTheme.map(entry => ({ theme: entry, sections: sectionsOf(entry.characters.filter(filter.matches)) })).filter(group => group.sections.length),
     [inTheme, filter]
   );
   const filters = useMemo(
@@ -140,19 +140,31 @@ export default function CollectionPage() {
                   </button>
                 </h2>
               )}
-              <div className={view === "tokens" ? styles.tokens : styles.tiles}>
-                {group.visible.map((entry, i) => (
-                  <Figure
-                    key={entry.id}
-                    character={entry}
-                    index={index++}
-                    selected={entry.id === character.id}
-                    tabIndex={i === 0 ? 0 : -1}
-                    onPreview={setPreview}
-                    onOpen={open}
-                  />
-                ))}
-              </div>
+              {group.sections.map(({ name, characters }) => (
+                <Fragment key={name ?? ""}>
+                  {name && (
+                    <h3>
+                      {name}
+                      <small>
+                        {characters.reduce((sum, entry) => sum + entry.ownedCount, 0)} / {characters.reduce((sum, entry) => sum + entry.variants.length, 0)} owned
+                      </small>
+                    </h3>
+                  )}
+                  <div className={view === "tokens" ? styles.tokens : styles.tiles}>
+                    {characters.map((entry, i) => (
+                      <Figure
+                        key={entry.id}
+                        character={entry}
+                        index={index++}
+                        selected={entry.id === character.id}
+                        tabIndex={i === 0 ? 0 : -1}
+                        onPreview={setPreview}
+                        onOpen={open}
+                      />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
             </section>
           ))}
           {groups.length === 0 && <p className={styles.none}>No one here matches “{filter.label}”.</p>}
@@ -168,7 +180,7 @@ export default function CollectionPage() {
       <KeyHints hints={[["Arrows", "Move"], ["Enter", "Choose"], ["Q E", "Theme"]]}>
         {named && (
           <>
-            <b>{named.name}</b> · {named.themeName} · {named.ownedCount} of {named.variants.length} owned
+            <b>{named.name}</b> · {named.themeName}{named.section && `, ${named.section}`} · {named.ownedCount} of {named.variants.length} owned
           </>
         )}
       </KeyHints>

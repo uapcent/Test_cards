@@ -1,6 +1,7 @@
 # TODO: These pictures are in source_images/ but have no entry here: sw1419. Register
 # them, or remove them (npm run images:unused lists them).
 - name: Qui-Gon Jinn
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - image: sw1334b
@@ -8,56 +9,66 @@
     - image: sw1404
       owned: false
 - name: Obi-Wan Kenobi
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Padawan
       image: sw0812
       owned: false
 - name: TC-14
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - image: sw0385
       owned: false
 - name: Jar Jar Binks
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Episode I
       image: sw0301
       owned: true
 - name: Queen Amidala
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Episode I
       image: sw0387
       owned: false
 - name: Captain Panaka
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Episode I
       image: sw0321
       owned: false
 - name: Padmé Amidala
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Battle
       image: sw1303
       owned: false
 - name: R2-D2
+  section: Prequel Trilogy
   variants:
     - image: sw0217
       owned: true
       scale: astromech
 - name: Anakin Skywalker
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Boy
       image: sw1332
       owned: false
 - name: Watto
+  section: Prequel Trilogy
   variants:
     - image: sw0649
       owned: false
 - name: Darth Maul
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - image: sw1415
@@ -65,28 +76,33 @@
     - image: sw1333
       owned: true
 - name: Obi-Wan Kenobi
+  section: Prequel Trilogy
   appears: [II]
   variants:
     - label: Episode II
       image: sw1255
       owned: true
 - name: Jango Fett
+  section: Prequel Trilogy
   appears: [II]
   variants:
     - image: sw1406
       owned: false
       wishlist: true
 - name: Boba Fett
+  section: Prequel Trilogy
   appears: [II]
   variants:
     - label: Boy
       image: sw0844
       owned: false
 - name: Clone
+  section: Prequel Trilogy
   variants:
     - image: sw0442
       owned: false
 - name: Obi-Wan Kenobi
+  section: Prequel Trilogy
   appears: [CW]
   variants:
     - label: Clone Wars
@@ -97,121 +113,144 @@
       image: sw0449
       owned: true
 - name: Anakin Skywalker
+  section: Prequel Trilogy
   appears: [CW]
   variants:
     - label: Clone Wars
       image: sw0939
       owned: false
 - name: Ahsoka Tano
+  section: Prequel Trilogy
   appears: [CW]
   variants:
     - label: Padawan
       image: sw1396
       owned: true
 - name: R4-P17
+  section: Prequel Trilogy
   variants:
     - image: sw1221
       owned: false
       scale: astromech
 - name: Anakin Skywalker
+  section: Prequel Trilogy
   appears: [II]
   variants:
     - label: Padawan
       image: sw0488
       owned: false
 - name: Padmé Amidala
+  section: Prequel Trilogy
   appears: [II]
   variants:
     - label: Geonosis
       image: sw0490
       owned: false
 - name: C-3PO
+  section: Prequel Trilogy
   variants:
     - image: sw0365
       owned: true
 - name: Mace Windu
+  section: Prequel Trilogy
   appears: [I, II, III]
   variants:
     - image: sw1205
       owned: false
 - name: Plo Koon
+  section: Prequel Trilogy
   appears: [I, II, III, CW]
   variants:
     - image: sw1414
       owned: false
 - name: Ki-Adi-Mundi
+  section: Prequel Trilogy
   appears: [I, II, III, CW]
   variants:
     - image: sw0911
       owned: false
 - name: Kit Fisto
+  section: Prequel Trilogy
   appears: [II, III, CW]
   variants:
     - image: sw0422
       owned: false
 - name: Yoda
+  section: Prequel Trilogy
   appears: [I, II, III, V, VI, CW]
   variants:
     - image: sw0707
       owned: false
       wishlist: true
 - name: Obi-Wan Kenobi
+  section: Prequel Trilogy
   appears: [III]
   variants:
     - label: Episode III
       image: sw0362
       owned: false
 - name: Anakin Skywalker
+  section: Prequel Trilogy
   appears: [III]
   variants:
     - label: Episode III
       image: sw1398
       owned: true
 - name: Chancellor Palpatine
+  section: Prequel Trilogy
   # From the films: the book has him with the Emperor, and the Chancellor only in CW
   appears: [I, II, III, CW]
   variants:
     - image: sw1306
       owned: false
 - name: Captain Rex
+  section: Prequel Trilogy
   appears: [CW]
   variants:
     - image: sw0450
       owned: true
 - name: Clone Bomb Squad Trooper
+  section: Prequel Trilogy
   variants:
     - label: Phase 1
       image: sw0299
       owned: true
 - name: Clone ARF Trooper Razor
+  section: Prequel Trilogy
   variants:
     - label: 91st Mobile Reconnaissance Corps
       image: sw0297
       owned: true
 - name: Clone Trooper, Horn Company
+  section: Prequel Trilogy
   variants:
     - label: Phase 1
       image: sw0298
       owned: true
 - name: Count Dooku
+  section: Prequel Trilogy
   variants:
     - image: sw0472
       owned: false
       wishlist: true
 - name: General Grievous
+  section: Prequel Trilogy
   variants:
     - image: sw0515
       owned: false
       wishlist: true
 - name: Commander Cody
+  section: Prequel Trilogy
   variants:
     - image: sw1233
       owned: false
 - name: Chewbacca
+  section: Original Trilogy
   variants:
     - image: sw0532
       owned: true
 - name: Princess Leia
+  section: Original Trilogy
   variants:
     - image: sw0337
       owned: false
@@ -221,15 +260,18 @@
     - label: Bespin
       owned: false
 - name: Captain Antilles
+  section: Original Trilogy
   appears: [IV]
   variants:
     - image: sw1328
       owned: false
 - name: Rebel Friend
+  section: Original Trilogy
   variants:
     - image: sw1285
       owned: true
 - name: Luke Skywalker
+  section: Original Trilogy
   appears: [IV]
   variants:
     - label: Tatooine
@@ -240,11 +282,13 @@
       image: sw1203
       owned: false
 - name: Ben Kenobi
+  section: Original Trilogy
   variants:
     - image: sw0552
       owned: false
       wishlist: true
 - name: Han Solo
+  section: Original Trilogy
   appears: [IV, V, VI]
   variants:
     - image: sw0539
@@ -262,6 +306,7 @@
       image: sw0644
       owned: false
 - name: Luke Skywalker
+  section: Original Trilogy
   appears: [IV, V]
   variants:
     - label: X-Wing Pilot
@@ -274,21 +319,25 @@
       image: sw0971
       owned: false
 - name: Jek Porkins
+  section: Original Trilogy
   appears: [IV]
   variants:
     - image: sw0372
       owned: true
 - name: R7-A7
+  section: Prequel Trilogy
   variants:
     - label: Astromech Droid
       image: sw1397
       owned: true
       scale: astromech
 - name: Lando Calrissian
+  section: Original Trilogy
   variants:
     - image: sw0973
       owned: false
 - name: Luke Skywalker
+  section: Original Trilogy
   appears: [VI]
   variants:
     - label: Jedi
@@ -297,6 +346,7 @@
     - label: Endor
       owned: false
 - name: Princess Leia
+  section: Original Trilogy
   appears: [VI]
   variants:
     - label: Boushh
@@ -309,11 +359,13 @@
       owned: false
     - owned: true
 - name: Wicket
+  section: Original Trilogy
   appears: [VI]
   variants:
     - image: sw1435
       owned: false
 - name: Darth Vader
+  section: Original Trilogy
   variants:
     - image: sw1273
       owned: true
@@ -327,6 +379,7 @@
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1483
 - name: Emperor Palpatine
+  section: Original Trilogy
   appears: [III, V, VI, CW]
   variants:
     - label: Yellow Eyes
@@ -335,6 +388,7 @@
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1263
 - name: Imperial Royal Guard
+  section: Original Trilogy
   variants:
     - label: Dark Red Arms
       image: sw1478
@@ -342,6 +396,7 @@
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1478
 - name: Imperial Stormtrooper
+  section: Original Trilogy
   variants:
     - image: sw1327
       owned: false
@@ -351,47 +406,57 @@
       image: sw1380
       owned: true
 - name: PK Droid
+  section: Prequel Trilogy
   variants:
     - image: sw0591
       owned: false
 - name: Battle Droid
+  section: Prequel Trilogy
   variants:
     - image: sw0001c
       owned: true
 - name: Battle Droid Pilot
+  section: Prequel Trilogy
   variants:
     - image: sw0300
       owned: true
 - name: Commando Droid
+  section: Prequel Trilogy
   variants:
     - image: sw0359
       owned: true
 - name: Super Battle Droid
+  section: Prequel Trilogy
   variants:
     - image: sw0092
       owned: true
 - name: Droideka
+  section: Prequel Trilogy
   variants:
     - label: Destroyer Droid
       image: sw1340
       owned: true
 - name: Gungan Soldier
+  section: Prequel Trilogy
   appears: [I]
   variants:
     - label: Episode I
       image: sw0302
       owned: true
 - name: Clone Scout Trooper
+  section: Prequel Trilogy
   variants:
     - label: 41st Elite Corps Scout Battalion
       image: sw0518
       owned: true
 - name: Clone ARC Trooper Hammer
+  section: Prequel Trilogy
   variants:
     - label: Rancor Battalion (Phase 2)
       image: sw0377
       owned: true
 - name: Clone ARF Trooper
+  section: Prequel Trilogy
   variants:
     - label: Rancor Battalion (Phase 1)
       image: sw0378
@@ -407,6 +472,7 @@
       image: sw1378
       owned: true
 - name: R5-D8 / R5-D4
+  section: Original Trilogy
   variants:
     - image: sw0373
       owned: true
@@ -429,6 +495,7 @@
       image: sw0655
       owned: true
 - name: Asajj Ventress
+  section: Prequel Trilogy
   appears: [CW]
   variants:
     - label: Dark Purple Torso
@@ -438,6 +505,7 @@
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1426
       source: Clone Wars
 - name: Clone Trooper Pilot (Phase 1)
+  section: Prequel Trilogy
   variants:
     - label: Yellow Markings, Nougat Head
       image: sw1425
@@ -445,6 +513,7 @@
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1425
 - name: Clone Trooper, 501st Legion, 332nd Company (Phase 2)
+  section: Prequel Trilogy
   variants:
     # TODO: sw1278: the cutout has holes in the white armour and a leftover shadow. Fix it
     # by hand, then add the ID to scripts/manual_cutouts.txt.
@@ -454,6 +523,7 @@
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=75449-1
 - name: Mandalorian Super Commando
+  section: Prequel Trilogy
   variants:
     - label: Printed Legs, Female
       image: sw1487
@@ -461,6 +531,7 @@
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=75449-1
 - name: Mandalorian Super Commando
+  section: Prequel Trilogy
   variants:
     - label: Printed Legs, Male
       image: sw1486

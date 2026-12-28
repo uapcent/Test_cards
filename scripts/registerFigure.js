@@ -163,7 +163,7 @@ async function main() {
     console.log(`\n"${name}" already appears ${matches.length} time(s) in ${theme.key}.yaml:`);
     matches.forEach((c, i) => {
       const variantList = c.variants.map(v => `${v.label || "(no label)"} [${v.image ?? "no image"}]`).join(", ");
-      console.log(`  ${i + 1}. ${variantList}`);
+      console.log(`  ${i + 1}. ${c.section ? `${c.section}: ` : ""}${variantList}`);
     });
     const occurrenceDefault = matches.length === 1 ? "1" : "0";
     const answer = await ask(
