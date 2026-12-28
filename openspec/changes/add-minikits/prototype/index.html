@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The minikit prototype. Not part of the site. Run `npm run dev` and open
+     http://localhost:5173/Test_cards/openspec/changes/add-minikits/prototype/index.html -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minikit prototype</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../../../src/styles/app.css">
+  <link rel="stylesheet" href="./bench.css">
+</head>
+<body>
+  <main>
+    <nav id="themes"></nav>
+    <section id="stage">
+      <canvas></canvas>
+      <h1 id="title">Minikit</h1>
+      <div id="count"></div>
+      <div id="name"></div>
+      <button id="left" aria-label="Previous">◀</button>
+      <button id="right" aria-label="Next">▶</button>
+    </section>
+    <div id="actions">
+      <button id="add">Next piece</button>
+      <button id="watch">Watch it being built</button>
+      <button id="hold">Hold to take apart</button>
+    </div>
+    <div id="tiles"></div>
+    <p>Stand-ins: figures built from bricks that the site already has. The number of pieces each one starts with is made up.</p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
