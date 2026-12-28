@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import { themesByKey } from "../data/collection.js";
 import { setsByFigure } from "../data/sets.js";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
@@ -40,6 +40,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
   const variant = character.variants[variantIndex] ?? character.displayVariant;
   const theme = themesByKey.get(character.themeKey);
   const inSets = (variant.brickLinkId && setsByFigure.get(variant.brickLinkId)) || [];
+  const room = useRef(null);
   const several = character.variants.length > 1;
   const { solid } = figureView.use();
   // no 3D after all, for this one or for "all": the picture it is
@@ -51,7 +52,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
   const standing = inside && modelOf === variant.brickLinkId;
 
   return (
-    <article className={styles.details} aria-label={character.name}>
+    <article ref={room} className={styles.details} aria-label={character.name}>
       <Backdrop theme={theme} />
 
       <header className={styles.head} key={character.id}>
@@ -83,7 +84,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
         )}
         {inside && (
           <Suspense fallback={null}>
-            <FigureModel id={variant.brickLinkId} name={character.name} onReady={setModelOf} onFail={id => setFailed(id ?? "all")} />
+            <FigureModel id={variant.brickLinkId} name={character.name} room={room} onReady={setModelOf} onFail={id => setFailed(id ?? "all")} />
           </Suspense>
         )}
         {available && (

@@ -574,7 +574,9 @@ Without `appears` in the data there is no row.
 dragging it sideways, or the arrow keys while it is in focus, turns it. The **3D** button goes back to the
 picture, and the choice is remembered. The picture stands there until the model has arrived, and
 stays if there is none or it fails. On a phone a finger moving up or down still scrolls. A figure
-you do not have stays dark in 3D too. See [figures-3d.md](figures-3d.md).
+you do not have stays dark in 3D too. Wings, long blades and the like are not cut where the figure's column ends:
+they reach over the whole panel, behind the text, and whoever is too wide even for that stands
+a little further away. See [figures-3d.md](figures-3d.md).
 
 ## Accessibility
 

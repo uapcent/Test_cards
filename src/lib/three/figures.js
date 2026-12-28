@@ -96,15 +96,24 @@ export const timesFurther = figure => Math.max(1, figure.height / ORDINARY);
 // Where a stage's camera has to be to see all of a figure, whichever way it is turned, on a
 // canvas of this shape (width / height). The figure takes most of the height, and its feet
 // are a little above the bottom.
+//   around   if the canvas is larger than the shape says: how many times half its width there is to the
+//            nearer side. Someone too wide for that stands further away
 const HALF_VIEW = Math.tan(THREE.MathUtils.degToRad(16));
 const FILLS = 0.8;
 const FEET = 0.13;
-export function frameFor(figure, shape) {
+// how far to the side the camera goes back for, and how far if there is room around it
+const REACH = 1.9;
+const WIDEST = 2.75;
+export function frameFor(figure, shape, around = null) {
   // as it is going to stand, or a weapon held up would reach out of the picture
   applyPose(figure, idleOf(figure)(0, 0));
   const box = new THREE.Box3().setFromObject(figure.root);
   // wide wings may reach out of the picture, or the one who wears them would be tiny
-  const reach = Math.min(1.9, Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) * 1.05);
+  const sideways = Math.max(-box.min.x, box.max.x) * 1.05;
+  const reach = Math.max(
+    Math.min(REACH, Math.max(sideways, -box.min.z * 1.05, box.max.z * 1.05)),
+    around ? Math.min(WIDEST, sideways / around) : 0
+  );
   // a stage shows as much to the sides of a narrow canvas as of a square one
   const high = (Math.max(box.max.y, figure.height) / FILLS / 2) * Math.min(shape, 1);
   const distance = Math.max(high, reach / Math.max(shape, 1)) / HALF_VIEW + reach * 0.4;

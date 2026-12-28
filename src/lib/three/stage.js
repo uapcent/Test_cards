@@ -22,11 +22,13 @@ const VIEW_ANGLE = 32;
 //   shadow          how far from the middle shadows are drawn
 //   wide            the shape (width / height) the view was set up for; a narrower canvas
 //                   sees the same width, from further away as it were
+//   within          the element the view is set up for, if the canvas is larger: what reaches out of it is
+//                   seen around it. The canvas has to be placed from its corner
 //   turns           whether the pointer turns the camera
 //   zoom            whether the pointer brings it closer too: the wheel towards where it points, and the
 //                   right button moves it. Only for a page that does not scroll
 //   calm            nothing moves by itself, for who asked for less motion
-export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, turns = true, zoom = false, calm = false }) {
+export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, within = canvas, turns = true, zoom = false, calm = false }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -74,17 +76,19 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   let request = 0;
 
   const resize = () => {
-    const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
+    const { clientWidth: width, clientHeight: height } = within;
+    if (!width || !height || !canvas.clientWidth || !canvas.clientHeight) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height, false);
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     camera.aspect = width / height;
     const half = Math.tan(THREE.MathUtils.degToRad(VIEW_ANGLE / 2)) * Math.max(1, wide / camera.aspect);
     camera.fov = THREE.MathUtils.radToDeg(Math.atan(half)) * 2;
+    if (within !== canvas) camera.setViewOffset(width, height, canvas.offsetLeft, canvas.offsetTop, canvas.clientWidth, canvas.clientHeight);
     camera.updateProjectionMatrix();
   };
   const watcher = new ResizeObserver(resize);
   watcher.observe(canvas);
+  if (within !== canvas) watcher.observe(within);
   resize();
 
   function frame(now) {

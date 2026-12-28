@@ -2,7 +2,8 @@
 .model:active { cursor: grabbing; }
 .ready { opacity: 1; transition: opacity var(--quick); }
 .model:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
-.model canvas { display: block; width: 100%; height: 100%; }
+/* larger than its place, see FigureModel.jsx */
+.model canvas { position: absolute; display: block; }
 .hint {
   position: absolute;
   bottom: 6px;
