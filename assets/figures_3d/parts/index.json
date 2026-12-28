@@ -483,8 +483,7 @@
 "head":{
 "adv010":{"figures":["adv010"],"look":"880c55a0"},
 "adv038":{"figures":["adv038"],"look":"bc1b14aa"},
-"agt001":{"figures":["agt001"],"look":"0e19df2c"},
-"agt004":{"figures":["agt004"],"look":"49341af2"},
+"agt001":{"figures":["agt001","agt004"],"look":"0e19df2c"},
 "agt005":{"figures":["agt005"],"look":"45691c24"},
 "btf001":{"figures":["btf001","hp179a"],"look":"dc68dca2"},
 "btf002":{"figures":["btf002"],"look":"45947c0e","front":2},
@@ -1080,8 +1079,7 @@
 "torso":{
 "adv010":{"figures":["adv010"],"look":"2b55d208"},
 "adv038":{"figures":["adv038"],"look":"23ce3e18"},
-"agt001":{"figures":["agt001"],"look":"8868dfd8"},
-"agt004":{"figures":["agt004"],"look":"24f127aa"},
+"agt001":{"figures":["agt001","agt004"],"look":"8868dfd8"},
 "agt005":{"figures":["agt005"],"look":"c135547f"},
 "btf001":{"figures":["btf001"],"look":"33fa1ead"},
 "btf002":{"figures":["btf002"],"look":"8be3c866"},
@@ -1739,7 +1737,7 @@
 "wtr001":{"figures":["wtr001"],"look":"a241aec3"}
 },
 "back":{
-"agt004":{"figures":["agt004"],"look":"75dee4ef","clashes":["cas048","coldnd08","colmar13","colmar17","colsh03","colsh11","colspi04","dim008","hp121","hp162","hp223","hp332","hp358","hp407","hp432","hp501","hp581","hp587","hp588","hp623","hp636","lor063","lor103","lor121","lor154","lor158","mof008","sh0150","sh0262","sh0456","sh0734","sh0897","sh1169"]},
+"agt004":{"figures":["agt004"],"look":"10dbb5df","clashes":["cas048","coldnd08","colmar13","colmar17","colsh03","colsh11","colspi04","dim008","hp121","hp162","hp223","hp332","hp358","hp407","hp432","hp501","hp581","hp587","hp588","hp623","hp636","lor063","lor103","lor121","lor154","lor158","mof008","sh0150","sh0262","sh0456","sh0734","sh0897","sh1169"]},
 "cas507":{"figures":["cas507"],"look":"2697fbd7","clashes":["cas048","col428","col448","col450","col476","col478","col483","coldnd05","coldnd10","coldnd12","colmar13","colmar14","colmar17","colsh11","colspi04","colspi12","coltlbm43","cty0024","firec011","hp144","hp149a","hp162","hp263a","hp305","hp315","hp332","hp403","hp407","hp411","hp500","hp527","hp588","hp598","hp618","hp623","idea183","lor018","lor022","lor063","lor103","lor121","lor139","lor158","lor160","mof008","njo0004","njo0007","njo0015","njo0018","njo0117","njo0123","njo0137","njo0158","njo0246","njo0263","njo0264","njo0266","njo0575","njo0804","njo0986","njo1025","op005","sh0049","sh0075","sh0148","sh0150","sh0262","sh0291","sh0327","sh0456","sh0506","sh0624","sh0670","sh0715","sh0897","sh1169","sw0297","sw0655","sw0709","sw1255","sw1273","sw1327","sw1478","sw1483","tlm037"]},
 "cas509":{"figures":["cas509"],"look":"933c3a03","clashes":["cas048","col428","col440","col444","col448","col475","col478","col483","coldnd05","coldnd10","coldnd12","colmar14","colspi12","coltlbm03","coltlbm43","cty0003","cty0024","cty0223","cty0357","cty1319","firec011","hp144","hp162","hp305","hp315","hp403","hp407","hp411","hp527","lom014","lom016","lor018","lor022","lor063","lor103","lor121","lor139","lor155","lor158","mm007","mof008","njo0004","njo0007","njo0015","njo0018","njo0031","njo0108","njo0111","njo0117","njo0121","njo0123","njo0124","njo0128","njo0129","njo0137","njo0158","njo0189","njo0198","njo0201","njo0209","njo0210","njo0226","njo0227","njo0228","njo0246","njo0256","njo0258","njo0262","njo0263","njo0264","njo0265","njo0266","njo0575","njo0804","njo0852","njo0858","njo0859","njo0860","njo0865","njo0900","njo0986","njo0997","njo0998","njo1003","njo1004","njo1005","njo1011","njo1018","njo1025","njo1056","sh0031","sh0049","sh0075","sh0084","sh0127","sh0146","sh0148","sh0151","sh0155","sh0164","sh0213","sh0217","sh0229","sh0232","sh0262","sh0291","sh0402","sh0506","sh0517","sh0565","sh0621","sh0624","sh0670","sh0715","sh0819","sh0823","sh1115","sp039","splc001","sw0297","sw0377","sw0407","sw0450","sw0518","sw0655","sw0709","sw1273","sw1278","sw1327","sw1334b","sw1478","sw1483","tlm037","tlm046","tlm094"]},
 "cas510":{"figures":["cas510","hp136","lor160","sh0052"],"look":"af1ca6a0","clashes":["sh0262"]},
@@ -1895,8 +1893,7 @@
 },
 "legs":{
 "adv010":{"figures":["adv010","adv038","cas048","cas507","cas508","colmar18","cty0003","cty0004","cty0020","cty0022","cty0023","cty0024","cty0358","dim036","dim037","hp132","hp177","hp183","hp189","hp214","hp221","hp222","hp223","hp228","hp266","hp300","hp301","hp357","hp385","hp393","hp398","hp403","hp404","hp406","hp407","hp410","hp494","hp501","hp507","hp510","hp526","hp527","hp581","hp599","hp600","hp616","hp636","hp639","hp640","hp654","hp656","lor018","njo0013","njo0267","njo0268","njo1016","njo1023","op013","op014","sh0009","sh0012","sh0063","sh0104","sh0107","sh0109","sh0159","sh0257","sh0282","sh0329","sh0369","sh0380","sh0402","sh0542","sh0595","sh0659","sh0710","sh0713","sh0734","sh1019","sh1072","sh1114","sh1115","sw0472","sw0973","sw1262","tlm090","tlm098","wtr001"],"look":"ac75bc28"},
-"agt001":{"figures":["agt001"],"look":"69c16b56"},
-"agt004":{"figures":["agt004"],"look":"545de1a6"},
+"agt001":{"figures":["agt001","agt004"],"look":"69c16b56"},
 "agt005":{"figures":["agt005"],"look":"22cd5b49"},
 "btf001":{"figures":["btf001"],"look":"e91ce111"},
 "btf002":{"figures":["btf002"],"look":"50de477d"},
