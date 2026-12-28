@@ -4,6 +4,25 @@
 import * as THREE from "three";
 import { bendHoses } from "./hoses.js";
 
+const radians = THREE.MathUtils.degToRad;
+
+// General Grievous bows over legs that stay under him: his hips are this high above his soles, and his claws reach
+// this far to the front and the back.
+const HIPS = 1.35;
+const CLAWS = 0.5;
+// The legs and the body of a pose that leans by so many degrees, with each leg so far from upright, and the
+// lower foot on the floor. `body` is what else the body does
+export function stalk(lean, right, left, body = {}) {
+  const reach = angle => HIPS * Math.cos(radians(angle)) + CLAWS * Math.abs(Math.sin(radians(angle)));
+  const [y, z] = [Math.max(reach(right), reach(left)) - HIPS * Math.cos(radians(lean)), -HIPS * Math.sin(radians(lean))];
+  return { legR: right - lean, legL: left - lean, body: { ...body, lean, y: y + (body.y ?? 0), z: z + (body.z ?? 0) } };
+}
+// The same with both arms of a pair, or both hands
+const pair = (bone, x, z = 0, second = "") => ({ [`${bone}R${second}`]: [x, 0, z], [`${bone}L${second}`]: [x, 0, -z] });
+// All four of his arms: how far the first pair is raised, how far the second is turned round the upper arms of the first, and how
+// far the blades of each are turned in the hands
+const four = (first, second, blades = 0, others = 0) => ({ ...pair("arm", first), ...pair("arm", second, 0, "2"), ...pair("hand", 0, blades), ...pair("hand", 0, others, "2") });
+
 export const POSES = {
   stand: {},
   ready: { armR: -48, armL: -30, legR: 12, legL: -14, head: [0, 8, 0], body: { turn: -10, lean: 3 } },
@@ -44,12 +63,25 @@ export const POSES = {
   // turned round in the hand, or it would point down behind the back
   raised: { armR: -170, handR: [0, 0, 180], armL: 12, legR: 8, legL: -8, head: [-10, 0, 0], body: { y: 0.1 } },
   hoisted: { armR: -84, armL: 16, legR: 6, legL: -6, head: [-10, 0, 0], body: { y: 0.1 } },
-  saluted: { armR: -135, armL: 10, legR: 6, legL: -6, head: [-8, 0, 0], body: { y: 0.1 } }
+  saluted: { armR: -135, armL: 10, legR: 6, legL: -6, head: [-8, 0, 0], body: { y: 0.1 } },
+
+  // General Grievous, with a lightsaber in each of four hands. Only the outer ones go round, clear of his arms and his head
+  bared: { ...four(-60, 20), head: [-14, 0, 0], ...stalk(10, 14, -14) },
+  milling: { ...four(-88, -10, 20, -720), head: [-16, 0, 0], ...stalk(12, 18, -18) },
+  milled: { ...four(-73, -10, 20, -1080), head: [-18, 0, 0], ...stalk(20, 26, -26) },
+  spread: { ...four(-70, 45, -50, 20), head: [-20, 0, 0], ...stalk(-6, -10, 14) },
+  snapped: { ...four(-62, -60, 25, 30), head: [-16, 0, 0], ...stalk(24, 30, -28) },
+  crouched: { ...four(-20, 60), head: [-26, 0, 0], ...stalk(30, 24, -24) },
+  pouncing: { ...four(-165, -20), head: [-6, 0, 0], ...stalk(-8, 26, 34) },
+  pounced: { ...four(-30, -5, 20), head: [-24, 0, 0], ...stalk(30, 34, -30) },
+  caged: { ...four(-88, -62, 20, 65), head: [-4, 0, 0], ...stalk(-4, 14, -12) },
+  fanned: { ...four(-115, 5, 25), head: [-18, 0, 0], ...stalk(-8, 8, -8) },
+  fannedOut: { ...four(-115, 5, 25, -720), head: [-18, 0, 0], ...stalk(-8, 8, -8) }
 };
 
 // A move goes through poses: [when it is reached, 0 to 1; pose; extra body movement]. It
 // starts from wherever the figure is and ends back at rest. With `weapon` it is done with the hand that
-// has the weapon.
+// has the weapon, and one with `four` is for General Grievous alone.
 export const MOVES = {
   chop: { seconds: 0.62, steps: [[0.3, "windUp", { z: 0.3 }], [0.52, "strike", { z: 1.5 }], [0.66, "strike", { z: 1.5 }]] },
   kick: { seconds: 0.62, steps: [[0.25, "ready", { z: 0.4, y: 0.3 }], [0.5, "kick", { z: 1.5 }], [0.64, "kick", { z: 1.5 }]] },
@@ -78,7 +110,15 @@ export const MOVES = {
   cover: { weapon: true, seconds: 0.5, steps: [[0.2, "cover"], [0.65, "cover"]] },
   raise: { weapon: true, seconds: 1, steps: [[0.3, "raised", { y: 0.35 }], [0.45, "raised"], [0.75, "raised"]] },
   hoist: { weapon: true, seconds: 0.8, steps: [[0.22, "hoisted", { y: 0.35 }], [0.42, "hoisted"], [0.55, "hoisted", { y: 0.25 }], [0.7, "hoisted"]] },
-  salute: { weapon: true, seconds: 0.8, steps: [[0.3, "saluted", { y: 0.35 }], [0.45, "saluted"], [0.7, "saluted"]] }
+  salute: { weapon: true, seconds: 0.8, steps: [[0.3, "saluted", { y: 0.35 }], [0.45, "saluted"], [0.7, "saluted"]] },
+
+  // General Grievous's, with `four` arms: he comes on with the outer blades going round like saws, cuts outwards with all of them, or leaps
+  buzzsaw: { four: true, seconds: 1.15, steps: [[0.12, "bared"], [0.42, "milling", { z: 0.7 }], [0.62, "milled", { z: 1.3 }], [0.76, "milled", { z: 1.3 }]] },
+  crosscut: { four: true, seconds: 0.72, steps: [[0.3, "spread", { z: 0.1 }], [0.48, "snapped", { z: 1.3 }], [0.68, "snapped", { z: 1.3 }]] },
+  pounce: { four: true, seconds: 0.95, steps: [[0.2, "crouched"], [0.4, "pouncing", { y: 1.1, z: 0.7 }], [0.54, "pounced", { z: 1.2 }], [0.74, "pounced", { z: 1.2 }]] },
+  cage: { four: true, seconds: 0.6, steps: [[0.2, "caged"], [0.7, "caged"]] },
+  // his cheer: all four up, the outer ones going round, and held there
+  gloat: { four: true, seconds: 1.7, steps: [[0.14, "fanned"], [0.55, "fannedOut"], [0.86, "fannedOut"]] }
 };
 
 const BODY = { y: 0, z: 0, turn: 0, lean: 0, tilt: 0 };
@@ -88,11 +128,12 @@ const ease = t => t * t * (3 - 2 * t);
 
 const euler = new THREE.Euler();
 const turned = new THREE.Quaternion();
-const radians = THREE.MathUtils.degToRad;
 // from the middle to the outer edge of a foot
 const FOOT = 0.4;
 
 export const poseOf = (name, extra) => ({ ...POSES[name], body: { ...POSES[name].body, ...extra } });
+// In a pose of General Grievous the body already moves, to keep his feet where they are, so what a move adds comes on top
+const further = (name, extra = {}) => poseOf(name, Object.fromEntries(Object.entries(extra).map(([key, value]) => [key, value + (POSES[name].body[key] ?? 0)])));
 
 // A pose for a weapon in the right hand, for whoever has it in the left or has one in each. A shield
 // in the other hand stays in front.
@@ -131,9 +172,11 @@ export function mixPoses(from, to, t) {
 
 export function applyPose(figure, pose) {
   for (const [name, bone] of Object.entries(figure.bones)) {
-    // a second pair of arms follows the first, a little behind
-    const value = angles(pose[name] ?? (name.endsWith("2") ? pose[name.slice(0, -1)] : 0));
-    const share = name.endsWith("2") ? 0.6 : 1;
+    // a second pair of arms follows the first, a little behind, unless the pose says otherwise or it hangs from the first
+    const first = name.endsWith("2") && !(name in pose) ? name.slice(0, -1) : null;
+    const follows = first && bone.parent !== figure.bones[first];
+    const value = angles(pose[follows ? first : name]);
+    const share = follows ? 0.6 : 1;
     euler.set(...value.map(angle => radians(angle * share)));
     bone.quaternion.copy(figure.rest[name].quaternion).multiply(turned.setFromEuler(euler));
   }
@@ -151,12 +194,12 @@ export function movePose(name, elapsed, start, end, weapon) {
   if (at >= 1) return null;
   let before = [0, move.from ? { ...POSES.spin, body: move.from } : start];
   for (const [when, pose, extra] of move.steps) {
-    const target = move.weapon && weapon ? wield(poseOf(pose, extra), weapon) : poseOf(pose, extra);
+    const target = move.four ? further(pose, extra) : move.weapon && weapon ? wield(poseOf(pose, extra), weapon) : poseOf(pose, extra);
     if (at < when) return mixPoses(before[1], target, ease((at - before[0]) / (when - before[0])));
     before = [when, target];
   }
   // a whole number of turns is where it began
   const settled = { ...before[1], body: { ...before[1].body, turn: (before[1].body.turn ?? 0) % 360 } };
-  for (const hand of ["handR", "handL"]) if (settled[hand]) settled[hand] = angles(settled[hand]).map(angle => angle % 360);
+  for (const hand of ["handR", "handL", "handR2", "handL2"]) if (settled[hand]) settled[hand] = angles(settled[hand]).map(angle => angle % 360);
   return mixPoses(settled, end, ease((at - before[0]) / Math.max(1 - before[0], 1e-6)));
 }

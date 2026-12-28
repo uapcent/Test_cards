@@ -3,8 +3,8 @@ import { PERSONALITIES } from "../../../lib/three/personalities.js";
 import { MOVES, POSES } from "../../../lib/three/poses.js";
 import Choices from "./Choices.jsx";
 
-// Poses that are only a moment in the middle of a move with a weapon
-const STEPS = new Set(Object.values(MOVES).filter(move => move.weapon).flatMap(move => move.steps.map(([, pose]) => pose)));
+// Poses that are only a moment in the middle of a move with a weapon, or with four arms
+const STEPS = new Set(Object.values(MOVES).filter(move => move.weapon || move.four).flatMap(move => move.steps.map(([, pose]) => pose)));
 const GENERAL = Object.keys(POSES).filter(pose => !STEPS.has(pose));
 
 // Every way to stand and move, tried on the open figure. Nothing here is saved

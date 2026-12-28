@@ -7,7 +7,7 @@ import * as THREE from "three";
 export const SKULL = "skull";
 
 // Moves that are no fighting: glad ones show the face that is not for fighting, and landing changes nothing
-const GLAD = new Set(["cheer", "twirl", "flourish", "raise", "hoist", "salute"]);
+const GLAD = new Set(["cheer", "twirl", "flourish", "raise", "hoist", "salute", "gloat"]);
 const PLAIN = new Set(["land"]);
 
 export const isGlad = move => GLAD.has(move);

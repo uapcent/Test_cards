@@ -404,11 +404,12 @@ parts:
   "42687": { file: 42687.dat, on: hips, move: [0, 40, 0] }
   "41889": { file: 41889.dat, on: torso, move: [0, 9.5, 0] }
   "41890": { file: 41890.dat, move: [-22.5, -38.5, 0], also: [{ file: 41890.dat, turn: [0, 180, 0], move: [22.5, -38.5, 0] }] }
+  # General Grievous, who has joints of his own: `general` in scripts/buildFigures3d.py. Each part is drawn around its clip
   "87566pb02": { file: 87566p02.dat, move: [0, 14, 0] }
-  "87567pb02": { file: 87567p02.dat, on: head, move: [0, -10, 0] }
-  "87568pb02L": { file: 87568p01.dat, move: [24, -24, 0], also: [{ file: 87568p01.dat, turn: [70, 0, 0], move: [30, -24, 0] }] }
-  "87568pb02R": { file: 87568p02.dat, move: [-24, -24, 0], also: [{ file: 87568p02.dat, turn: [70, 0, 0], move: [-30, -24, 0] }] }
-  "87569pb01": { file: 87569p01.dat, move: [-11, 19, 0], also: [{ file: 87569p01.dat, move: [11, 19, 0] }] }
+  "87567pb02": { file: 87567p02.dat, on: head, move: [0, 0, 0] }
+  "87568pb02L": { file: 87568p01.dat, on: armL, also: [{ file: 87568p01.dat, on: armL2 }] }
+  "87568pb02R": { file: 87568p02.dat, on: armR, also: [{ file: 87568p02.dat, on: armR2 }] }
+  "87569pb01": { file: 87569p01.dat, on: legR, also: [{ file: 87569p01.dat, on: legL }] }
   # child-size legs, and a skirt instead of legs
   "41879": { file: 41879b.dat, on: hips }
   "41879pb032": { file: 41879b.dat }

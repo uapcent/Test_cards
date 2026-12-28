@@ -36,7 +36,8 @@ JOINTS = {
     "armR": (-0.389, -0.223, 0), "armL": (0.387, -0.222, 0), "handR": (-0.125, -0.475, 0.238), "handL": (0.125, -0.475, 0.25),
 }
 SECOND_ARMS = {"armR2", "armL2"}
-# battle droids: a single piece that is all torso, though it has the joints. See also src/lib/three/grips.js
+# battle droids: a single piece that is all torso, though it has the joints. See also src/lib/three/grips.js. And
+# General Grievous, whose joints are his own
 DROIDS = {"sw0001c", "sw0300", "sw0515"}
 # how wide, high and deep a plain head is; any other was made in the shape of somebody
 HEAD = (0.64, 0.7, 0.64)

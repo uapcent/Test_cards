@@ -94,7 +94,8 @@ BrickLink's whole number in its keywords is used.
 
 **Bones.** A model is a tree of named parts that turn at the real joints: torso, head, arms,
 hands, hips and legs. Skeletons have another set of arms, no separate hands, and Samukai has
-four arms. Hair, hats, masks, armour and capes are nodes of their own inside a bone
+four arms. General Grievous (`sw0515`) has joints of his own, `general` in the builder: every one is a clip on a round bar, his second arms hang from the upper
+arms of the first, and each of his four hands is a bone without a shape, where the hole of its clip is. Hair, hats, masks, armour and capes are nodes of their own inside a bone
 (`head-1`, `torso-1`), so that they can be put on last. The part list decides which of the two a figure gets. One unit is 40 LDraw units,
 y is up and the face looks to +z.
 
@@ -251,7 +252,7 @@ both hands, like a bow; only the creator goes by it.
 LDraw often has a part under a number of its own (BrickLink's 27393 is its 32643), so the keywords are looked through as
 well. What it lacks is left out, unless `or` names a similar part. Shields are plain unless LDraw has the print.
 
-Skeletons hold with the clip at the end of their arm, and the droids say where their hands are in `grips.js`.
+Skeletons hold with the clip at the end of their arm, General Grievous holds the same in both hands of a side, and the droids say where their hands are in `grips.js`.
 
 **A hose from the hand to the back**, like Condiment King's (`sh0488`), cannot be a stiff piece, since the arms move. The
 item has a `hose` in `scripts/held-items.yaml`: LDraw's whip, where it leaves the item. `scripts/hoses.py` lays it out straight and puts it
@@ -419,7 +420,10 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 - Each can stand in its own way instead: *Stands by its* on `#/figures-3d` chooses between `weapon` and `personality`, and saves it as `idle`
   in its line of `data/held-items.yaml`. The flying ones keep flying unless it says `idle: weapon`. That is only for while nothing
   happens: attacks, blocks and cheers always go by what they hold.
-- Whoever has no arms to move, like the droids, ignores it.
+- Whoever has no arms to move, like the battle droids, ignores it.
+- General Grievous has moves of his own, `four-blade`, as long as he has a blade on each side. He prowls, bowed, with the outer blades going round
+  now and then, and has to cough. He attacks with `buzzsaw`, `crosscut` and `pounce`, blocks with `cage` and cheers with `gloat`. These are marked `four`
+  in `poses.js`, where `stalk` keeps his feet on the floor however far he bows. With anything else in his hands he does what others do with it, with his first arms.
 - The stances and which moves belong to a `use` are in `src/lib/three/weapons.js`; the moves themselves are in `poses.js`, marked
   `weapon`. All are drawn for the right hand: `wield` in `poses.js` mirrors them for the left, does the same with both
   arms for a weapon in each, and keeps a shield in front.

@@ -164,7 +164,7 @@ function putInHands(id, { bones, rest }, held) {
 // Has it at hand for later
 export const preloadModel = id => void Promise.allSettled([loadModel(id), loadHeld(heldBy(id))]);
 
-const JOINTS = ["torso", "head", "armR", "armL", "armR2", "armL2", "handR", "handL", "hips", "legR", "legL"];
+const JOINTS = ["torso", "head", "armR", "armL", "armR2", "armL2", "handR", "handL", "handR2", "handL2", "hips", "legR", "legL"];
 
 function bonesOf(scene) {
   const named = {};
@@ -197,7 +197,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personality ?? (handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds
-  figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use]))) : null;
+  figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use])), !!figure.bones.handR2) : null;
   figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
   if (hovers(figure.personality) && figure.idle === "personality") figure.height += FLYING;
   return figure;

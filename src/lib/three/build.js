@@ -18,9 +18,9 @@ const MANY = 40;
 const STUDS = 30;
 const GRAVITY = 14;
 
-const ORDER = ["legR", "legL", "hips", "torso", "armR", "armL", "armR2", "armL2", "handR", "handL", "head"];
+const ORDER = ["legR", "legL", "hips", "torso", "armR", "armL", "armR2", "armL2", "handR", "handL", "handR2", "handL2", "head"];
 // where a piece comes from on its last stretch: arms from their side, hands from the front
-const APPROACH = { armR: [-1, 0, 0], armR2: [-1, 0, 0], armL: [1, 0, 0], armL2: [1, 0, 0], handR: [0, 0, 1], handL: [0, 0, 1] };
+const APPROACH = { armR: [-1, 0, 0], armR2: [-1, 0, 0], armL: [1, 0, 0], armL2: [1, 0, 0], handR: [0, 0, 1], handL: [0, 0, 1], handR2: [0, 0, 1], handL2: [0, 0, 1] };
 
 const isPiece = name => ORDER.includes(name.split("-")[0]);
 

@@ -18,8 +18,7 @@ const ARMS = [
 // Droids are all one piece, so each says itself where its hands are
 const DROIDS = {
   sw0001c: { right: { position: [-0.4, 0.15, 1], turn: AS_IT_IS }, left: { position: [0.4, -0.85, 0], turn: about([1, 0, 0], 90) } },
-  sw0300: { right: { position: [-0.4, -0.805, 0.301], turn: outwards("right") }, left: { position: [0.4, -0.805, 0.301], turn: outwards("left") } },
-  sw0515: { right: { position: [-0.6, 0.145, 1], turn: AS_IT_IS }, left: { position: [0.6, 0.145, 1], turn: AS_IT_IS } }
+  sw0300: { right: { position: [-0.4, -0.805, 0.301], turn: outwards("right") }, left: { position: [0.4, -0.805, 0.301], turn: outwards("left") } }
 };
 
 // A bone's own shape: one mesh, or several if it has several materials. What hangs from it is not
@@ -31,6 +30,9 @@ export function gripsOf(id, bones, side) {
   const droid = DROIDS[id]?.[side];
   if (droid) return [{ bone: bones.torso, ...droid }];
   const hand = bones[`hand${letter}`];
+  // General Grievous has four, each a bone where the hole of its clip is, and holds the same in both of a side
+  const second = bones[`hand${letter}2`];
+  if (second) return [hand, second].map(bone => ({ bone, position: [0, 0, 0], turn: AS_IT_IS }));
   if (hand && shapesOf(hand).length > 0) return [{ bone: hand, position: [0, 0, 0.25], turn: AS_IT_IS }];
   // Samukai has a second pair, and holds the same in it
   return [bones[`arm${letter}`], bones[`arm${letter}2`]].flatMap(arm => {

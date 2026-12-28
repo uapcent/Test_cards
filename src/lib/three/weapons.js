@@ -1,8 +1,8 @@
 // How the figures use what they hold. Each item says itself in which way, as `use` in scripts/held-items.yaml.
 // Everything here is for a weapon in the right hand: `wield` in poses.js gives it to the left, or
 // to both. A hand is tilted, so a blade is upright and a gun level with the arm at -45.
-import { hovers, now, PERSONALITIES, swell, wave } from "./personalities.js";
-import { wield } from "./poses.js";
+import { ease, hovers, now, PERSONALITIES, swell, wave } from "./personalities.js";
+import { stalk, wield } from "./poses.js";
 
 // Standing ready: a pose at a moment, like the personalities
 function blade(s, seed) {
@@ -143,6 +143,37 @@ function shield(s, seed) {
   };
 }
 
+// General Grievous, with a lightsaber in each of four hands: bowed, prowling from one leg to the other. He lets the outer
+// blades go round, and now and then he has to cough, as he does in the film
+function general(s, seed) {
+  const t = s + seed * 1.9;
+  const breath = wave(s, 1.7, seed * 1.7);
+  const prowl = wave(s, 0.8, seed * 2);
+  const spin = now(t, { first: 2.5, every: 8, lasts: 2 });
+  const whirling = swell(spin, 0.2);
+  const cough = now(t, { first: 7, every: 16, lasts: 2.4 });
+  const bent = swell(cough, 0.18);
+  // three of them, each a jerk that dies away
+  const jerk = cough === null ? 0 : Math.max(0, Math.sin(cough * Math.PI * 6)) ** 3 * bent;
+  // from -180 to 180, so that a move that comes in between does not wind them back
+  const round = spin === null ? 0 : ((ease(spin) * 1080 + 180) % 360) - 180;
+  const lean = 12 + breath * 1.5 + bent * 14 + jerk * 7;
+  const first = -62 + breath * 3 + bent * 34;
+  const second = 4 - breath * 4 + whirling * 6 + bent * 30;
+  return {
+    armR: first - prowl * 5 - bent * 70 - jerk * 6,
+    armL: first + prowl * 5,
+    armR2: second + prowl * 7,
+    armL2: second - prowl * 7,
+    handR: [0, 0, 12 + bent * 50],
+    handL: [0, 0, -12],
+    handR2: [0, 0, -48 * (1 - bent) - round],
+    handL2: [0, 0, 48 * (1 - bent) + round],
+    head: [-14 + bent * 30 + jerk * 12, prowl * 16 * (1 - bent), wave(s, 0.5, seed * 3) ** 3 * 10 * (1 - bent)],
+    ...stalk(lean, 14 + prowl * 2, -14 + prowl * 2, { turn: prowl * 7 })
+  };
+}
+
 // What each does, by the names of the moves in poses.js. With `far` it does not go up to the other
 export const STYLES = {
   blade: { stand: blade, attack: ["slash", "stab", "kick"], guard: "parry", cheer: "raise" },
@@ -157,14 +188,18 @@ export const STYLES = {
   shield: { stand: shield, attack: ["bash", "kick"], guard: "cover", cheer: "cheer" }
 };
 
-// How the things in its hands are used together, or null without a weapon. It gets the `use` of each, { right, left }:
-//   style   one of STYLES
+// and somebody with four arms and a blade in each. No item is used like this by itself
+const OF_FOUR = { stand: general, attack: ["buzzsaw", "crosscut", "pounce"], guard: "cage", cheer: "gloat" };
+
+// How the things in its hands are used together, or null without a weapon. It gets the `use` of each, { right, left }, and
+// whether it has a second pair of hands:
+//   style   one of STYLES, or "four-blade"
 //   hand    "right", "left", or "both" with one in each
 //   shield  whether the other hand has a shield
-export function weaponOf({ right, left }) {
+export function weaponOf({ right, left }, four = false) {
   const [r, l] = [right, left].map(use => (STYLES[use] ? use : null));
   if (!r && !l) return null;
-  if (r === l) return { style: r, hand: "both", shield: false };
+  if (r === l) return { style: four && r === "blade" ? "four-blade" : r, hand: "both", shield: false };
   // with two different ones it fights with the right, unless that is only a shield
   const hand = !r || (r === "shield" && l) ? "left" : "right";
   return { style: hand === "right" ? r : l, hand, shield: (hand === "right" ? l : r) === "shield" };
@@ -172,13 +207,13 @@ export function weaponOf({ right, left }) {
 
 const BARE = { attack: ["chop", "kick"], guard: "guard", cheer: "cheer" };
 
-const styleOf = figure => STYLES[figure.weapon?.style] ?? BARE;
+const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? BARE));
 export const attacksOf = figure => styleOf(figure).attack;
 export const guardOf = figure => styleOf(figure).guard;
 export const cheerOf = figure => styleOf(figure).cheer;
 export const fightsFromAfar = figure => !!styleOf(figure).far;
 
-export const standWith = weapon => (s, seed) => wield(STYLES[weapon.style].stand(s, seed), weapon);
+export const standWith = weapon => (weapon.style === "four-blade" ? OF_FOUR.stand : (s, seed) => wield(STYLES[weapon.style].stand(s, seed), weapon));
 
 // Whether somebody with a weapon stands ready with it ("weapon") or in their own way ("personality"),
 // unless data/held-items.yaml says so: the flying ones keep flying. How they fight does not depend on it

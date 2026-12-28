@@ -113,6 +113,38 @@ TWO_TORSOS = {
     "armL2": ("torso", ARM_L),
 }
 
+def general():
+    """General Grievous: every joint is a clip on a round bar, and each second arm is clipped round the upper arm of
+    the first. The bars are where LDraw's parts have them: 87566 is the body, 87568 an arm and 87569 a leg. His hands
+    are the clips at the end of the arms, so their bones have no shape and only hold things."""
+    # from the bar an arm is on to the elbow, and to the hole of its hand
+    elbow, hole = np.array([0, 18.2, -15]), move(0, 18.2, -40)
+    # the middle of the round part of the upper arm, and which way that goes
+    middle, along = (0, 10.44, -8.6), np.array([0, 0.7716, -0.6361])
+    bones = {"torso": (None, np.eye(4)), "head": ("torso", move(0, -26, 0))}
+    for side, out in (("R", -1), ("L", 1)):
+        # the bar of a shoulder goes up a little; at rest the forearm hangs down, with the elbow behind
+        bones[f"arm{side}"] = ("torso", move(out * 19.95, -19.56, 0) @ turn("z", -out * 11.47) @ turn("x", 90))
+        # the white side of the second arm is in front, its elbow far out and its forearm down
+        x = -out * along
+        first = np.array([1.0, 0, 0])
+        second = np.cross(x, first)
+        down = np.array([0, -0.6361, -0.7716])
+        goal = out * math.cos(math.radians(18)) * first + math.sin(math.radians(18)) * down
+        angle = math.atan2(goal @ second, goal @ first) - math.atan2(elbow[2], elbow[1])
+        y = math.cos(angle) * first + math.sin(angle) * second
+        bones[f"arm{side}2"] = (f"arm{side}", placed(middle, np.stack([x, y, np.cross(x, y)], 1)))
+    for side in "RL":
+        bones[f"hand{side}"] = (f"arm{side}", hole)
+        # what it holds points away from the body
+        bones[f"hand{side}2"] = (f"arm{side}2", hole @ turn("z", 180))
+    bones["hips"] = ("torso", move(0, 14, 0))
+    bones["legR"], bones["legL"] = ("hips", move(-10, 0, 0)), ("hips", move(10, 0, 0))
+    return bones
+
+
+GENERAL = general()
+
 # built from bricks: one block, that comes apart brick by brick
 BRICKS = {"torso": (None, np.eye(4))}
 
@@ -1577,6 +1609,8 @@ class Figure:
             # once the first has its arms
             self.second_torso(*second)
             return TWO_TORSOS
+        if any(part["id"].startswith("87566") for part in parts):
+            return GENERAL
         return SKELETON if skeleton else MINIFIGURE
 
     def assemble(self, figure_id):
@@ -1780,7 +1814,7 @@ def build(job):
         bones = figure.assemble(figure_id)
         size = figure.write(OUT, figure_id, bones)
         return figure_id, {
-            "rig": "skeleton" if bones is SKELETON else "bricks" if bones is BRICKS else "minifigure",
+            "rig": "skeleton" if bones is SKELETON else "general" if bones is GENERAL else "bricks" if bones is BRICKS else "minifigure",
             **({"faces": 2} if figure.faces == 2 else {}),
             "notes": figure.notes,
             "authors": sorted(figure.authors),
