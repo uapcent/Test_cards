@@ -52,6 +52,7 @@ colmar17: { fight: 1 } # She-Hulk
 colspi01: { front: 2 } # Spider-Man - Miles Morales
 colspi02: { fight: 1 } # Spider-Punk - Hobart Brown
 sh0017: { front: 2 } # Wolverine
+sh0067: { front: 2, fight: 1 } # Aldrich Killian
 sh0110: { front: 2 } # Dr. Octopus (Otto Octavius)
 sh0257: { front: 2 } # Winter Soldier
 sh0639: { front: 2 } # Captain Marvel

@@ -38,6 +38,12 @@
   variants:
     - image: sh0734
       owned: false
+- name: Mighty Thor - Jane Foster
+  variants:
+    - image: sh0815
+      owned: false
+      year: 2022
+      source: "Thor: Love and Thunder"
 - name: Hawkeye
   variants:
     - label: The Avengers
@@ -82,10 +88,44 @@
   variants:
     - image: sh0257
       owned: false
+- name: Ant-Man
+  variants:
+    - label: Scott Lang
+      image: sh0201
+      owned: false
+      year: 2015
+      source: Ant-Man
+- name: The Wasp
+  variants:
+    - label: Hope van Dyne
+      image: sh0517
+      owned: false
+      year: 2018
+      source: Ant-Man and the Wasp
 - name: Daredevil
   variants:
     - image: sh0724
       owned: false
+- name: Iron Fist
+  variants:
+    - image: sh0041
+      owned: false
+      year: 2012
+- name: Luke Cage / Power Man
+  variants:
+    - image: sh0104
+      owned: false
+      year: 2014
+- name: The Punisher
+  variants:
+    - image: sh0722
+      owned: false
+      year: 2021
+- name: Blade
+  variants:
+    - image: sh0713
+      owned: false
+      year: 2021
 - name: Storm
   variants:
     - image: colmar23
@@ -93,7 +133,9 @@
       year: 2023
 - name: Jean Grey
   variants:
-    - owned: false
+    - image: sh0991
+      owned: false
+      year: 2024
 - name: Quicksilver
   variants:
     - image: sh1072
@@ -107,13 +149,36 @@
     - label: X-Men '97
       image: sh0940
       owned: false
+- name: Mystique
+  variants:
+    - image: sh1169
+      owned: false
+      year: 2026
+      source: "Avengers: Doomsday"
 - name: Professor X
   variants:
-    - owned: false
+    - image: sh0990
+      owned: false
+      year: 2024
 - name: Cyclops
   variants:
     - image: sh0992
       owned: false
+- name: Beast
+  variants:
+    - image: colmar22
+      owned: false
+      year: 2023
+- name: Iceman
+  variants:
+    - image: sh0995
+      owned: false
+      year: 2024
+- name: Gambit
+  variants:
+    - image: sh0994
+      owned: false
+      year: 2024
 - name: Deadpool
   variants:
     - image: sh0032
@@ -182,6 +247,12 @@
       image: colspi13
       owned: true
       year: 2025
+- name: Spider-Woman - Jessica Drew
+  variants:
+    - label: San Diego Comic-Con 2013
+      image: sh0140
+      owned: false
+      year: 2013
 - name: Mr. Fantastic
   variants:
     - image: TP285
@@ -198,7 +269,9 @@
       owned: false
 - name: The Thing
   variants:
-    - owned: false
+    - image: sh1161
+      owned: false
+      year: 2026
 - name: War Machine
   variants:
     - image: sh0819
@@ -220,6 +293,12 @@
   variants:
     - image: colmar17
       owned: false
+- name: Red Hulk
+  variants:
+    - image: sh0370
+      owned: false
+      year: 2017
+      scale: big_figure
 - name: Nova
   variants:
     - image: sh0051
@@ -246,7 +325,10 @@
       owned: false
 - name: Groot
   variants:
-    - owned: false
+    - label: Teen Groot
+      image: sh0743
+      owned: false
+      year: 2021
 - name: Rocket Raccoon
   variants:
     - image: sh0384
@@ -260,11 +342,60 @@
     - image: sh0504
       owned: false
       scale: big_figure
+- name: Ronan the Accuser
+  variants:
+    - image: sh0126
+      owned: false
+      year: 2014
+      source: Guardians of the Galaxy
 - name: Crossbones
   variants:
     - label: 'Captain America: Civil War'
       image: sh0262
       owned: true
+- name: Red Skull
+  variants:
+    - image: sh0107
+      owned: false
+      year: 2014
+- name: Hydra Henchman
+  variants:
+    - image: sh0108
+      owned: false
+      year: 2014
+- name: Taskmaster
+  variants:
+    - image: sh0100
+      owned: false
+      year: 2014
+- name: MODOK
+  variants:
+    - image: sh0101
+      owned: false
+      year: 2014
+- name: AIM Agent
+  variants:
+    - image: sh0624
+      owned: false
+      year: 2020
+- name: The Mandarin
+  variants:
+    - label: Trevor Slattery
+      image: sh0074
+      owned: false
+      year: 2013
+      source: Iron Man 3
+- name: Aldrich Killian
+  variants:
+    - image: sh0067
+      owned: false
+      year: 2013
+      source: Iron Man 3
+- name: Whiplash
+  variants:
+    - image: sh0821
+      owned: false
+      year: 2022
 - name: Ultron
   variants:
     - image: sh1009
@@ -310,6 +441,11 @@
   variants:
     - image: sh0542
       owned: true
+- name: Carnage
+  variants:
+    - image: sh0187
+      owned: false
+      year: 2015
 - name: Dr. Octopus (Otto Octavius)
   variants:
     # TODO: "Black Web Pattern" is Spider-Man's label, not one for Dr. Octopus.
@@ -326,7 +462,35 @@
       owned: false
 - name: Electro
   variants:
-    - owned: false
+    - image: sh0105
+      owned: false
+      year: 2014
+- name: Rhino
+  variants:
+    - image: sh0192
+      owned: false
+      year: 2015
+- name: Kraven the Hunter
+  variants:
+    - image: sh0270
+      owned: false
+      year: 2016
+- name: The Shocker
+  variants:
+    - image: sh0404
+      owned: false
+      year: 2017
+      source: "Spider-Man: Homecoming"
+- name: Beetle
+  variants:
+    - image: sh0053
+      owned: false
+      year: 2013
+- name: Black Cat
+  variants:
+    - image: sh0715
+      owned: false
+      year: 2021
 - name: Agatha Harkness
   variants:
     - label: Minifigures Series 2
@@ -336,10 +500,46 @@
   variants:
     - image: sh0585a
       owned: false
+- name: Maria Hill
+  variants:
+    - image: sh0183
+      owned: false
+      year: 2015
+- name: Agent Coulson
+  variants:
+    - image: sh0369
+      owned: false
+      year: 2017
+- name: SHIELD Agent
+  variants:
+    - image: sh0188
+      owned: false
+      year: 2015
 - name: J. Jonah Jameson
   variants:
     - image: sh0710
       owned: true
+- name: Aunt May
+  variants:
+    - image: sh0544
+      owned: false
+      year: 2019
+- name: Mary Jane
+  variants:
+    - image: sh0103
+      owned: false
+      year: 2014
+- name: Gwen Stacy
+  variants:
+    - image: sh0718
+      owned: false
+      year: 2021
+- name: Pepper Potts
+  variants:
+    - image: sh0068
+      owned: false
+      year: 2013
+      source: Iron Man 3
 - name: Armored Truck Driver
   variants:
     - image: sh0109
