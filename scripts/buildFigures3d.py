@@ -4,6 +4,7 @@
   python scripts/buildFigures3d.py --textures ids...   only writes their prints as pictures
   python scripts/buildFigures3d.py --items             what they hold, into items/, from held-plan.json
   python scripts/buildFigures3d.py --minikits          the minikits, into minikits/, from minikit-plan.json
+  python scripts/buildFigures3d.py --canisters         the canisters, into canisters/, from canister-plan.json
 
 Run through `npm run figures-3d`, which fetches first. Each figure becomes one .glb file:
 a tree of named bones (torso, head, armR, handR, legR...) with loose parts such as hair as nodes of their own (head-1),
@@ -1943,14 +1944,15 @@ def build_items():
 
 
 def build_minikit(job):
-    """A small model of bricks, as ten nodes: group-1 to group-10, in the order they are put on"""
-    name, kit, plan = job
+    """A small model of bricks, as ten nodes: group-1 to group-10, in the order they are put on.
+    A canister is one of them, so all of it is group-1"""
+    name, kit, plan, kind = job
     figure = Figure(plan, read_colours())
     # hoses are for figures
     figure.hoses = {}
     try:
         groups = [(group["side"], figure.place_bricks(group["parts"], np.eye(4))) for group in kit["groups"]]
-        split = len(groups) == 1
+        split = kind == "minikits" and len(groups) == 1
         if split:
             bricks = groups[0][1]
             # the site's axes, in which up is up
@@ -1963,8 +1965,8 @@ def build_minikit(job):
             bones[f"group-{number}"] = ("minikit", np.eye(4))
             for _, _, file, colour, matrix, prints, _ in bricks:
                 figure.add(f"group-{number}", file, colour, matrix, prints=prints)
-        size = figure.write(os.path.join(OUT, "minikits"), name, bones)
-        about = {"sides": [side for side, _ in groups], "bricks": sum(len(bricks) for _, bricks in groups), "notes": figure.notes, "authors": sorted(figure.authors)}
+        size = figure.write(os.path.join(OUT, kind), name, bones)
+        about = {**({"sides": [side for side, _ in groups]} if kind == "minikits" else {}), "bricks": sum(len(bricks) for _, bricks in groups), "notes": figure.notes, "authors": sorted(figure.authors)}
         return name, about, {"split": split, "sizes": [len(bricks) for _, bricks in groups], "size": size}
     except Exception as error:  # one bad minikit must not stop the others
         return name, None, f"{type(error).__name__}: {error}"
@@ -1974,10 +1976,10 @@ def build_minikit(job):
 MANY_BRICKS = 150
 
 
-def build_minikits():
-    with open(os.path.join(ROOT, "minikit-plan.json"), encoding="utf8") as f:
+def build_minikits(kind="minikits"):
+    with open(os.path.join(ROOT, f"{kind.removesuffix('s')}-plan.json"), encoding="utf8") as f:
         plan = json.load(f)
-    folder = os.path.join(OUT, "minikits")
+    folder = os.path.join(OUT, kind)
     os.makedirs(folder, exist_ok=True)
     index_path = os.path.join(folder, "index.json")
     index = {}
@@ -1986,7 +1988,7 @@ def build_minikits():
             index = json.load(f)
     failed = 0
     with Pool(min(6, os.cpu_count() or 1)) as pool:
-        for name, about, how in pool.imap(build_minikit, [(name, kit, plan) for name, kit in plan["minikits"].items()]):
+        for name, about, how in pool.imap(build_minikit, [(name, kit, plan, kind) for name, kit in plan["minikits"].items()]):
             if about is None:
                 # what there was of it stays
                 failed += 1
@@ -1994,7 +1996,8 @@ def build_minikits():
                 continue
             index[name] = about
             lacking = sorted({note["part"] for note in about["notes"]})
-            print(f"  {name}: {about['bricks']} bricks in ten groups of {' '.join(map(str, how['sizes']))}; {how['size'] // 1024} kB{'; without ' + ', '.join(lacking) if lacking else ''}")
+            grouped = f" in ten groups of {' '.join(map(str, how['sizes']))}" if kind == "minikits" else ""
+            print(f"  {name}: {about['bricks']} bricks{grouped}; {how['size'] // 1024} kB{'; without ' + ', '.join(lacking) if lacking else ''}")
             if how["split"]:
                 print("    No submodel has a number, so the groups were made by height, from the floor up")
             if about["bricks"] > MANY_BRICKS:
@@ -2006,7 +2009,7 @@ def build_minikits():
     for name in model_names(folder):
         if name not in plan["all"]:
             remove_model(folder, name)
-    print(f"{len(plan['minikits']) - failed} of {len(plan['minikits'])} minikits done")
+    print(f"{len(plan['minikits']) - failed} of {len(plan['minikits'])} {kind} done")
     sys.exit(1 if failed else 0)
 
 
@@ -2015,6 +2018,8 @@ def main():
         return build_items()
     if sys.argv[1:2] == ["--minikits"]:
         return build_minikits()
+    if sys.argv[1:2] == ["--canisters"]:
+        return build_minikits("canisters")
     with open(os.path.join(ROOT, "plan.json"), encoding="utf8") as f:
         plan = json.load(f)
     if sys.argv[1:2] == ["--textures"]:

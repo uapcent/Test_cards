@@ -499,6 +499,15 @@ Then add it to [`data/minikits.yaml`](data-model.md#minikits). `npm test` checks
 
 The row and the show are drawn by `src/lib/three/minikits.js`.
 
+### Their canisters
+
+What a pack throws out is a model too, in one piece: `npm run canisters -- <file>.io` makes it, with its picture, in
+`assets/figures_3d/canisters/`, and keeps its list of parts in `scripts/canister-builds/`. Without a file it builds all of those again.
+Then name it as the `canister` of a pack in `data/cards.yaml`. `src/lib/three/canister.js` hangs it in the air and turns it.
+
+Two of their parts are ours, in `scripts/figures3d-parts/`: `3941bat.dat`, the round brick with the bat on it, and `3835mast.dat`, LDraw's
+axe with a shorter handle, which is the mast of the ship in the bottle. The ship is at 58% of its size, or it would not fit in there.
+
 ## What is not right yet
 
 [figures-3d-gaps.md](figures-3d-gaps.md) lists every figure that lacks a piece, has another one

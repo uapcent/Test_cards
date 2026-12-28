@@ -353,7 +353,7 @@ function models() {
     // the dev server sends the plain one as it is: the site looks at the first bytes
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const [, base] = /\/figures_3d\/((?:(?:items|minikits)\/)?[\w-]+)\.glb\.gz(?:\?|$)/.exec(req.url) ?? [];
+        const [, base] = /\/figures_3d\/((?:(?:items|minikits|canisters)\/)?[\w-]+)\.glb\.gz(?:\?|$)/.exec(req.url) ?? [];
         const file = base && modelFile(`assets/figures_3d/${base}`);
         if (!file?.endsWith(".glb")) return next();
         res.setHeader("Content-Type", "model/gltf-binary");

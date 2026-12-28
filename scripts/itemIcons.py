@@ -3,6 +3,7 @@
     python scripts/itemIcons.py              every item
     python scripts/itemIcons.py katana mug   only these
     python scripts/itemIcons.py --minikits   those of the minikits, all or by name
+    python scripts/itemIcons.py --canisters  those of the canisters their pieces come in
 
 `npm run held-items` runs it after building, and `npm run minikits` for those. It reads assets/figures_3d/items/<item>.glb and writes
 <item>.webp beside it, for the pickers on #/figures-3d and #/creator; one without a model any more goes. Only numpy
@@ -28,6 +29,7 @@ ITEMS = os.path.join(FIGURES, "items")
 SIZE = 96
 # minikits are shown larger, on #/minikits
 KITS = os.path.join(FIGURES, "minikits")
+CANISTERS = os.path.join(FIGURES, "canisters")
 KIT_SIZE = 256
 # drawn this many times larger and then made smaller, for smooth edges
 FINER = 3
@@ -129,6 +131,11 @@ def together(shapes):
     return np.concatenate(corners), np.concatenate(colours), np.concatenate(places), np.concatenate(which), pictures
 
 
+def clearness(shapes):
+    """How much of what is behind it each triangle hides, from 0 to 1, for draw()"""
+    return np.concatenate([np.full(len(corner), material["pbrMetallicRoughness"]["baseColorFactor"][3] if material.get("alphaMode") == "BLEND" else 1.0) for _, corner, _, _, _, material in shapes])
+
+
 def best_side(points):
     """The turn that brings the broad side to the front, and what is long on the diagonal"""
     extent = np.ptp(points, axis=0)
@@ -138,8 +145,9 @@ def best_side(points):
     return turned("x", 14) @ turned("z", tilt) @ turn
 
 
-def draw(corners, colours, places, which, pictures, view=None, size=SIZE):
-    """`view` is the turn it is seen with; without one, whatever shows it best"""
+def draw(corners, colours, places, which, pictures, view=None, size=SIZE, hides=None):
+    """`view` is the turn it is seen with; without one, whatever shows it best. With `hides`, from clearness(), clear
+    plastic is seen through"""
     side = size * FINER
     seen = corners @ (best_side(corners.reshape(-1, 3)) if view is None else view).T
     low, high = seen[..., :2].min((0, 1)), seen[..., :2].max((0, 1))
@@ -155,7 +163,9 @@ def draw(corners, colours, places, which, pictures, view=None, size=SIZE):
     plain = np.clip(colours, 0, 1) ** (1 / 2.2)
 
     image, covered, depth = np.zeros((side, side, 3)), np.zeros((side, side)), np.full((side, side), -np.inf)
-    for i in range(len(corners)):
+    # what is clear comes last, from the back to the front, over what is already there
+    order = range(len(corners)) if hides is None else np.lexsort((z.mean(1), hides < 1))
+    for i in order:
         left, right = max(int(x[i].min()), 0), min(int(x[i].max()) + 2, side)
         top, bottom = max(int(y[i].min()), 0), min(int(y[i].max()) + 2, side)
         (ax, bx, cx), (ay, by, cy) = x[i], y[i]
@@ -177,8 +187,17 @@ def draw(corners, colours, places, which, pictures, view=None, size=SIZE):
             u, v = (share[inside] @ places[i]).T
             height, width = sheet.shape[:2]
             colour = colour * sheet[np.clip((v * height).astype(int), 0, height - 1), np.clip((u * width).astype(int), 0, width - 1)]
+        colour = np.clip(colour * shade[i] + 0.04, 0, 1)
+        if hides is not None and hides[i] < 1:
+            # a share of it, since both the near and the far wall are seen
+            much = hides[i] * 0.45
+            under = covered[box][inside][:, None]
+            over = much + under * (1 - much)
+            image[box][inside] = (colour * much + image[box][inside] * under * (1 - much)) / over
+            covered[box][inside] = over[:, 0]
+            continue
         depth[box][inside] = near[inside]
-        image[box][inside] = np.clip(colour * shade[i] + 0.04, 0, 1)
+        image[box][inside] = colour
         covered[box][inside] = 1
 
     fine = np.dstack([image, covered]).reshape(size, FINER, size, FINER, 4).mean((1, 3))
@@ -206,14 +225,24 @@ def draw_kit(name):
         return name, f"{type(error).__name__}: {error}"
 
 
+def draw_canister(name):
+    """From the front and a little above, as it hangs in the air after it fell out of a pack"""
+    try:
+        view = turned("x", 14) @ turned("y", -24)
+        shapes = list(shapes_of(*open_model(CANISTERS, name)))
+        draw(*together(shapes), view=view, size=KIT_SIZE, hides=clearness(shapes)).save(os.path.join(CANISTERS, f"{name}.webp"), "WEBP", quality=88, method=6)
+        return name, None
+    except Exception as error:  # one bad canister must not stop the others
+        return name, f"{type(error).__name__}: {error}"
+
+
 def main():
-    kits = "--minikits" in sys.argv[1:]
-    folder, draw_one = (KITS, draw_kit) if kits else (ITEMS, draw_item)
+    folder, draw_one = (KITS, draw_kit) if "--minikits" in sys.argv[1:] else (CANISTERS, draw_canister) if "--canisters" in sys.argv[1:] else (ITEMS, draw_item)
     models = set(model_names(folder))
     for path in glob.glob(os.path.join(folder, "*.webp")):
         if os.path.basename(path)[:-len(".webp")] not in models:
             os.remove(path)
-    asked = [name for name in sys.argv[1:] if name != "--minikits"] or sorted(models)
+    asked = [name for name in sys.argv[1:] if not name.startswith("--")] or sorted(models)
     names = [name for name in asked if name in models]
     for name in sorted(set(asked) - models):
         print(f"  {name}: has no model to draw")

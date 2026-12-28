@@ -17,6 +17,8 @@
 //   npm run minikits -- "C:/Users/me/Downloads/delorean.io"   a minikit drawn in Stud.io: keeps its part
 //                                         list, and builds its model in ten groups and its icon
 //   npm run minikits                      all of them again, from the lists it kept; or by name
+//   npm run canisters                     the canisters the packs throw out, from scripts/canister-builds/; by name, or
+//                                         a Stud.io file of one, as for a minikit
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -264,19 +266,22 @@ if (options.includes("--items")) {
   process.exit(runPython("itemIcons.py", ...names).status ?? 1);
 }
 
-// ---------- minikits ----------
+// ---------- minikits, and the canisters their pieces come in ----------
 
-if (options.includes("--minikits")) {
-  const LISTS = path.join(ROOT, "scripts", "minikit-builds");
+if (options.includes("--minikits") || options.includes("--canisters")) {
+  // a canister is a model like a minikit, but in one piece
+  const one = options.includes("--canisters") ? "canister" : "minikit";
+  const LISTS = path.join(ROOT, "scripts", `${one}-builds`);
   const wanted = options.filter(option => !option.startsWith("--"));
+  const inGroups = text => (one === "minikit" && groupsOf(text)) || [{ side: null, parts: partsOf(text) }];
   for (const [at, file] of wanted.entries()) {
     if (!/\.(io|ldr)$/i.test(file)) continue;
     const id = path.basename(file, path.extname(file)).toLowerCase();
     try {
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error("name it after the minikit, in letters, numbers and hyphens, like x-wing.io");
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error(`name it after the ${one}, in letters, numbers and hyphens, like x-wing.io`);
       const text = readBuild(file);
       // refused here, before it takes the place of the list there is
-      groupsOf(text);
+      inGroups(text);
       fs.mkdirSync(LISTS, { recursive: true });
       fs.writeFileSync(path.join(LISTS, `${id}.ldr`), text);
       wanted[at] = id;
@@ -288,7 +293,7 @@ if (options.includes("--minikits")) {
   const all = fs.existsSync(LISTS) ? fs.readdirSync(LISTS).map(file => path.basename(file, ".ldr")) : [];
   const unknown = wanted.find(id => !all.includes(id));
   if (unknown || all.length === 0) {
-    console.error(unknown ? `There is no minikit "${unknown}". Give its Stud.io file first.` : "There are no minikits yet. Give a Stud.io file.");
+    console.error(unknown ? `There is no ${one} "${unknown}". Give its Stud.io file first.` : `There are no ${one}s yet. Give a Stud.io file.`);
     process.exit(1);
   }
   const names = wanted.length > 0 ? [...new Set(wanted)] : all;
@@ -296,20 +301,20 @@ if (options.includes("--minikits")) {
   for (const id of names) {
     const text = fs.readFileSync(path.join(LISTS, `${id}.ldr`), "utf8");
     // without groups of its own, the builder makes them: it knows how high each brick is
-    minikits[id] = { groups: groupsOf(text) ?? [{ side: null, parts: partsOf(text) }] };
+    minikits[id] = { groups: inGroups(text) };
   }
   const bricks = Object.values(minikits).flatMap(kit => kit.groups.flatMap(group => group.parts));
   await findPrints(bricks);
-  console.log(`${names.length} ${names.length === 1 ? "minikit" : "minikits"}: models from ldraw.org`);
+  console.log(`${names.length} ${one}${names.length === 1 ? "" : "s"}: models from ldraw.org`);
   const absent = await fetchLDraw(bricks.map(part => part.file));
   if (absent.length > 0) console.log(`  not there: ${absent.join(", ")}`);
   await fetchColours();
-  writeJson(path.join(OUT, "minikit-plan.json"), { colours, looks, minikits, all });
-  const { status } = runBuilder("--minikits");
+  writeJson(path.join(OUT, `${one}-plan.json`), { colours, looks, minikits, all });
+  const { status } = runBuilder(`--${one}s`);
   if (status !== 0) process.exit(status ?? 1);
-  const icons = runPython("itemIcons.py", "--minikits", ...names);
+  const icons = runPython("itemIcons.py", `--${one}s`, ...names);
   const listed = (readYaml("minikits.yaml") ?? []).map(kit => kit.id);
-  const unlisted = names.filter(id => !listed.includes(id));
+  const unlisted = one === "minikit" ? names.filter(id => !listed.includes(id)) : [];
   if (unlisted.length > 0) console.log(`Not on the site yet: add ${unlisted.join(", ")} to data/minikits.yaml`);
   process.exit(icons.status ?? 1);
 }
