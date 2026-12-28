@@ -479,11 +479,11 @@ comes; only the figure on it changes. See [ui-design.md](ui-design.md#play-versu
 ## In the packs
 
 `src/pages/packs/BuildShow.jsx` plays before a Legendary card is turned over, and before a Gold
-one that has a model: the open pack throws out the pieces, and they fall into place from the legs to the hair.
-`CanisterShow.jsx` does the same with a canister. Both are a `ThrowShow.jsx`, which moves the wrapper; `pour.js` drops the
-pieces, a figure's by bone and one built from bricks one by one, and `src/lib/throwShow.js` says when. See
-[ui-design.md](ui-design.md#packs) for how it sits in the reveal. The *build* move on
-`#/figures-3d` is another one, where the pieces drop, bounce and jump together (`build.js`); the creator plays it too.
+one that has a model: the open pack throws the pieces on the floor, further apart the larger the figure is, and
+they fly up and click together from the feet to the hair; the order is by bone, in `build.js`. `CanisterShow.jsx` throws a canister.
+Both are a `ThrowShow.jsx`, which moves the wrapper; `pour.js` has the light under it, and `src/lib/throwShow.js` says when.
+See [ui-design.md](ui-design.md#packs) for how it sits in the reveal. The *build* move on
+`#/figures-3d` plays it for any figure without the wrapper, and so does the creator.
 
 ## Minikits
 

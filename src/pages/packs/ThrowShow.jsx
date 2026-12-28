@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FIRST, bagAt } from "../../lib/throwShow.js";
+import { FALL, FIRST, bagAt } from "../../lib/throwShow.js";
 import { createPour } from "../../lib/three/pour.js";
 import { createStage } from "../../lib/three/stage.js";
 import { playCardsOut, playTear } from "../../lib/sound.js";
@@ -15,6 +15,8 @@ const CAMERA = { camera: [0, 4.2, 18.5], target: [0, 2.6, 0], shadow: 6, wide: 0
 // how much nearer the camera is once it is all there; a phone held upright shows it from far away, so there it comes closer
 const NEARER = 0.56;
 const NEARER_UPRIGHT = 0.44;
+// and how much of that way it goes when the pack is empty, to see the pieces being put together
+const TO_BUILD = 0.4;
 // how high the wrapper is for its width, and how far it looks in from the top, as a share of the screen
 const HIGH = 1.62;
 const LOOKS_IN = 0.2;
@@ -53,7 +55,6 @@ export default function ThrowShow({ booster, contents, from, look, load, onBuilt
     const wide = Math.min(360, clientWidth * 0.62, clientHeight * 0.42);
     const rustles = [...RUSTLES];
     let mouthAt = 0;
-    let skipped = 0;
     let time = 0;
     let emptied = null;
 
@@ -106,18 +107,21 @@ export default function ThrowShow({ booster, contents, from, look, load, onBuilt
     placeBag();
     stage.onFrame((camera, seconds, delta) => {
       // a page that was hidden goes on where it was
-      time += Math.min(delta, 0.1) + skipped;
-      skipped = 0;
+      time += Math.min(delta, 0.1);
       while (rustles.length > 0 && rustles[0] <= time) if (time - rustles.shift() < 0.2) playTear();
       placeBag();
       emptied = pour.move(time, delta);
+      if (emptied !== null && time > emptied + FALL) goal = Math.max(goal, TO_BUILD);
       nearer += (goal - nearer) * Math.min(1, delta * 2.6);
       camera.position.lerpVectors(far, near, nearer);
     });
-    toEnd.current = () => (skipped = 100);
+    toEnd.current = () => {
+      time = Math.max(time, FIRST);
+      pour.hurry();
+    };
 
     now.current.load(stage).then(what => {
-      if (left || !what) return what?.remove();
+      if (left || !what) return;
       const { larger = 1 } = what;
       if (larger > 1) {
         far.multiplyScalar(larger);

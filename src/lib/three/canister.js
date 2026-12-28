@@ -1,8 +1,8 @@
 // The canister with a piece of a minikit in it, made by `npm run canisters`: it falls out of a pack, and then hangs in
 // the air and turns, as in the games.
 import * as THREE from "three";
+import { FALL } from "../throwShow.js";
 import { loadModel } from "./figures.js";
-import { thingToPour } from "./pour.js";
 
 // how large it is from corner to corner, where a minifigure is 4 high
 const SIZE = 4.6;
@@ -42,22 +42,37 @@ export async function createCanister(name) {
   return canister;
 }
 
-// As pour.js wants it. What it gives to onBuilt() makes it hang and turn on that stage
+// As pour.js wants it: it falls out of the pack, and then hangs and turns
 export function canisterToPour(stage, canister) {
-  const start = canister.position.y;
   return {
-    ...thingToPour(stage, canister),
-    whole: () => () => {
-      let began = null;
-      stage.onFrame((camera, seconds) => {
-        began ??= seconds;
-        const since = seconds - began;
+    start({ mouth, onEmpty, onDrop, onPlace, onBuilt, flash }) {
+      const start = canister.position.clone();
+      const from = mouth();
+      let fallen = 0;
+      let since = null;
+      stage.scene.add(canister);
+      onDrop?.();
+      onEmpty?.();
+      const stop = stage.onFrame((camera, seconds, delta) => {
+        if (since === null) {
+          fallen += delta / FALL;
+          const t = Math.min(1, fallen);
+          // faster and faster
+          canister.position.lerpVectors(from, start, 0.35 * t + 0.65 * t * t);
+          if (t < 1) return;
+          since = 0;
+          flash(start);
+          onPlace?.(0, true);
+          onBuilt?.(canister);
+        }
+        since += delta;
         const up = ease(Math.min(1, since / RISE));
-        canister.position.y = start + up * (HANGS - start + 0.08 * Math.sin(since * 1.7));
+        canister.position.y = start.y + up * (HANGS - start.y + 0.08 * Math.sin(since * 1.7));
         // from still to its pace, without a jerk
         canister.rotation.y = ((since < RISE ? (since * since) / (2 * RISE) : since - RISE / 2) / ROUND) * Math.PI * 2;
         canister.rotation.x = LEANS * up;
       });
+      return { stop, finish: () => (fallen = 1) };
     }
   };
 }

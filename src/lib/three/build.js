@@ -14,6 +14,8 @@ const GAP = [0.3, 0.17];
 const BEFORE_LAST = 0.3;
 // with more pieces than this, as in something built from bricks, they follow each other faster
 const MANY = 40;
+// out of a pack, all of them lie there for a moment before the first one goes
+const LIE = 1.15;
 
 const STUDS = 30;
 const GRAVITY = 14;
@@ -47,7 +49,7 @@ function bounce(t) {
 // Takes a figure that is not on the stage yet apart there: { group, pieces, together }. The pieces are
 // { name, holder, size, home }, from the feet to the hair, each in a holder in the group that moves and turns about the
 // piece's own middle, and `home` is where that goes. together() makes it one figure again, not on the stage yet.
-export function takeApart({ scene }, figure) {
+function takeApart({ scene }, figure) {
   scene.add(figure.root);
   figure.root.updateMatrixWorld(true);
 
@@ -89,16 +91,20 @@ export function takeApart({ scene }, figure) {
 }
 
 // Puts a figure that is not on the stage yet together there, from pieces that drop on the floor.
+//   mouth()                   where they fall from, if it is not from above: the mouth of a pack. They scatter from there,
+//                             and only then is it built
+//   onEmpty()                 the last piece has left that
+//   spread                    how much further they scatter than those of a minifigure
 //   onDrop()                  a piece touches the floor
 //   onPlace(number, isLast)   a piece is pressed home
 //   onBuilt(actor)            the figure is whole, and an ordinary one on the stage from here on
 // Returns a function that stops it.
-export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
+export function buildUp(stage, figure, { mouth, spread = 1, onEmpty, onDrop, onPlace, onBuilt }) {
   const { scene } = stage;
   const { group, pieces, together } = takeApart(stage, figure);
 
   const pace = Math.min(1, MANY / pieces.length);
-  let start = FIRST;
+  let start = mouth ? (pieces.length - 1) * DROP_GAP * pace + LIE : FIRST;
   pieces.forEach((piece, index) => {
     const share = pieces.length > 1 ? index / (pieces.length - 1) : 1;
     const isLast = index === pieces.length - 1;
@@ -106,7 +112,7 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
     start = piece.start + (GAP[0] + (GAP[1] - GAP[0]) * share) * pace;
     // spread round the middle, a little in front, by the golden angle so none lie on another
     const angle = index * 2.4 + 0.6;
-    const reach = 1.5 + 1.5 * Math.sqrt((index + 0.5) / pieces.length);
+    const reach = (1.5 + 1.5 * Math.sqrt((index + 0.5) / pieces.length)) * spread;
     // on its back if that is flatter
     const flat = piece.size.z < piece.size.y;
     piece.floor = new THREE.Vector3(Math.cos(angle) * reach, (flat ? piece.size.z : piece.size.y) / 2, Math.sin(angle) * reach * 0.8 + 0.4);
@@ -132,6 +138,10 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
       // falling, then restless until its turn
       const fallen = (seconds - piece.dropAt) / DROP;
       holder.visible = fallen > 0;
+      if (mouth && fallen > 0 && !piece.from) {
+        piece.from = mouth();
+        if (piece === pieces[pieces.length - 1]) onEmpty?.();
+      }
       if (fallen >= 1 && !piece.dropped) {
         piece.dropped = true;
         onDrop?.();
@@ -139,7 +149,13 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
       const waiting = Math.max(0, fallen - 2.2);
       const hop = Math.abs(Math.sin(waiting * 3.2 + piece.start * 7)) * Math.min(0.2, waiting * 0.1);
       holder.position.copy(piece.floor);
-      holder.position.y += bounce(Math.max(0, fallen)) * 6 + hop;
+      holder.position.y += bounce(Math.max(0, fallen)) * (piece.from ? piece.from.y - piece.floor.y : 6) + hop;
+      if (piece.from) {
+        // away from the mouth, and on with every bounce
+        const across = clamp(fallen / 1.8);
+        holder.position.x = THREE.MathUtils.lerp(piece.from.x, piece.floor.x, across);
+        holder.position.z = THREE.MathUtils.lerp(piece.from.z, piece.floor.z, across);
+      }
       holder.quaternion.copy(piece.tumbling).slerp(piece.lying, ease(clamp(fallen / 1.8)));
       if (hop) holder.quaternion.multiply(spin.setFromAxisAngle(up, Math.sin(waiting * 3.2) * 0.25));
       return;

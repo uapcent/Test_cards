@@ -71,8 +71,7 @@ export default function CanisterShow({ booster, contents, from, kit, had, onDone
         from={from}
         look={look}
         load={load}
-        onBuilt={(turnAround, stage) => {
-          turnAround(stage);
+        onBuilt={() => {
           play("appear", { tier: "rare", at: 60 });
           shimmer();
         }}

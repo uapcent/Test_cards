@@ -228,7 +228,7 @@ ship in a bottle, and the others get the one of Star Wars (`canister` in `cards.
 
 **The wrapper stays under the cards**, because what there is to build is still in it, and rattles after the last card if a canister
 is. Then it throws it out, as the foil bags do in *The LEGO Ninjago Movie Video Game*: it flies up, comes back upside down
-at the top, shakes over a blaze of light, and the pieces fall into place.
+at the top, shakes over a blaze of light, and out it falls.
 
 **Rarity ladder.** Each tier is a template, an effect and a border:
 
@@ -323,9 +323,9 @@ then flash, shake and burst. Cards come worst to best, and a run of
 good pulls raises the chime's pitch. Reveal all skips ahead and plays only the best
 card's sound. Reduced motion turns off tilt, shake and the flash.
 
-**A Legendary is built before its card is turned.** The wrapper throws out its pieces, and they
-fall into place from the legs to the hair; the camera closes in, and studs burst out
-under the name; then the card turns over. It takes about seven seconds, and a click, Enter or
+**A Legendary is built before its card is turned.** The wrapper throws its pieces over the
+floor and leaves; then, as in the LEGO games, they jump together from the feet to the hair, the camera closes in, and studs burst out
+under the name; then the card turns over. It takes about nine seconds, 17 for Lord Business with his 65 pieces, and a click, Enter or
 Space skips it. Building it first keeps the surprise: the hair or helmet, which gives away who
 it is, comes last. A Gold card gets it too if its figure has a 3D model, and then the
 whole figure is cast in gold, with its prints still to be read (`src/lib/three/gold.js`); the others,

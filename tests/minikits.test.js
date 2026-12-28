@@ -7,7 +7,7 @@ import { load } from "js-yaml";
 import { loadThemes, localImageIds } from "../scripts/lib/collection.js";
 import { groupsOf } from "../scripts/lib/studio.js";
 import { AWARD, BURST, EACH, ENTER, GROUPS, GROW, HOLD, HOVER, KNOCK, SLIDE, cuesOf, lengthOf, nextOnRow, rowOf, seatOf, showAt } from "../src/lib/minikitShow.js";
-import { AWAY, FALL, FIRST, LEAVE, UP, bagAt, lightAt, startsOf } from "../src/lib/throwShow.js";
+import { AWAY, FALL, FIRST, LEAVE, UP, bagAt, lightAt } from "../src/lib/throwShow.js";
 import { buildingOf, countOf, isFinished, withPiece, withoutPiece } from "../src/lib/minikits.js";
 
 const root = path.join(import.meta.dirname, "..");
@@ -225,19 +225,10 @@ test("a pack flies up, comes back upside down, and leaves once it is empty", () 
   assert.equal(bagAt(emptied + FALL + LEAVE, emptied).seen, 0);
 });
 
-test("the pieces come one after another, and many of them take no longer than a few seconds", () => {
-  for (const count of [1, 5, 13, 300]) {
-    const starts = startsOf(count);
-    assert.equal(starts.length, count);
-    assert.equal(starts[0], FIRST);
-    assert.ok(starts.every((at, index) => index === 0 || at > starts[index - 1]));
-    assert.ok(starts.at(-1) - FIRST < 3);
-  }
-});
-
-test("the light is up when the first piece falls, and out after the last", () => {
+test("the light is up while pieces fall out, and out soon after the last", () => {
   assert.equal(lightAt(UP), 0);
   assert.equal(lightAt(FIRST), 1);
+  assert.equal(lightAt(FIRST + 1, FIRST + 1), 1);
   assert.equal(lightAt(6, 5), 0);
 });
 

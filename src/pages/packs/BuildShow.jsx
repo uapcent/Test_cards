@@ -1,14 +1,14 @@
 import { TIER_INFO } from "../../data/tiers.js";
 import { hasModel, loadFigureIndex } from "../../lib/figureIndex.js";
-import { createModel, timesFurther } from "../../lib/three/figures.js";
+import { createModel } from "../../lib/three/figures.js";
 import { gild } from "../../lib/three/gold.js";
 import { figureToPour } from "../../lib/three/pour.js";
 import { cheerOf } from "../../lib/three/weapons.js";
 import { play } from "../../lib/unlockSound.js";
 import ThrowShow from "./ThrowShow.jsx";
 
-// The pull of a legendary figure: the pack throws out its pieces, and it is built before its card is turned over, so
-// that who it is comes out piece by piece.
+// The pull of a legendary figure: the pack throws its pieces on the floor, and it is built from them before its card is
+// turned over, so that who it is comes out piece by piece.
 
 // how long the finished figure is looked at, in milliseconds
 const ADMIRE = 2300;
@@ -25,7 +25,7 @@ export default function BuildShow({ card, tier, booster, contents, from, onDone 
   const load = async stage => {
     const figure = await createModel(card.id);
     if (tier === "gold") gild(figure, stage);
-    return { ...figureToPour(stage, figure), larger: timesFurther(figure) };
+    return figureToPour(stage, figure);
   };
   const cheer = (actor, stage) => {
     stage.play(actor, card.themeKey === "ninjago" ? "twirl" : cheerOf(actor.figure));

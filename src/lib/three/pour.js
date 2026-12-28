@@ -1,126 +1,62 @@
-// What an open pack throws out: the pieces of a figure, or a canister. They fall from its mouth into their place over a
-// blaze of light. When everything happens is in ../throwShow.js, and the pack itself is no part of the scene (it is
-// drawn by ../../pages/packs/ThrowShow.jsx).
+// An open pack over a blaze of light, throwing out what is in it. When that is, is in ../throwShow.js; the pack itself is no
+// part of the scene (it is drawn by ../../pages/packs/ThrowShow.jsx), and what it throws moves by itself: the pieces of a
+// figure in build.js, a canister in canister.js.
 import * as THREE from "three";
-import { FALL, FIRST, lightAt, startsOf } from "../throwShow.js";
-import { takeApart } from "./build.js";
+import { FIRST, lightAt } from "../throwShow.js";
+import { buildUp } from "./build.js";
+import { timesFurther } from "./figures.js";
 import { glow } from "./glow.js";
 
-const PRESS = 0.08;
-// more loose pieces than this is something built from bricks, which come one by one
-const FEW = 12;
 const SPARKS = 34;
 const GRAVITY = 9;
 const EMBER = ["#ff9a2e", "#ffb648", "#ffd68a"];
 
-// A figure comes as in the game: the legs, the torso with its arms, what it wears on it, the head, and what is on that
-function shareOut(pieces) {
-  const loose = name => name.includes("-");
-  if (pieces.filter(({ name }) => loose(name)).length > FEW) return pieces.map(piece => [piece]);
-  const lots = [[], [], [], [], []];
-  for (const piece of pieces) {
-    const bone = piece.name.split("-")[0];
-    if (/^(leg|hips)/.test(bone)) lots[0].push(piece);
-    else if (bone === "head") lots[loose(piece.name) ? 4 : 3].push(piece);
-    else lots[bone === "torso" && loose(piece.name) ? 2 : 1].push(piece);
-  }
-  return lots.filter(lot => lot.length > 0);
-}
-
-// What there is to throw for a figure that is not on the stage yet: { lots, group, whole() }
+// What there is to throw for a figure that is not on the stage yet: its pieces, which are then put together
 export function figureToPour(stage, figure) {
-  const { group, pieces, together } = takeApart(stage, figure);
-  const lots = shareOut(pieces).map(lot => lot.map(({ holder, home }) => ({ node: holder, home })));
-  return {
-    group,
-    lots,
-    whole: () => {
-      together();
-      return stage.add(figure);
-    },
-    remove: () => stage.scene.remove(group, figure.root)
-  };
+  const larger = timesFurther(figure);
+  return { larger, start: calls => ({ stop: buildUp(stage, figure, { ...calls, spread: larger }) }) };
 }
 
-// The same for something in one piece
-export function thingToPour(stage, thing) {
-  const group = new THREE.Group();
-  group.add(thing);
-  stage.scene.add(group);
-  return { group, lots: [[{ node: thing, home: thing.position.clone() }]], whole: () => thing, remove: () => stage.scene.remove(group) };
-}
-
-// The throwing. The light is there from the start, and what to throw may come later, in throwOut().
+// The throwing. The light is there from the start, and what to throw may come later, in throwOut(). That is
+// { start(calls), larger }. The first makes it fall out and returns { stop, finish }; that one, if there is one, puts it there
+// at once. The second is how many times larger than a minifigure it is, if it is.
+// The calls are these, and two of its own, onEmpty() for when the last of it has left the pack and flash(at) for its landing:
 //   mouth()                  where the pack's mouth is, in the scene
-//   onDrop()                 something leaves the pack
+//   onDrop()                 something falls on the floor
 //   onPlace(number, isLast)  it is in its place
 //   onBuilt(whole)           all of it is there
 // move(t, delta) is called for every frame, with `t` as in throwShow.js; it says when the last piece left the pack, or null.
-export function createPour(stage, { mouth, onDrop, onPlace, onBuilt }) {
+export function createPour(stage, calls) {
   const fire = makeFire(stage.scene);
   let load = null;
-  let starts = null;
+  let running = null;
+  let hurried = false;
+  let now = 0;
   let emptied = null;
-  let built = null;
-  let placed = 0;
-  let knock = -9;
-  const from = [];
-
-  function fall(t) {
-    const { lots, group } = load;
-    // the model can take longer than the pack does to come back
-    starts ??= startsOf(lots.length, Math.max(FIRST, t));
-    // skipped: they all land at once, and one sound is enough
-    const quietly = t > starts[lots.length - 1] + 1;
-    lots.forEach((lot, index) => {
-      const falling = (t - starts[index]) / FALL;
-      if (falling < 0 || index < placed) return;
-      if (!from[index]) {
-        from[index] = mouth();
-        lot.forEach(({ node }) => (node.visible = true));
-        if (!quietly) onDrop?.();
-        if (index === lots.length - 1) emptied = quietly ? t - FALL : t;
-      }
-      const press = Math.min(1, Math.max(0, (t - starts[index] - FALL) / PRESS));
-      // faster and faster, all of a lot together, to a little above its place, and then home
-      const fallen = Math.min(1, falling);
-      const left = 1 - (0.35 * fallen + 0.65 * fallen ** 2);
-      const middle = lot[0].home;
-      for (const { node, home } of lot) {
-        node.position.copy(home);
-        node.position.x += (from[index].x - middle.x) * left;
-        node.position.y += (from[index].y - middle.y) * left + 0.12 * (1 - press);
-        node.position.z += (from[index].z - middle.z) * left;
-      }
-      if (press === 1 && index === placed) {
-        placed += 1;
-        knock = t;
-        fire.flash(middle);
-        if (!quietly || placed === lots.length) onPlace?.(index, placed === lots.length);
-      }
-    });
-    // everything standing takes the knock of what falls on it
-    const since = t - knock;
-    group.position.y = placed === lots.length ? 0 : -0.07 * Math.exp(-since * 16) * Math.cos(since * 40);
-    if (placed === lots.length) {
-      built = t;
-      onBuilt?.(load.whole());
-    }
-  }
 
   return {
     throwOut(what) {
       load = what;
-      load.lots.flat().forEach(({ node }) => (node.visible = false));
+      fire.scale(what.larger ?? 1);
     },
     move(t, delta) {
-      if (load && built === null) fall(t);
-      fire.move(Math.min(delta, 0.05), lightAt(t, built));
+      now = t;
+      // the model can take longer than the pack does to come back
+      if (load && !running && t >= FIRST) {
+        // skipped: the pack is gone already
+        running = load.start({ ...calls, onEmpty: () => (emptied = hurried ? now - 1 : now), flash: fire.flash });
+        if (hurried) running.finish?.();
+      }
+      fire.move(Math.min(delta, 0.05), lightAt(t, emptied));
       return emptied;
+    },
+    hurry() {
+      hurried = true;
+      running?.finish?.();
     },
     stop() {
       fire.dispose();
-      if (built === null) load?.remove();
+      running?.stop();
     }
   };
 }
@@ -186,6 +122,7 @@ function makeFire(scene) {
         spark.light.scale.setScalar(spark.size);
       }
     },
+    scale: larger => group.scale.setScalar(larger),
     // something landed there
     flash(at) {
       flash = 1;
