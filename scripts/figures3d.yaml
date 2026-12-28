@@ -292,7 +292,6 @@ parts:
   "27323pb01": { file: 99930.dat, standIn: other short hair }
   # Marvel
   "1884": { file: 50231c01.dat }
-  "10909": { file: 24636.dat, standIn: other horned helmet }
   "18984pb04": { file: 13787.dat, standIn: other drooping hat with ears in one colour }
   "19303": { file: 49556.dat, standIn: other mask }
   "36618": { file: 50231c01.dat }

@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 794 figures with a card, 611 have a complete 3D model, 137 have one with something missing or
+Of the 794 figures with a card, 612 have a complete 3D model, 136 have one with something missing or
 replaced, and 46 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
@@ -10,7 +10,7 @@ replaced, and 46 have none and keep their picture. A figure can be in more than 
 | [No model](#no-model) | 46 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 14 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 117 | A new LDraw part |
+| [Another piece in its place](#another-piece-in-its-place) | 116 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 13 | A usable photo, or a new LDraw part |
 | [Marked by hand](#marked-by-hand) | 28 | Correcting it |
 
@@ -180,7 +180,6 @@ put right.
 | [11097pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11097pb01) | Flat Silver Armor Shoulder Pads with Front Stud and 2 Back Studs with Dark Red | Other shoulder pads (`8035.dat`) | Iron Man sh0232 |
 | [28631pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=28631pb08) | Flat Silver Headgear Helmet Armor Plates and Ear Protectors with Silver Face, Dark Tan R… | Iron Man helmet without the plates (`10907.dat`) | Iron Man sh0565 |
 | [80430pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=80430pb03) | Pearl Dark Gray Visor Top Hinge Large with Dark Bluish Gray Face Shield, Bright Light Bl… | Older Iron Man visor (`10908.dat`) | Iron Man sh0823 |
-| [10909](https://www.bricklink.com/v2/catalog/catalogitem.page?P=10909) | Pearl Gold Headgear Helmet with Large Curved Horns - Flexible Rubber | Other horned helmet (`24636.dat`) | Loki sh0860 |
 | [3756pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3756pb01) | White Headgear Wrap / Hood Thick Bandages, Pointed at Forehead with Light Bluish Gray Cr… | Other hood (`30381.dat`) | Moon Knight colmar14 |
 | [11620pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11620pb01) | Yellow Headgear Helmet with Eye Holes and Open Mouth with Red Star | Other mask (`49556.dat`) | Nova sh0051 |
 | [7312](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7312) | Black Hair Mid-Length Tousled, Wavy and Parted on Right | Other hair with a side part (`3884.dat`) | Pavitr Prabhakar / Spider-Man India colspi06 |
