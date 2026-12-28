@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, PageHeader, Progress } from "../../components/ui/ui.jsx";
 import { shelf } from "../../data/boosters.js";
+import { minikits } from "../../data/minikits.js";
+import { GROUPS } from "../../lib/minikitShow.js";
+import { useMinikitStore } from "../../lib/minikitStore.js";
+import { buildingOf, countOf } from "../../lib/minikits.js";
 import { boosterByKey, chooseBooster, shownCounts, usePackStore } from "../../lib/packStore.js";
 import { rosterSize, rostersOf, unlockedFrom, unlockedIn } from "../../lib/unlock.js";
 import { loadRecordings } from "../../lib/unlockSound.js";
@@ -22,7 +26,11 @@ export default function PacksPage() {
   const booster = boosterByKey(state.booster);
   const unlocked = useMemo(() => unlockedFrom(shownCounts({ counts, pack })), [counts, pack]);
 
-  const contents = `${settings.size} ${settings.size === 1 ? "card" : "cards"}${settings.sticker ? " + 1 sticker" : ""}`;
+  const progress = useMinikitStore();
+  const building = buildingOf(minikits, progress);
+
+  const canister = pack ? pack.canister : building;
+  const contents = `${settings.size} ${settings.size === 1 ? "card" : "cards"}${canister ? " + 1 canister" : ""}`;
 
   useEffect(() => {
     loadRecordings();
@@ -61,6 +69,11 @@ export default function PacksPage() {
                     ? rostersOf(booster).map(roster => roster.name).join(", ")
                     : `${unlockedIn(rostersOf(booster), unlocked)} of ${total(booster)} characters unlocked`}
               </p>
+              {building && (
+                <p className="idle__minikit">
+                  Building <a href={`#/minikits?kit=${building.id}`}>{building.name}</a> <b>{countOf(progress, building.id)}/{GROUPS}</b>
+                </p>
+              )}
               <div ref={shelfRow} className="shelf" role="group" aria-label="Choose a booster">
                 {shelf.map(entry => (
                   <button

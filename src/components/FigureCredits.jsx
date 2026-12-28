@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { loadFigureIndex, loadItemIndex } from "../lib/figureIndex.js";
+import { minikits } from "../data/minikits.js";
+import { loadFigureIndex, loadItemIndex, loadMinikitIndex } from "../lib/figureIndex.js";
 import styles from "./figureCredits.module.css";
 
 // Who drew the parts of the 3D figures. Their licence (CC BY) asks for the authors, the
@@ -8,7 +9,7 @@ export default function FigureCredits() {
   const [authors, setAuthors] = useState([]);
   useEffect(() => {
     let left = false;
-    Promise.all([loadFigureIndex(), loadItemIndex()]).then(
+    Promise.all([loadFigureIndex(), loadItemIndex(), minikits.length > 0 ? loadMinikitIndex() : {}]).then(
       indexes => !left && setAuthors([...new Set(indexes.flatMap(index => Object.values(index).flatMap(({ authors }) => authors ?? [])))].sort())
     );
     return () => {

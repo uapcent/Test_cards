@@ -78,7 +78,7 @@ Built on 25 December 2026 from [frontend-rebuild.md](frontend-rebuild.md). Still
 Built: the packs, the six card looks, sub-themes, synthesised sound, the settings panel,
 the unlock show, the roster and the album. Still open:
 
-- **The end of the roster is a long grind:** half takes about 54 packs and all of it about 556.
+- **The end of the roster is a long grind:** half takes about 52 packs and all of it about 400.
   Trading repeats for someone missing would help.
 - **Finishes still to add:** a misprint for `replica: true` figures, an etched or
   textured finish, and theme-flavoured effects (hyperspace streaks for Star Wars, a
@@ -97,6 +97,17 @@ the unlock show, the roster and the album. Still open:
 - **Mega builds** (TODO): two per theme, listed [below](#mega-builds-two-per-theme).
 - **Album:** no filter by theme.
 - **Touch:** tilt follows a finger drag; device-orientation tilt would suit a phone.
+
+### Minikits
+
+Built: the canister in the packs, the show, the gallery and `npm run minikits`. The plan is in
+[openspec/changes/add-minikits/](../openspec/changes/add-minikits/tasks.md). Still open:
+
+- **There is one kit,** the DeLorean, so ten packs finish everything there is. After that packs have no canister until there is another.
+- **Compare it with the game**, side by side with the video, and tune the sounds by ear. The times come from the game's files, but
+  how far a group starts from its place and the sizes are guesses.
+- **Canisters from battles won**, in place of the ones in the packs or next to them. A battle only has to call `addPiece()`.
+- **Ideas for kits:** the Ecto-1, the TARDIS, the mechs from the list below, the shepherd's sheep, the wolf of the wolf warrior.
 
 ### Mega builds, two per theme
 
@@ -123,8 +134,9 @@ marked as done have a 3D model.
 - **Some may have no BrickLink minifigure number.** The figures listed for 70807-1 (MetalBeard's
   Duel) do not include MetalBeard. Every card is keyed on that number, so check first, and decide
   what to use for one without it.
-- A mech is a set with a pilot in it, not a figure: decide whether it replaces the pilot's model
-  or gets a card of its own.
+- A mech or a vehicle is a set with a pilot in it, not a figure, so it becomes a [minikit](figures-3d.md#minikits) of its
+  pilot rather than a card. Of this list that is Lex Luthor's mech, the Samurai Mech, the Titan Dragon Mech, the Hulkbuster and the
+  mechs of Darth Vader and Darth Maul. Creatures and figures that are large themselves stay here.
 - Count its pieces under `pieces` in `data/cards.yaml`, the build included: that is what makes its card rare.
   Then list it under `mega_builds` there, and it comes half as often as others of its rarity.
 

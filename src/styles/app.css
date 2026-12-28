@@ -30,6 +30,8 @@
   --muted: #a3a9b4;
   --gold: #f2c14e;
   --red: #ef5350;
+  /* the count of a minikit's pieces, as in the game */
+  --minikit: #ff2e94;
   /* replicas: anything not official LEGO */
   --replica: #c9b8ff;
   --disc: #dcd8cf;

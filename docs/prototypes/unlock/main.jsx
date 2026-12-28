@@ -17,9 +17,9 @@ import "./bench.css";
 // point, over and over, without touching the saved collection. Everything it plays is the
 // site's own code.
 
-// a pack of so many characters, the sticker being one of them
+// a pack of so many characters
 const roll = (mode, themeKey, size) =>
-  rollPack({ ...DEFAULT_SETTINGS, size: size - 1, sticker: true }, mode === "mixed" ? MIXED : { themes: [themeKey] });
+  rollPack({ ...DEFAULT_SETTINGS, size }, mode === "mixed" ? MIXED : { themes: [themeKey] });
 
 // What is unlocked before the pack is opened: character id -> the ids of its unlocked looks
 function startingPoint(kind, current, pack) {

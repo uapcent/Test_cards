@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useState } from "react";
+import { minikits } from "../data/minikits.js";
 
 // Hash routes keep every page reachable on GitHub Pages without server rules. Anything after
 // "?" is for the page itself: #/sets?set=76026-1 opens on that set.
@@ -19,7 +20,9 @@ export const PLACES = [
     pages: [
       { route: "packs", label: "Open" },
       { route: "roster", label: "Roster" },
-      { route: "album", label: "Album" }
+      { route: "album", label: "Album" },
+      // not before there is one to show
+      ...(minikits.length > 0 ? [{ route: "minikits", label: "Minikits" }] : [])
     ]
   },
   {

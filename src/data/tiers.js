@@ -1,6 +1,7 @@
 // The rarity ladder, lowest to highest. `layout` picks the card template,
 // `finish` the effect on it and `border` the frame material. Sticker is not
-// on the ladder: every pack carries one, and it never has a finish.
+// on the ladder: packs carried one until the minikits came, and albums from before
+// that still have them.
 export const TIERS = ["common", "rare", "epic", "legendary", "gold"];
 
 export const TIER_INFO = {

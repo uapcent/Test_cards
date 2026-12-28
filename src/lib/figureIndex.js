@@ -19,12 +19,18 @@ export function loadFigureIndex() {
 // The same for what they hold, from the last `npm run held-items`: { katana: { name, authors, ... } }
 let items = null;
 
-export function loadItemIndex() {
-  items ??= fetch(`${import.meta.env.BASE_URL}figures_3d/items/index.json`, { cache: "no-cache" })
+const loadPlain = folder =>
+  fetch(`${import.meta.env.BASE_URL}figures_3d/${folder}/index.json`, { cache: "no-cache" })
     .then(response => (response.headers.get("content-type")?.includes("json") ? response.json() : {}))
     .catch(() => ({}));
-  return items;
-}
+
+export const loadItemIndex = () => (items ??= loadPlain("items"));
+
+// And for the minikits, from the last `npm run minikits`: { delorean: { sides, bricks, authors, ... } }. `sides` is
+// where each of its ten groups comes from
+let minikits = null;
+
+export const loadMinikitIndex = () => (minikits ??= loadPlain("minikits"));
 
 // After models were built again
 export function readFigureIndexAgain() {

@@ -1,0 +1,16 @@
+# The minikits: small models of what a character is known for, collected in ten pieces. In the order they come.
+#
+#   id       the name of its Stud.io file, in lower case: letters, numbers and hyphens. `npm run minikits -- <id>.io`
+#            makes its model and its icon in assets/figures_3d/minikits/
+#   name     shown under it once it is finished, and on its tile
+#   theme    the key of its theme in themes.yaml
+#   figures  whose it is: the BrickLink IDs of figures in the collection
+#
+# How to build one is in docs/figures-3d.md. While the list is empty the site has no Minikits page, and packs have no
+# canister. The first one is meant to be:
+#
+#   - id: delorean
+#     name: DeLorean Time Machine
+#     theme: miscellaneous
+#     figures: [idea001, btf001, dim015, btf002] # Marty McFly and Doc Brown
+[]

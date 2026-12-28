@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
 import TopBar from "./components/TopBar.jsx";
+import { minikits } from "./data/minikits.js";
 import { useRoute } from "./lib/router.js";
 import { startUiSounds } from "./lib/uiSound.js";
 import CollectionPage from "./pages/collection/CollectionPage.jsx";
@@ -12,6 +13,7 @@ import VersusPage from "./pages/VersusPage.jsx";
 // These are loaded only when opened, since nothing else needs their code
 const BattlePage = lazy(() => import("./pages/battle/BattlePage.jsx"));
 const CreatorPage = lazy(() => import("./pages/creator/CreatorPage.jsx"));
+const MinikitsPage = lazy(() => import("./pages/minikits/MinikitsPage.jsx"));
 
 const PAGES = {
   collection: CollectionPage,
@@ -19,6 +21,7 @@ const PAGES = {
   packs: PacksPage,
   roster: RosterPage,
   album: AlbumPage,
+  ...(minikits.length > 0 ? { minikits: MinikitsPage } : {}),
   versus: VersusPage,
   battle: BattlePage,
   creator: CreatorPage

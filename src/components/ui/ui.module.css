@@ -197,6 +197,8 @@
   /* the tools join the tabs' own line, wrapping one by one */
   .tools { display: contents; }
   .page { min-height: 42px; padding: 0 16px; font-size: var(--t-2); }
+  /* four of them have less room each */
+  .pages:has(:nth-child(4)) .page { padding: 0 9px; letter-spacing: 0.04em; }
   .current, .current:hover { font-size: var(--t-3); }
   /* filters stay on one line and scroll, so the figures start high on the screen */
   .filters { flex-wrap: nowrap; width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }

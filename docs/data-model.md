@@ -183,6 +183,21 @@ The theme files know nothing about cards. It is a second layer joined to the col
 by name or ID, in `src/data/cardPool.js`; see [architecture.md](architecture.md) and the
 Packs section of [ui-design.md](ui-design.md).
 
+## Minikits
+
+`data/minikits.yaml` lists the minikits, in the order they come within their theme:
+
+```yaml
+- id: delorean         # the name of its file, see figures-3d.md
+  name: DeLorean Time Machine
+  theme: miscellaneous # one of the keys in themes.yaml
+  figures: [idea001, btf001] # whose it is, by BrickLink ID
+```
+
+If the list is empty, the site has no Minikits page, and packs have no canister.
+How to make the model is in [figures-3d.md](figures-3d.md#minikits). `src/data/minikits.js` reads the file. The pieces found
+are saved in the browser, by `id`: change one, and its pieces are gone.
+
 ## Sets
 
 `data/sets.yaml` lists sets, shown on the Sets page (`#/sets`):

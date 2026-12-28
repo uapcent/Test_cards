@@ -69,13 +69,14 @@ reading this model and deciding how to draw it.
 | Packs: Open | `#/packs` | Choose a booster, open it, and the unlock show. See below. |
 | Packs: Roster | `#/roster` | Who the packs have unlocked. |
 | Packs: Album | `#/album` | The cards pulled. |
+| Packs: Minikits | `#/minikits` | The minikits by theme. `#/minikits?kit=delorean` opens on that one. Only there once there is a kit. |
 | Play: Versus | `#/versus` | Elo voting between two figures, in 3D if both have a model. |
 | Play: Battle | `#/battle` | A card-battler prototype. Rules in `src/lib/battleEngine.js`, plain JS that `npm run battle-sim` also runs. See [battle-design.md](battle-design.md). |
 | Play: Creator | `#/creator` | A figure put together from the parts of others. `#/creator?head=…&torso=…` opens a shared one. Rules in `src/pages/creator/recipe.js`, plain JS. |
 
 The local tools are added in `src/App.jsx` only under `npm run dev`. The battle's 3D board
 and three.js are a separate file, fetched when a fight starts, a pack holds a legendary
-figure to build, the creator is opened, or Versus or the details show a figure that has a model. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
+figure to build or a piece of a minikit, the minikits or the creator is opened, or Versus or the details show a figure that has a model. What both use is in `src/lib/three/`; see [figures-3d.md](figures-3d.md).
 
 Behaviour and the reasoning behind each layout is in [ui-design.md](ui-design.md).
 
@@ -121,6 +122,7 @@ browser. Nothing is written back to the YAML from the browser.
 | `collection` | tokens or tiles, and the theme | `pages/collection/collectionStore.js` |
 | `sound` | muted, volume, music | `lib/soundSettings.js` |
 | `packs` | the cards pulled, packs opened, the last booster | `lib/packStore.js` |
+| `minikits` | the pieces found of each minikit, and which one is being built | `lib/minikitStore.js` |
 | `ratings` | the Elo ratings of Versus, by image ID | `pages/VersusPage.jsx` |
 | `creator-draft` | the character being made in the creator, and its locks | `pages/creator/creatorStore.js` |
 | `creator-saved` | the characters saved there | `pages/creator/creatorStore.js` |
@@ -147,6 +149,10 @@ collection.js ───┘        (one card per          (rolls a pack)       (s
 
 `src/data/boosters.js` says which themes share a booster; `src/lib/unlock.js` works out the
 rosters, who is unlocked, and what the unlock show has to play.
+
+The minikits know nothing of the packs. `addPiece()` in `src/lib/minikitStore.js` is the only way to get a piece, and
+`openPack` calls it; battles can do the same later. The rules are in `src/lib/minikits.js`, and when everything in the show happens is
+in `src/lib/minikitShow.js`. Both are plain JS, which the tests run.
 
 **The packs are a folder**, `src/pages/packs/`: a file for each of the three pages, and for the
 sealed pack, the pack being opened, the build of a legendary figure, the settings and the confetti, with `packs.css` beside

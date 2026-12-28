@@ -209,9 +209,14 @@ it has its own name, its own counter and "?" discs in place of padlocks. A gold 
 unlocked characters that you also own.
 
 **Progress is saved in the browser**, when the pack is opened and before any card is shown, so
-closing the tab halfway loses nothing. Filling half the roster takes about 54 packs, which
-nobody does in one sitting. The album and the roster leave out the cards still face down, so
-they do not give a pack away. "Start over" is at the end of the settings and asks twice.
+closing the tab halfway loses nothing. Filling half the roster takes about 52 packs, and all of
+it about 400. The album and the roster leave out the cards still face down, so
+they do not give a pack away. "Start over" is at the end of the settings, asks twice, and clears the minikits too.
+
+**Six cards and a canister.** Next to the cards every pack has a canister with a piece of a
+[minikit](#packs-minikits), as long as there is one to build. It comes out of the bag first and says which piece it is.
+The piece is put on after the unlock, so a pack ends with the model growing. *Reveal all* skips the
+canister and the cards, but not those two shows, which a press skips. A pack of 100 cards still has one canister.
 
 **Rarity ladder.** Each tier is a template, an effect and a border:
 
@@ -222,11 +227,11 @@ they do not give a pack away. "Start over" is at the end of the settings and ask
 | Epic | Full art | none | gold |
 | Legendary | Full art | foil | gold |
 | Gold | Classic frame | gold-tinted figure | gold |
-| Die-cut | Sticker | none | white |
+| Die-cut (no longer in packs) | Sticker | none | white |
 
 Gold is the top of the ladder and is drawn from the Epic and Legendary figures, so a
-Gold Common cannot exist. Every pack also carries one die-cut sticker; stickers never
-get an effect, and are not a tier that can be rolled.
+Gold Common cannot exist. Packs had one die-cut sticker each until the canisters came. Whoever has some
+keeps them in the album, with their filter; nobody else sees it.
 
 **A figure's tier is fixed, a pull is random.** Each variant has a base tier, worked
 out in `src/data/cardPool.js` from a score and cut into shares (5% Legendary, 10% Epic,
@@ -250,7 +255,7 @@ is fame plus scarcity plus size:
 - A tiny stable nudge, so exact ties always break the same way.
 
 **A mega build comes half as often** as any other card of its rarity, gold included:
-`mega_builds` in `data/cards.yaml` lists them. Stickers draw from everyone alike.
+`mega_builds` in `data/cards.yaml` lists them.
 
 A figure with no stats counts as middling, not rare or common. `overrides` in
 `cards.yaml` pin single figures by BrickLink ID.
@@ -296,7 +301,7 @@ tier's colour.
 
 **The reveal is built for anticipation.** The back of an unopened card glows in its
 tier's colour before it is turned, Epic and above wait a moment while a riser builds,
-then flash, shake and burst. Cards come worst to best, the die-cut first, and a run of
+then flash, shake and burst. Cards come worst to best, and a run of
 good pulls raises the chime's pitch. Reveal all skips ahead and plays only the best
 card's sound. Reduced motion turns off tilt, shake and the flash.
 
@@ -305,14 +310,44 @@ bounce, and jump together from the feet to the hair, the camera closes in, and s
 under the name; then the card turns over. It takes about seven seconds, and a click, Enter or
 Space skips it. Building it first keeps the surprise: the hair or helmet, which gives away who
 it is, comes last. A Gold card gets it too if its figure has a 3D model, and then the
-whole figure is cast in gold, with its prints still to be read (`src/lib/three/gold.js`); the others, the die-cut,
+whole figure is cast in gold, with its prints still to be read (`src/lib/three/gold.js`); the others,
 Reveal all, reduced motion and a browser without 3D go straight to the card. So does a model that
 takes more than 2.5 seconds to arrive. See [figures-3d.md](figures-3d.md#in-the-packs).
 
-**Settings are on the page** (pack size up to 100, the odds of each tier, sticker and
-guaranteed-Rare toggles) with presets for Normal, Lucky, All
+**Settings are on the page** (pack size up to 100, the odds of each tier, and a
+guaranteed-Rare toggle) with presets for Normal, Lucky, All
 Legendary and All Gold. Odds are weights, not percentages; the page shows the
 resulting percentages.
+
+## Packs: Minikits
+
+Small models of what a character is known for, collected in ten pieces and shown together. They copy the
+minikits of LEGO Star Wars: The Complete Saga: what the game does, and what was measured, is in
+[the plan](../openspec/changes/add-minikits/design.md). The tab is only there once `data/minikits.yaml` has a kit.
+
+**Ten pieces, always.** A minikit is split into ten groups of bricks, whatever its size, so ten
+packs finish one. You build one at a time, and choose which; after the tenth piece the next unfinished one follows.
+
+**The show** (`MinikitShow.jsx`) is the end of a level in the game. The model comes down turning, with what
+it had; the new group appears beside its place, waits, and slides in; the whole model gives way and the pink count goes up.
+An unfinished one shrinks into the corner. A finished one bursts into its pieces and studs, and leaves a gold
+brick. A press, Space, Enter or Escape goes to the end. When everything happens is in `src/lib/minikitShow.js`,
+which the tests also read.
+
+**The gallery** (`MinikitsPage.jsx`) is the row outside the Cantina: stands on a floor that reflects, five in sight and three on
+a phone, with the chosen one in the middle. The arrows, the arrow keys and the tiles below move it. It goes
+round, unless the theme has fewer kits than places, since one would be there twice. The one that leaves shrinks away at the end of the row. A kit without pieces is an
+empty stand and a "?", so it does not give away what it looks like. Dragging turns the chosen one.
+
+- *Watch it being built* plays the show from nothing up to the pieces you have, and changes nothing.
+- *Hold to take it apart*, for a finished one, takes a group off every 0.15 s, and puts them back when let go. Space works too.
+- *Build this one* makes it the one whose pieces the packs have.
+- Under it is whose it is, and each opens that figure.
+
+**The gallery does not give a pack away either:** a piece counts there once its show has played, or once the tab was closed.
+
+**Less motion:** the model stands still, the groups are simply there, and nothing bursts. **Without 3D** there are the canisters,
+the counts and the tiles.
 
 ## Sets
 

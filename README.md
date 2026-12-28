@@ -55,12 +55,20 @@ cutout exists yet.
 | `npm run theme-backgrounds` | `python scripts/optimizeThemeBackgrounds.py`. Shrinks anything over 1600px wide in `assets/theme_backgrounds/` and re-saves it as a `.webp`, so a picture dropped in straight from a screenshot doesn't make that theme's backdrop noticeably slower to load than the others. Run it after adding a new one; always redoes every file there, there are only a handful.                                                                                                                                                  |
 | `npm run images:unused`     | `node scripts/cleanup_unused_images.js`. Lists pictures in `source_images/`, thumbnails and cutouts that no character in `data/` references, in any of the three folders. Nothing is deleted unless you add `-- --delete`, e.g. `npm run images:unused -- --delete`.                                                                                                                                                                                                                                                    |
 
+## 3D commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run minikits` | Builds the minikits into `assets/figures_3d/minikits/`: `-- <file>.io` adds one from Stud.io, and without a file all are built again. How to divide one into its ten pieces is in [docs/figures-3d.md](docs/figures-3d.md#minikits). |
+
+The other 3D commands are in [CLAUDE.md](CLAUDE.md#running-it).
+
 ## Where things are
 
 | Path                     | What                                                                                                                                                                                                                       |
 |--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `data/`                  | The collection, as YAML. `themes.yaml` lists the themes; one file per theme.                                                                                                                                               |
-| `src/pages/`             | The pages: `collection/`, `packs/`, `battle/`, Sets, Versus.                                                                                                                                                                |
+| `src/pages/`             | The pages: `collection/`, `packs/`, `minikits/`, `battle/`, Sets, Versus.                                                                                                                                                                |
 | `src/components/`        | Pieces shared between layouts: the token, the details dialog, the icons.                                                                                                                                                   |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses.                                                                                                                                                                       |
 | `assets/`                | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`.                                                                                                                              |

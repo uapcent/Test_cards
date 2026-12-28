@@ -2,8 +2,9 @@
 
     python scripts/itemIcons.py              every item
     python scripts/itemIcons.py katana mug   only these
+    python scripts/itemIcons.py --minikits   those of the minikits, all or by name
 
-`npm run held-items` runs it after building. It reads assets/figures_3d/items/<item>.glb and writes
+`npm run held-items` runs it after building, and `npm run minikits` for those. It reads assets/figures_3d/items/<item>.glb and writes
 <item>.webp beside it, for the pickers on #/figures-3d and #/creator; one without a model any more goes. Only numpy
 and Pillow are needed. It is a small renderer of its own: each triangle is filled in turn, and the nearest wins.
 figureParts.py draws with it too.
@@ -22,8 +23,12 @@ from PIL import Image
 
 from models import model_names, read_model
 
-ITEMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d", "items")
+FIGURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "figures_3d")
+ITEMS = os.path.join(FIGURES, "items")
 SIZE = 96
+# minikits are shown larger, on #/minikits
+KITS = os.path.join(FIGURES, "minikits")
+KIT_SIZE = 256
 # drawn this many times larger and then made smaller, for smooth edges
 FINER = 3
 # how much of the icon the item takes
@@ -133,9 +138,9 @@ def best_side(points):
     return turned("x", 14) @ turned("z", tilt) @ turn
 
 
-def draw(corners, colours, places, which, pictures, view=None):
+def draw(corners, colours, places, which, pictures, view=None, size=SIZE):
     """`view` is the turn it is seen with; without one, whatever shows it best"""
-    side = SIZE * FINER
+    side = size * FINER
     seen = corners @ (best_side(corners.reshape(-1, 3)) if view is None else view).T
     low, high = seen[..., :2].min((0, 1)), seen[..., :2].max((0, 1))
     scale = side * FILLS / max(high - low)
@@ -176,7 +181,7 @@ def draw(corners, colours, places, which, pictures, view=None):
         image[box][inside] = np.clip(colour * shade[i] + 0.04, 0, 1)
         covered[box][inside] = 1
 
-    fine = np.dstack([image, covered]).reshape(SIZE, FINER, SIZE, FINER, 4).mean((1, 3))
+    fine = np.dstack([image, covered]).reshape(size, FINER, size, FINER, 4).mean((1, 3))
     fine[..., :3] /= np.maximum(fine[..., 3:], 1e-6)
     return Image.fromarray((np.clip(fine, 0, 1) * 255).round().astype(np.uint8), "RGBA")
 
@@ -191,18 +196,30 @@ def draw_item(name):
         return name, f"{type(error).__name__}: {error}"
 
 
+def draw_kit(name):
+    """From the front, the left and a little above, as it stands in the gallery"""
+    try:
+        view = turned("x", 18) @ turned("y", -30)
+        draw(*together(shapes_of(*open_model(KITS, name))), view=view, size=KIT_SIZE).save(os.path.join(KITS, f"{name}.webp"), "WEBP", quality=82, method=6)
+        return name, None
+    except Exception as error:  # one bad minikit must not stop the others
+        return name, f"{type(error).__name__}: {error}"
+
+
 def main():
-    models = set(model_names(ITEMS))
-    for path in glob.glob(os.path.join(ITEMS, "*.webp")):
+    kits = "--minikits" in sys.argv[1:]
+    folder, draw_one = (KITS, draw_kit) if kits else (ITEMS, draw_item)
+    models = set(model_names(folder))
+    for path in glob.glob(os.path.join(folder, "*.webp")):
         if os.path.basename(path)[:-len(".webp")] not in models:
             os.remove(path)
-    asked = sys.argv[1:] or sorted(models)
+    asked = [name for name in sys.argv[1:] if name != "--minikits"] or sorted(models)
     names = [name for name in asked if name in models]
     for name in sorted(set(asked) - models):
         print(f"  {name}: has no model to draw")
     failed = 0
     with Pool(min(6, os.cpu_count() or 1)) as pool:
-        for name, problem in pool.imap(draw_item, names):
+        for name, problem in pool.imap(draw_one, names):
             if problem:
                 failed += 1
                 print(f"  {name}: {problem}")

@@ -14,6 +14,9 @@
 //   npm run held-items                    what they have in their hands, from scripts/held-items.yaml
 //   npm run held-items -- katana          only these items
 //   npm run held-items -- --icons         only draw their icons again, and build nothing
+//   npm run minikits -- "C:/Users/me/Downloads/delorean.io"   a minikit drawn in Stud.io: keeps its part
+//                                         list, and builds its model in ten groups and its icon
+//   npm run minikits                      all of them again, from the lists it kept; or by name
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -26,7 +29,7 @@ import { cards } from "./lib/cards.js";
 import { DATA_DIR, ROOT } from "./lib/collection.js";
 import { correctionOf, isHead, isLegs, isTorso, numberOf, wholeNotes } from "./lib/corrections.js";
 import { itemsOf, withHints } from "./lib/items.js";
-import { partsOf, readBuild } from "./lib/studio.js";
+import { groupsOf, hasMinifigure, partsOf, readBuild } from "./lib/studio.js";
 import { STYLES } from "../src/lib/three/weapons.js";
 
 const OUT = path.join(ROOT, "figures-3d");
@@ -184,6 +187,22 @@ function runPython(script, ...args) {
 }
 const runBuilder = (...args) => runPython("buildFigures3d.py", ...args);
 
+// Stud.io gives a print BrickLink's number, 3070bpb174, and ldraw.org one of its own, 3070bpc4,
+// which its search finds by the number without the shape's letter. Each brick gets the file with its print,
+// or without one the plain file, and then says in `plain` which it was. One drawn by us goes before what ldraw.org has
+async function findPrints(bricks) {
+  const printOf = file => (fs.existsSync(path.join(DRAWN, file)) ? null : file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/));
+  const prints = await search([...new Set(bricks.map(part => printOf(part.file)).filter(Boolean).map(([, number, , print]) => number + print))]);
+  for (const part of bricks) {
+    const print = printOf(part.file);
+    if (!print) continue;
+    const [, number, letter, code] = print;
+    const file = prints[number + code].find(each => new RegExp(`^${number}[a-z]?p\\w+\\.dat$`).test(each));
+    if (!file) part.plain = part.file;
+    part.file = file ?? `${number}${letter}.dat`;
+  }
+}
+
 // ---------- what they hold ----------
 
 const options = process.argv.slice(2);
@@ -245,6 +264,56 @@ if (options.includes("--items")) {
   process.exit(runPython("itemIcons.py", ...names).status ?? 1);
 }
 
+// ---------- minikits ----------
+
+if (options.includes("--minikits")) {
+  const LISTS = path.join(ROOT, "scripts", "minikit-builds");
+  const wanted = options.filter(option => !option.startsWith("--"));
+  for (const [at, file] of wanted.entries()) {
+    if (!/\.(io|ldr)$/i.test(file)) continue;
+    const id = path.basename(file, path.extname(file)).toLowerCase();
+    try {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw new Error("name it after the minikit, in letters, numbers and hyphens, like x-wing.io");
+      const text = readBuild(file);
+      // refused here, before it takes the place of the list there is
+      groupsOf(text);
+      fs.mkdirSync(LISTS, { recursive: true });
+      fs.writeFileSync(path.join(LISTS, `${id}.ldr`), text);
+      wanted[at] = id;
+    } catch (error) {
+      console.error(`${file}: ${error.message}`);
+      process.exit(1);
+    }
+  }
+  const all = fs.existsSync(LISTS) ? fs.readdirSync(LISTS).map(file => path.basename(file, ".ldr")) : [];
+  const unknown = wanted.find(id => !all.includes(id));
+  if (unknown || all.length === 0) {
+    console.error(unknown ? `There is no minikit "${unknown}". Give its Stud.io file first.` : "There are no minikits yet. Give a Stud.io file.");
+    process.exit(1);
+  }
+  const names = wanted.length > 0 ? [...new Set(wanted)] : all;
+  const minikits = {};
+  for (const id of names) {
+    const text = fs.readFileSync(path.join(LISTS, `${id}.ldr`), "utf8");
+    // without groups of its own, the builder makes them: it knows how high each brick is
+    minikits[id] = { groups: groupsOf(text) ?? [{ side: null, parts: partsOf(text) }] };
+  }
+  const bricks = Object.values(minikits).flatMap(kit => kit.groups.flatMap(group => group.parts));
+  await findPrints(bricks);
+  console.log(`${names.length} ${names.length === 1 ? "minikit" : "minikits"}: models from ldraw.org`);
+  const absent = await fetchLDraw(bricks.map(part => part.file));
+  if (absent.length > 0) console.log(`  not there: ${absent.join(", ")}`);
+  await fetchColours();
+  writeJson(path.join(OUT, "minikit-plan.json"), { colours, looks, minikits, all });
+  const { status } = runBuilder("--minikits");
+  if (status !== 0) process.exit(status ?? 1);
+  const icons = runPython("itemIcons.py", "--minikits", ...names);
+  const listed = (readYaml("minikits.yaml") ?? []).map(kit => kit.id);
+  const unlisted = names.filter(id => !listed.includes(id));
+  if (unlisted.length > 0) console.log(`Not on the site yet: add ${unlisted.join(", ")} to data/minikits.yaml`);
+  process.exit(icons.status ?? 1);
+}
+
 // ---------- the run ----------
 
 if (options.includes("--parts")) process.exit(runPython("figureParts.py").status ?? 1);
@@ -266,7 +335,7 @@ for (const [at, file] of asked.entries()) {
     const text = readBuild(file);
     // it would take the place of the figure we have, prints, joints and all, unless the notes
     // say which submodels hang from that figure
-    if (!figureNotes[id]?.limbs && partsOf(text).some(part => /^(973|3814|3626)/.test(part.file))) throw new Error("it has a minifigure's torso or head in it; say in scripts/figures3d.yaml which submodels are its limbs (see docs/figures-3d.md)");
+    if (!figureNotes[id]?.limbs && hasMinifigure(partsOf(text))) throw new Error("it has a minifigure's torso or head in it; say in scripts/figures3d.yaml which submodels are its limbs (see docs/figures-3d.md)");
     fs.mkdirSync(BUILDS, { recursive: true });
     fs.writeFileSync(path.join(BUILDS, `${id}.ldr`), text);
     console.log(`${id}: ${partsOf(text).length} parts from ${path.basename(file)}`);
@@ -365,8 +434,6 @@ for (const { id, name } of lacking) {
   if (!/Cloth/.test(name)) chosen[id].photo ??= id;
 }
 
-// Stud.io gives a print BrickLink's number, 3070bpb174, and ldraw.org one of its own, 3070bpc4,
-// which its search finds by the number without the shape's letter
 // The figure's notes can put another brick or colour in the place of one in the file, or a print on it
 const corrected = (part, { file = part.file, colour, print, second } = {}) => {
   if (colour && !colours[colour]) throw new Error(`${part.id}: no colour "${colour}" in scripts/figures3d.yaml`);
@@ -378,17 +445,7 @@ for (const id of ids) {
   for (const limb of Object.keys(figureNotes[id]?.limbs ?? {})) if (!builds[id]?.some(part => part.group === limb)) console.log(`  ${id}: there is no submodel "${limb}" in its build`);
   if (unknown.length > 0) console.log(`  ${id}: there is no ${unknown.join(" or ")} in its build to correct`);
 }
-// one drawn by us goes before what ldraw.org has
-const printOf = file => (fs.existsSync(path.join(DRAWN, file)) ? null : file.match(/^(\w*?\d+)([a-z]?)(pb\d+\w*)\.dat$/));
-const prints = await search([...new Set(built.map(part => printOf(part.file)).filter(Boolean).map(([, number, , print]) => number + print))]);
-for (const part of built) {
-  const print = printOf(part.file);
-  if (!print) continue;
-  const [, number, letter, code] = print;
-  const file = prints[number + code].find(each => new RegExp(`^${number}[a-z]?p\\w+\\.dat$`).test(each));
-  if (!file) part.plain = part.file;
-  part.file = file ?? `${number}${letter}.dat`;
-}
+await findPrints(built);
 
 // the plain body, under every print that has to come from a photo
 const BODY = ["973.dat", "3818.dat", "3819.dat", "3820.dat", "3626c.dat", "3815.dat", "3816.dat", "3817.dat"];

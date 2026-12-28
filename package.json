@@ -18,6 +18,7 @@
     "battle-sim": "node scripts/battleSim.js",
     "figures-3d": "node scripts/fetchFigures3d.js",
     "held-items": "node scripts/fetchFigures3d.js --items",
+    "minikits": "node scripts/fetchFigures3d.js --minikits",
     "figures-3d:gaps": "node scripts/listFigureGaps.js"
   },
   "dependencies": {

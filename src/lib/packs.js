@@ -5,9 +5,8 @@ import { MAX_THEMES } from "../data/boosters.js";
 // Everything a player can change about how packs are rolled. Odds are weights,
 // not percentages, so they do not need to add up to anything.
 export const DEFAULT_SETTINGS = {
-  size: 5,
+  size: 6,
   odds: { common: 60, rare: 26, epic: 10, legendary: 3.5, gold: 0.5 },
-  sticker: true,
   // at least one Rare or better in any pack of three or more
   guarantee: true
 };
@@ -62,22 +61,20 @@ function mixedThemes() {
   return picked;
 }
 
-// One pack of a booster: the sticker first, then the cards worst to best, so the best card
-// is the last thing revealed. No card comes twice while there are others of its rarity.
+// One pack of a booster: the cards worst to best, so the best card is the last thing revealed. No card comes twice while there are others of its rarity.
 export function rollPack(settings, booster) {
   const themes = booster.mixed ? mixedThemes() : new Set(booster.themes);
   const inPack = card => themes.has(card.themeKey);
   const pools = Object.fromEntries(TIERS.map(tier => [tier, poolByTier[tier].filter(inPack)]));
 
   const used = new Set();
-  const pickNew = (list, choose = pickCard) => {
+  const pickNew = list => {
     const left = list.filter(card => !used.has(card.id));
-    const card = choose(left.length ? left : list);
+    const card = pickCard(left.length ? left : list);
     used.add(card.id);
     return card;
   };
 
-  const sticker = settings.sticker ? [entry(pickNew(cardPool.filter(inPack), pick), "sticker")] : [];
   const size = Math.max(1, Math.min(MAX_PACK_SIZE, Math.round(settings.size) || 1));
   const cards = [];
 
@@ -94,8 +91,7 @@ export function rollPack(settings, booster) {
     }
   }
 
-  cards.sort((a, b) => tierRank(a.tier) - tierRank(b.tier));
-  return [...sticker, ...cards];
+  return cards.sort((a, b) => tierRank(a.tier) - tierRank(b.tier));
 }
 
 // The best card of a pack (or of part of one); the first wins a tie

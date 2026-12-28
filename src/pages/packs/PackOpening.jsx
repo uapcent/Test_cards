@@ -2,12 +2,19 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import TradingCard, { CARD_HEIGHT, CARD_WIDTH, CardBack } from "../../components/TradingCard.jsx";
 import { Icon } from "../../components/icons.jsx";
 import { Button } from "../../components/ui/ui.jsx";
+import { minikits, minikitsById } from "../../data/minikits.js";
 import { TIER_INFO } from "../../data/tiers.js";
 import { prefersReducedMotion, useNarrow } from "../../lib/hooks.js";
+import { GROUPS, finishes } from "../../lib/minikitShow.js";
+import { useMinikitStore } from "../../lib/minikitStore.js";
+import { isFinished } from "../../lib/minikits.js";
 import { bestOf } from "../../lib/packs.js";
-import { closePack, revealTo } from "../../lib/packStore.js";
+import { canisterBuilt, canisterFound, closePack, revealTo } from "../../lib/packStore.js";
 import { anticipation, playReveal } from "../../lib/sound.js";
+import { play } from "../../lib/unlockSound.js";
 import { canDraw3D } from "../../lib/webgl.js";
+import Canister from "../minikits/Canister.jsx";
+import MinikitShow from "../minikits/MinikitShow.jsx";
 import { OpenBack, OpenFront } from "./Booster.jsx";
 import Burst from "./Burst.jsx";
 import UnlockShow from "./unlock/UnlockShow.jsx";
@@ -23,11 +30,12 @@ const PATIENCE = 2500;
 // how many waiting cards are drawn behind the current one
 const MAX_STACK = 5;
 
-// A pack being opened: the cards slide out of the wrapper, and are turned over one at a time
-// with the rest fanned out behind
+// A pack being opened: the canister with a piece of a minikit slides out of the wrapper with the cards behind it, and
+// they are turned over one at a time. Then comes the unlock show, and at last the piece is put on.
 export default function PackOpening({ pack, booster, contents }) {
   const narrow = useNarrow();
-  const { cards } = pack;
+  const { cards, canister } = pack;
+  const kit = canister && minikitsById.get(canister.id);
   const last = cards.length - 1;
 
   // the card on stage, and whether it has been turned over. Coming back from another
@@ -40,6 +48,11 @@ export default function PackOpening({ pack, booster, contents }) {
   const [done, setDone] = useState(pack.revealed >= cards.length);
   const timer = useRef(null);
   const emerge = useEmerge(pack.from);
+  // the canister is on top until it was looked at
+  const onCanister = Boolean(kit) && !canister.found;
+  // the piece is put on after the unlock show
+  const [putOn, setPutOn] = useState(false);
+  const progress = useMinikitStore();
 
   const stageCard = useRef(null);
 
@@ -61,6 +74,12 @@ export default function PackOpening({ pack, booster, contents }) {
     // a new pack is a new component
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // so that the model is there when the unlock show is over
+  useEffect(() => {
+    if (done && kit && !canister.built && canDraw3D()) import("../../lib/three/minikits.js").then(({ loadMinikit }) => loadMinikit(kit.id)).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   const current = cards[cursor];
   const onLastCard = up && cursor === last;
@@ -100,7 +119,10 @@ export default function PackOpening({ pack, booster, contents }) {
   const advance = () => {
     if (emerge.playing) return emerge.skip();
     if (busy || done) return;
-    if (!up) {
+    if (onCanister) {
+      play("deal");
+      canisterFound();
+    } else if (!up) {
       reveal(cursor);
     } else if (onLastCard) {
       setDone(true);
@@ -115,6 +137,7 @@ export default function PackOpening({ pack, booster, contents }) {
   const revealAll = () => {
     if (busy || done) return;
     clearTimeout(timer.current);
+    canisterFound();
     // only the best of what is left is heard, not a hundred chimes at once
     const remaining = cards.slice(up ? cursor + 1 : cursor);
     if (remaining.length) playReveal(bestOf(remaining).tier);
@@ -125,10 +148,24 @@ export default function PackOpening({ pack, booster, contents }) {
   };
 
   if (done) {
+    const goTo = address => {
+      closePack();
+      window.location.hash = address;
+    };
+    const next = (
+      <>
+        <Button primary autoFocus onClick={closePack}>Another pack</Button>
+        {kit && <Button onClick={() => goTo(`#/minikits?kit=${kit.id}`)}>See the minikit</Button>}
+        <Button onClick={() => goTo("#/roster")}>See the roster</Button>
+      </>
+    );
+    if (putOn) {
+      const bricks = minikits.filter(({ id }) => isFinished(progress, id)).length;
+      return <MinikitShow kit={kit} had={canister.had} added={1} bricks={bricks} of={minikits.length} onEnd={canisterBuilt}>{next}</MinikitShow>;
+    }
     return (
       <UnlockShow pack={cards} before={pack.before}>
-        <Button primary autoFocus onClick={closePack}>Another pack</Button>
-        <Button onClick={() => { closePack(); window.location.hash = "#/roster"; }}>See the roster</Button>
+        {kit && !canister.built ? <Button primary autoFocus onClick={() => setPutOn(true)}>{finishes(canister.had, 1) ? "Finish the minikit" : "Build the minikit"}</Button> : next}
       </UnlockShow>
     );
   }
@@ -139,7 +176,7 @@ export default function PackOpening({ pack, booster, contents }) {
 
   // The cards still to open, fanned out behind the current one like an accordion.
   // Their backs give nothing away: only the card on top glows in its tier's colour.
-  const waiting = cards.length - cursor - 1;
+  const waiting = onCanister ? cards.length : cards.length - cursor - 1;
   const stacked = Math.min(waiting, MAX_STACK);
   const step = narrow ? 12 : 18;
 
@@ -147,8 +184,7 @@ export default function PackOpening({ pack, booster, contents }) {
     <div ref={emerge.stage} className={`stage${big && !prefersReducedMotion() ? " stage--shake" : ""}${emerge.playing ? " stage--emerging" : ""}`}>
       {emerge.playing && <span ref={emerge.back} className="stage__bag"><OpenBack booster={booster} /></span>}
       <p className="stage__count" aria-live="polite">
-        Card {cursor + 1} of {cards.length}
-        {waiting > MAX_STACK ? ` · ${waiting} to go` : ""}
+        {onCanister ? "Minikit canister" : `Card ${cursor + 1} of ${cards.length}${waiting > MAX_STACK ? ` · ${waiting} to go` : ""}`}
       </p>
 
       {building !== null && (
@@ -163,7 +199,7 @@ export default function PackOpening({ pack, booster, contents }) {
         className={`stage__card${busy ? " stage__card--charging" : ""}`}
         onClick={advance}
         data-sound="none"
-        aria-label={up ? (onLastCard ? "Unlock the characters" : "Next card") : "Reveal card"}
+        aria-label={onCanister ? "Go on to the cards" : up ? (onLastCard ? "Unlock the characters" : "Next card") : "Reveal card"}
         autoFocus
       >
         <span ref={emerge.deck} className="deck" style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}>
@@ -182,14 +218,21 @@ export default function PackOpening({ pack, booster, contents }) {
             </span>
           ))}
           <span className="deck__front">
-            <TradingCard
-              key={current.uid}
-              card={current.card}
-              tier={current.tier}
-              flipped={up}
-              tell={nextTell}
-              scale={scale}
-            />
+            {onCanister ? (
+              <span className="stage__canister" style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}>
+                <Canister size={narrow ? 170 : 210} />
+                <b>{canister.had + 1}/{GROUPS}</b>
+              </span>
+            ) : (
+              <TradingCard
+                key={current.uid}
+                card={current.card}
+                tier={current.tier}
+                flipped={up}
+                tell={nextTell}
+                scale={scale}
+              />
+            )}
           </span>
         </span>
         {showFx && <Burst key={`fx-${current.uid}`} tier={current.tier} />}
@@ -201,7 +244,12 @@ export default function PackOpening({ pack, booster, contents }) {
       {emerge.playing && <span ref={emerge.front} className="stage__bag stage__bag--front"><OpenFront booster={booster} contents={contents} /></span>}
 
       <div className="stage__caption" aria-live="polite">
-        {up ? (
+        {onCanister ? (
+          <>
+            <span className="callout callout--common callout--canister">Minikit piece</span>
+            <span className="stage__owned">{kit.name}</span>
+          </>
+        ) : up ? (
           <>
             <span
               key={current.uid}
@@ -221,7 +269,7 @@ export default function PackOpening({ pack, booster, contents }) {
 
       <div className="actions" data-sound="none">
         <Button primary onClick={advance} disabled={busy}>
-          {!up ? "Reveal" : onLastCard ? "Unlock them" : "Next card"}
+          {onCanister ? "To the cards" : !up ? "Reveal" : onLastCard ? "Unlock them" : "Next card"}
         </Button>
         {cards.length > 1 && !onLastCard && (
           <Button onClick={revealAll} disabled={busy}>

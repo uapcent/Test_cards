@@ -460,6 +460,35 @@ to the hair; the order is by bone, in `build.js`. See
 [ui-design.md](ui-design.md#packs) for how it sits in the reveal. The *build* move on
 `#/figures-3d` plays it for any figure.
 
+## Minikits
+
+A minikit is a small model of bricks that comes in ten pieces ([how it is shown](ui-design.md#packs-minikits)).
+Build it in Stud.io, 30 to 70 bricks with its front to the front, and make ten submodels of it. The name of each is
+its number and the side it comes from, as you look at the front:
+
+```
+1 below    2 above    3 left    4 right    5 front    6 back    …    10 above
+```
+
+Any side can be used as often as you like. Start with what the rest stands on. Then:
+
+```bash
+npm run minikits -- "C:/Users/me/Downloads/delorean.io"
+```
+
+- It makes `<name>.glb`, with a node for each group, its icon, and its line in `index.json`, all in `assets/figures_3d/minikits/`.
+  The list of parts is kept in `scripts/minikit-builds/`. Without a file it builds all of those again.
+- It prints how many bricks each group has. Similar sizes look best.
+- A file is refused if a number is missing, there twice or above 10, if a side is not one of the six, if a brick is in none of the
+  groups, if it has fewer than ten bricks, or if there is a minifigure in it. It says which.
+- If no submodel has a number, the groups are made by height, from the floor up (`scripts/minikits.py`). That is for a first
+  look: it knows nothing of a wheel or a door.
+- Parts and prints come from ldraw.org as for a [figure built from bricks](#a-figure-built-from-bricks), and their authors are named under the gallery.
+
+Then add it to [`data/minikits.yaml`](data-model.md#minikits). `npm test` checks that everything it needs is there.
+
+The row and the show are drawn by `src/lib/three/minikits.js`.
+
 ## What is not right yet
 
 [figures-3d-gaps.md](figures-3d-gaps.md) lists every figure that lacks a piece, has another one

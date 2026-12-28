@@ -1,6 +1,6 @@
 ---
 name: minifigures
-description: Adds LEGO minifigures and sets to this checklist and fixes the ones that look wrong. Use it whenever the user gives a BrickLink ID or link (sw0812, sh0164, set 76026-1), says they got, bought or want a figure or a set, asks to register, save or mark figures as owned, or reports a bad cutout, missing white parts, a thumbnail, a 3D model, a texture, a part out of place or something a figure should hold. Also for "fix the marked figures", for the marks in scripts/figure-marks.json, and for a Stud.io .io or .ldr file.
+description: Adds LEGO minifigures and sets to this checklist and fixes the ones that look wrong. Use it whenever the user gives a BrickLink ID or link (sw0812, sh0164, set 76026-1), says they got, bought or want a figure or a set, asks to register, save or mark figures as owned, or reports a bad cutout, missing white parts, a thumbnail, a 3D model, a texture, a part out of place or something a figure should hold. Also for "fix the marked figures", for the marks in scripts/figure-marks.json, for a Stud.io .io or .ldr file, and for adding a minikit.
 ---
 
 # Adding and fixing minifigures
@@ -11,6 +11,7 @@ in `source_images/`, the cutout, the thumbnail and the 3D model. Nothing links t
 Which job is it?
 
 - A new figure or set: [Add a figure](#add-a-figure), [Add a set](#add-a-set)
+- A minikit (a vehicle, a mech, a pet, something without a BrickLink ID of its own): [Add a minikit](#add-a-minikit)
 - "I got it", "I want it": [Owned and wishlist](#owned-and-wishlist)
 - "Fix the marked ones": [What is marked](#what-is-marked)
 - A bad picture: [Fix a cutout](#fix-a-cutout)
@@ -78,6 +79,17 @@ Add the missing ones as above, then the set to `data/sets.yaml` in the way of th
 naming its figures by ID. Having the set means having its figures: set `owned: true` on them, unless the
 user says otherwise. A set that is not LEGO has `replica: true`, and so do the figures it brings
 that were not owned before.
+
+## Add a minikit
+
+The owner builds it in Stud.io with ten submodels named `1 below` to `10 above`; the rules are in "Minikits" in
+`docs/figures-3d.md`. A figure with its own BrickLink ID is not a minikit, even if it is all bricks.
+
+1. `npm run minikits -- <file>.io`. If it refuses the file, tell the owner what it says: the file is theirs to change. If it says
+   that it made the groups by height, no submodel had a number; ask whether that is meant.
+2. Add it to `data/minikits.yaml`: `id` is the file's name, `figures` whose it is. The comments there explain each field.
+3. `npm test`, then open `#/minikits` and press *Watch it being built*. Every group has to come from a side where
+   nothing is in its way.
 
 ## Owned and wishlist
 

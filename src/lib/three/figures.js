@@ -63,7 +63,8 @@ async function fetchModel(id) {
 // More than a fight needs. Beyond that, whoever has not been asked for the longest goes.
 const KEPT = 80;
 
-async function loadModel(id) {
+// A copy of a model by its path in figures_3d/ without the ending, as it is in the file
+export async function loadModel(id) {
   const loading = models.get(id) ?? fetchModel(id);
   // asked for again: to the end of the line
   models.delete(id);

@@ -23,7 +23,9 @@ export default function AlbumPage() {
   const total = entries.reduce((sum, entry) => sum + entry.count, 0);
   const figures = new Set(entries.map(entry => entry.card.id)).size;
 
-  const options = ["all", ...TIERS, "sticker"].map(key => ({
+  // only an album from before the minikits has stickers
+  const tiers = entries.some(entry => entry.tier === "sticker") ? [...TIERS, "sticker"] : TIERS;
+  const options = ["all", ...tiers].map(key => ({
     key,
     label: key === "all" ? "All" : TIER_INFO[key].label,
     count: key === "all" ? entries.length : entries.filter(entry => entry.tier === key).length

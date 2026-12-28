@@ -40,6 +40,7 @@ npm run card-stats          # fetches BrickLink lots/sets/year into data/card-st
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
 npm test                    # the checks in tests/
 npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those
+npm run minikits            # builds the minikits into assets/figures_3d/minikits/, from Stud.io files with ten named submodels: -- <file>.io; without a file, all again
 npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars, or a Stud.io file of one built from bricks; then lists their parts for the creator, -- --parts only that
 ```
 
@@ -54,8 +55,8 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot. |
-| `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`), Play (Versus, `battle/`, `creator/`). |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot; `minikits.yaml` the models collected in ten pieces. |
+| `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`, `minikits/`), Play (Versus, `battle/`, `creator/`). |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`, `figures_3d/`. |

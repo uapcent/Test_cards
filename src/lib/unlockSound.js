@@ -146,7 +146,32 @@ export const voices = {
     tone(kit, t, { freq: 210, to: 120, length: 0.09, gain: 0.24 });
   },
 
-  // a whole theme finished
+  // a group of a minikit starting to slide into its place
+  spring(kit, t) {
+    tone(kit, t, { freq: 190, to: 620, length: 0.2, gain: 0.12, type: "triangle" });
+    tone(kit, t, { freq: 380, to: 1240, length: 0.14, gain: 0.04 });
+    air(kit, t, { from: 900, to: 2600, length: 0.18, gain: 0.05, attack: 0.05 });
+  },
+
+  // a minikit that is not finished yet
+  unfinished(kit, t) {
+    [196, 146.83].forEach((freq, i) => {
+      tone(kit, t + i * 0.2, { freq, length: 0.45, gain: 0.16, attack: 0.02, type: "triangle", wet: 0.3 });
+      tone(kit, t + i * 0.2, { freq: freq / 2, length: 0.5, gain: 0.14, attack: 0.02 });
+    });
+  },
+
+  // a finished minikit flying apart, and its studs falling after
+  burst(kit, t) {
+    air(kit, t, { from: 1800, to: 160, length: 0.45, gain: 0.55, type: "lowpass", wet: 0.3 });
+    tone(kit, t, { freq: 150, to: 42, length: 0.4, gain: 0.5 });
+    for (let i = 0; i < 16; i++) {
+      const freq = 2100 * semitones([0, 4, 7, 12][i % 4]);
+      tone(kit, t + 0.22 + i * 0.075, { freq, length: 0.12, gain: 0.05, pan: Math.sin(i * 2.4) * 0.6, wet: 0.3 });
+    }
+  },
+
+  // a whole theme finished, or a minikit
   fanfare(kit, t) {
     [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
       const at = t + i * 0.1;
@@ -172,6 +197,9 @@ export const PRESS = 100;
 // CHAR_ICON_SLIDE the flight and LEGOCLICKS1 the landing. The others are picked from the
 // same game for moments its own unlock does not have. The gains keep the video's balance
 // between effects and music.
+//
+// The three of the minikits that only have a voice, spring, unfinished and burst, go in here once their files are in that
+// folder and not before: if one is missing, none is played.
 const RECORDINGS = {
   appear: { files: ["CHAR_ICON_APP.WAV"], gain: 0.45 },
   launch: { files: ["CHAR_ICON_SLIDE.WAV"], gain: 0.4 },
