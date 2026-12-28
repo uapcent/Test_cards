@@ -167,7 +167,9 @@ const JETPACK = [
   [0.3, 0.5, { ...HANGS, armR: right(46), armL: left(46), legR: 36, legL: 30, head: looks(0, -7), body: { lean: 13, y: 0.18 }, chest: { lean: -8 } }]
 ];
 function jetpack(s, seed) {
-  const { splutters = [0], ...pose } = actOut(JETPACK, s + seed * 2.6);
+  // how much it splutters stays in the pose, for the propeller (see propellers.js)
+  const pose = actOut(JETPACK, s + seed * 2.6);
+  const { splutters = [0] } = pose;
   const bob = wave(s, 1.5, seed);
   const shake = wave(s, 41) * splutters[0];
   return onTop(pose, {

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import * as THREE from "three";
-import { propellersOf, spinPropellers, turnsAt } from "../src/lib/three/propellers.js";
+import { PERSONALITIES } from "../src/lib/three/personalities.js";
+import { powerAfter, propellersOf, spinPropellers } from "../src/lib/three/propellers.js";
 
 const nodesOf = id => {
   const file = fs.readFileSync(new URL(`../assets/figures_3d/${id}.glb`, import.meta.url));
@@ -19,15 +20,34 @@ test("Agent Chase's jetpack has one propeller, flat above him, that turns about 
   assert.ok(Math.abs(translation[0]) < 0.01 && translation[2] < -0.5, translation.join());
 });
 
-test("a propeller comes up to speed, and never jumps", () => {
-  assert.equal(turnsAt(0), 0);
-  let before = 0;
-  for (let s = 1 / 60; s < 5; s += 1 / 60) {
-    const step = turnsAt(s) - before;
-    // less than half of the way to the next of three blades, or it would seem to go backwards
-    assert.ok(step > 0 && step < 1 / 6, `${s}`);
-    before = turnsAt(s);
+const STEP = 1 / 60;
+
+test("a propeller comes up to speed, and stays there", () => {
+  let power = 0;
+  for (let s = 0; s < 1; s += STEP) {
+    const next = powerAfter(power, 0, s, STEP);
+    assert.ok(next >= power && next <= 1);
+    power = next;
   }
+  assert.equal(power, 1);
+  // a tab that was away for a while
+  assert.equal(powerAfter(0.2, 0, 60, 50), 1);
+});
+
+test("it falters when the engine of the jetpack splutters, and only then", () => {
+  let power = 1;
+  let [lowest, faltered] = [1, 0];
+  // twice round what he does
+  for (let s = 0; s < 18; s += STEP) {
+    const splutters = PERSONALITIES.jetpack(s, 0).splutters?.[0] ?? 0;
+    power = powerAfter(power, splutters, s, STEP);
+    if (power < 0.5) faltered += STEP;
+    lowest = Math.min(lowest, power);
+  }
+  assert.ok(lowest < 0.25, `${lowest}`);
+  assert.ok(faltered > 0.4 && faltered < 3, `${faltered}`);
+  // nobody else has an engine
+  for (const [name, stand] of Object.entries(PERSONALITIES)) if (name !== "jetpack") assert.equal(stand(5, 0).splutters, undefined, name);
 });
 
 test("only the propeller turns, about its axle, and not for who asked for less motion", () => {
@@ -36,14 +56,15 @@ test("only the propeller turns, about its axle, and not for who asked for less m
   const propeller = Object.assign(new THREE.Mesh(), { userData: { spins: [0, 1, 0] } });
   propeller.position.set(0, 1, -1);
   torso.add(pack, propeller);
-  const actor = { figure: { propellers: propellersOf(torso) }, since: 2 };
-  spinPropellers(actor, 2.3, false);
-  assert.ok(propeller.quaternion.angleTo(new THREE.Quaternion()) > 0.1);
+  const still = new THREE.Quaternion();
+  const actor = { figure: { propellers: propellersOf(torso) }, power: 1, turned: 0 };
+  spinPropellers(actor, {}, 2, 0.05, false);
+  assert.ok(propeller.quaternion.angleTo(still) > 0.1);
   assert.ok(new THREE.Vector3(0, 1, 0).applyQuaternion(propeller.quaternion).y > 0.9999);
   assert.deepEqual(propeller.position.toArray(), [0, 1, -1]);
-  assert.equal(pack.quaternion.angleTo(new THREE.Quaternion()), 0);
-  spinPropellers(actor, 2.3, true);
-  assert.equal(propeller.quaternion.angleTo(new THREE.Quaternion()), 0);
+  assert.equal(pack.quaternion.angleTo(still), 0);
+  spinPropellers(actor, {}, 2, 0.05, true);
+  assert.equal(propeller.quaternion.angleTo(still), 0);
   // a picture on a stand has none
-  spinPropellers({ figure: {}, since: 0 }, 1, false);
+  spinPropellers({ figure: {} }, {}, 1, 0.05, false);
 });

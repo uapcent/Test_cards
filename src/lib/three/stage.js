@@ -69,7 +69,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted }, and `apply` where the poses are put
+  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted, power, turned }, and `apply` where the poses are put
   // on it in another way, to compare
   const actors = new Set();
   const falling = new Set();
@@ -105,19 +105,20 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       // only the figures are held: the camera, the light and what they shoot go on
       const posed = since => Math.max(0, heldAt(seconds, actor.move ? moving : atLeast(idling, actor.idle.fast)) - since);
       const rest = actor.hold ?? (calm ? {} : actor.idle(posed(actor.since), actor.seed));
+      let pose = rest;
       if (actor.move) {
         actor.began ??= seconds;
-        const pose = movePose(actor.move, posed(actor.began), actor.last ?? {}, rest, actor.figure.weapon);
+        pose = movePose(actor.move, posed(actor.began), actor.last ?? {}, rest, actor.figure.weapon);
         if (!pose) actor.move = null;
-        apply(actor.figure, pose ?? rest);
+        pose ??= rest;
       } else {
-        apply(actor.figure, rest);
         actor.last = rest;
       }
+      apply(actor.figure, pose);
       noteMove(actor, seconds);
       turnSkull(actor, timer.getDelta(), calm);
       liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
-      spinPropellers(actor, seconds, calm || actor.hold);
+      spinPropellers(actor, pose, seconds, timer.getDelta(), calm || actor.hold);
       burnJets(actor, seconds, timer.getDelta(), calm);
       swingSabers(actor, seconds, timer.getDelta(), calm);
       fireGuns(actor, seconds);
@@ -164,7 +165,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       lightJets(figure);
       igniteSabers(figure);
       loadGuns(figure);
-      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0 };
+      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0, power: 0, turned: 0 };
       actors.add(actor);
       return actor;
     },

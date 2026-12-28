@@ -327,8 +327,10 @@ The propeller of Agent Chase's jetpack (`agt004`) goes round for as long as he i
 
 - `propellers` in `scripts/figures3d.yaml` lists the LDraw files that are propellers. Their axle has to go through the origin of the file, along z.
 - The build puts the origin of that piece on its axle and writes `spins` in the model: which way the axle points.
-- `src/lib/three/propellers.js` turns whatever piece has `spins`, and says how fast. It comes up to speed in the first second. For who
+- `src/lib/three/propellers.js` turns whatever piece has `spins`, and says how fast. It comes up to speed in half a second. For who
   asked for less motion, and in a pose held on the review page, it stands still.
+- When the engine splutters, as in the `jetpack` stance, the propeller falters: it coughs, almost stops and catches again. The pose
+  says how much, as `splutters` from 0 to 1.
 
 For another propeller, add its number to `propellers` and build the figures that have it. It has to be a loose piece, as every brick of a build is.
 
