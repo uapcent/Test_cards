@@ -30,7 +30,8 @@ export default function PacksPage() {
   const building = buildingOf(minikits, progress);
 
   // which of the two it is, a figure or a canister, is for the pack to show
-  const contents = pack ? pack.printed : `${settings.size} ${settings.size === 1 ? "card" : "cards"}${building ? " + something to build" : ""}`;
+  const cards = `${settings.size} ${settings.size === 1 ? "card" : "cards"}`;
+  const contents = pack ? pack.printed : settings.packs > 1 ? `${settings.packs} packs of ${cards}` : `${cards}${building ? " + something to build" : ""}`;
 
   useEffect(() => {
     loadRecordings();

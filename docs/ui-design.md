@@ -223,6 +223,11 @@ has a figure, so a minikit takes about 13 packs. The canister comes last and say
 after the unlock, so a pack ends with the model growing. *Reveal all* skips the canister and the cards, but not those
 two shows, which a press skips. A pack of 100 cards still has at most one canister.
 
+**Ten packs at once** is in the settings, as *Packs at once*. They are torn, turned over and unlocked as one pack of 60 cards,
+worst to best, but each is rolled on its own: its own guarantee, its own themes if it is Mixed, and its own figure or piece of a
+minikit. Their pieces of one minikit come in a single canister and are put on in one show. Pieces left over when
+a minikit is finished go to the next one, which has its own canister and its own show after it.
+
 **The canister is that of the pack**, not of the minikit in it: Marvel, Batman and Star Wars have their own, Odds & Ends has a
 ship in a bottle, and the others get the one of Star Wars (`canister` in `cards.yaml`).
 
@@ -332,9 +337,9 @@ whole figure is cast in gold, with its prints still to be read (`src/lib/three/g
 Reveal all, reduced motion and a browser without 3D go straight to the card. So does a model that
 takes more than 2.5 seconds to arrive. See [figures-3d.md](figures-3d.md#in-the-packs).
 
-**Settings are on the page** (pack size up to 100, the odds of each tier, and a
+**Settings are on the page** (pack size up to 100, one or ten packs at once, the odds of each tier, and a
 guaranteed-Rare toggle) with presets for Normal, Lucky, All
-Legendary and All Gold. Odds are weights, not percentages; the page shows the
+Legendary and All Gold. A preset leaves the number of packs as it is. The settings last as long as the tab. Odds are weights, not percentages; the page shows the
 resulting percentages.
 
 ## Packs: Minikits

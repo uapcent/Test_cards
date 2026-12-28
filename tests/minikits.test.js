@@ -202,6 +202,43 @@ test("a pack has a canister or a figure to build, never both, and starting over 
   assert.equal(addPiece().had, 0);
 });
 
+test("ten packs at once: the cards of ten, and a piece for each without a figure, on into the next kit", async () => {
+  const packs = await server.ssrLoadModule("/src/lib/packStore.js");
+  const { DEFAULT_SETTINGS, PRESETS } = await server.ssrLoadModule("/src/lib/packs.js");
+  const { tierRank } = await server.ssrLoadModule("/src/data/tiers.js");
+  const { addPiece } = await server.ssrLoadModule("/src/lib/minikitStore.js");
+  const now = packs.packState;
+  const only = tier => ({ common: 0, rare: 0, epic: 0, legendary: 0, gold: 0, [tier]: 100 });
+
+  packs.startOver();
+  packs.replaceSettings(DEFAULT_SETTINGS);
+  packs.updateSettings({ packs: 10 });
+  packs.replaceSettings({ ...PRESETS.Normal, guarantee: false, odds: only("common") });
+  // three pieces are there already, so ten more finish the kit and start the next
+  for (let i = 0; i < 3; i++) addPiece();
+  packs.openPack();
+  let { pack, packsOpened } = now();
+  assert.equal(packsOpened, 10);
+  assert.equal(pack.cards.length, 60);
+  assert.deepEqual(pack.canisters.map(({ had, added }) => [had, added]), [[3, 7], [0, 3]]);
+  assert.equal(packs.piecesToCome({ pack }).length, 2);
+  packs.canisterBuilt(pack.canisters[0].id);
+  assert.deepEqual(packs.piecesToCome(now()).map(({ id }) => id), [pack.canisters[1].id]);
+
+  // a figure in every pack leaves no canister
+  packs.updateSettings({ odds: only("legendary") });
+  packs.openPack();
+  assert.deepEqual(now().pack.canisters, []);
+
+  packs.replaceSettings(PRESETS.Normal);
+  packs.openPack();
+  ({ pack } = now());
+  assert.ok(pack.cards.every(({ tier }, at) => !at || tierRank(pack.cards[at - 1].tier) <= tierRank(tier)));
+
+  packs.replaceSettings(DEFAULT_SETTINGS);
+  packs.startOver();
+});
+
 test("every pack has a canister with a model and a picture", async () => {
   const { shelf } = await server.ssrLoadModule("/src/data/boosters.js");
   const folder = path.join(root, "assets/figures_3d/canisters");

@@ -31,6 +31,17 @@ export function withPiece(kits, progress) {
   return { progress: { counts: { ...progress.counts, [kit.id]: had + 1 }, building: kit.id }, piece: { id: kit.id, had } };
 }
 
+// Pieces found one after another, those of the same kit together: [{ id, had, added }]
+export function byKit(pieces) {
+  const kits = [];
+  for (const { id, had } of pieces) {
+    const kit = kits.find(entry => entry.id === id);
+    if (kit) kit.added += 1;
+    else kits.push({ id, had, added: 1 });
+  }
+  return kits;
+}
+
 // What may be seen while the piece of an open pack has not been shown yet: as if it were not there
 export function withoutPiece(progress, piece) {
   if (!piece) return progress;

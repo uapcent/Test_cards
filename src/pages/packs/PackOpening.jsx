@@ -7,9 +7,9 @@ import { TIER_INFO, isBuilt } from "../../data/tiers.js";
 import { prefersReducedMotion, useNarrow } from "../../lib/hooks.js";
 import { finishes } from "../../lib/minikitShow.js";
 import { useMinikitStore } from "../../lib/minikitStore.js";
-import { isFinished } from "../../lib/minikits.js";
+import { isFinished, withoutPiece } from "../../lib/minikits.js";
 import { bestOf } from "../../lib/packs.js";
-import { canisterBuilt, canisterFound, closePack, revealTo } from "../../lib/packStore.js";
+import { allCanistersFound, canisterBuilt, canisterFound, closePack, piecesToCome, revealTo } from "../../lib/packStore.js";
 import { anticipation, playReveal } from "../../lib/sound.js";
 import { canDraw3D } from "../../lib/webgl.js";
 import MinikitShow from "../minikits/MinikitShow.jsx";
@@ -31,10 +31,10 @@ const MAX_STACK = 5;
 // A pack being opened: the cards slide out of the wrapper, which waits under them, and are turned over one at a time. The
 // wrapper throws out the pieces of a figure to build before its card is turned over, or without one, after the last card,
 // a canister with a piece of a minikit. Then comes the unlock show, and at last that piece is put on.
+// Several packs opened at once are one pack here, with a canister for each minikit they have pieces of.
 export default function PackOpening({ pack, booster, contents }) {
   const narrow = useNarrow();
-  const { cards, canister } = pack;
-  const kit = canister && minikitsById.get(canister.id);
+  const { cards, canisters } = pack;
   const last = cards.length - 1;
 
   // the card on stage, and whether it has been turned over. Coming back from another
@@ -42,16 +42,17 @@ export default function PackOpening({ pack, booster, contents }) {
   const [cursor, setCursor] = useState(pack.revealed <= last ? pack.revealed : last);
   const [up, setUp] = useState(pack.revealed > last);
   const [busy, setBusy] = useState(false);
-  // the canister is still in the wrapper
-  const stillInside = Boolean(kit) && !canister.found;
+  // the next canister that is still in the wrapper
+  const inside = canisters.find(({ found }) => !found);
+  const stillInside = Boolean(inside);
   const [throwing, setThrowing] = useState(false);
   // The unlock show only follows once the last card has been looked at and
   // dismissed, and the wrapper is empty, or when everything was revealed at once.
   const [done, setDone] = useState(pack.revealed >= cards.length && !stillInside);
   const timer = useRef(null);
   const emerge = useEmerge(pack.from);
-  // the piece is put on after the unlock show
-  const [putOn, setPutOn] = useState(false);
+  // the minikit whose pieces are being put on, after the unlock show
+  const [putOn, setPutOn] = useState(null);
   const progress = useMinikitStore();
 
   const stageCard = useRef(null);
@@ -76,9 +77,10 @@ export default function PackOpening({ pack, booster, contents }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // so that the model is there when the unlock show is over
+  // so that the models are there when the unlock show is over
   useEffect(() => {
-    if (done && kit && !canister.built && canDraw3D()) import("../../lib/three/minikits.js").then(({ loadMinikit }) => loadMinikit(kit.id)).catch(() => {});
+    const ids = piecesToCome({ pack }).map(({ id }) => id);
+    if (done && ids.length && canDraw3D()) import("../../lib/three/minikits.js").then(({ loadMinikit }) => Promise.all(ids.map(loadMinikit))).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 
@@ -118,7 +120,9 @@ export default function PackOpening({ pack, booster, contents }) {
   };
 
   const onThrown = () => {
-    canisterFound();
+    canisterFound(inside.id);
+    // the next one follows by itself
+    if (canisters.some(({ id, found }) => !found && id !== inside.id)) return;
     setThrowing(false);
     setDone(true);
   };
@@ -142,7 +146,7 @@ export default function PackOpening({ pack, booster, contents }) {
   const revealAll = () => {
     if (busy || done) return;
     clearTimeout(timer.current);
-    canisterFound();
+    allCanistersFound();
     // only the best of what is left is heard, not a hundred chimes at once
     const remaining = cards.slice(up ? cursor + 1 : cursor);
     if (remaining.length) playReveal(bestOf(remaining).tier);
@@ -157,22 +161,32 @@ export default function PackOpening({ pack, booster, contents }) {
       closePack();
       window.location.hash = address;
     };
-    const next = (
+    const toBuild = piecesToCome({ pack });
+    const [following] = toBuild;
+    const lastKit = canisters.at(-1);
+    const next = following ? (
+      <Button key={following.id} primary autoFocus onClick={() => setPutOn(following.id)}>
+        {finishes(following.had, following.added) ? "Finish" : "Build"} the {putOn ? "next " : ""}minikit
+      </Button>
+    ) : (
       <>
-        <Button primary autoFocus onClick={closePack}>Another pack</Button>
-        {kit && <Button onClick={() => goTo(`#/minikits?kit=${kit.id}`)}>See the minikit</Button>}
+        <Button primary autoFocus onClick={closePack}>{pack.packs > 1 ? "More packs" : "Another pack"}</Button>
+        {lastKit && <Button onClick={() => goTo(`#/minikits?kit=${lastKit.id}`)}>See the minikit</Button>}
         <Button onClick={() => goTo("#/roster")}>See the roster</Button>
       </>
     );
     if (putOn) {
-      const bricks = minikits.filter(({ id }) => isFinished(progress, id)).length;
-      return <MinikitShow kit={kit} canister={booster.canister} had={canister.had} added={1} bricks={bricks} of={minikits.length} onEnd={canisterBuilt}>{next}</MinikitShow>;
+      const { had, added } = canisters.find(({ id }) => id === putOn);
+      // without the ones that are still to be shown
+      const sofar = toBuild.filter(({ id }) => id !== putOn).reduce((shown, piece) => withoutPiece(shown, piece), progress);
+      const bricks = minikits.filter(({ id }) => isFinished(sofar, id)).length;
+      return (
+        <MinikitShow key={putOn} kit={minikitsById.get(putOn)} canister={booster.canister} had={had} added={added} bricks={bricks} of={minikits.length} onEnd={() => canisterBuilt(putOn)}>
+          {next}
+        </MinikitShow>
+      );
     }
-    return (
-      <UnlockShow pack={cards} before={pack.before}>
-        {kit && !canister.built ? <Button primary autoFocus onClick={() => setPutOn(true)}>{finishes(canister.had, 1) ? "Finish the minikit" : "Build the minikit"}</Button> : next}
-      </UnlockShow>
-    );
+    return <UnlockShow pack={cards} before={pack.before}>{next}</UnlockShow>;
   }
 
   const showFx = up && current.tier !== "common";
@@ -202,7 +216,9 @@ export default function PackOpening({ pack, booster, contents }) {
           <BuildShow key={cards[building].uid} card={cards[building].card} tier={cards[building].tier} {...wrapper} from={bagNow()} onDone={onBuilt} />
         </Suspense>
       )}
-      {throwing && <CanisterShow {...wrapper} from={bagNow()} kit={kit} had={canister.had} onDone={onThrown} />}
+      {throwing && inside && (
+        <CanisterShow key={inside.id} {...wrapper} from={bagNow()} kit={minikitsById.get(inside.id)} had={inside.had} added={inside.added} onDone={onThrown} />
+      )}
 
       <button
         ref={stageCard}

@@ -1,13 +1,13 @@
 import { poolByTier } from "../../data/cardPool.js";
 import { minikits } from "../../data/minikits.js";
 import { TIERS, TIER_INFO } from "../../data/tiers.js";
-import { DEFAULT_SETTINGS, MAX_PACK_SIZE, PRESETS } from "../../lib/packs.js";
+import { DEFAULT_SETTINGS, MAX_PACK_SIZE, PACKS_AT_ONCE, PRESETS } from "../../lib/packs.js";
 import FigureCredits from "../../components/FigureCredits.jsx";
 import { replaceSettings, startOver, updateSettings, usePackStore } from "../../lib/packStore.js";
 import { Button } from "../../components/ui/ui.jsx";
 import { useState } from "react";
 
-// Pack size, odds and the guarantee, and starting over
+// Pack size, how many at once, odds and the guarantee, and starting over
 export default function Settings({ settings }) {
   const { packsOpened } = usePackStore();
   const [sure, setSure] = useState(false);
@@ -38,6 +38,17 @@ export default function Settings({ settings }) {
           <output>{settings.size}</output>
         </span>
       </label>
+
+      <div className="field">
+        <span id="packs-at-once">Packs at once</span>
+        <div className="presets" role="group" aria-labelledby="packs-at-once">
+          {PACKS_AT_ONCE.map(packs => (
+            <button key={packs} type="button" className="chip" aria-pressed={settings.packs === packs} onClick={() => updateSettings({ packs })}>
+              {packs}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <fieldset className="odds">
         <legend>Odds</legend>

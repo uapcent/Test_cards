@@ -20,8 +20,8 @@ export const prepareCanister = name => {
 };
 
 // The last thing in a pack without a figure to build: the canister with a piece of a minikit falls out of it, and turns
-// until it is pressed. For who asked for less motion, or without 3D, it is a picture.
-export default function CanisterShow({ booster, contents, from, kit, had, onDone }) {
+// until it is pressed. Of several packs opened at once, it has all their pieces of this minikit, `added` of them. For who asked for less motion, or without 3D, it is a picture.
+export default function CanisterShow({ booster, contents, from, kit, had, added, onDone }) {
   const [flat, setFlat] = useState(() => prefersReducedMotion() || !canDraw3D());
   const quiet = useRef(null);
   const shimmer = () => (quiet.current = recordings()?.canister());
@@ -31,10 +31,11 @@ export default function CanisterShow({ booster, contents, from, kit, had, onDone
   }, [flat]);
 
   const look = { "--tier": "var(--minikit)", "--theme-accent": booster.accent, ...(booster.art ? { "--theme-art": `url("${booster.art}")` } : {}) };
-  const label = `A minikit canister, with piece ${had + 1} of ${GROUPS} of ${kit.name}. Go on`;
+  const which = added > 1 ? `${had + 1}–${had + added}` : had + 1;
+  const label = `A minikit canister, with ${added > 1 ? "pieces" : "piece"} ${which} of ${GROUPS} of ${kit.name}. Go on`;
   const words = (
     <>
-      <b>Minikit {had + 1}/{GROUPS}</b>
+      <b>Minikit {which}{added > 1 ? " of " : "/"}{GROUPS}</b>
       <i>{kit.name}</i>
     </>
   );

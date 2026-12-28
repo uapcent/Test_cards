@@ -4,18 +4,23 @@ import { MAX_THEMES } from "../data/boosters.js";
 
 // Everything a player can change about how packs are rolled. Odds are weights,
 // not percentages, so they do not need to add up to anything.
-export const DEFAULT_SETTINGS = {
+const NORMAL = {
   size: 6,
   odds: { common: 60, rare: 26, epic: 10, legendary: 3.5, gold: 0.5 },
   // at least one Rare or better in any pack of three or more
   guarantee: true
 };
 
+// `packs` is how many are opened at once. The presets say nothing about it, so choosing one leaves it as it is.
+export const DEFAULT_SETTINGS = { ...NORMAL, packs: 1 };
+
+export const PACKS_AT_ONCE = [1, 10];
+
 export const PRESETS = {
-  Normal: { ...DEFAULT_SETTINGS },
-  Lucky: { ...DEFAULT_SETTINGS, size: 10, odds: { common: 20, rare: 30, epic: 30, legendary: 15, gold: 5 } },
-  "All Legendary": { ...DEFAULT_SETTINGS, odds: { common: 0, rare: 0, epic: 0, legendary: 100, gold: 0 } },
-  "All Gold": { ...DEFAULT_SETTINGS, odds: { common: 0, rare: 0, epic: 0, legendary: 0, gold: 100 } }
+  Normal: { ...NORMAL },
+  Lucky: { ...NORMAL, size: 10, odds: { common: 20, rare: 30, epic: 30, legendary: 15, gold: 5 } },
+  "All Legendary": { ...NORMAL, odds: { common: 0, rare: 0, epic: 0, legendary: 100, gold: 0 } },
+  "All Gold": { ...NORMAL, odds: { common: 0, rare: 0, epic: 0, legendary: 0, gold: 100 } }
 };
 
 export const MAX_PACK_SIZE = 100;
@@ -102,6 +107,9 @@ export function rollPack(settings, booster) {
 
   return cards.sort((a, b) => tierRank(a.tier) - tierRank(b.tier));
 }
+
+// Several packs opened as one: their cards together, worst to best again. Each is rolled on its own, with its own guarantee.
+export const inOne = packs => packs.flat().sort((a, b) => tierRank(a.tier) - tierRank(b.tier));
 
 // The best card of a pack (or of part of one); the first wins a tie
 export const bestOf = cards =>

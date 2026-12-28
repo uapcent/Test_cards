@@ -9,7 +9,7 @@ import { prefersReducedMotion, useMediaQuery } from "../../lib/hooks.js";
 import { GROUPS, nextOnRow } from "../../lib/minikitShow.js";
 import { chooseMinikit, useMinikitStore } from "../../lib/minikitStore.js";
 import { buildingOf, countOf, isFinished, withoutPiece } from "../../lib/minikits.js";
-import { pieceToCome, usePackStore } from "../../lib/packStore.js";
+import { piecesToCome, usePackStore } from "../../lib/packStore.js";
 import { recordings } from "../../lib/recordings.js";
 import { playUi } from "../../lib/sound.js";
 import { loadRecordings } from "../../lib/unlockSound.js";
@@ -33,7 +33,7 @@ const askedKit = () => minikits.find(kit => kit.id === new URLSearchParams(windo
 export default function MinikitsPage() {
   const packs = usePackStore();
   const saved = useMinikitStore();
-  const progress = useMemo(() => withoutPiece(saved, pieceToCome(packs)), [saved, packs]);
+  const progress = useMemo(() => piecesToCome(packs).reduce((shown, piece) => withoutPiece(shown, piece), saved), [saved, packs]);
   const building = buildingOf(minikits, progress);
 
   const [theme, setTheme] = useState("all");

@@ -344,7 +344,8 @@
   cursor: pointer;
 }
 
-.chip:hover {
+.chip:hover,
+.chip[aria-pressed="true"] {
   border-color: var(--gold);
   color: var(--gold);
 }

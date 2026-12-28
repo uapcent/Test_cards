@@ -2,7 +2,8 @@ import { MIXED, boosters, shelf } from "../data/boosters.js";
 import { cardsById } from "../data/cardPool.js";
 import { isBuilt } from "../data/tiers.js";
 import { addPiece, forgetMinikits } from "./minikitStore.js";
-import { DEFAULT_SETTINGS, rollPack } from "./packs.js";
+import { byKit } from "./minikits.js";
+import { DEFAULT_SETTINGS, inOne, rollPack } from "./packs.js";
 import { createStore } from "./store.js";
 import { unlockedFrom } from "./unlock.js";
 
@@ -20,45 +21,53 @@ const store = createStore(
 
 export const usePackStore = store.use;
 
+// the same, outside a component
+export const packState = store.get;
+
 export const boosterByKey = key => shelf.find(booster => booster.key === key) ?? MIXED;
 
 export const chooseBooster = key => store.set({ booster: key });
 
 export const updateSettings = patch => store.set(({ settings }) => ({ settings: { ...settings, ...patch } }));
 
-export const replaceSettings = settings => store.set({ settings: { ...settings, odds: { ...settings.odds } } });
+export const replaceSettings = replacement => store.set(({ settings }) => ({ settings: { ...settings, ...replacement, odds: { ...replacement.odds } } }));
 
 const keyOf = ({ card, tier }) => `${card.id}|${tier}`;
 
-// The cards and the piece of a minikit are saved here, before any is shown, so closing the tab halfway loses
+// The cards and the pieces of a minikit are saved here, before any is shown, so closing the tab halfway loses
 // nothing. `from` is where the torn pack is on the screen, for the cards to come out of it.
 // A pack has either a figure to build, which is one of its cards, or a canister.
-// `canister` is the piece, { id, had, found, built }: found once it was seen coming out of the pack, and built once it
-// was put on. Null if there is a figure to build, or no minikit left.
+// Several packs opened at once are shown as one, but each of them goes by that rule on its own.
+// `canisters` are the pieces, one entry for each minikit, { id, had, added, found, built }: found once they were seen coming
+// out of the pack, and built once they were put on. Empty if there was a figure in every pack, or no minikit left.
 // `printed` is what the wrapper says is in it: it was written before anyone knew what that is
 export function openPack(from = null, printed = "") {
   const { settings, booster } = store.get();
-  const cards = rollPack(settings, boosterByKey(booster));
-  const piece = cards.some(({ tier }) => isBuilt(tier)) ? null : addPiece();
-  const canister = piece && { ...piece, found: false, built: false };
+  const packs = Array.from({ length: settings.packs }, () => rollPack(settings, boosterByKey(booster)));
+  const pieces = packs.filter(cards => !cards.some(({ tier }) => isBuilt(tier))).map(() => addPiece()).filter(Boolean);
+  const canisters = byKit(pieces).map(kit => ({ ...kit, found: false, built: false }));
+  const cards = inOne(packs);
   store.set(({ counts, packsOpened }) => {
     const next = { ...counts };
     for (const item of cards) next[keyOf(item)] = (next[keyOf(item)] ?? 0) + 1;
-    return { pack: { cards, canister, printed, revealed: 0, from, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
+    return { pack: { cards, canisters, packs: packs.length, printed, revealed: 0, from, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + packs.length };
   });
 }
 
 // The cards have left their wrapper
 export const cardsOut = () => store.set(({ pack }) => (pack ? { pack: { ...pack, from: null } } : {}));
 
-const changeCanister = patch => store.set(({ pack }) => (pack?.canister ? { pack: { ...pack, canister: { ...pack.canister, ...patch } } } : {}));
+const changeCanisters = (which, patch) =>
+  store.set(({ pack }) => (pack ? { pack: { ...pack, canisters: pack.canisters.map(entry => (which(entry) ? { ...entry, ...patch } : entry)) } } : {}));
 
-export const canisterFound = () => changeCanister({ found: true });
+export const canisterFound = id => changeCanisters(entry => entry.id === id, { found: true });
 
-export const canisterBuilt = () => changeCanister({ built: true });
+export const allCanistersFound = () => changeCanisters(() => true, { found: true });
 
-// The piece that nobody has seen being put on yet, for the gallery not to give it away
-export const pieceToCome = ({ pack }) => (pack?.canister && !pack.canister.built ? pack.canister : null);
+export const canisterBuilt = id => changeCanisters(entry => entry.id === id, { built: true });
+
+// The pieces that nobody has seen being put on yet, for the gallery not to give them away
+export const piecesToCome = ({ pack }) => (pack ? pack.canisters.filter(({ built }) => !built) : []);
 
 export const closePack = () => store.set({ pack: null });
 
