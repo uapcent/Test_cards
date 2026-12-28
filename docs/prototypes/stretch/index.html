@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Not part of the site: a build only takes the index.html at the root. Run `npm run dev` and open
+     http://localhost:5173/Test_cards/docs/prototypes/stretch/index.html -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Stretchy figures</title>
+<meta name="claude:search" content="A working proposal for toy figures that stretch, for a figure checklist site. Press buttons to see a small 3D test figure punch, whip, grow a hand, walk on stilts and go flat against a sack. Below it: how the rig works, who would use which moves, and the steps to add it. Mint and coral.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#13231f);--ink:light-dark(#1c2b28,#f3efe4);--stage:light-dark(#a9e4d4,#1d4a40);--hot:light-dark(#b93a1e,#ff9479);--line:light-dark(#cfdcd3,#335149)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(16px,calc((100vw - 1160px)/2))}
+#top{background:var(--stage);padding-bottom:20px}#top p{margin:8px 0 0;max-width:64ch}
+#stage{display:block;width:100%;height:clamp(300px,52vh,540px);touch-action:pan-y;cursor:grab}
+#moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}#moves div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{min-height:46px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px/1.15 "Nunito Sans",system-ui,sans-serif;padding:6px;cursor:pointer}
+button[aria-pressed=true]{background:#c2411f;color:#fff}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.how{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:#c2411f}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px}
+dl{margin:0}dt{font-weight:700;color:var(--hot)}dd{margin:0 0 14px;max-width:62ch}ol{margin:0;padding-left:22px}li{margin-bottom:10px;max-width:66ch}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:760px){#moves{grid-template-columns:minmax(0,1fr)}#moves div{grid-template-columns:repeat(2,minmax(0,1fr))}thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:700}}
+</style></head><body>
+<header id="top" class="band">
+<h1>One stretch rig for every stretchy figure</h1>
+<p>A test figure of our own, moved by the site's animation code. Drag to turn it.</p>
+<canvas id="stage" aria-label="A toy figure with a bobble hat that stretches its arms, neck and legs in front of a stuffed sack"></canvas>
+<div id="moves"></div>
+<div class="how"><label><input type="checkbox" id="slow">Quarter speed</label><label><input type="checkbox" id="sleeves">Long sleeves instead of bare arms</label></div>
+</header>
+<main>
+<section class="band"><h2>No model has to be built again</h2><div class="two">
+<dl><dt>Arms, neck and legs</dt><dd>The arm, hand, head and leg parts stay as they are and move apart. A bendy tube in the same colour fills the gap. It gets thinner as it gets longer, and its middle comes after its ends, so it whips.</dd>
+<dt>Hands</dt><dd>A hand can grow, and the wrist grows with it. What it holds goes along.</dd></dl>
+<dl><dt>The whole body</dt><dd>It goes flat and wide or tall and thin. This also softens every landing.</dd>
+<dt>In a pose</dt><dd><code>stretchR: [0.4, 0.95, 4.1]</code> says how far the hand is from where the arm would have it. The poses already mix lists like this, so the spring at the end of a move comes free.</dd></dl>
+</div></section>
+<section class="band" style="padding-top:0"><h2>Who would use what</h2>
+<table><thead><tr><th>Figure</th><th>Main attacks</th><th>Tube colour</th><th>3D model today</th></tr></thead><tbody>
+<tr><td>Luffy</td><td>Long punch, whip</td><td>Skin</td><td>Yes, <code>op016</code></td></tr>
+<tr><td>Plastic Man</td><td>Whip, stilts, flat guard</td><td>Skin or suit, to check on the model</td><td>Yes, <code>sh0142</code></td></tr>
+<tr><td>Ms. Marvel</td><td>Big hand, stilts</td><td>Sleeve</td><td>No: LDraw lacks her long-armed torso. An ordinary torso with this rig would replace it</td></tr>
+<tr><td>Mr. Fantastic</td><td>Long punch, big hand, flat guard</td><td>Sleeve</td><td>No: BrickLink has no part list for <code>TP285</code>, so its parts have to be listed by hand</td></tr>
+</tbody></table>
+<p>All four share the way of standing, the guard, the hit, the cheer and the arrival. Young Luffy (<code>op003</code>) stays as he is.</p></section>
+<section class="band" style="padding-top:0"><h2>Steps to add it</h2><ol>
+<li>Move the rig to <code>src/lib/three/stretch.js</code> and call it at the end of <code>applyPose</code>. Add the poses and moves to <code>poses.js</code>, and the way of standing, <code>elastic</code>, to <code>personalities.js</code>.</li>
+<li>Add <code>data/stretchy.yaml</code>: a name, its attacks, and whether the tubes are skin or sleeve. Anyone else who stretches is then one line.</li>
+<li>Let <code>attacksOf</code>, <code>guardOf</code> and <code>cheerOf</code> read it, for whoever has nothing in their hands.</li>
+<li>Take the tubes away before a fallen figure breaks apart, and leave a little more room above and beside it in the figure details.</li>
+<li>Get models for the two figures without one.</li></ol></section>
+</main>
+<script type="module" src="./main.js"></script>
+</body></html>
