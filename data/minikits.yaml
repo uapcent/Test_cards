@@ -6,11 +6,10 @@
 #   theme    the key of its theme in themes.yaml
 #   figures  whose it is: the BrickLink IDs of figures in the collection
 #
-# How to build one is in docs/figures-3d.md. While the list is empty the site has no Minikits page, and packs have no
-# canister. The first one is meant to be:
-#
-#   - id: delorean
-#     name: DeLorean Time Machine
-#     theme: miscellaneous
-#     figures: [idea001, btf001, dim015, btf002] # Marty McFly and Doc Brown
-[]
+# How to build one is in docs/figures-3d.md. If the list is empty, [], the site has no Minikits page, and packs have no
+# canister.
+
+- id: delorean
+  name: DeLorean Time Machine
+  theme: miscellaneous
+  figures: [idea001, btf001, dim015, btf002] # Marty McFly and Doc Brown
