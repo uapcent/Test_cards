@@ -27,6 +27,9 @@ export const POSES = {
   bash: { armR: -84, armL: 30, legR: 32, legL: -32, body: { turn: 16, lean: 14 } },
   aim: { armR: -46, armL: -12, legR: -10, legL: 12, body: {} },
   recoil: { armR: -66, armL: -6, legR: -10, legL: 12, head: [-4, 0, 0], body: { lean: -6, z: -0.12 } },
+  // a gun that goes through the hand like a sword is level with the arm this far back
+  hipAim: { armR: 44, armL: -14, legR: 12, legL: -12, body: { turn: 6 } },
+  hipRecoil: { armR: 30, armL: -6, legR: 12, legL: -12, head: [-4, 0, 0], body: { turn: 6, lean: -6, z: -0.12 } },
   drawn: { armR: -45, armL: -34, legR: -14, legL: 14, body: { turn: 12, lean: -4 } },
   loosed: { armR: -50, armL: 24, legR: -14, legL: 14, body: { turn: 16, lean: -1 } },
   gather: { armR: -125, armL: -50, legR: -6, legL: 8, head: [-6, 0, 0], body: { turn: 16, lean: -10 } },
@@ -67,6 +70,7 @@ export const MOVES = {
   whirlGuard: { weapon: true, seconds: 0.7, steps: [[0.15, "crossed"], [0.75, "whirling", { lean: -4 }]] },
   flourish: { weapon: true, seconds: 1.1, steps: [[0.15, "crossed"], [0.55, "whirling", { y: 0.35, lean: 0 }], [0.75, "whirled", { turn: 0, lean: 0 }], [0.85, "whirled", { turn: 0, lean: 0 }]] },
   shoot: { weapon: true, seconds: 0.8, steps: [[0.2, "aim"], [0.3, "recoil"], [0.45, "aim"], [0.55, "recoil"], [0.75, "aim"]] },
+  shootLow: { weapon: true, seconds: 0.8, steps: [[0.2, "hipAim"], [0.3, "hipRecoil"], [0.45, "hipAim"], [0.55, "hipRecoil"], [0.75, "hipAim"]] },
   loose: { weapon: true, seconds: 0.8, steps: [[0.2, "drawn"], [0.34, "drawn"], [0.4, "loosed"], [0.7, "loosed"]] },
   cast: { weapon: true, seconds: 0.75, steps: [[0.25, "gather"], [0.42, "cast"], [0.7, "cast"]] },
   throw: { weapon: true, seconds: 0.65, steps: [[0.28, "cocked"], [0.46, "thrown"], [0.66, "thrown"]] },

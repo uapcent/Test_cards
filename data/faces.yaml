@@ -29,6 +29,7 @@ idea182: { fight: 1 } # Gnome Fighter
 col440: { front: 2 } # M-Tron Powerlifter
 col476: { fight: 1 } # Monster Hunter
 col483: { front: 2 } # Mysterious Ronin
+tlm091: { fight: 1 } # Unikitty
 tlm094: { front: 2, fight: 1 } # Benny
 tlm098: { fight: 1 } # Bad Cop
 tlm099: { front: 2 } # Wyldstyle

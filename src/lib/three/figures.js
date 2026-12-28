@@ -6,7 +6,7 @@ import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
 import { shotOf } from "../../data/shots.js";
 import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
-import { faceFront, freeSkull } from "./faces.js";
+import { faceFront, freeSkull, maskOf } from "./faces.js";
 import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
 import { jetsOf, palmsOf } from "./jets.js";
@@ -23,11 +23,11 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, faces, visors, jets, palms, sabers, guns }
+//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, mask, faces, visors, jets, palms, sabers, guns }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
-// Only a head with two faces has a skull that turns, and `faces` says which one is where (see faces.js).
+// Only a head with two faces has a skull that turns, or a mask if it is built from bricks, and `faces` says which one is where (see faces.js).
 // Its visors are the pieces on its head that open (see visors.js).
 // The jets are the thrusters under its feet, and the palms the repulsors in its hands (see jets.js);
 // the sabers are the blades of its lightsabers (see sabers.js), and the guns
@@ -136,7 +136,7 @@ const WRIST = new THREE.Vector3(0, 0, 1);
 
 function putInHands(id, { bones, rest }, held) {
   const inHands = [];
-  for (const { side, name, scene, wrist, sides } of held) {
+  for (const { side, name, use, scene, wrist, sides } of held) {
     const hand = side === "right" ? "handR" : "handL";
     if (wrist && bones[hand]) {
       // the poses start from how it rests, so it stays turned in all of them
@@ -154,7 +154,7 @@ function putInHands(id, { bones, rest }, held) {
         if (node.isMesh) node.castShadow = node.receiveShadow = true;
       });
       bone.add(item);
-      inHands.push({ side, name, scene, node: item });
+      inHands.push({ side, name, use, scene, node: item });
     }
   }
   return inHands;
@@ -180,8 +180,9 @@ function bonesOf(scene) {
 //   floor         as in standUp
 //   faces         { front, fight }, if its head has two
 function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
-  const skull = faces && freeSkull(bonesOf(scene).head);
-  const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, faces });
+  const { head } = bonesOf(scene);
+  const skull = faces && head && freeSkull(head);
+  const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, mask: faces && maskOf(scene), faces });
   faceFront(figure);
   figure.visors = visorsOf(figure.bones.head);
   const { armR, handR } = figure.bones;

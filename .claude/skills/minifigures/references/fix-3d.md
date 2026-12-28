@@ -11,7 +11,8 @@ those are not free to publish. The authors are credited by themselves.
 1. `docs/figures-3d-gaps.md` says what is known to be missing in a figure and why, and
    `figures-3d/part-lists/<id>.json` lists its BrickLink parts.
 2. Correct `scripts/figures3d.yaml`. Its comments explain every field. Under `parts` a correction goes for
-   every figure with that part, under `figures` for one only.
+   every figure with that part, and one for a mould (`"522"`) for all its prints; under `figures` it is for one only.
+   Put it as high as it is true.
 3. `npm run figures-3d -- <id>` takes a few seconds. If you changed something under `parts`, build all that have
    it: `npm run figures-3d` alone, in the background, since it takes minutes.
 4. Look at it. Start `npm run dev` with the preview tool and open
@@ -35,7 +36,7 @@ the figure's right hand is at -x. `turn` is applied before `move`. Everything is
 | `legR`, `legL` | 12 below the hips' | each leg |
 | `handR`, `handL` | in the wrist | each hand |
 
-So something under the feet is at y 40 on the `hips` and y 28 on a leg.
+So something under the feet is at y 40 on the `hips` and y 28 on a leg. A thruster under each foot is only `feet: { part: "3062", file: 3062b.dat }`.
 
 **The wrong face in front**, on a head with two, does not go here either: `data/faces.yaml` says `front: 2`, and needs no build.
 See "Heads with two faces" in `docs/figures-3d.md`.
@@ -45,7 +46,7 @@ See "Heads with two faces" in `docs/figures-3d.md`.
 **Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
 `njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), `hands: 2` if it takes both hands, and run
 `npm run held-items -- <item>`, which also draws its icon. Its handle is found by itself; if it is held by the wrong place, give the part a `grip`, or
-a `turn` and `move` from the hole of the hand. The comments in that file explain every field.
+a `turn` and `move` from the hole of the hand. The same thing in another colour is only a line under its `colours`. The comments in that file explain every field.
 
 **A pair that should move with the legs**: `at` puts both on one joint, so use one for each leg:
 

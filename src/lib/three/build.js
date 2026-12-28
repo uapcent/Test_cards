@@ -57,8 +57,8 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
   const nodes = [];
   figure.root.traverse(node => {
     // A mesh of several materials is loaded as a group of meshes. A bone without any shape of
-    // its own, as when all of it is bricks, is no piece
-    if (isPiece(node.name) && (node.isMesh || node.children.some(child => (child.isMesh || child.name === SKULL) && !isPiece(child.name)))) nodes.push(node);
+    // its own, as when all of it is bricks, is no piece. A brick with two faces has one below it for each
+    if (isPiece(node.name) && (node.isMesh || node.children.some(child => (child.isMesh || child.name === SKULL || child.userData.face) && !isPiece(child.name)))) nodes.push(node);
   });
   const homes = nodes.map(node => ({ node, parent: node.parent, position: node.position.clone(), quaternion: node.quaternion.clone() }));
 

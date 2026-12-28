@@ -1,5 +1,5 @@
 # What comes out of the guns of the 3D figures. Read by src/data/shots.js: change a line and the site shows it, without
-# building anything. Every item with `use: gun` in scripts/held-items.yaml has to be here.
+# building anything. Every item with `use: gun` or `hip` in scripts/held-items.yaml has to be here.
 #
 #   a colour         a glowing bolt, in one of the colours below
 #   several colours  one after another, shot by shot
@@ -23,22 +23,28 @@ items:
   studded-blaster: blue
   megaphone-blaster: green
   jetpack-hose: green
+  neutrona-wand: orange
   launcher-with-green-stud: green
   stud-shooter-with-blue-stud: blue
   stud-shooter-with-red-stud: red
   shoulder-cannon-black-with-red-tip: red
   freeze-gun: ice
+  brick-freeze-gun: ice
   portal-gun: [blue, orange]
   black-pistol: bullet
   pistol: bullet
   pistol-two-barrels: bullet
   revolver: bullet
   rifle: bullet
+  gatling-gun: bullet
   crossbow: nothing
   crossbow-shooter-black-with-reddish-brown-trigger: nothing
   spear-gun: nothing
   grappling-gun: nothing
   flamethrower: nothing
+  flag-gun: nothing # only its flag comes out
+  kragle: nothing
+  small-kragle: nothing
   hose-nozzle: nothing
   ketchup-gun: nothing
   mustard-gun: nothing
@@ -63,4 +69,3 @@ figures:
     - Star-Lord # his pistols are no ordinary ones
   orange:
     - Rocket Raccoon
-    - Dr. Peter Venkman

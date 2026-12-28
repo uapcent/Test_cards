@@ -16,27 +16,26 @@ coltlbm03: { right: magic-wand } # Batman
 coltlbm07: { right: walkie-talkie } # Commissioner Gordon
 coltlbm36: { right: studded-blaster } # Killer Moth
 coltlbm43: { right: microphone } # Black Canary
-dim017: { right: revolver } # The Joker
+dim017: { right: flag-gun } # The Joker
 sh0007: { right: black-pistol } # Two Face
 sh0011: { right: black-staff } # Robin - Tim Drake
 sh0012: { right: studded-blaster } # Lex Luthor
 sh0024: { right: brick-hammer } # Harley Quinn
-sh0049: { right: freeze-gun } # Mr Freeze
+sh0049: { right: brick-freeze-gun } # Mr Freeze
 sh0050: { right: golden-trident } # Aquaman
 sh0063: { right: black-pistol } # Commissioner Gordon
 sh0075: { right: camera } # Lois Lane
 sh0083: { right: sheet-of-paper } # Clark Kent
-sh0144: { right: yellow-energy-flame-on-a-bar-transparent } # Sinestro
+sh0144: { right: yellow-energy-axe } # Sinestro
 sh0145: { right: green-energy-burst } # Green Lantern
 sh0146: { right: batarang } # Batman
 sh0148: { right: freeze-gun } # Captain Cold
 sh0149: { right: banana } # Truck Driver
-sh0150: { right: lasso-coiled-whip } # Wonder Woman
+sh0150: { right: golden-lasso } # Wonder Woman
 sh0151: { right: batarang } # Batman
 sh0153: { left: green-bow } # Green Arrow
 sh0154: { right: flail } # Hawkman
 sh0155: { right: studded-blaster } # Cyborg
-sh0159: { right: purple-energy-burst } # Brainiac
 sh0194: { right: katana, left: pistol } # Deathstroke
 sh0195: { right: black-staff } # Robin - Tim Drake
 sh0217: { left: launcher-with-green-stud } # Batman
@@ -106,7 +105,6 @@ adv038: { right: rifle } # Slyboots / Sam Sinister
 agt001: { right: black-pistol } # Agent Chase
 agt004: { right: jetpack-hose, left: jetpack-hose } # Agent Chase
 col424: { right: magnifying-glass, left: fish } # Film Noir Detective
-col436: { right: wrench } # Spacewalking Astronaut
 col438: { right: camera } # Alien Tourist
 col440: { right: lifting-arm } # M-Tron Powerlifter
 col441: { right: syringe } # Nurse Android
@@ -114,7 +112,6 @@ col444: { right: ice-saw } # Ice Planet Explorer
 col446: { right: studded-blaster } # Alien Beetlezoid
 col447: { right: orion-club, left: orion-shield } # Orion
 col448: { right: studded-blaster } # Blacktron Mutant
-col460: { right: wrench } # Steampunk Inventor
 col475: { right: elemental-jagged-blade } # Bionicle Cosplayer (Toa Tahu)
 col476: { right: flat-silver-sword } # Monster Hunter
 col483: { right: katana, left: katana } # Mysterious Ronin
@@ -140,8 +137,10 @@ pi068: { right: spear } # King Kahuka
 pi148: { right: cutlass } # Pirate Captain
 sp039: { right: megaphone-blaster } # Spyrius
 splc001: { right: walkie-talkie } # Launch Command
-tlm014: { right: wrench } # Wiley Fusebot
+tlm001: { right: gatling-gun } # Calamity Drone
+tlm014: { right: dynamite, left: revolver } # Wiley Fusebot
 tlm021: { right: staff } # Vitruvius
+tlm029: { right: kragle } # Lord Business
 tlm035: { right: knife } # Kebab Bob
 tlm036: { right: revolver } # Sudds Backwash
 tlm037: { right: tea-cup } # Rootbeer Belle
@@ -150,7 +149,8 @@ tlm048: { right: blaster-light-grey } # Robo Skeleton
 tlm049: { right: broom } # Garbage Man Dan
 tlm050: { right: shovel } # Garbage Man Grant
 tlm051: { left: frying-pan } # Gordon Zola
-tlm092: { left: reddish-brown-staff-with-rock } # Vitruvius
+tlm092: { left: white-staff-with-green-rock } # Vitruvius
+tlm095: { right: small-kragle } # President Business
 tlm098: { right: stud-shooter-with-red-stud } # Bad Cop
 tlm100: { right: blaster-with-clip } # Robo SWAT - Cap
 wtr001: { right: pearl-gold-goblet } # Waiter with Moustache
@@ -202,7 +202,7 @@ sh0017: { right: claws, left: claws } # Wolverine
 sh0031: { right: purple-energy-burst } # Magneto
 sh0032: { right: black-pistol, left: black-pistol } # Deadpool
 sh0034: { left: black-bow } # Hawkeye
-sh0038: { right: web, left: web } # Spider-Man
+sh0038: { right: web } # Spider-Man
 sh0051: { right: yellow-energy-burst } # Nova
 sh0052: { right: green-energy-burst } # Dr Doom
 sh0084: { right: red-repulsor, left: red-repulsor } # War Machine
@@ -210,12 +210,12 @@ sh0127: { right: black-pistol, left: black-pistol } # Star-Lord
 sh0164: { right: repulsor, left: repulsor } # Iron Man
 sh0165: { right: dark-blue-repulsor, left: dark-blue-repulsor } # Ultron Sentry
 sh0166: { right: stud-shooter-with-blue-stud, left: dark-blue-repulsor } # Ultron Sentry
-sh0177: { right: captain-america-shield } # Captain America
+sh0177: { left: captain-america-shield } # Captain America
 sh0186: { right: baton, left: baton } # Black Widow
 sh0213: { right: orange-repulsor, left: orange-repulsor } # Iron Man
 sh0229: { right: repulsor, left: repulsor } # Iron Man
 sh0232: { right: repulsor, left: repulsor } # Iron Man
-sh0257: { right: rifle } # Winter Soldier
+sh0257: { right: black-pistol } # Winter Soldier
 sh0261: { right: pistol-two-barrels, left: pistol-two-barrels } # Falcon
 sh0262: { right: flamethrower } # Crossbones
 sh0303: { right: yellow-energy-burst } # Vision
@@ -254,12 +254,13 @@ cas513: { right: short-sword, left: lion-shield-triangular } # Lion Knight Pawn
 cas514: { right: pike-with-red-flag } # Lion Knight
 col426: { right: double-axe, left: shield } # Vampire Knight
 col428: { right: round-white-item, left: brown-stick } # Goatherd
-col450: { right: staff } # Wolfpack Beastmaster
+col450: { right: greatsword } # Wolfpack Beastmaster
 # Miscellaneous
+btf001: { right: hoverboard } # Marty McFly
 dim006: { right: portal-gun } # Chell
 dim009: { right: sonic-screwdriver-small-bar } # The Doctor
 dim015: { right: wrench } # Doc Brown
-dim016: { right: long-blaster-rifle } # Dr. Peter Venkman
+dim016: { right: neutrona-wand } # Dr. Peter Venkman
 iaj001: { right: reddish-brown-whip } # Indiana Jones
 idea001: { right: hoverboard } # Marty McFly
 # Monster Fighters
@@ -437,7 +438,7 @@ sw1333: { right: double-lightsaber-red } # Darth Maul
 sw1334b: { right: lightsaber-green-blade } # Qui-Gon Jinn
 sw1378: { right: blaster } # Ackbar Trooper
 sw1379: { right: lightsaber-blue-blade } # Jedi Bob
-sw1396: { right: lightsaber-green-blade } # Ahsoka Tano
+sw1396: { right: lightsaber-green-blade, left: lightsaber-green-blade } # Ahsoka Tano
 sw1398: { right: lightsaber-blue-blade } # Anakin Skywalker
 sw1404: { right: lightsaber-green-blade } # Qui-Gon Jinn
 sw1406: { right: blaster, left: blaster } # Jango Fett

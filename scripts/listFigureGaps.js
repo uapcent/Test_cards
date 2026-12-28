@@ -6,9 +6,11 @@ import path from "node:path";
 import { load } from "js-yaml";
 import { cards } from "./lib/cards.js";
 import { ROOT, loadThemes } from "./lib/collection.js";
+import { correctionOf } from "./lib/corrections.js";
 
 const { figures } = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "figures_3d", "index.json"), "utf8"));
 const { parts: corrections, figures: ownCorrections } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
+const drawn = new Set(fs.readdirSync(path.join(ROOT, "scripts", "figures3d-parts")).map(file => path.basename(file, ".dat")));
 
 // marked by hand, in the details of a figure or on #/figures-3d
 const marksFile = path.join(ROOT, "scripts", "figure-marks.json");
@@ -59,7 +61,7 @@ function partRows(kind) {
     .sort((a, b) => b[1].length - a[1].length)
     .map(([part, all]) => {
       const { card, note } = all[0];
-      const file = ownCorrections[card.id]?.parts?.[part]?.file ?? corrections[part]?.file;
+      const file = ownCorrections[card.id]?.parts?.[part]?.file ?? correctionOf(corrections, part, drawn).fix.file;
       return [
         link(part),
         partName(note.name),

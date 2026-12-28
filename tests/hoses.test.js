@@ -6,7 +6,7 @@ import { bendHoses, connectHoses } from "../src/lib/three/hoses.js";
 const LONG = 4.6;
 
 // a torso with an arm, a thing in its hand with a straight hose beside it, and where that goes in
-function figureWith({ goesIn = true, stiff = false } = {}) {
+function figureWith({ goesIn = true, stiff = false, loops = false } = {}) {
   const torso = new THREE.Group();
   const arm = new THREE.Group();
   arm.position.set(-0.4, -0.2, 0);
@@ -22,7 +22,7 @@ function figureWith({ goesIn = true, stiff = false } = {}) {
     torso.add(place);
   }
   const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, LONG, 8, 60).translate(0, LONG / 2, 0));
-  Object.assign(hose, { name: "hose", userData: { long: LONG, handle: 0.6, end: 0.2, stiff } });
+  Object.assign(hose, { name: "hose", userData: { long: LONG, handle: 0.6, end: 0.2, stiff, loops } });
   hose.position.set(0, 0.5, -0.4);
   const scene = new THREE.Group();
   scene.add(new THREE.Group(), hose);
@@ -37,8 +37,8 @@ const middleOf = ({ mesh, straight }, height) => {
   return box.getCenter(new THREE.Vector3());
 };
 
-for (const stiff of [false, true]) test(`a ${stiff ? "stiff " : ""}hose is fixed at both ends and stays as long as it is, however the arm moves`, () => {
-  const figure = figureWith({ stiff });
+for (const kind of ["hanging", "stiff", "loops"]) test(`a hose (${kind}) is fixed at both ends and stays as long as it is, however the arm moves`, () => {
+  const figure = figureWith({ [kind]: true });
   const [hose] = figure.hoses;
   for (const angle of [0, -45, -90, -165, 45]) {
     figure.arm.rotation.x = THREE.MathUtils.degToRad(angle);

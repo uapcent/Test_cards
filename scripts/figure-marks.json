@@ -1,1 +1,302 @@
-{}
+{
+  "col448": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "figure needs a special right arm that has two hands. Left hand should be black. Also, the breathing regulator"
+  },
+  "col450": {
+    "picture": [],
+    "model": [
+      "part"
+    ],
+    "holds": "",
+    "note": "left arm has a \t\n3846pb077.\nCan cape feel like fabric instead of plastic?"
+  },
+  "col451": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "wrong helmet model"
+  },
+  "col460": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom brick built weapon. Ask for it.\nRight arm and hand should be metal texture."
+  },
+  "col473": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "missing tail."
+  },
+  "col476": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom hat+hair.\nCustom \"skirt\" that finishes the trench coat"
+  },
+  "coldnd10": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom cape & helmet"
+  },
+  "coldnd12": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom hat"
+  },
+  "colsh03": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom left hand, better face texture, custo hair."
+  },
+  "colsh15": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom hat"
+  },
+  "colspi05": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom cape"
+  },
+  "lor140": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "custom helmet"
+  },
+  "njo0004": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "Grab nunchaku with both hands? Would need better animations"
+  },
+  "njo0014": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom torso"
+  },
+  "njo0126": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "generate custom helmet"
+  },
+  "njo0922": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "animate actually throwing knifes, batrangs or shurikens. Sharing animations?"
+  },
+  "sh0007": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom hair, and fix the color of the suit"
+  },
+  "sh0031": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "torso misaligned"
+  },
+  "sh0087": {
+    "picture": [],
+    "model": [
+      "part"
+    ],
+    "holds": "",
+    "note": "helmet needs to be more accurate, with lightings to the side"
+  },
+  "sh0127": {
+    "picture": [],
+    "model": [
+      "part"
+    ],
+    "holds": "",
+    "note": "helmet"
+  },
+  "sh0154": {
+    "picture": [],
+    "model": [
+      "part"
+    ],
+    "holds": "",
+    "note": "missed wings on back"
+  },
+  "sh0194": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "torso misplaced and face is wrong color"
+  },
+  "sh0229": {
+    "picture": [],
+    "model": [
+      "place"
+    ],
+    "holds": "",
+    "note": "needs to repulsors attached to the back piece"
+  },
+  "sh0232": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs the custom pieces"
+  },
+  "sh0257": {
+    "picture": [],
+    "model": [
+      "missing"
+    ],
+    "holds": "",
+    "note": "missing custom left arm texture"
+  },
+  "sh0261": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "missing wings"
+  },
+  "sh0281": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "grabbing boomerang wrong, can work like a batrang animations-wise"
+  },
+  "sh0303": {
+    "picture": [],
+    "model": [
+      "print"
+    ],
+    "holds": "",
+    "note": "face texture misaligned"
+  },
+  "sh0305": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs fix face and cusom cowl"
+  },
+  "sh0308": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "head should be lower"
+  },
+  "sh0313": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "head should be lower"
+  },
+  "sh0330": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "face texture misaligned"
+  },
+  "sh0391": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "color of the hair"
+  },
+  "sh0465": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "feather is in wrong place"
+  },
+  "sw1285": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs custom helmet"
+  },
+  "sw1328": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom helmet"
+  },
+  "sw1333": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "crown has no texture, face needs to be fixed"
+  },
+  "sw1334b": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "generate a poncho"
+  },
+  "sw1340": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "the \"legs\" are not attached to the body. It could use some custom animations, and the famous bubble shield."
+  },
+  "sw1389": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "fix neck clipping or remove back piece.\nAdd custom hair"
+  },
+  "sw1396": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "fix hair color."
+  },
+  "sw1424": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "arm printing"
+  },
+  "sw1425": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "needs a custom helmet"
+  },
+  "sw1435": {
+    "picture": [],
+    "model": [
+      "offset"
+    ],
+    "holds": "",
+    "note": "texture is not on correct place"
+  },
+  "sw1486": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "face and torso colors"
+  },
+  "tlm092": {
+    "picture": [],
+    "model": [],
+    "holds": "",
+    "note": "Cape needs a custom texture"
+  }
+}

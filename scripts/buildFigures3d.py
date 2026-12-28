@@ -1169,6 +1169,8 @@ class Figure:
         self.notes = []
         # how many faces its head has
         self.faces = 1
+        # by bone and place among its loose pieces: the same brick with the print of the other face
+        self.seconds = {}
         self.authors = set()
         self.triangles = 0
         # the colours that are metal on this figure, and the prints on parts of those colours
@@ -1555,8 +1557,9 @@ class Figure:
         skeleton = any(re.match(r"(93060|60115|6260)", part["id"]) for part in parts)
         second = None
         for part in parts:
-            fix = {**self.plan["parts"][part["id"]], **(own or {}).get(part["id"], {})}
-            files = fix["files"]
+            only_here = (own or {}).get(part["id"], {})
+            fix = {**self.plan["parts"][part["id"]], **only_here}
+            files = [only_here["file"]] if "file" in only_here else fix["files"]
             colour = self.colour(part["colour"])
             if part["id"].startswith("973"):
                 self.torso(part, colour, files[0] if files else None)
@@ -1622,8 +1625,14 @@ class Figure:
         high = np.max([each[1] for each in placed_bricks], 0)
         middle = (low + high) / 2
         # from the floor up, which is the order it is put together in; y points down
-        for _, _, file, colour, matrix, prints in sorted(placed_bricks, key=lambda each: -each[1][1]):
-            self.add("torso", file, colour, move(-middle[0], 0, -middle[2]) @ matrix, prints=prints, loose=True)
+        for number, (_, _, file, colour, matrix, prints, second) in enumerate(sorted(placed_bricks, key=lambda each: -each[1][1])):
+            matrix = move(-middle[0], 0, -middle[2]) @ matrix
+            self.add("torso", file, colour, matrix, prints=prints, loose=True)
+            if second:
+                # not a piece of its own: the two are in one place, and the site shows one of them (src/lib/three/faces.js)
+                self.add("torso", file, colour, matrix, prints=self.brick_print(second, file, colour) if second != "plain" else None, loose=True)
+                _, self.seconds["torso", number], _ = self.pieces["torso"].pop()
+                self.faces = 2
         return BRICKS
 
     def limbs(self, bricks, limbs, bones):
@@ -1635,11 +1644,11 @@ class Figure:
                 parent, matrix = bones[bone]
                 bone, whole = parent, matrix @ whole
             inside = self.place_bricks([brick for brick in bricks if brick["group"] == name], np.linalg.inv(whole) @ placing(place))
-            for _, _, file, colour, matrix, prints in sorted(inside, key=lambda each: -each[1][1]):
+            for _, _, file, colour, matrix, prints, _ in sorted(inside, key=lambda each: -each[1][1]):
                 self.add(place["on"], file, colour, matrix, prints=prints, loose=True)
 
     def place_bricks(self, bricks, where):
-        """Each brick's lowest and highest corner, file, colour, matrix and prints"""
+        """Each brick's lowest and highest corner, file, colour, matrix, prints and the name of the print of its second face"""
         placed_bricks = []
         for brick in bricks:
             colour = self.palette.get(brick["colour"])
@@ -1652,7 +1661,7 @@ class Figure:
             points = corners.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
             if len(points):
                 prints = self.brick_print(brick["print"], brick["file"], colour) if brick.get("print") else None
-                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix, prints))
+                placed_bricks.append((points.min(0), points.max(0), brick["file"], colour, matrix, prints, brick.get("second")))
             else:
                 self.note({"id": brick["file"], "name": brick["file"]}, "missing", "LDraw has no model of it")
         return placed_bricks
@@ -1672,13 +1681,13 @@ class Figure:
             pieces = self.pieces.get(name, [])
             fixed = [piece for loose, piece, _ in pieces if not loose]
             for number, (_, piece, hinge) in enumerate([each for each in pieces if each[0]]):
-                extras.append((name, f"{name}-{number + 1}", piece, hinge))
+                extras.append((name, f"{name}-{number + 1}", piece, hinge, self.seconds.get((name, number))))
             if children:
                 node["children"] = children
             self.mesh(glb, node, fixed)
             glb.json["nodes"].append(node)
         # what can come off is a node of its own, so that a figure can be built piece by piece
-        for bone, name, piece, hinge in extras:
+        for bone, name, piece, hinge, second in extras:
             glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
             node = {"name": name}
             if hinge:
@@ -1687,7 +1696,14 @@ class Figure:
                 node.update(translation=place.tolist(), extras={"opens": opens})
                 piece = (piece[0] - place, *piece[1:])
             glb.json["nodes"].append(node)
-            self.mesh(glb, node, [piece])
+            if second is None:
+                self.mesh(glb, node, [piece])
+                continue
+            node["children"] = []
+            for face, each in enumerate((piece, second), 1):
+                node["children"].append(len(glb.json["nodes"]))
+                glb.json["nodes"].append({"name": f"face-{face}", "extras": {"face": face}})
+                self.mesh(glb, glb.json["nodes"][-1], [each])
         # where a hose from each hand goes in, for the site: nothing to see, but loose, so that it goes along with the back
         for side, place in self.hoses.items():
             glb.json["nodes"][names.index("torso")].setdefault("children", []).append(len(glb.json["nodes"]))
@@ -1791,6 +1807,15 @@ def build_item(job):
 
     def flat_print(name, corners):
         """The print on the top of a tile that is held: which triangles have it, where, and the picture"""
+        texture = fixed_print(f"{name}-5")
+        if texture is not None:
+            # over all that looks up, as a sticker on a curved or a double slope. The back is up, as in brick_top
+            normals = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+            top = normals[:, 1] < -0.2 * np.linalg.norm(normals, axis=1)
+            across = corners[..., [0, 2]]
+            low, high = across[top].reshape(-1, 2).min(0), across[top].reshape(-1, 2).max(0)
+            places = (across - low) / (high - low) * [1, -1] + [0, 1]
+            return np.where(top, 0, -1), np.where(top[:, None, None], places, 0), [texture]
         texture = fixed_print(f"{name}-1")
         if item["use"] == "shield":
             # drawn upright, with its flat side to the front
@@ -1845,7 +1870,7 @@ def hose(figure, glb, entry, load):
     else:
         # drawn by us, straight up from 0 already and in short pieces
         long, handle, end = -corners[..., 1].min(), entry["handle"], entry["end"]
-    extras = {"long": round(long * SCALE, 4), "handle": round(handle * SCALE, 4), "end": round(end * SCALE, 4), **({"stiff": True} if entry.get("stiff") else {})}
+    extras = {"long": round(long * SCALE, 4), "handle": round(handle * SCALE, 4), "end": round(end * SCALE, 4), **{how: True for how in ("stiff", "loops") if entry.get(how)}}
     node = {"name": "hose", **where(placing(entry)), "extras": extras}
     figure.mesh(glb, node, [(corners @ FLIP * SCALE, smooth_normals(corners) @ FLIP, colours, np.full(len(corners), -1), None, [])])
     return node

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { load } from "js-yaml";
+import { itemsOf } from "../scripts/lib/items.js";
 import * as THREE from "three";
 import { SHOTS } from "../src/lib/shiningItems.js";
 import { MOVES } from "../src/lib/three/poses.js";
@@ -11,7 +12,7 @@ const read = file => load(fs.readFileSync(new URL(`../${file}`, import.meta.url)
 
 test("every gun says what it shoots, and everybody named is there", () => {
   const { colours, items, figures } = read("data/shots.yaml");
-  const guns = Object.entries(read("scripts/held-items.yaml").items).filter(([, { use }]) => use === "gun").map(([name]) => name);
+  const guns = Object.entries(itemsOf(read("scripts/held-items.yaml").items)).filter(([, { use }]) => ["gun", "hip"].includes(use)).map(([name]) => name);
   assert.deepEqual(Object.keys(items).sort(), guns.sort());
   for (const [item, kind] of Object.entries(items)) for (const each of [kind].flat()) assert.ok(["bullet", "nothing"].includes(each) || colours[each], item);
   const themes = fs.readdirSync(new URL("../data/", import.meta.url)).map(file => read(`data/${file}`)).filter(Array.isArray);
@@ -23,10 +24,12 @@ test("every gun says what it shoots, and everybody named is there", () => {
 });
 
 test("a gun goes off just before each recoil", () => {
-  const { seconds, steps } = MOVES.shoot;
-  const recoils = steps.flatMap(([, pose], at) => (pose === "recoil" ? [steps[at - 1][0] * seconds] : []));
-  assert.equal(recoils.length, SHOTS.length);
-  recoils.forEach((when, at) => assert.ok(Math.abs(when - SHOTS[at]) < 0.02, `${when}`));
+  for (const [move, recoil] of [["shoot", "recoil"], ["shootLow", "hipRecoil"]]) {
+    const { seconds, steps } = MOVES[move];
+    const recoils = steps.flatMap(([, pose], at) => (pose === recoil ? [steps[at - 1][0] * seconds] : []));
+    assert.equal(recoils.length, SHOTS.length);
+    recoils.forEach((when, at) => assert.ok(Math.abs(when - SHOTS[at]) < 0.02, `${move} ${when}`));
+  }
   assert.deepEqual([null, 0, SHOTS[0], SHOTS[1]].map(shotsBy), [0, 0, 1, 2]);
 });
 
@@ -50,6 +53,19 @@ test("the muzzle is the middle of the front end", () => {
   const { node } = figureWith(RED);
   assert.ok(muzzleOf(node).distanceTo(new THREE.Vector3(0, 0.4, 0.8)) < 1e-6);
   assert.deepEqual(figureWith(null).figure.guns, []);
+});
+
+test("one shot from the hip has its muzzle at its upper end, and shoots that way", () => {
+  const { scene, node, figure, actor } = figureWith(RED);
+  figure.guns = gunsOf([{ side: "right", name: "wand", use: "hip", node }], () => RED);
+  assert.ok(Math.abs(figure.guns[0].muzzle.y - 0.5) < 1e-6);
+  // the arm back, so that it is level
+  node.rotation.x = Math.PI / 2;
+  scene.updateMatrixWorld(true);
+  loadGuns(figure);
+  Object.assign(actor, { move: "shootLow", began: 0 });
+  fireGuns(actor, SHOTS[0] + 0.01);
+  assert.ok(figure.loaded.flying[0].way.distanceTo(new THREE.Vector3(0, 0, 1)) < 1e-6);
 });
 
 test("two bolts leave the muzzle to the front, and are gone afterwards", () => {

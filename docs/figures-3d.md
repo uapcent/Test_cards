@@ -104,7 +104,8 @@ Open `#/figures-3d`, which exists only under `npm run dev`: each model beside it
 filter (*?* shows its keys). *Not exact* leaves the ones with a part missing or replaced, *Weak print* those whose print
 matches its photo least. *Fix* says what the build noted, and which other figures have the same part.
 Corrections go in `scripts/figures3d.yaml` (its comments explain every field), followed by
-`npm run figures-3d`, or *Build this figure* for the open one alone. It is not in `data/` because everything there ends up in the site.
+`npm run figures-3d`, or *Build this figure* for the open one alone. Say it once, for as much as it is true of: under a
+mould (`"522"`) it goes for every print of that mould, and the build says which ones it corrected that way. It is not in `data/` because everything there ends up in the site.
 
 *Looks right, next* remembers in `scripts/figure-checks.json` that you looked at a figure, and goes on to the next; *To check*
 leaves the ones still to go. Pressing the button again takes the check back; the key *C* only ever goes on. It keeps the fingerprint of the model too, so a figure whose model changed later is to be checked again,
@@ -159,6 +160,8 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 
 - The minifigure itself is made from BrickLink's part list like all others, with its prints and its
   joints. The one in the file is only there to build on, and is not used.
+- BrickLink lists the small parts of such a build with the figure. They are left out by themselves (`scripts/lib/corrections.js`),
+  and the build says which. One it has under quite another number still needs a `skip`.
 - `move` (and `turn`, if needed) takes the submodel from its place in Stud.io to its place on the figure, in LDraw's units:
   y points down, the front looks to -z, the torso is at 0, 0, 0 and the hips at 0, 32, 0.
 - The cameras move back by themselves for a figure this tall (`timesFurther` in `src/lib/three/figures.js`).
@@ -166,8 +169,8 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 ### A part LDraw lacks
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
-with a `file` for it in `scripts/figures3d.yaml`. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
-coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, the lifting arm of M-Tron's Powerlifter with its hose, and the wings and propeller of Agent Chase's jetpack with their stickers, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+and it is used from then on, without a line in `scripts/figures3d.yaml` unless it has to be moved. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
+coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, the lifting arm of M-Tron's Powerlifter with its hose, the wings and propeller of Agent Chase's jetpack with their stickers, and Sinestro's axe blade, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
 Delete it once ldraw.org has the part.
 
 ### Two torsos, and metal
@@ -236,7 +239,8 @@ npm run held-items -- --icons  # only draws the icons again
 `scripts/itemIcons.py` draws an icon of each item after building it, straight from its model, to
 `assets/figures_3d/items/<item>.webp`. They are drawn the same every time, so only what changed shows up in git.
 
-What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour, and [how it is used](#with-a-weapon). LDraw does not say where
+What an item is made of is in `scripts/held-items.yaml`: parts by BrickLink's number and colour, and [how it is used](#with-a-weapon).
+The same thing in another colour is a line under its `colours`. LDraw does not say where
 a sword is held, but every LEGO handle is a bar of the same thickness, and every hand has a hole of that size.
 `scripts/holding.py` looks for that bar in the part, turns what is heavier up and what sticks out to the front, and puts
 things made of several parts together (`goes` in the file). A tile can have a `print`. If one is held by the wrong place, `grip`, or `turn` and
@@ -256,6 +260,8 @@ site bends the hose between the two for every pose (`src/lib/three/hoses.js`), a
 gets to see it: in the creator, his guns without his bottles have no hoses. M-Tron's lifting arm (`col440`) has one too, drawn by us as a
 straight piece; it is `stiff`, so it bows outwards instead of hanging down. So are the two of Agent Chase's jetpack (`agt004`), which come up
 out of his back: LDraw's own ribbed hose has 20,000 triangles, too many to bend for every pose, so we drew a lighter one (`73590hose`).
+Peter Venkman's (`dim016`) leaves the back of his wand, which he holds low, and would hang through the floor. It has `loops`: it goes round
+behind him and to the side, never down.
 
 ## Heads with two faces
 
@@ -276,6 +282,14 @@ sh0024: { front: 2, fight: 1 } # Harley Quinn
   F puts the other one in front.
 - Under a closed helmet nothing can be seen of it, unless it has a visor that opens.
 - The creator's icons of heads show the face in front. They are drawn again with the next build, or `npm run figures-3d -- --parts`.
+
+One built from bricks has no hair to hide a second face under, so its head does not turn. `second` in its notes gives a brick the
+print of the other face, or `plain`. The model has that brick twice in one place, and the site shows the one that goes with the move.
+So Super Angry Kitty (`tlm091`) has the face of the Angry Kitty of another set when she cheers, who is otherwise the same bricks:
+
+```yaml
+tlm091: { bricks: { "3622pb059.dat": { file: 3622.dat, print: 3622pb059, second: 3622pb054 } } }
+```
 
 ## Visors that open
 
@@ -324,7 +338,7 @@ A gun flashes at its muzzle and its bolt flies on until it is out of sight, twic
 `data/shots.yaml`: a coloured bolt, a bullet with a yellow flash, or nothing, for crossbows, fire hoses and the like. Under `figures` it says
 who shoots something else than their gun does by itself, like the blue bolts of the clones. A change there needs no building.
 
-- `src/lib/three/shots.js` finds the muzzle: it is the front end of the model. Every item with `use: gun` has to be in the file, or a test fails.
+- `src/lib/three/shots.js` finds the muzzle: it is the front end of the model, or the upper end with `use: hip`. Every item with `use: gun` or `hip` has to be in the file, or a test fails.
 - When the shots go off is `SHOTS` in `src/lib/shiningItems.js`, for the picture and the sound. A test compares it with the move in `poses.js`.
 - With reduced motion nobody attacks, so nothing is shot.
 - The published site has a blaster and a gunshot made in code. With the game's recordings those are heard, at the same moments.
@@ -390,6 +404,7 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 | --- | --- | --- |
 | `blade` | With it upright in front, and tries its weight now and then. | Cuts, stabs, kicks. |
 | `gun` | Aims, and lowers it now and then to look around. | Shoots twice, from its place. |
+| `hip` | A gun that goes through the hand like a sword, so it is level with the arm back: low at the side. | Shoots twice from the hip, from its place. |
 | `bow` | Draws it now and then. | Draws and lets go, from its place. |
 | `polearm` | With it upright beside them. | Stabs, sweeps. |
 | `double` | A blade at each end: across the body, and spun now and then. | Spins it like a propeller, turns round with it. |

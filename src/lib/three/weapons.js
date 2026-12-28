@@ -34,6 +34,22 @@ function gun(s, seed) {
   };
 }
 
+// a gun that goes through the hand like a sword: low at the side, pointing up a little
+function hip(s, seed) {
+  const breath = wave(s, 1.8, seed * 1.7);
+  const aim = wave(s, 0.55, seed * 2) ** 3 * 18;
+  // raises it to look it over now and then
+  const raised = swell(now(s + seed * 2.1, { first: 5, every: 11, lasts: 3 }), 0.2);
+  return {
+    armR: 18 + breath * 2 - raised * 30,
+    armL: -10 - breath * 2,
+    legR: 9,
+    legL: -11,
+    head: [raised * 8, aim * 0.6 * (1 - raised), 0],
+    body: { turn: aim * (1 - raised), lean: breath * 0.7 }
+  };
+}
+
 function bow(s, seed) {
   const breath = wave(s, 1.7, seed * 1.7);
   const draw = swell(now(s + seed * 1.8, { first: 3, every: 8, lasts: 3 }), 0.3);
@@ -131,6 +147,7 @@ function shield(s, seed) {
 export const STYLES = {
   blade: { stand: blade, attack: ["slash", "stab", "kick"], guard: "parry", cheer: "raise" },
   gun: { stand: gun, attack: ["shoot"], guard: "guard", cheer: "salute", far: true },
+  hip: { stand: hip, attack: ["shootLow"], guard: "guard", cheer: "raise", far: true },
   bow: { stand: bow, attack: ["loose"], guard: "guard", cheer: "raise", far: true },
   polearm: { stand: polearm, attack: ["stab", "slash"], guard: "parry", cheer: "hoist" },
   double: { stand: double, attack: ["whirl", "sweep"], guard: "whirlGuard", cheer: "flourish" },

@@ -3,5 +3,5 @@
 export const isRepulsor = item => /(^|-)repulsor$/.test(item ?? "");
 export const isLightsaber = item => /(^|-)lightsaber(-|$)/.test(item ?? "");
 
-// When a gun goes off during its move, in seconds from its beginning: just before each recoil of `shoot` in three/poses.js
+// When a gun goes off during its move, in seconds from its beginning: just before each recoil of `shoot` and `shootLow` in three/poses.js
 export const SHOTS = [0.16, 0.36];

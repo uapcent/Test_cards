@@ -65,11 +65,6 @@
       owned: true
       year: 2014
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=tlm077
-    - label: 'Angry Kitty: The Lego Movie'
-      image: tlm073
-      owned: true
-      year: 2014
-      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=tlm073
 - name: Vitruvius
   variants:
     - label: The Lego Movie

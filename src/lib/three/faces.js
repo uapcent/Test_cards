@@ -1,5 +1,6 @@
 // Heads with two faces. The skull turns under the hair or the helmet, which stay as they are, so the other face
-// needs no model of its own. Which face is in front and which is for fighting is in data/faces.yaml.
+// needs no model of its own. One built from bricks has nothing to hide the other face under: its model has the bricks of both,
+// in the same place, and one of them is seen. Which face is in front and which is for fighting is in data/faces.yaml.
 import * as THREE from "three";
 
 // the piece of a head that turns; build.js knows it by this too
@@ -50,9 +51,23 @@ export function freeSkull(head) {
   return skull;
 }
 
+// The bricks that are on one of the two faces only, of a figure built from bricks. The build says which, with `face`
+export function maskOf(scene) {
+  const mask = [];
+  scene.traverse(node => {
+    if (node.userData.face) mask.push(node);
+  });
+  return mask;
+}
+
+function wear(mask, face) {
+  for (const node of mask ?? []) node.visible = node.userData.face === face;
+}
+
 // Has the face in front at once, before anybody sees it
-export function faceFront({ skull, faces }) {
+export function faceFront({ skull, mask, faces }) {
   if (skull) skull.rotation.y = angleOf(faces.front);
+  if (faces) wear(mask, faces.front);
 }
 
 // Keeps which move somebody on a stage shows, on their face and with their visor
@@ -62,9 +77,10 @@ export function noteMove(actor, seconds) {
   else if (seconds > actor.until) actor.shows = null;
 }
 
-// Turns the skull of somebody on a stage a little further to the face that goes with what they do
+// Turns the skull of somebody on a stage a little further to the face that goes with what they do. Bricks change at once
 export function turnSkull(actor, delta, calm) {
-  const { skull, faces } = actor.figure;
+  const { skull, mask, faces } = actor.figure;
+  if (faces) wear(mask, faceDuring(faces, actor.shows));
   if (!skull) return;
   const left = angleOf(faceDuring(faces, actor.shows)) - skull.rotation.y;
   skull.rotation.y += calm ? left : Math.sign(left) * Math.min(Math.abs(left), delta * SPEED);

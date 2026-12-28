@@ -6,9 +6,13 @@ import { forget, glow, paler, streak } from "./glow.js";
 
 // how much of the front of a gun counts as its muzzle
 const FRONT = 0.06;
+const AXES = ["x", "y", "z"];
 
-// Where a gun ends at the front, seen from the thing in the hand: its front is to +z
-export function muzzleOf(node) {
+// the moves in which guns go off
+const SHOOTS = new Set(["shoot", "shootLow"]);
+
+// Where a gun ends at the front, seen from the thing in the hand: its front is to +z, or up for one shot from the hip
+export function muzzleOf(node, along = "z") {
   const corners = [];
   const corner = new THREE.Vector3();
   const walk = (each, matrix) => {
@@ -21,19 +25,20 @@ export function muzzleOf(node) {
   };
   walk(node, new THREE.Matrix4());
   if (corners.length === 0) return null;
-  const front = corners.reduce((most, { z }) => Math.max(most, z), -Infinity);
-  const middle = new THREE.Box3().setFromPoints(corners.filter(({ z }) => z > front - FRONT)).getCenter(new THREE.Vector3());
-  return middle.setZ(front);
+  const front = corners.reduce((most, corner) => Math.max(most, corner[along]), -Infinity);
+  const middle = new THREE.Box3().setFromPoints(corners.filter(corner => corner[along] > front - FRONT)).getCenter(new THREE.Vector3());
+  return middle.setComponent(AXES.indexOf(along), front);
 }
 
-// The guns in its hands that shoot something: [{ side, node, muzzle, bullet, colours }]
-//   inHands   as in figures.js: [{ side, name, node }]
+// The guns in its hands that shoot something: [{ side, node, muzzle, along, bullet, colours }]
+//   inHands   as in figures.js: [{ side, name, use, node }]
 //   shotOf    what an item shoots, as in src/data/shots.js
 export function gunsOf(inHands, shotOf) {
-  return inHands.flatMap(({ side, name, node }) => {
+  return inHands.flatMap(({ side, name, use, node }) => {
+    const along = use === "hip" ? "y" : "z";
     const shot = shotOf(name);
-    const muzzle = shot && muzzleOf(node);
-    return muzzle ? [{ side, node, muzzle, bullet: shot.bullet, colours: shot.colours.map(colour => new THREE.Color(colour)) }] : [];
+    const muzzle = shot && muzzleOf(node, along);
+    return muzzle ? [{ side, node, muzzle, along, bullet: shot.bullet, colours: shot.colours.map(colour => new THREE.Color(colour)) }] : [];
   });
 }
 
@@ -57,12 +62,12 @@ export const shotsBy = elapsed => (elapsed === null ? 0 : SHOTS.filter(when => e
 const UP = new THREE.Vector3(0, 1, 0);
 
 function shoot(gun, scene, seconds) {
-  const { node, muzzle, bullet, colours } = gun;
+  const { node, muzzle, along, bullet, colours } = gun;
   const kind = bullet ? BULLET : BOLT;
   const colour = bullet ? POWDER : colours[gun.shot % colours.length];
   gun.shot += 1;
   const from = muzzle.clone().applyMatrix4(node.matrixWorld);
-  const way = new THREE.Vector3().setFromMatrixColumn(node.matrixWorld, 2).normalize();
+  const way = new THREE.Vector3().setFromMatrixColumn(node.matrixWorld, AXES.indexOf(along)).normalize();
   const bolt = streak({ colour, from: 0, to: 0, reach: kind.reach, white: kind.white });
   bolt.quaternion.setFromUnitVectors(UP, way);
   bolt.position.copy(from);
@@ -115,7 +120,7 @@ export function unloadGuns(figure) {
 export function fireGuns(actor, seconds) {
   const { root, loaded, weapon } = actor.figure;
   if (!loaded) return;
-  const elapsed = actor.move === "shoot" ? seconds - actor.began : null;
+  const elapsed = SHOOTS.has(actor.move) ? seconds - actor.began : null;
   // another move, or the same once more
   if (elapsed === null || loaded.move !== actor.began) Object.assign(loaded, { move: elapsed === null ? null : actor.began, fired: 0 });
   if (shotsBy(elapsed) > loaded.fired) {

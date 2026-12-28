@@ -135,7 +135,10 @@ visors:
   "89159": { hinge: [9.5, -3], opens: 60 }
   "10908": { hinge: [1, 3.5], opens: 100 }   # Iron Man's: at the top
 
-# One entry per BrickLink part that the script does not get right by itself:
+# One entry per BrickLink part that the script does not get right by itself. One for a mould without its print goes for
+# every print of it: "522" is also for 522pb006, unless that has a `file` or `skip` of its own. What is said there of the
+# print or the photo is not passed on, and torsos, heads and legs have no mould here. A part we drew ourselves
+# (figures3d-parts/) needs no `file`, and no entry at all if there is nothing else to say.
 #   file     the LDraw file to use
 #   standIn  why the shape is not the real one; shown on the review page
 #   skip     leave the part out, and why; shown on the review page
@@ -182,14 +185,9 @@ parts:
   "4910pb06": { file: 19857p03.dat, standIn: older ninja wrap }
   "4910pb07": { file: 19857.dat, standIn: older ninja wrap }
   "69562pb02": { file: 61183.dat, standIn: the same hair without its headband }
-  "93056pb01": { file: 12618.dat, standIn: other spiked shoulder armour }
-  "93056pb02": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "93056": { file: 12618.dat, standIn: other spiked shoulder armour }
   "93057pb02": { file: 12618.dat, standIn: other spiked shoulder armour }
-  "93060pb01": { file: 60115.dat, standIn: older rib cage without the print }
-  "93060pb02": { file: 60115.dat, standIn: older rib cage without the print }
-  "93060pb03": { file: 60115.dat, standIn: older rib cage without the print }
-  "93060pb04": { file: 60115.dat, standIn: older rib cage without the print }
-  "93060pb05": { file: 60115.dat, standIn: older rib cage without the print }
+  "93060": { file: 60115.dat, standIn: older rib cage without the print }
   "93068pb01": { file: 93066.dat, fromPicture: { figure: njo0014, box: [71, 18, 210, 152], within: [71, 47, 210, 152], plain: true }, move: [0, 24, 0], standIn: Wyplash's skull }
   "93539pb01": { skip: the lower jaw has no LDraw model }
   # skulls that hang over the ribs: they are drawn from the neck and not from the head
@@ -212,10 +210,8 @@ parts:
   "41153pb01": { file: 30175.dat, standIn: samurai helmet without the crystals }
   "30410": { file: 92756.dat, standIn: other hair pulled back }
   "75867": { file: 36806.dat, standIn: other long straight hair }
-  "34809": { file: 34809.dat }     # drawn by us, as he wears it: over his left shoulder
-  "34045": { file: 34045.dat, on: hips, fromPicture: { figure: njo0354, corners: [[125, 491], [401, 492], [406, 698], [121, 691]] } }     # drawn by us
+  "34045": { on: hips, fromPicture: { figure: njo0354, corners: [[125, 491], [401, 492], [406, 698], [121, 691]] } }     # drawn by us
   # Star Wars
-  "64802": { file: 64802.dat }                  # drawn by us
   "x132": { file: 30561.dat }
   "7218": { file: 7218.dat, on: head, move: [-16.5, 1.5, 0] }
   "61190d": { file: 63586.dat, on: head, move: [-17, 4, 0] }
@@ -231,8 +227,7 @@ parts:
   "106632": { skip: the cloth poncho has no LDraw model }
   "92762pb01": { file: 30171b.dat, standIn: cap instead of the captain's hat }
   "4364pb03": { file: 92745.dat, standIn: older headdress without the crown }
-  "92742pb01": { file: 30369.dat, standIn: scout trooper helmet }
-  "92742pb03": { file: 30369.dat, standIn: scout trooper helmet }
+  "92742": { file: 30369.dat, standIn: scout trooper helmet }
   "15311pb01": { file: 11217.dat, standIn: clone trooper helmet without its print }
   "98099pb01": { file: 11217.dat, fromPicture: { figure: sw0377, box: [79, 40, 160, 131], within: [83, 40, 162, 131] }, standIn: clone trooper helmet }
   "7501pb01": { file: 61189.dat, fromPicture: { figure: sw1425, box: [77, 1, 200, 133] }, standIn: older clone trooper helmet }
@@ -247,7 +242,7 @@ parts:
   "2019pb01": { file: 11217.dat, photo: 2019pb01, mirrored: true, standIn: the same helmet without holes }
   "2019pb06": { file: 11217.dat, fromPicture: { figure: sw1278, box: [76, 16, 195, 152] }, standIn: the same helmet without holes }
   "15307pb01": { file: 30483.dat, fromPicture: { figure: sw0532, box: [39, 8, 232, 330] }, standIn: older Wookiee head }
-  "95678pb04": { file: 30287.dat, standIn: other fur-lined hood }
+  "95678": { file: 30287.dat, standIn: other fur-lined hood }
   "x164pb04": { file: 30370ps2.dat }
   "x164pb06": { file: 30370ps1.dat }
   "102719pb02": { file: 64805.dat, colour: Dark Orange, fromPicture: { figure: sw1435, box: [107, 18, 478, 562] }, standIn: older Ewok head }
@@ -260,30 +255,26 @@ parts:
   "29028": { file: 56630c01.dat }
   "37046": { file: 50231c01.dat }
   "5725": { file: 50231c02.dat, standIn: cloth cape instead of the billowing one }
-  "27037": { file: 27037.dat }     # drawn by us
   "29453": { file: 99464c01.dat }
   "11599": { file: 10183.dat, standIn: other insect wings }
   "25886pb01": { skip: the insect collar has no LDraw model }
   "27326pb01": { skip: LDraw lacks Catwoman's cowl }           # the owner would rather have none than Batman's
   "28777": { file: 10113.dat, standIn: other cowl with ears }
   "28778": { skip: the ponytail has nothing to hang from }
-  "27147": { file: 27147.dat }                # drawn by us
   "27145": { file: 27145.dat, move: [0, 32, 0] }
   "26697": { skip: LDraw has the cloth tails flat only }
   "20606pb03": { file: 20606.dat, colour: Reddish Brown }
   "973pb2200c01": { fromPicture: { figure: sh0219, corners: [[172.8, 219.0], [331.5, 219.0], [362.9, 392.0], [141.4, 392.0]] }, photoCorners: [null, [[207.5, 40.5], [281, 40.5], [295.5, 120.8], [197.3, 122]]] }
   "27325": { file: 26066.dat, standIn: other fur collar }
-  "29249": { file: 29249.dat, on: hips }      # drawn by us
+  "29249": { on: hips }      # drawn by us
   "33426": { skip: the cloth skirt has no LDraw model }
   "34316": { file: 36806.dat, standIn: other long hair }
   "88489": { file: 4506.dat }
   "28149pb02": { file: 28145p02.dat, colour: Reddish Brown, inside: { colour: Black, from: [-20, 1.5, -20], to: [20, 16, -9.5] } }
-  "15554pb01": { file: 15554pb01.dat }     # the mask LDraw has, and the ears drawn by us
-  "15554pb03": { file: 15554pb03.dat, standIn: other mask with wings drawn by us }
+  "15554pb03": { standIn: other mask with wings drawn by us }
   "65589pb01": { file: 30273.dat, standIn: other wide-brimmed helmet }
   "42988pb01": { file: 99930.dat, standIn: other hair in one colour }
   "28139pb01": { file: 85974.dat, standIn: other long hair without the rose }
-  "95678pb05": { file: 30287.dat, standIn: other fur-lined hood }
   "27323pb01": { file: 99930.dat, standIn: other short hair }
   # Marvel
   "1884": { file: 50231c01.dat }
@@ -293,7 +284,7 @@ parts:
   "36618": { file: 50231c01.dat }
   "19305": { skip: the neck armour has no LDraw model }
   "24135": { skip: the breathing regulator has no LDraw model }
-  "79973": { file: 79973.dat, on: hips }     # drawn by us
+  "79973": { on: hips }     # drawn by us
   "x219": { file: 40240.dat }
   "3758": { file: 93563.dat, standIn: other mohawk }
   "7312": { file: 3884.dat, standIn: other hair with a side part }
@@ -354,17 +345,14 @@ parts:
   "2523pb03": { file: 2523.dat, fromPicture: { figure: col473, box: [72, 5, 197, 142] } }
   "79989pb05": { file: 3629.dat, colour: Dark Brown, standIn: the hat without the hair }
   "77181pb02": { file: 77181.dat, photo: 77181pb02 }
-  "116543pb01": { file: 116543pb01.dat, standIn: other hood with hair and a knot drawn by us }
+  "116543pb01": { standIn: other hood with hair and a knot drawn by us }
   "25128pb010": { file: 25128p05.dat }
   "100662pb04": { file: 100662p02.dat, colour: Dark Pink, move: [0, 0, 0] }
   # The Lord of the Rings
   "7875": { file: 3844.dat, standIn: other helmet with neck protection }
   "100953pb01": { file: 13766.dat, standIn: other hair with elf ears }
   "13765pb01": { file: 13766.dat, standIn: other hair with elf ears }
-  "10904": { file: 10904.dat }     # drawn by us
   "117243": { file: 90396.dat, standIn: other hair without the crown }
-  "117243pb01": { file: 90396.dat, standIn: other hair without the crown }
-  "13768pb01": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }
   "5695pb01": { file: 10051.dat, standIn: other helmet without spikes }
   "10057pb02": { file: 10057pm0.dat, on: hips }
   "10058": { file: 10058.dat, on: hips, turn: [50, 0, 0], at: [[14, -38.5, -6.75], [-14, -38.5, -6.75]] }
@@ -374,12 +362,11 @@ parts:
   "109634": { file: 56630c01.dat, standIn: other cape with points }
   "109641": { file: 20551c01.dat, standIn: other cape with a high collar }
   "108310pb01": { file: 36762.dat, standIn: the hair without the elf ears }
-  "107096pb02": { file: 93230.dat, standIn: other hair with pointed ears }
+  "107096": { file: 93230.dat, standIn: other hair with pointed ears }
   "108311pb01": { file: 30381.dat, standIn: other hood without antlers }
   "5704pb01": { file: 10051.dat, standIn: other helmet without spikes }
   "108309pb01": { file: 62696.dat, standIn: other hair without horns }
   "104255pb02": { file: 13784.dat, standIn: other hair with braids and no hat }
-  "107096pb01": { file: 93230.dat, standIn: other hair with pointed ears }
   "65435": { skip: the large shoulder pad has no LDraw model }
   "5687pb01": { file: 5687.dat, fromPicture: { figure: coldnd04, box: [38, 205, 535, 528], within: [38, 274, 535, 528] } }
   "77194pb04": { file: 77194.dat, photo: 77194pb04, mirrored: true, move: [0, 24, 0] }
@@ -394,7 +381,6 @@ parts:
   "5187": { file: 30105.dat, standIn: other helmet with bat wings }
   "64647": { file: 64647.dat, on: head, move: [0, -14, 4] }
   "33322": { file: 33322.dat, on: head, move: [0, -8, 0] }
-  "110631": { file: 110631.dat }                # drawn by us
   "57467a": { skip: the harpoon on the back }
   "87769pb01": { file: 87769p01.dat }
   # the droids, whose parts LDraw draws around a pin and not around a neck
@@ -442,9 +428,8 @@ parts:
   "970c01pb02": { fromPicture: { figure: sw0298, box: [52, 172, 145, 306], within: [53, 202, 145, 306] } }
   "973pb0759c01": { fromPicture: { figure: sw0298, corners: [[67, 125], [131, 125], [143.5, 201], [53, 201]] } }
   "973c000": { file: 973.dat }     # plain, and its number finds printed ones
-  "3626trn102a": { file: 3626trn102a.dat }     # his face, drawn by us
   "3245cpb032": { file: 3245c.dat, on: hips, print: 3245cpb032 }
-  "20683pb01": { file: 20683pb01.dat, on: torso }     # drawn by us
+  "20683pb01": { on: torso }     # drawn by us
   # cloth capes, in the shape they hang in
   "522": { file: 50231c01.dat }
   "522c": { file: 50231c01.dat }
@@ -507,7 +492,6 @@ parts:
   "3069pb0443": { skip: the armour tile has nothing to sit on }
   # hair, hats and heads
   "18987": { file: 55704.dat, standIn: other Batman cowl }
-  "18827": { file: 18827.dat }     # the shoulders of 8035, and a breastplate drawn by us
   "69560pb01": { file: 98385.dat, standIn: other spiked hair }
   "98118pb01": { file: 2446.dat, colour: Reddish Brown, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Black, move: [0, 6.5, 0] }] }
   "5753pb01": { file: 6093a.dat, standIn: other ponytail }
@@ -520,7 +504,6 @@ parts:
   "19917": { file: 19917.dat, move: [0, 24, 0] }
   "6158": { file: 6158.dat, move: [0, 24, 0] }
   "15864c01pb01": { file: 15864p01.dat }
-  "16494": { file: 16494.dat }                  # drawn by us, in scripts/figures3d-parts/
   "15619": { file: 15619.dat, move: [0, 22.5, 0] }
   # the dragon's two horns
   "53451": { file: 53451.dat, on: head, turn: [60, 0, 0], at: [[-9, 3, 2], [9, 3, 2]] }
@@ -532,7 +515,7 @@ parts:
   # Batman's space wings, and the engines they hide
   # a short torso, with a second pair of arms
   "98127pb03c01": { file: 98127.dat, secondTorso: true, photo: 98127pb03c01, straight: true }
-  "20273a": { file: 20273a.dat, photo: 20273a, straight: true, move: [0, 0, 16] }     # drawn by us
+  "20273a": { photo: 20273a, straight: true, move: [0, 0, 16] }     # drawn by us
   "3839b": { skip: it is hidden behind the wings, unseen: true }
   "4589b": { skip: it is hidden behind the wings, unseen: true }
 
@@ -542,12 +525,17 @@ parts:
 #   facing   for one built from bricks (figures3d-builds/): degrees to turn it to the front
 #   bricks   for one built from bricks: by the file it has in the build, what to put there instead,
 #            file or colour, and print, for one LDraw lacks: <print>-1.png to -4.png (front, back,
-#            right, left) in source_images/figures_3d/, each the whole side of the brick
+#            right, left) in source_images/figures_3d/, each the whole side of the brick. second is the print
+#            that brick has on its other face, or plain, if the figure has two
 #   limbs    for a minifigure with something built from bricks on it: by the name of the submodel in
 #            its build, in lower case, the bone it moves with (on), and turn and move from its
 #            place there to its place on the figure, whose torso is at 0, 0, 0
 #   partList for one BrickLink lists no parts of: id, colour and name of each, as BrickLink would have them
 #   metallic the colours that are metal paint on this figure, prints and all, and not plain plastic
+#            What BrickLink's list has of that build is left out by itself, and so are the parts of what the
+#            figure holds if it has `hoses`. Whatever is said of a part under `parts` goes before that
+#   feet     a piece under each foot that moves with the leg, like a thruster: part (its BrickLink number) and file, or file
+#            and colour for one that BrickLink does not list
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 #   hoses    where a hose from what is in its right and left hand goes into its back: move to the end of the hose, and
 #            turn from upwards to the way it comes out. Only for things with a `hose` in held-items.yaml
@@ -576,16 +564,6 @@ figures:
     hoses:
       right: { turn: [0, 0, -90], move: [-10, -10, 22.9] }
       left: { turn: [0, 0, 90], move: [10, -10, 22.9] }
-    parts:
-      "99781": { skip: &bottles the bottles come from his build, unseen: true }
-      "3062": { skip: *bottles, unseen: true }
-      "4081b": { skip: *bottles, unseen: true }
-      "18986": { skip: *bottles, unseen: true }
-      "15391": { skip: &guns the guns are what he holds, unseen: true }
-      "15392": { skip: *guns, unseen: true }
-      "4073": { skip: *guns, unseen: true }
-      "85861": { skip: *guns, unseen: true }
-      "88704": { skip: *guns, unseen: true }
   # the giants, whose bodies LDraw lacks
   sh0147: { flat: LDraw lacks the body }
   sh0375: { flat: LDraw lacks the torso with the long arms }
@@ -595,7 +573,8 @@ figures:
   sh0685: { flat: LDraw lacks the swirling sand he stands on }
   sh0504: { flat: LDraw lacks the body }
   sh0526: { flat: LDraw lacks the head }
-  tlm073: { bricks: { "3622.dat": { print: 3622pb054 }, "4490.dat": { print: 4490pb03 } } }
+  # Super Angry Kitty. Her second face is that of Angry Kitty, tlm073, who is built from the same bricks
+  tlm091: { bricks: { "3622pb059.dat": { file: 3622.dat, print: 3622pb059, second: 3622pb054 }, "3623pb003.dat": { file: 3623.dat, print: 3623pb003, second: plain }, "4490.dat": { print: 4490pb03 } } }
   tlm077: { bricks: { "3623p05.dat": { file: 3623.dat } } }
   tlm093: { bricks: { "3622pb049.dat": { file: 3622.dat, print: 3622pb061 }, "3623p05.dat": { file: 3623.dat, print: 3623pb005 } } }
   sw1340: { bricks: { "16770.dat": { colour: Light Bluish Gray } } }
@@ -615,7 +594,6 @@ figures:
       - { file: 3023b.dat, colour: Trans-Orange, on: legL, turn: [0, 90, 0], move: [10, 100, -1.25] }
       - { file: 15447.dat, colour: Black, on: legR, move: [-10, 28, -1.25] }
       - { file: 15447.dat, colour: Black, on: legL, move: [10, 28, -1.25] }
-  tlm091: { flat: it is built from small bricks }
   # BrickLink's part list forgets their capes
   idea188: { add: [{ file: 50231c01.dat, colour: Dark Purple }] }
   sh0658: { add: [{ file: 56630c01.dat, colour: "#1A5A70" }] }
@@ -649,7 +627,7 @@ figures:
     add:
       - { file: 56630c01.dat, colour: Red }
       - { file: 56630c01.dat, colour: Dark Bluish Gray, move: [0, -0.5, 1] }
-  tlm092: { parts: { "522pb006": { file: 50231c01.dat, colour: "#2A5F8F" } } }
+  tlm092: { parts: { "522pb006": { colour: "#2A5F8F" } } }
   sw0377: { parts: { "2540": { skip: &gear the gear on his back }, "4073": { skip: *gear }, "3070": { skip: *gear } } }
   # raise: how far the head goes up, with all that is on it: these two have neckwear under it
   sh0308: { raise: 4.4 }
@@ -682,8 +660,8 @@ figures:
   sw1414: { flat: LDraw lacks the head }
   sw0911: { flat: LDraw lacks the tall head }
   # Iron Man's thrusters are the training dummy's round brick
-  sh0229: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }, "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
-  sh0232: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
+  sh0229: { feet: { part: "3062", file: 3062b.dat }, parts: { "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
+  sh0232: { feet: { part: "3062", file: 3062b.dat } }
   pi148: { parts: { "64647": { on: head, move: [8, -10, 10] } } }
   tlm048: { parts: { "59230": { on: armR, move: [0, 0, 0], also: [{ file: 59230.dat, on: armL }] } } }
   # Spacewalking Astronaut: what is on his backpack is from a .io file
@@ -695,13 +673,6 @@ figures:
       "26603pb416.dat": { file: 26603.dat, print: 26603pb416 }
       "54200pb119.dat": { file: 54200.dat, print: 54200pb119 }
       "98138pb408.dat": { file: 98138.dat, print: 98138pb408 }
-    parts:
-      "32828": { skip: &backpack the small parts of the backpack come from his build, unseen: true }
-      "98138": { skip: *backpack, unseen: true }
-      "11090": { skip: *backpack, unseen: true }
-      "54200pb119": { skip: *backpack, unseen: true }
-      "26603pb416": { skip: *backpack, unseen: true }
-      "98138pb408": { skip: *backpack, unseen: true }
   # M-Tron Powerlifter: a pin in each side of his backpack, one with a gauge and one for the hose of his lifting arm,
   # which is what he holds (held-items.yaml)
   col440:
@@ -710,7 +681,6 @@ figures:
     parts:
       "3023pb07": { file: 3023b.dat, on: torso, move: [0, 24, 20], print: 3023pb07 }
       "98138pb175": { file: 98138.dat, on: torso, turn: [0, -90, 90], move: [28, 9.5, 20], print: 98138pb175 }
-      "105904pb01": { skip: the lifting arm is what he holds, unseen: true }
       "89678": { file: 89678.dat, on: torso, move: [20, 9.5, 20], also: [{ file: 89678.dat, turn: [0, 180, 0], move: [-20, 9.5, 20] }] }
   # Jetpack Racer: the jet on his bracket is from a .io file
   col451:
@@ -718,29 +688,31 @@ figures:
       jet: { on: torso, move: [0, 72, 8.75] }
     raise: 4     # the bracket on his neck
     parts:
-      "20482": { skip: &jet the jet comes from his build, unseen: true }
-      "85861": { skip: *jet, unseen: true }
-      "4589b": { skip: *jet, unseen: true }
-      "3386": { skip: *jet, unseen: true }
+      "4589b": { skip: the jet comes from his build, unseen: true }     # not in it under this number
+  # Dr. Peter Venkman: his proton pack is from the .io file of its owner, in a submodel, backpack, in figures3d-builds/dim016.ldr.
+  # There it is 3.8 to one side; here it is in the middle, with the clip on the stud of his bracket. His wand is what he
+  # holds (held-items.yaml), and its hose goes into the ring at the bottom of the pack
+  dim016:
+    limbs:
+      backpack: { on: torso, move: [3.81, 72, -11.25] }
+    raise: 3     # the bracket on his neck
+    hoses:
+      right: { turn: [0, 0, -90], move: [10, 50, 35] }
   # Iron Man's thrusters: one under each foot, that moves with the leg. Those of the hands are in data/held-items.yaml
-  sh0164: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
-  sh0127: { parts: { "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] } } }
-  sh0166: { parts: { "4073": { on: legR, move: [-10, 28, 0], also: [{ file: 6141.dat, on: legL, move: [10, 28, 0] }] } } }
+  sh0164: { feet: { part: "3062", file: 3062b.dat } }
+  sh0127: { feet: { part: "3062", file: 3062b.dat } }
+  sh0166: { feet: { part: "4073", file: 6141.dat } }
   # Iron Patriot: the gun on his shoulder is from the .io file of his set, 30168-1, put in a submodel, gun, in
   # figures3d-builds/sh0084.ldr by hand. The red thrusters, which BrickLink does not list, are the owner's
   sh0084:
     limbs:
       gun: { on: torso, move: [0, 80, -11.25] }
     raise: 3     # the bracket on his neck
-    parts:
-      "4081b": { skip: the gun comes from his build, unseen: true }
-    add:
-      - { file: 6141.dat, colour: Trans-Red, on: legR, move: [-10, 28, 0] }
-      - { file: 6141.dat, colour: Trans-Red, on: legL, move: [10, 28, 0] }
+    feet: { file: 6141.dat, colour: Trans-Red }
   sh0380: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
   sh0213:
+    feet: { part: "3062", file: 3062b.dat }
     parts:
-      "3062": { on: legR, move: [-10, 28, 0], also: [{ file: 3062b.dat, on: legL, move: [10, 28, 0] }] }
       "98138pb035": { skip: &tiles the small armour tiles have nothing to sit on }
       "4085d": { skip: *tiles }
       "54200": { skip: *tiles }
@@ -750,25 +722,15 @@ figures:
     limbs:
       gun: { on: torso, move: [0, 80, -10.25] }
     raise: 4     # the bracket on his neck
-    parts:
-      "48729b": { skip: &gun the gun comes from his build, unseen: true }
-      "4081b": { skip: *gun, unseen: true }
-      "64567": { skip: *gun, unseen: true }
     # red thrusters like Iron Patriot's
-    add:
-      - { file: 6141.dat, colour: Trans-Red, on: legR, move: [-10, 28, 0] }
-      - { file: 6141.dat, colour: Trans-Red, on: legL, move: [10, 28, 0] }
+    feet: { file: 6141.dat, colour: Trans-Red }
   # Ultron Sentry: the antennas on his back are from his .io file, put in a submodel, antennas, in
   # figures3d-builds/sh0165.ldr by hand. The neck bracket that holds them lifts his head
   sh0165:
+    feet: { part: "4073", file: 6141.dat }
     limbs:
       antennas: { on: torso, move: [0, 80, -11.25] }
     raise: 3
-    parts:
-      "2569": { skip: &antennas the antennas come from his build, unseen: true }
-      "61252": { skip: *antennas, unseen: true }
-      "3069": { skip: *antennas, unseen: true }
-      "4073": { on: legR, move: [-10, 28, 0], also: [{ file: 6141.dat, on: legL, move: [10, 28, 0] }] }
   # Dr. Octopus: a minifigure with the four mechanical arms of his own build. The bracket that holds them
   # lies on his shoulders, under the head; Stud.io has it 8 higher, on top of the neck
   # His .io file has the arms loose: they were put in a submodel, arms, in figures3d-builds/sh0110.ldr by hand
@@ -776,13 +738,6 @@ figures:
     limbs:
       arms: { on: torso, move: [20, 80, 8.75] }
     raise: 3
-    parts:
-      "30552": { skip: &arms the mechanical arms come from his build, unseen: true }
-      "30553": { skip: *arms, unseen: true }
-      "48723": { skip: *arms, unseen: true }
-      "48729b": { skip: *arms, unseen: true }
-      "30554b": { skip: *arms, unseen: true }
-      "48724": { skip: *arms, unseen: true }
   sh0261: { parts: { "18674": { skip: it holds the wings, unseen: true } } }
   # Leia's binoculars hang on her back
   sw0407: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }

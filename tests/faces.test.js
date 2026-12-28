@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { load } from "js-yaml";
 import * as THREE from "three";
 import { withFaces } from "../scripts/lib/faces.js";
-import { faceDuring, faceFront, freeSkull, noteMove, turnSkull } from "../src/lib/three/faces.js";
+import { faceDuring, faceFront, freeSkull, maskOf, noteMove, turnSkull } from "../src/lib/three/faces.js";
 import { STYLES } from "../src/lib/three/weapons.js";
 
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
@@ -87,5 +87,22 @@ test("the face turns and the hair stays", () => {
     assert.equal(skull.rotation.y, 0);
     pass(0.7);
     assert.equal(skull.rotation.y, Math.PI);
+  }
+});
+
+test("one built from bricks changes the bricks of its face, and nothing else", () => {
+  const scene = new THREE.Group();
+  const [body, first, second] = ["torso-1", "face-1", "face-2"].map(name => Object.assign(new THREE.Mesh(), { name }));
+  first.userData.face = 1;
+  second.userData.face = 2;
+  scene.add(body, first, second);
+  const seen = () => [body, first, second].map(node => node.visible);
+
+  const figure = { mask: maskOf(scene), faces: { front: 1, fight: 1 } };
+  faceFront(figure);
+  assert.deepEqual(seen(), [true, true, false]);
+  for (const [shows, is] of [["cheer", [true, false, true]], ["hit", [true, true, false]], [null, [true, true, false]]]) {
+    turnSkull({ figure, shows }, 0.016, false);
+    assert.deepEqual(seen(), is, `${shows}`);
   }
 });

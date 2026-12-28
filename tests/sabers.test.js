@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { load } from "js-yaml";
+import { itemsOf } from "../scripts/lib/items.js";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { isLightsaber, isRepulsor } from "../src/lib/shiningItems.js";
 import { igniteSabers, sabersOf, swingSabers, switchOffSabers, trailStrength } from "../src/lib/three/sabers.js";
 
-const { items } = load(fs.readFileSync(new URL("../scripts/held-items.yaml", import.meta.url), "utf8"));
+const items = itemsOf(load(fs.readFileSync(new URL("../scripts/held-items.yaml", import.meta.url), "utf8")).items);
 
 test("what gives light is known by its name", () => {
   const names = Object.keys(items);

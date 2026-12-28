@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 532 figures with a card, 349 have a complete 3D model, 151 have one with something missing or
-replaced, and 32 have none and keep their picture. A figure can be in more than one list.
+Of the 531 figures with a card, 349 have a complete 3D model, 151 have one with something missing or
+replaced, and 31 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 32 | A new LDraw part, or a part list |
+| [No model](#no-model) | 31 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 20 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 6 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 130 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 10 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 0 | Correcting it |
+| [Marked by hand](#marked-by-hand) | 46 | Correcting it |
 
 ## When there is a solution
 
@@ -31,6 +31,57 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 
 | Figure | BrickLink | Theme | Wrong | Should hold | Note |
 | --- | --- | --- | --- | --- | --- |
+| Falcon | sh0261 | Marvel | – |  | missing wings |
+| Iron Man | sh0229 | Marvel | Part out of place |  | needs to repulsors attached to the back piece |
+| Iron Man | sh0232 | Marvel | – |  | needs the custom pieces |
+| Magneto | sh0031 | Marvel | Texture out of place |  | torso misaligned |
+| Spider-Man 2099 - Miguel O'Hara | colspi05 | Marvel | – |  | needs custom cape |
+| Star-Lord | sh0127 | Marvel | Wrong part |  | helmet |
+| Vision | sh0303 | Marvel | Texture wrong |  | face texture misaligned |
+| Winter Soldier | sh0257 | Marvel | Texture missing |  | missing custom left arm texture |
+| Alfred Pennyworth | sh0313 | DC Comics | – |  | head should be lower |
+| Aquaman | colsh03 | DC Comics | – |  | needs a custom left hand, better face texture, custo hair. |
+| Batgirl | sh0305 | DC Comics | – |  | needs fix face and cusom cowl |
+| Bruce Wayne | sh0308 | DC Comics | – |  | head should be lower |
+| Captain Boomerang | sh0281 | DC Comics | – |  | grabbing boomerang wrong, can work like a batrang animations-wise |
+| Catwoman | sh0330 | DC Comics | Texture out of place |  | face texture misaligned |
+| Deathstroke | sh0194 | DC Comics | Texture out of place |  | torso misplaced and face is wrong color |
+| Flash - Jay Garrick | colsh15 | DC Comics | – |  | needs custom hat |
+| Green Arrow | sh0465 | DC Comics | – |  | feather is in wrong place |
+| Hawkman | sh0154 | DC Comics | Wrong part |  | missed wings on back |
+| Scarecrow | sh0391 | DC Comics | – |  | color of the hair |
+| The Flash | sh0087 | DC Comics | Wrong part |  | helmet needs to be more accurate, with lightings to the side |
+| Two Face | sh0007 | DC Comics | – |  | needs custom hair, and fix the color of the suit |
+| Chen | njo0126 | Ninjago | – |  | generate custom helmet |
+| Jay | njo0004 | Ninjago | – |  | Grab nunchaku with both hands? Would need better animations |
+| Samukai (Skulkin) | njo0014 | Ninjago | – |  | needs custom torso |
+| Zane | njo0922 | Ninjago | – |  | animate actually throwing knifes, batrangs or shurikens. Sharing animations? |
+| Ahsoka Tano | sw1396 | Star Wars | – |  | fix hair color. |
+| Captain Antilles | sw1328 | Star Wars | – |  | needs a custom helmet |
+| Clone Trooper Pilot (Phase 1) | sw1425 | Star Wars | – |  | needs a custom helmet |
+| Darth Maul | sw1333 | Star Wars | Texture out of place |  | crown has no texture, face needs to be fixed |
+| Droideka | sw1340 | Star Wars | – |  | the "legs" are not attached to the body. It could use some custom animations, and the famous bubble shield. |
+| Mandalorian Super Commando | sw1486 | Star Wars | – |  | face and torso colors |
+| Obi-Wan Kenobi | sw1424 | Star Wars | – |  | arm printing |
+| Princess Leia | sw1389 | Star Wars | – |  | fix neck clipping or remove back piece.
+Add custom hair |
+| Qui-Gon Jinn | sw1334b | Star Wars | – |  | generate a poncho |
+| Rebel Friend | sw1285 | Star Wars | – |  | needs custom helmet |
+| Wicket | sw1435 | Star Wars | Texture out of place |  | texture is not on correct place |
+| Mouth of Sauron | lor140 | Lord of the Rings | – |  | custom helmet |
+| Wolfpack Beastmaster | col450 | Medieval | Wrong part |  | left arm has a 	
+3846pb077.
+Can cape feel like fabric instead of plastic? |
+| Tasha the Witch | coldnd12 | Dungeons & Dragons | – |  | needs a custom hat |
+| The Lady of Pain | coldnd10 | Dungeons & Dragons | – |  | needs a custom cape & helmet |
+| Blacktron Mutant | col448 | Lego City | – |  | figure needs a special right arm that has two hands. Left hand should be black. Also, the breathing regulator |
+| Jetpack Racer | col451 | Lego City | – |  | wrong helmet model |
+| Monster Hunter | col476 | Lego City | – |  | needs custom hat+hair.
+Custom "skirt" that finishes the trench coat |
+| Robot T. rex | col473 | Lego City | – |  | missing tail. |
+| Steampunk Inventor | col460 | Lego City | – |  | needs a custom brick built weapon. Ask for it.
+Right arm and hand should be metal texture. |
+| Vitruvius | tlm092 | Lego City | – |  | Cape needs a custom texture |
 
 ## No model
 
@@ -63,7 +114,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | Alien Beetlezoid | col446 | Lego City | LDraw lacks the head |
 | Alien Commander | mm010 | Lego City | LDraw lacks the body |
 | Tractor Driver | 4j006 | Lego City | BrickLink has no part list of it |
-| Unikitty | tlm091 | Lego City | It is built from small bricks |
 | Buzz Lightyear | toy004 | Miscellaneous | LDraw lacks the head and the suit |
 | Jessie | toy008 | Miscellaneous | LDraw lacks the head |
 | Max | cre003 | Miscellaneous | BrickLink has no part list of it |

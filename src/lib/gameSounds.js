@@ -150,12 +150,12 @@ const ITEMS = [
   [/bowcaster/, "bowcaster"],
   [/crossbow|spear-gun/, "bow"],
   [/pistol|revolver/, "pistol"],
-  [/^rifle$/, "rifle"],
-  [/whip|^lasso|^web$/, "whip"],
+  [/^rifle$|^gatling-gun$/, "rifle"],
+  [/whip|(^|-)lasso$|^web$/, "whip"],
   [/(^|-)repulsor$/, "repulsor"]
 ];
 // The others go by how they are used
-const USES = { blade: "blade", gun: "blaster", bow: "bow", polearm: "heavy", heavy: "heavy", double: "blade", magic: "magic", throw: "throw", shield: "bare" };
+const USES = { blade: "blade", gun: "blaster", hip: "blaster", bow: "bow", polearm: "heavy", heavy: "heavy", double: "blade", magic: "magic", throw: "throw", shield: "bare" };
 
 // Some have a blaster of their own
 const BLASTERS = {

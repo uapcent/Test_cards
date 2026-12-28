@@ -24,6 +24,8 @@ import { load } from "js-yaml";
 import { ID_PATTERN, fetchFigureParts } from "./lib/bricklink.js";
 import { cards } from "./lib/cards.js";
 import { DATA_DIR, ROOT } from "./lib/collection.js";
+import { correctionOf, isHead, isLegs, isTorso, numberOf, wholeNotes } from "./lib/corrections.js";
+import { itemsOf, withHints } from "./lib/items.js";
 import { partsOf, readBuild } from "./lib/studio.js";
 import { STYLES } from "../src/lib/three/weapons.js";
 
@@ -58,11 +60,11 @@ async function get(url) {
 
 // ---------- which LDraw file is which part ----------
 
-const { colours, looks = {}, visors = {}, parts: corrections = {}, figures: figureNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
-
-export const isTorso = id => /^973(pb|c|p)/.test(id);
-export const isHead = id => /^3626/.test(id);
-export const isLegs = id => /^970/.test(id);
+const { colours, looks = {}, visors = {}, parts: corrections = {}, figures: givenNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
+const { parts: hints = {}, items: givenItems } = load(fs.readFileSync(path.join(ROOT, "scripts", "held-items.yaml"), "utf8"));
+const items = itemsOf(givenItems);
+// as they are written; once their parts are known, what the rules add to them too (see lib/corrections.js)
+const figureNotes = { ...givenNotes };
 
 // ldraw.org knows the BrickLink numbers, but its search also finds parts that only mention
 // one, so a result counts only if its name belongs to the same kind of part
@@ -162,8 +164,6 @@ async function fetchPhotos(parts) {
   }
 }
 
-const numberOf = id => id.replace(/(pb|px|c|p)\d+.*$/, "");
-
 async function fetchColours() {
   const config = path.join(LDRAW, "LDConfig.ldr");
   if (fs.existsSync(config)) return;
@@ -188,7 +188,6 @@ const runBuilder = (...args) => runPython("buildFigures3d.py", ...args);
 
 const options = process.argv.slice(2);
 if (options.includes("--items")) {
-  const { parts: hints = {}, items } = load(fs.readFileSync(path.join(ROOT, "scripts", "held-items.yaml"), "utf8"));
   const names = options.filter(option => !option.startsWith("--"));
   const unknown = names.find(name => !items[name]);
   if (unknown) {
@@ -208,12 +207,7 @@ if (options.includes("--items")) {
     console.error(`scripts/held-items.yaml: ${handless[0]} cannot have "hands: ${handless[1].hands}". It is 1 or 2.`);
     process.exit(1);
   }
-  // what is said of a part goes for every item with it, but where one is on another only that counts
-  const withHints = entry => {
-    const { file, or, turn, move, ...rest } = hints[entry.part] ?? {};
-    return { ...rest, ...(entry.goes ? {} : { ...(turn && { turn }), ...(move && { move }) }), ...entry };
-  };
-  const chosenItems = Object.fromEntries((names.length > 0 ? names : Object.keys(items)).map(name => [name, { ...items[name], parts: items[name].parts.map(withHints) }]));
+  const chosenItems = Object.fromEntries((names.length > 0 ? names : Object.keys(items)).map(name => [name, { ...items[name], parts: items[name].parts.map(entry => withHints(hints, entry)) }]));
   for (const [name, item] of Object.entries(chosenItems)) {
     const strange = [...item.parts, ...(item.hose ? [item.hose] : [])].find(({ colour }) => !colours[colour]);
     if (strange) throw new Error(`scripts/held-items.yaml: ${name} has the colour "${strange.colour}", which is not in scripts/figures3d.yaml`);
@@ -326,28 +320,44 @@ for (const id of ids) {
   figures[id] = readJson(file);
 }
 
+// Of a build with a minifigure in it only the limbs are used; the minifigure is made like all others
+const bricksOf = id => (builds[id] ?? []).filter(part => !figureNotes[id]?.limbs || figureNotes[id].limbs[part.group]);
+const hands = readYaml("held-items.yaml") ?? {};
+for (const id of ids) {
+  if (!givenNotes[id]) continue;
+  const held = [hands[id]?.right, hands[id]?.left].flatMap(name => (items[name] ? [...items[name].parts, items[name].hose].filter(Boolean).map(entry => entry.part) : []));
+  const { notes, skipped } = wholeNotes(givenNotes[id], { parts: figures[id], bricks: bricksOf(id), held });
+  figureNotes[id] = notes;
+  if (skipped.length > 0) console.log(`  ${id}: ${skipped.join(", ")} not from its list, but from its build or what it holds`);
+}
+
 const parts = [...new Map(Object.values(figures).flat().map(part => [part.id, part])).values()];
 const plain = id => /^970c\d+$/.test(id);
+const drawn = new Set(fs.readdirSync(DRAWN).map(file => path.basename(file, ".dat")));
+const fixes = new Map(parts.map(({ id }) => [id, correctionOf(corrections, id, drawn)]));
+// LDraw can have the print itself, unless it lacks the mould
+const isSettled = ({ fix, from }) => (from ? fix.standIn || fix.skip : fix.file || fix.skip);
 console.log(`${parts.length} different parts: looking them up on ldraw.org`);
-const found = await search(parts.map(part => part.id).filter(id => !plain(id) && !corrections[id]?.file && !corrections[id]?.skip));
+const found = await search(parts.map(part => part.id).filter(id => !plain(id) && !isSettled(fixes.get(id))));
 
 const chosen = {};
 for (const { id } of parts) {
-  const fix = corrections[id] ?? {};
-  let files = fix.file ? [fix.file] : fix.skip ? [] : matching(id, found[id] ?? []);
+  const { fix, from } = fixes.get(id);
+  let files = isSettled(fixes.get(id)) ? [fix.file].filter(Boolean) : matching(id, found[id] ?? []);
   if (files.length > 1 && (isTorso(id) || isHead(id))) files = await rightPrint(id, files);
-  chosen[id] = { files: isLegs(id) ? files : files.slice(0, 1), ...fix };
+  chosen[id] = { ...fix, files: isLegs(id) ? files : files.slice(0, 1) };
+  if (from) console.log(`  ${id}: corrected like ${from}`);
 }
 
 // A hat or a cape LDraw does not have with this print it may have without: the shape, then,
 // and the print from a photo if there is a usable one. Cloth is photographed flat.
 const lacking = parts.filter(({ id }) => !isTorso(id) && !isHead(id) && !isLegs(id) && chosen[id].files.length === 0 && !chosen[id].skip);
 console.log(`${lacking.length} parts not found: looking for them without their print`);
-const bases = await search([...new Set(lacking.map(part => numberOf(part.id)))]);
+const bases = await search([...new Set(lacking.filter(({ id }) => !chosen[id].file).map(part => numberOf(part.id)))]);
 for (const { id, name } of lacking) {
   const number = numberOf(id);
   const shapes = [number, number.replace(/[a-z]$/, ""), `${number}a`, `${number}b`, `${number}c`].map(shape => `${shape}.dat`);
-  const file = shapes.find(shape => bases[number].includes(shape));
+  const file = chosen[id].file ?? shapes.find(shape => bases[number].includes(shape));
   if (!file) continue;
   chosen[id].files = [file];
   if (number === id) continue;
@@ -358,12 +368,10 @@ for (const { id, name } of lacking) {
 // Stud.io gives a print BrickLink's number, 3070bpb174, and ldraw.org one of its own, 3070bpc4,
 // which its search finds by the number without the shape's letter
 // The figure's notes can put another brick or colour in the place of one in the file, or a print on it
-const corrected = (part, { file = part.file, colour, print } = {}) => {
+const corrected = (part, { file = part.file, colour, print, second } = {}) => {
   if (colour && !colours[colour]) throw new Error(`${part.id}: no colour "${colour}" in scripts/figures3d.yaml`);
-  return { ...part, file, colour: colour ? colours[colour][1] : part.colour, print };
+  return { ...part, file, colour: colour ? colours[colour][1] : part.colour, print, second };
 };
-// Of a build with a minifigure in it only the limbs are used; the minifigure is made like all others
-const bricksOf = id => (builds[id] ?? []).filter(part => !figureNotes[id]?.limbs || figureNotes[id].limbs[part.group]);
 const built = ids.flatMap(id => bricksOf(id).map(part => corrected({ ...part, id }, figureNotes[id]?.bricks?.[part.file])));
 for (const id of ids) {
   const unknown = Object.keys(figureNotes[id]?.bricks ?? {}).filter(file => builds[id] && !bricksOf(id).some(part => part.file === file));
@@ -387,7 +395,7 @@ const BODY = ["973.dat", "3818.dat", "3819.dat", "3820.dat", "3626c.dat", "3815.
 // and the other legs there are, chosen by name in buildFigures3d.py
 const LEGS = ["37365.dat", "37366.dat", "24082.dat", "24083.dat", "2532.dat", "10177b.dat"];
 console.log("Models from ldraw.org");
-const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => (note.add ?? []).map(extra => extra.file)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...[part, part.armR ?? {}, part.armL ?? {}].flatMap(each => [each.file, ...(each.also ?? []).map(extra => extra.file)])]).filter(Boolean)]);
+const missing = await fetchLDraw([...BODY, ...LEGS, ...Object.values(figureNotes).flatMap(note => [...(note.add ?? []), ...Object.values(note.parts ?? {}).flatMap(fix => [fix, ...(fix.also ?? [])])].map(extra => extra.file).filter(Boolean)), ...built.map(part => part.file), ...Object.values(chosen).flatMap(part => [...part.files, ...[part, part.armR ?? {}, part.armL ?? {}].flatMap(each => [each.file, ...(each.also ?? []).map(extra => extra.file)])]).filter(Boolean)]);
 if (missing.length > 0) console.log(`  not there: ${missing.join(", ")}`);
 await fetchColours();
 
