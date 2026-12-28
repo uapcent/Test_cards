@@ -96,6 +96,8 @@ brave:
   - Commander Cody
   - Fireman
   - Orion
+  - Godric Gryffindor
+  - Sirius Black
 
 afraid:
   - Truck Driver
@@ -124,6 +126,8 @@ afraid:
   - LOM Assistant
   - Marty McFly
   - Rebel Friend
+  - Quirinus Quirrell
+  - Peter Pettigrew
 
 sinister:
   - Loki
@@ -172,6 +176,15 @@ sinister:
   - City Burglar
   - President Business
   - Lord Business
+  - Tom Riddle
+  - Bellatrix Lestrange
+  - Lucius Malfoy
+  - Death Eater
+  - Dolores Umbridge
+  - Antonin Dolohov
+  - Yaxley
+  - Gellert Grindelwald
+  - Salazar Slytherin
 
 brute:
   - Hulk
@@ -189,6 +202,8 @@ brute:
   - King Kahuka
   - General Vex
   - Stone Army Swordsman
+  - Fenrir Greyback
+  - Walden Macnair
 
 robot:
   - Ultron
@@ -237,6 +252,10 @@ wise:
   - Green Wizard
   - Elf Wizard
   - Alfred Pennyworth
+  - Albus Dumbledore
+  - Minerva McGonagall
+  - Aberforth Dumbledore
+  - Rowena Ravenclaw
 
 still:
   - Statue

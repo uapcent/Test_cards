@@ -95,11 +95,162 @@ idea185: { right: tea-cup } # Dragonborn Alax Jadescales
 idea187: { right: flat-silver-curved-sword, left: shield-with-beholder } # Colin the Fighter
 idea188: { right: staff } # Kildar the Wizard
 # Harry Potter
+colhp12: { right: wand } # Cedric Diggory
+colhp15: { right: wand } # Harry Potter
+colhp29: { right: wand } # Lily Potter
+colhp30: { right: wand } # James Potter
 dim036: { right: wand } # Harry Potter
 dim037: { right: wand } # Voldemort
+hp027: { right: wand } # Vincent Crabbe
+hp028: { right: wand } # Gilderoy Lockhart
+hp059: { right: wand } # Harry Potter
+hp121: { right: wand } # Hermione Granger
+hp132: { right: wand } # Gregory Goyle
+hp136: { right: broom } # Marcus Flint
+hp137: { right: broom } # Oliver Wood
+hp138: { right: broom } # Harry Potter
+hp146: { right: wand } # Quirinus Quirrell
+hp149a: { right: wand } # Susan Bones
+hp159: { right: sword } # Godric Gryffindor
+hp160: { right: wand } # Helga Hufflepuff
+hp161: { right: wand } # Salazar Slytherin
+hp162: { right: wand } # Rowena Ravenclaw
+hp168: { right: wand } # Gellert Grindelwald
+hp174: { right: wand } # Sirius Black
+hp176: { right: wand } # Harry Potter
+hp177: { right: wand } # Viktor Krum
+hp178: { right: wand } # Fleur Delacour
+hp179a: { right: wand } # Cedric Diggory
+hp182a: { right: wand } # Cornelius Fudge
+hp183: { right: double-axe } # Walden Macnair
+hp184: { right: wand } # Harry Potter
+hp185: { right: wand } # Ron Weasley
+hp186: { right: wand } # Hermione Granger
+hp189: { right: wand } # Viktor Krum
+hp195: { right: wand } # Harry Potter
+hp196: { right: wand } # Peter Pettigrew
+hp197: { right: wand } # Voldemort
+hp198: { right: wand } # Death Eater
+hp203: { right: wand } # Gabrielle Delacour
+hp211: { right: wand } # Arthur Weasley
+hp214: { right: wand } # Ron Weasley
+hp221: { right: wand } # Draco Malfoy
+hp222: { right: wand } # Hannah Abbott
+hp223: { right: wand } # Cho Chang
+hp225: { right: wand } # Hermione Granger
+hp230: { right: wand } # Horace Slughorn
+hp232: { right: wand } # Harry Potter
+hp242: { right: wand } # Tom Riddle
+hp243: { right: wand } # Gilderoy Lockhart
 hp254: { right: wand } # Draco Malfoy
+hp260: { right: wand } # Padma Patil
+hp261: { right: wand } # Parvati Patil
+hp263a: { right: wand } # Cho Chang
+hp266: { right: wand } # Severus Snape
+hp270: { right: wand } # Pomona Sprout
+hp274: { right: wand } # Minerva McGonagall
 hp283: { right: wand } # Ron Weasley
+hp285: { right: wand } # Harry Potter
+hp287: { right: wand } # Ron Weasley
+hp293: { right: wand } # Minerva McGonagall
+hp296: { right: wand } # Madam Hooch
+hp299: { right: wand } # Neville Longbottom
+hp300: { right: wand } # Harry Potter
+hp301: { right: wand } # Wizard
+hp304: { right: wand } # Colin Creevey
+hp305: { right: wand } # Ginny Weasley
+hp306: { right: wand } # Justin Finch-Fletchley
+hp310: { right: wand } # Aurora Sinistra
 hp314: { right: wand } # Harry Potter
+hp315: { right: wand } # Hermione Granger
+hp319: { right: wand } # Ron Weasley
+hp321: { right: wand } # Draco Malfoy
+hp325: { right: wand } # Madam Pomfrey
+hp329: { right: wand } # Mad-Eye Moody
+hp332: { right: wand } # Sybill Trelawney
+hp334: { right: wand } # Parvati Patil
+hp336: { right: wand } # Nymphadora Tonks
+hp344: { right: wand } # Mary Cattermole
+hp345: { right: wand } # Sirius Black
+hp351: { right: wand } # Peter Pettigrew
+hp355: { right: wand } # Madam Pince
+hp357: { right: wand } # Yaxley
+hp358: { right: wand } # Pius Thicknesse
+hp360: { right: wand } # Albert Runcorn
+hp361: { right: wand } # Mafalda Hopkirk
+hp362: { right: wand } # Reg Cattermole
+hp375: { right: wand } # Percy Weasley
+hp378: { right: wand } # Hermione Granger
+hp385: { right: wand } # Draco Malfoy
+hp391: { right: wand } # Ravenclaw Student
+hp393: { right: wand } # Hufflepuff Student
+hp397: { right: broom } # Angelina Johnson
+hp398: { right: wand } # Neville Longbottom
+hp403: { right: wand } # Luna Lovegood
+hp404: { right: wand } # Michael Corner
+hp406: { right: wand } # Susan Bones
+hp407: { right: wand } # Hannah Abbott
+hp410: { right: wand } # Blaise Zabini
+hp413: { right: wand } # Harry Potter
+hp420: { right: wand } # Remus Lupin
+hp423: { right: wand } # Molly Weasley
+hp426: { right: wand } # Scabior
+hp432: { right: wand } # Lavender Brown
+hp433: { right: wand } # Fred Weasley
+hp435: { right: wand } # George Weasley
+hp441: { right: wand } # Lee Jordan
+hp447: { right: wand } # Ron Weasley
+hp470: { right: wand } # Harry Potter
+hp485: { right: wand } # Septima Vector
+hp491: { right: wand } # Seamus Finnigan
+hp494: { right: wand } # Barty Crouch Senior
+hp497: { right: wand } # Fleur Delacour
+hp498: { right: wand } # Viktor Krum
+hp500: { right: wand } # Igor Karkaroff
+hp501: { right: wand } # Lucius Malfoy
+hp502: { right: wand } # Witch
+hp503: { right: wand } # Wizard
+hp504: { right: wand } # Ollivander
+hp507: { right: wand } # Cedric Diggory
+hp508: { right: wand } # Molly Weasley
+hp510: { right: wand } # Bill Weasley
+hp511: { right: wand } # Charlie Weasley
+hp514: { right: wand } # Arthur Weasley
+hp524: { right: wand } # Filius Flitwick
+hp526: { right: wand } # Lucius Malfoy
+hp527: { right: wand } # Narcissa Malfoy
+hp531: { right: wand } # Voldemort
+hp533: { right: wand } # Bellatrix Lestrange
+hp541: { right: wand } # Madam Hooch
+hp548: { right: broom } # Draco Malfoy
+hp555: { right: wand } # Neville Longbottom
+hp557: { right: wand } # Dean Thomas
+hp558: { right: wand } # Ernie Macmillan
+hp566: { right: wand } # Neville Longbottom
+hp575: { right: broom } # Alicia Spinnet
+hp581: { right: wand } # Katie Bell
+hp587: { right: wand } # Aberforth Dumbledore
+hp588: { right: wand } # Hermione Granger
+hp597: { right: wand } # Harry Potter
+hp598: { right: wand } # Xenophilius Lovegood
+hp599: { right: wand } # Death Eater
+hp600: { right: wand } # Penelope Clearwater
+hp603: { right: wand } # Remus Lupin
+hp616: { right: wand } # Draco Malfoy
+hp617: { right: wand } # Hermione Granger
+hp620: { right: wand } # Tom Riddle
+hp626: { right: wand } # Millicent Bulstrode
+hp636: { right: wand } # Fenrir Greyback
+hp638: { right: wand } # Lucius Malfoy
+hp639: { right: wand } # Sirius Black
+hp640: { right: wand } # Antonin Dolohov
+hp642: { right: wand } # Mad-Eye Moody
+hp643: { right: wand } # Albus Dumbledore
+hp645: { right: wand } # Arthur Weasley
+hp648: { right: wand } # Dolores Umbridge
+hp650: { right: wand } # Kingsley Shacklebolt
+hp654: { right: wand } # Cornelius Fudge
+hp656: { right: wand } # Hermione Granger
 # Lego City
 adv010: { right: revolver } # Johnny Thunder
 adv038: { right: rifle } # Slyboots / Sam Sinister

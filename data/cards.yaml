@@ -66,7 +66,6 @@ shared_booster:
     - miscellaneous
     - one-piece
     - monster-fighters
-    - harry-potter
 
 
 # What is printed on each booster: a title, and the characters who star on it, by BrickLink
@@ -91,6 +90,9 @@ boosters:
   dungeons-and-dragons:
     title: Roll for Glory
     stars: [coldnd04, coldnd12, coldnd07]
+  harry-potter:
+    title: Mischief Managed
+    stars: [hp314, hp197, hp643]
   lego-city:
     title: City Heroes
     stars: [cty0356, tlm094, pi148]
@@ -345,6 +347,158 @@ subthemes:
       icon: helmet
       accent: "#5a4a3a"
       names: [Stone Army*, Wolf Mask*, Dragonian*, Spectral Dragonian*, Wildfire, General Vex, Drix]
+
+  harry-potter:
+    - key: triwizard
+      name: Triwizard Tournament
+      icon: cup
+      accent: "#1f5a7a"
+      names: [Fleur Delacour, Gabrielle Delacour, Viktor Krum, Igor Karkaroff]
+      labels: [Yule Ball*, Dragon Task, Lake Task, Maze Task, Shark]
+    - key: ghosts
+      name: Ghosts and Creatures
+      icon: ghost
+      accent: "#4a6a78"
+      names:
+        - Nearly Headless Nick
+        - Moaning Myrtle
+        - Bloody Baron
+        - Fat Friar
+        - Grey Lady
+        - Peeves
+        - Dobby
+        - Kreacher
+        - Griphook
+        - Bogrod
+        - Skeleton
+    - key: death-eaters
+      name: Death Eaters
+      icon: skull
+      accent: "#2e3a34"
+      names:
+        - Voldemort
+        - Tom Riddle
+        - Bellatrix Lestrange
+        - Lucius Malfoy
+        - Narcissa Malfoy
+        - Peter Pettigrew
+        - Fenrir Greyback
+        - Antonin Dolohov
+        - Yaxley
+        - Scabior
+        - Walden Macnair
+        - Death Eater
+        - Gellert Grindelwald
+    - key: ministry
+      name: Ministry of Magic
+      icon: badge
+      accent: "#4b3a6b"
+      names:
+        - Cornelius Fudge
+        - Barty Crouch Senior
+        - Pius Thicknesse
+        - Albert Runcorn
+        - Mafalda Hopkirk
+        - Reg Cattermole
+        - Mary Cattermole
+    - key: order
+      name: Order of the Phoenix
+      icon: rebel
+      accent: "#a4481c"
+      names:
+        - Sirius Black
+        - Remus Lupin
+        - Mad-Eye Moody
+        - Nymphadora Tonks
+        - Kingsley Shacklebolt
+        - Arthur Weasley
+        - Molly Weasley
+        - Bill Weasley
+        - Charlie Weasley
+        - Aberforth Dumbledore
+        - Arabella Figg
+        - James Potter
+        - Lily Potter
+    - key: teachers
+      name: Hogwarts Staff
+      icon: tower
+      accent: "#5a4a3a"
+      names:
+        - Albus Dumbledore
+        - Minerva McGonagall
+        - Severus Snape
+        - Rubeus Hagrid
+        - Filius Flitwick
+        - Pomona Sprout
+        - Sybill Trelawney
+        - Quirinus Quirrell
+        - Gilderoy Lockhart
+        - Horace Slughorn
+        - Dolores Umbridge
+        - Madam Hooch
+        - Madam Pomfrey
+        - Madam Pince
+        - Aurora Sinistra
+        - Septima Vector
+        - Argus Filch
+    - key: gryffindor
+      name: Gryffindor
+      icon: shield
+      accent: "#7a1f1f"
+      names:
+        - Harry Potter
+        - Ron Weasley
+        - Hermione Granger
+        - Neville Longbottom
+        - Ginny Weasley
+        - Fred Weasley
+        - George Weasley
+        - Percy Weasley
+        - Seamus Finnigan
+        - Dean Thomas
+        - Lavender Brown
+        - Parvati Patil
+        - Katie Bell
+        - Angelina Johnson
+        - Alicia Spinnet
+        - Oliver Wood
+        - Lee Jordan
+        - Colin Creevey
+        - Godric Gryffindor
+    - key: slytherin
+      name: Slytherin
+      icon: snake
+      accent: "#1f5a3a"
+      names:
+        - Draco Malfoy
+        - Vincent Crabbe
+        - Gregory Goyle
+        - Marcus Flint
+        - Millicent Bulstrode
+        - Blaise Zabini
+        - Salazar Slytherin
+    - key: ravenclaw
+      name: Ravenclaw
+      icon: star
+      accent: "#23407a"
+      names: [Luna Lovegood, Cho Chang, Padma Patil, Penelope Clearwater, Michael Corner, Ravenclaw Student, Rowena Ravenclaw]
+    - key: hufflepuff
+      name: Hufflepuff
+      icon: shield
+      accent: "#a07a12"
+      names:
+        - Cedric Diggory
+        - Justin Finch-Fletchley
+        - Susan Bones
+        - Ernie Macmillan
+        - Hannah Abbott
+        - Hufflepuff Student
+        - Helga Hufflepuff
+    - key: wizarding-world
+      name: Wizarding World
+      icon: compass
+      accent: "#6b3a5a"
+      names: [Xenophilius Lovegood, Ollivander, Madam Malkin, Madam Rosmerta, Stan Shunpike, Ernie Prang, Rita Skeeter, Trolley Witch, Station Guard, Witch, Wizard]
 
   lego-city:
     - key: lego-movie

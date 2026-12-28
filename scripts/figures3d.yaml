@@ -55,6 +55,8 @@ colours:
   Medium Azure: [156, 322]
   Reddish Orange: [167, 402]
   Umber: [168, 423]
+  Blue Violet: [174, 431]
+  Warm Pink: [175, 430]
   Sienna: [169, 422]
   Satin Trans-Light Blue: [223, 362]
   Brown: [8, 6]
@@ -412,6 +414,13 @@ parts:
   "41879pb032": { file: 41879b.dat }
   "41879pb033": { file: 41879b.dat }
   "41879pb014": { file: 41879b.dat, on: hips, standIn: legs without the bare feet }
+  "24076pb03": { file: 24076.dat, plainShape: true, standIn: shark without its eyes and white teeth }
+  # Hagrid: the arms of a half giant, and hands in their wrists
+  "3777937783c01":
+    { file: 37783.dat, on: armR, turn: [0, 0, -9.77], move: [-4.27, 1.33, 0], also: [
+      { file: 37779.dat, on: armL, turn: [0, 0, 9.83], move: [4.36, 1.38, 0] },
+      { file: 3820.dat, on: armR, colour: Light Nougat, turn: [74.51, 15.91, 10.66], move: [-16.19, 27.54, 2.4] },
+      { file: 3820.dat, on: armL, colour: Light Nougat, turn: [74.51, -15.91, -10.61], move: [16.26, 27.6, 2.4] }] }
   "3678bpb071": { file: 3678b.dat, on: hips, turn: [0, 180, 0], photo: 3678bpb071 }
   "24087": { file: 24087.dat, on: hips }
   "36036pb068": { fromPicture: { figure: sw1306, corners: [[93.7, 309], [264, 316], [280, 601], [91, 584]], within: [92, 412, 276, 600], asItIs: true } }
@@ -476,6 +485,8 @@ parts:
   "973pb1518c01": { fromPicture: { figure: sw0490, corners: [[81.1, 103.0], [163.9, 103.0], [177.9, 194.3], [67.0, 194.3]] }, photoCorners: [null, [[338, 66], [436, 66], [455, 175], [321, 176]]] }
   "973pb5638c01": { fromPicture: { back: false, figure: sw1333, corners: [[151.5, 262.0], [369.0, 262.0], [404.4, 491.0], [116.1, 491.0]] } }
   "973pb1933c01": { fromPicture: { back: false, figure: pi148, corners: [[71.3, 165.0], [128.1, 165.0], [137.8, 230.0], [61.6, 230.0]] } }
+  "973pb3619c01": { photoCorners: [[[136, 110], [286, 110], [318, 281], [103, 281]], [[514, 109], [666, 109], [697, 283], [485, 283]]] }
+  "973pb5092c01": { photoCorners: [[[50.7, 75.4], [113.8, 50.7], [129.5, 124.8], [36.5, 163]], null] }
   # Saw Fist's right arm has a hole for the chainsaw instead of a hand
   "973pb0487c01":
     photoCorners: [[[110, 43], [183, 43], [200, 120.5], [92.5, 121]], [[331, 33], [402, 37], [416, 112], [311, 109]]]
@@ -539,6 +550,38 @@ parts:
 #   add      LDraw files the part list does not name: file, colour, on, turn, move, as above
 #   hoses    where a hose from what is in its right and left hand goes into its back: move to the end of the hose, and
 #            turn from upwards to the way it comes out. Only for things with a `hose` in held-items.yaml
+  # Harry Potter: BrickLink's drawing of these torsos has a hand in front of the print, so it comes from the figure
+  "973pb5091c01": { fromPicture: { back: false, figure: hp413, corners: [[104.1, 200], [239.9, 200], [269.0, 359], [75.0, 359]] } }
+  "973pb4998c01": { fromPicture: { back: false, figure: hp385, corners: [[76.6, 138], [172.4, 138], [193.0, 247], [56.0, 247]] } }
+  "973pb4040c01": { fromPicture: { back: false, figure: hp243, corners: [[102.6, 140], [191.4, 140], [210.5, 243], [83.5, 243]] } }
+  "973pb4982c01": { fromPicture: { back: false, figure: hp345, corners: [[102.5, 135], [195.6, 135], [215.5, 243], [82.5, 243]] } }
+  "973pb4374c02": { fromPicture: { back: false, figure: hp391, corners: [[93.2, 160], [198.8, 160], [221.5, 288], [70.5, 288]] } }
+  "973pb4370c02": { fromPicture: { back: false, figure: hp393, corners: [[82.0, 137], [180.0, 137], [201.0, 252], [61.0, 252]] } }
+  "973pb5088c01": { fromPicture: { back: false, figure: hp411, corners: [[74.7, 135], [171.3, 135], [192.0, 248], [54.0, 248]] } }
+  "973pb3620c01": { photoCorners: [[[120.2, 108], [279.8, 108], [314.0, 288], [86.0, 288]], [[518.2, 108], [677.8, 108], [712.0, 288], [484.0, 288]]] }
+  "973pb3621c01": { photoCorners: [[[116.2, 108], [275.8, 108], [310.0, 288], [82.0, 288]], [[522.2, 108], [681.8, 108], [716.0, 288], [488.0, 288]]] }
+  "973pb0735c01": { photoCorners: [[[50.1, 90], [117.9, 90], [132.5, 165], [35.5, 165]], [[204.1, 88], [271.9, 88], [286.5, 163], [189.5, 163]]] }
+  "973pb4088c01": { photoCorners: [[[115.6, 168], [244.4, 168], [272.0, 315], [88.0, 315]], [[385.6, 168], [516.5, 168], [544.5, 316], [357.5, 316]]] }
+  # the skirt of the school robe, between the torso and the legs, and the dresses made of a brick on a plate
+  "65753": { on: hips }
+  "3004pb198": { file: 3004.dat, on: hips, photo: 3004pb198 }
+  "3004pb209": { file: 3004.dat, on: hips, fromPicture: { figure: hp260, corners: [[60, 225], [174.6, 240], [174.6, 319], [60, 302]] } }
+  "973pb3193c02": { fromPicture: { back: false, figure: hp410, corners: [[81.8, 130], [177.6, 130], [198.2, 242], [61.2, 242]] } }
+  "68516pb02": { file: 68516.dat, fromPicture: { figure: hp650, box: [72, 7, 180, 62], within: [72, 7, 180, 62] } }
+  # hair and hats of Harry Potter that LDraw lacks
+  "1706": { file: 20606p01.dat, standIn: other witch hat with longer hair }
+  "73213pb01": { file: 20606p01.dat, standIn: other witch hat with longer hair }
+  "73213pb02": { file: s/20606s02.dat, standIn: other witch hat with longer hair, also: [{ file: s/20606s01.dat, on: head, colour: Medium Nougat }, { file: s/20606s03.dat, on: head, colour: Medium Nougat }] }
+  "15491pb02": { file: s/12893s02.dat, standIn: other bald top with shorter hair, also: [{ file: s/12893s03.dat, on: head }, { file: s/12893s01.dat, on: head, colour: Dark Bluish Gray }] }
+  "68498pb01": { file: 93230.dat, standIn: other hair with pointed ears }
+  "37703": { file: 92083.dat, standIn: other long hair }
+  "68520": { file: 17346.dat, standIn: long hair with bangs instead of the pigtails }
+  "95226": { file: 21268.dat, standIn: other hair swept back }
+  "38115pb01": { file: 20595.dat, standIn: other bushy hair without the headband }
+  "36060": { file: 80911.dat, standIn: other coiled hair }
+  "7054": { file: 95225.dat, standIn: other long hair }
+  "27323": { file: 99930.dat, standIn: other hair combed sideways }
+  "79687": { file: 30608.dat, standIn: other flat hair }
 figures:
   # Garmadon has a second torso, with two more arms, on top of the first: his head and his cape go up with it
   njo0310: { raise: 24, parts: { "34809": { move: [0, -24, 0] } } }
@@ -657,6 +700,23 @@ figures:
   col446: { flat: LDraw lacks the head }
   # built from small bricks and not from the parts of a figure
   sw0359: { flat: LDraw lacks the head }
+  hp224: { flat: LDraw lacks the head }
+  colhp27: { flat: LDraw lacks the lion hat }
+  hp146: { flat: LDraw lacks the turban }
+  hp203: { flat: LDraw lacks the hat }
+  hp497: { flat: LDraw lacks the hat }
+  hp270: { flat: LDraw lacks the hat }
+  hp341: { flat: LDraw lacks the head }
+  hp534: { flat: LDraw lacks the head }
+  # dresses: the plate is under the brick
+  hp186: { parts: { "3023": { on: hips, move: [0, 24, 0] } } }
+  hp260: { parts: { "3023": { on: hips, move: [0, 24, 0] } } }
+  hp261: { parts: { "3023": { on: hips, move: [0, 24, 0] } } }
+  hp413: { feet: { part: 2599a, file: 59275a.dat } }
+  # BrickLink's part list forgets his cape
+  hp243: { add: [{ file: 50231c01.dat, colour: Dark Orange }] }
+  # his coat reaches below the hips, so the legs start lower
+  hp144: { parts: { "41879": { file: 41879b.dat, on: hips, move: [0, 32, 0] } } }
   sw1414: { flat: LDraw lacks the head }
   sw0911: { flat: LDraw lacks the tall head }
   # Iron Man's thrusters are the training dummy's round brick

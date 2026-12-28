@@ -115,7 +115,9 @@ const isRight = ({ recipe }) => {
 test("random characters break no rule and have no clash", () => {
   let character = kai;
   const seen = { headgear: 0, back: 0, bare: 0, both: 0 };
-  for (let n = 0; n < 1000; n++) {
+  // so many that even the rarest, a head that takes no hair, is sure to come
+  const rolls = 10000;
+  for (let n = 0; n < rolls; n++) {
     character = randomise(catalog, character);
     isRight(character);
     assert.ok(!clash(catalog, character.recipe));
@@ -125,8 +127,8 @@ test("random characters break no rule and have no clash", () => {
     seen.both += [character.recipe.right, character.recipe.left].some(id => id && items[id].hands === 2);
   }
   // about as many as in the collection, and nothing never comes
-  assert.ok(seen.headgear > 800 && seen.headgear < 970, `${seen.headgear} wear something`);
-  assert.ok(seen.back > 300 && seen.back < 480, `${seen.back} have something on the torso`);
+  assert.ok(seen.headgear > 0.8 * rolls && seen.headgear < 0.97 * rolls, `${seen.headgear} wear something`);
+  assert.ok(seen.back > 0.3 * rolls && seen.back < 0.48 * rolls, `${seen.back} have something on the torso`);
   assert.ok(seen.both > 0 && seen.bare > 0);
 });
 

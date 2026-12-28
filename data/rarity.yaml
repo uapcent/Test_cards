@@ -187,7 +187,7 @@ ninjago:
     - Young Krux: [njo1022]
     - Young Wu: [njo0999]
   common:
-    - Skeleton: [gen047]
+    - Skeleton: [gen047, gen174a]
     - Serpentine: [njo0063, njo0062]
     - Stone Warrior: [njo0264, njo0222]
     - Beast Warrior: [njo0854, njo0851, njo0926, njo0983]
@@ -280,12 +280,12 @@ lord-of-the-rings:
   to_sort: [Gandalf, Frodo, Sauron, Aragorn, Legolas, Gimli, Saruman, Gollum, Galadriel, Nazgûl, Samwise Gamgee, Merry Brandybuck, Pippin Took, Boromir, Elrond, Arwen, Bilbo, Mouth of Sauron, King of the Dead, Denethor, Faramir]
 harry-potter:
   legendary:
-    - Harry Potter: [hp314, dim036]
+    - Harry Potter: [hp314, dim036, hp059, hp470, hp138, colhp15, hp285, hp176, hp413, hp195, hp184, hp300, hp232, hp597]
   epic:
-    - Voldemort: [dim037]
+    - Voldemort: [dim037, hp197, hp531]
   rare:
-    - Ron Weasley: [hp283]
-    - Draco Malfoy: [hp254]
+    - Ron Weasley: [hp283, hp319, hp287, hp185, hp214, hp447]
+    - Draco Malfoy: [hp254, hp321, hp548, hp616, hp221, hp385]
   to_sort: [Harry Potter, Voldemort, Ron Weasley, Draco Malfoy]
 one-piece:
   legendary:
