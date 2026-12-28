@@ -13,6 +13,7 @@ import { jetsOf, palmsOf } from "./jets.js";
 import { measureJoints } from "./joints.js";
 import { FLYING, hovers } from "./personalities.js";
 import { applyPose } from "./poses.js";
+import { propellersOf } from "./propellers.js";
 import { sabersOf } from "./sabers.js";
 import { gunsOf } from "./shots.js";
 import { visorsOf } from "./visors.js";
@@ -24,12 +25,12 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, mask, faces, visors, jets, palms, sabers, guns }
+//   { root, body, bones, rest, joints, height, personality, weapon, idle, hoses, skull, mask, faces, visors, propellers, jets, palms, sabers, guns }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. What else is known of its joints is in joints.js. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
 // Only a head with two faces has a skull that turns, or a mask if it is built from bricks, and `faces` says which one is where (see faces.js).
-// Its visors are the pieces on its head that open (see visors.js).
+// Its visors are the pieces on its head that open (see visors.js), and its propellers what goes round (see propellers.js).
 // The jets are the thrusters under its feet, and the palms the repulsors in its hands (see jets.js);
 // the sabers are the blades of its lightsabers (see sabers.js), and the guns
 // what shoots (see shots.js).
@@ -197,6 +198,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   faceFront(figure);
   figure.joints = measureJoints(figure);
   figure.visors = visorsOf(figure.bones.head);
+  figure.propellers = propellersOf(scene);
   const { armR, handR } = figure.bones;
   // after it was measured: a staff that reaches the floor should not lift it
   const inHands = putInHands(id, figure, held);

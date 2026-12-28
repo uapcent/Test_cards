@@ -9,6 +9,7 @@ import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
 import { burnJets, douseJets, lightJets } from "./jets.js";
 import { applyPose, movePose } from "./poses.js";
+import { spinPropellers } from "./propellers.js";
 import { igniteSabers, swingSabers, switchOffSabers } from "./sabers.js";
 import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
 import { liftVisors } from "./visors.js";
@@ -116,6 +117,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       noteMove(actor, seconds);
       turnSkull(actor, timer.getDelta(), calm);
       liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
+      spinPropellers(actor, seconds, calm || actor.hold);
       burnJets(actor, seconds, timer.getDelta(), calm);
       swingSabers(actor, seconds, timer.getDelta(), calm);
       fireGuns(actor, seconds);

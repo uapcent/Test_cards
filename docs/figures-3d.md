@@ -318,7 +318,19 @@ belongs to the part, so it goes for whoever wears it, in the creator too, and no
 - `src/lib/three/visors.js` turns whatever piece on a head has `opens`, and says when.
 
 A visor opens if BrickLink counts it as a part of its own. One moulded on its helmet, like the Jetpack Racer's or a clone's, is the helmet, and
-stays shut. For a new kind of visor, add its number to `visors` and build the figures that have it.
+stays shut. One that is up on the real figure, as the Rebels' is, has `stays: true` in that figure's `parts`, with the `turn` and `move` that
+put it there, so that it does not hide the face. For a new kind of visor, add its number to `visors` and build the figures that have it.
+
+## Propellers that go round
+
+The propeller of Agent Chase's jetpack (`agt004`) goes round for as long as he is on a stage. As with visors, this belongs to the part:
+
+- `propellers` in `scripts/figures3d.yaml` lists the LDraw files that are propellers. Their axle has to go through the origin of the file, along z.
+- The build puts the origin of that piece on its axle and writes `spins` in the model: which way the axle points.
+- `src/lib/three/propellers.js` turns whatever piece has `spins`, and says how fast. It comes up to speed in the first second. For who
+  asked for less motion, and in a pose held on the review page, it stands still.
+
+For another propeller, add its number to `propellers` and build the figures that have it. It has to be a loose piece, as every brick of a build is.
 
 ## Thrusters that burn
 
