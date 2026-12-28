@@ -30,7 +30,7 @@ sh0083: { right: sheet-of-paper } # Clark Kent
 sh0144: { right: yellow-energy-axe } # Sinestro
 sh0145: { right: green-energy-burst } # Green Lantern
 sh0146: { right: batarang } # Batman
-sh0148: { right: freeze-gun } # Captain Cold
+sh0148: { right: brick-freeze-gun } # Captain Cold
 sh0149: { right: banana } # Truck Driver
 sh0150: { right: golden-lasso } # Wonder Woman
 sh0151: { right: batarang } # Batman
@@ -64,13 +64,13 @@ sh0491: { right: boomerang } # Captain Boomerang
 sh0526: { right: spear-gun } # Black Manta
 sh0586: { right: lightning-bolt } # Shazam
 sh0591: { right: black-pistol } # Commissioner Gordon
-sh0593: { right: cane } # The Riddler
+sh0593: { right: pearl-gold-crowbar } # The Riddler
 sh0595: { right: whip } # Catwoman
 sh0658: { right: yellow-batarang } # Batgirl
 sh0659: { right: blue-baton, left: blue-baton } # Nightwing
 sh0786: { right: batarang } # Batman
 sh1007: { right: green-energy-burst } # Lex Luthor
-sh1081: { right: cane } # The Riddler
+sh1081: { right: pearl-gold-crowbar } # The Riddler
 sh1121: { right: batarang } # Batman
 tlm090: { right: grappling-gun, left: batarang } # Batman
 tp301: { right: flail } # Hawkgirl
@@ -290,8 +290,10 @@ pi148: { right: cutlass } # Pirate Captain
 sp039: { right: megaphone-blaster } # Spyrius
 splc001: { right: walkie-talkie } # Launch Command
 tlm001: { right: gatling-gun } # Calamity Drone
+tlm013: { right: white-pants } # "Where are my Pants?" Guy
 tlm014: { right: dynamite, left: revolver } # Wiley Fusebot
-tlm021: { right: staff } # Vitruvius
+tlm021: { right: white-staff-with-green-rock } # Vitruvius
+tlm023: { right: revolver, left: revolver } # Sheriff Not-a-robot
 tlm029: { right: kragle } # Lord Business
 tlm035: { right: knife } # Kebab Bob
 tlm036: { right: revolver } # Sudds Backwash

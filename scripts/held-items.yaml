@@ -40,6 +40,8 @@
 # hose: a part, its colour, and turn and move to where it leaves the thing, going up. It is only seen on a figure that has
 # `hoses` in figures3d.yaml, and bends with the arms. The part is LDraw's whip, 88704, which is laid out straight, or one drawn by us straight up from 0. That one
 # says how far it is straight at either end (handle at the thing, end at the back), and stiff: true if it does not hang down.
+# back: true turns the whip round, with its thin end at the thing and its handle at the back.
+# springy: true keeps it in a round loop, the way it leaves both ends, and it does not hang down either.
 # loops: true is for one that comes out of the back of a thing held low, which would hang through the floor: it goes round behind
 
 # LDraw's file for a part whose number does not lead to it, or the numbers of similar parts to try if
@@ -271,7 +273,8 @@ items:
       - { part: "11090", colour: Dark Bluish Gray, turn: [-13.9, 22.4, 57.2], move: [0, -17.4, -15.4] }
       - { part: "3062", colour: Trans-Light Blue, turn: [-89.8, -26.1, -90], move: [0, -35.7, -25.9] }
       - { part: "4073", colour: Flat Silver, turn: [-90.2, 26.1, 90], move: [0, -46.2, -47.4] }
-    hose: { part: "88704", colour: Black, turn: [-90, 0, 0], move: [0, -19, 8] }
+    # its thin end is in the tube on the side, as in the .io file of the owner
+    hose: { part: "88704", colour: Black, turn: [166.1, 22.4, 57.2], move: [-19.2, -7.4, -20.3], back: true, springy: true }
   briefcase:
     name: "Briefcase"
     use: none
@@ -718,6 +721,14 @@ items:
     parts:
       - { part: "24144", colour: Black }
       - { part: "4073", colour: Trans-Green, goes: front }
+  # a spare pair of legs, held by a foot
+  white-pants:
+    name: "White pants"
+    use: none
+    parts:
+      - { part: "3815", colour: White, turn: [0, 90, 0], move: [0, -42.9, -10.4] }
+      - { part: "3816", colour: White, turn: [0, 90, 0], move: [0, -30.9, -10.4] }
+      - { part: "3817", colour: White, turn: [0, 90, 0], move: [0, -30.9, -10.4] }
   sheet-of-paper:
     name: "Sheet of paper"
     use: none

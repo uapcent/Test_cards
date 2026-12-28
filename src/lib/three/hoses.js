@@ -14,8 +14,10 @@ const ROUND = THREE.MathUtils.degToRad(68);
 const TURN_STEPS = 6;
 const DOWN = new THREE.Vector3(0, -1, 0);
 // a stiff one does not hang: it bows outwards halfway, and goes on straight for about this far at both ends. So does one
-// that loops, but it also bows the way it leaves the thing, though never down, or it would go through the floor
+// that loops, but it also bows the way it leaves the thing, though never down, or it would go through the floor. A
+// springy one makes a round loop, the way it leaves both ends: it bulges this much of how far it goes out, on either side
 const STRAIGHT_ON = 0.5;
+const BULGE = 0.9;
 
 const matrix = new THREE.Matrix4();
 const spot = new THREE.Vector3();
@@ -37,11 +39,16 @@ const middle = Array.from({ length: DRAWN + 1 }, () => new THREE.Vector3());
 // how much each of the five pulls at every place: a Bézier curve
 const SHARES = middle.map((_, at) => [1, 4, 6, 4, 1].map((many, k) => many * (1 - at / DRAWN) ** (4 - k) * (at / DRAWN) ** k));
 const level = new THREE.Vector3();
-function drawCurve(a, awayA, b, awayB, long, { stiff, loops }) {
+const apart = new THREE.Vector3();
+function drawCurve(a, awayA, b, awayB, long, { stiff, loops, springy }) {
   const [first, second, third, fourth, last] = pulls;
   first.copy(a);
   last.copy(b);
   level.copy(awayA).setY(0).multiplyScalar(loops ? 1 : 0);
+  // across the loop, from one end to the other
+  way.copy(awayA).add(awayB).normalize();
+  apart.subVectors(a, b);
+  apart.addScaledVector(way, -apart.dot(way)).normalize().multiplyScalar(springy ? BULGE : 0);
   // the steeper it goes down, the sooner it turns away from the floor
   const ahead = STRAIGHT_ON * (loops ? 1 + Math.min(0, awayA.y) * 0.7 : 1);
   const draw = pull => {
@@ -51,9 +58,9 @@ function drawCurve(a, awayA, b, awayB, long, { stiff, loops }) {
       fourth.copy(b).addScaledVector(awayB, STRAIGHT_ON);
     } else {
       // the same curve as one with four, of which the two in the middle are pulled out
-      second.copy(a).addScaledVector(awayA, pull * 0.75);
+      second.copy(a).addScaledVector(awayA, pull * 0.75).addScaledVector(apart, pull);
       third.lerpVectors(a, b, 0.5).addScaledVector(awayA, pull / 2).addScaledVector(awayB, pull / 2);
-      fourth.copy(b).addScaledVector(awayB, pull * 0.75);
+      fourth.copy(b).addScaledVector(awayB, pull * 0.75).addScaledVector(apart, -pull);
     }
     let length = 0;
     middle.forEach((point, at) => {
@@ -73,8 +80,8 @@ function drawCurve(a, awayA, b, awayB, long, { stiff, loops }) {
 }
 
 // The middle of the whole hose, from the thing in the hand to the back
-function lineOf({ start, goesIn, handle, end, long, stiff, loops }) {
-  const round = stiff || loops ? 0 : ROUND;
+function lineOf({ start, goesIn, handle, end, long, stiff, loops, springy }) {
+  const round = stiff || loops || springy ? 0 : ROUND;
   const a = new THREE.Vector3().setFromMatrixPosition(start);
   const awayA = new THREE.Vector3().setFromMatrixColumn(start, 1).normalize();
   const b = new THREE.Vector3().setFromMatrixPosition(goesIn);
@@ -86,7 +93,7 @@ function lineOf({ start, goesIn, handle, end, long, stiff, loops }) {
   });
   const hanging = awayB.clone().multiplyScalar(Math.cos(round)).addScaledVector(DOWN, Math.sin(round));
   const from = a.clone().addScaledVector(awayA, handle);
-  drawCurve(from, awayA, turn[TURN_STEPS], hanging, long - handle - end - TURN * round, { stiff, loops });
+  drawCurve(from, awayA, turn[TURN_STEPS], hanging, long - handle - end - TURN * round, { stiff, loops, springy });
   return [a, ...middle, ...turn.slice(0, -1).reverse(), b];
 }
 
@@ -157,8 +164,8 @@ export function connectHoses(torso, things) {
     mesh.castShadow = mesh.receiveShadow = true;
     torso.add(mesh);
     from.updateMatrix();
-    const { long, handle, end, stiff, loops } = from.userData;
-    hoses.push({ torso, thing, own: from.matrix.clone(), goesIn, mesh, straight, facing, long, handle, end, stiff, loops, start: new THREE.Matrix4() });
+    const { long, handle, end, stiff, loops, springy } = from.userData;
+    hoses.push({ torso, thing, own: from.matrix.clone(), goesIn, mesh, straight, facing, long, handle, end, stiff, loops, springy, start: new THREE.Matrix4() });
   }
   hoses.forEach(bend);
   return hoses;

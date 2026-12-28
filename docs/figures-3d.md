@@ -261,7 +261,8 @@ gets to see it: in the creator, his guns without his bottles have no hoses. M-Tr
 straight piece; it is `stiff`, so it bows outwards instead of hanging down. So are the two of Agent Chase's jetpack (`agt004`), which come up
 out of his back: LDraw's own ribbed hose has 20,000 triangles, too many to bend for every pose, so we drew a lighter one (`73590hose`).
 Peter Venkman's (`dim016`) leaves the back of his wand, which he holds low, and would hang through the floor. It has `loops`: it goes round
-behind him and to the side, never down.
+behind him and to the side, never down. The one of Mr. Freeze with the ice gun pack (`sh0621`) is `springy`: a round loop between the
+tube on his gun and the one on his pack. It has `back`, since its thin end is the one in the gun.
 
 ## Heads with two faces
 

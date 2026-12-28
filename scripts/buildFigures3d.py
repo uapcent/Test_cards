@@ -1867,12 +1867,16 @@ def hose(figure, glb, entry, load):
     if entry["part"] == hoses.WHIP:
         corners, long = hoses.straight(corners)
         handle, end = hoses.HANDLE, hoses.END_LONG
+        if entry.get("back"):
+            # turned round: its thin end is at the thing, and its handle at the back
+            corners = corners * [1, -1, -1] - [0, long, 0]
+            handle, end = end, handle
         for level in np.arange(handle + hoses.STEP, long - end, hoses.STEP):
             corners, colours = cut_level(corners, colours, -level)
     else:
         # drawn by us, straight up from 0 already and in short pieces
         long, handle, end = -corners[..., 1].min(), entry["handle"], entry["end"]
-    extras = {"long": round(long * SCALE, 4), "handle": round(handle * SCALE, 4), "end": round(end * SCALE, 4), **{how: True for how in ("stiff", "loops") if entry.get(how)}}
+    extras = {"long": round(long * SCALE, 4), "handle": round(handle * SCALE, 4), "end": round(end * SCALE, 4), **{how: True for how in ("stiff", "loops", "springy") if entry.get(how)}}
     node = {"name": "hose", **where(placing(entry)), "extras": extras}
     figure.mesh(glb, node, [(corners @ FLIP * SCALE, smooth_normals(corners) @ FLIP, colours, np.full(len(corners), -1), None, [])])
     return node

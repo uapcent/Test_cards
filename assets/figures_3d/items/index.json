@@ -210,6 +210,7 @@
 "wand":{"name":"Wand","use":"magic","notes":[],"authors":["James Jessiman","Magnus Forsberg","Mark Kennedy","Paul Easter","Willy Tschager"]},
 "web":{"name":"Web","use":"magic","notes":[],"authors":["Alex Taylor","James Jessiman","Philippe Hurbain"]},
 "whip":{"name":"Whip","use":"heavy","notes":[],"authors":["Alex Taylor","Christian Neumann","Donald Sutter","James Jessiman","Mark Kennedy","Philippe Hurbain","Willy Tschager"]},
+"white-pants":{"name":"White pants","use":"none","notes":[],"authors":["Alex Taylor","Chris Dee","Donald Sutter","James Jessiman","Magnus Forsberg","Mark Kennedy","Max Martin Richter","Philippe Hurbain","Steffen","Steve Bliss","Willy Tschager"]},
 "white-spear-with-copper-tip":{"name":"White spear with copper tip","use":"polearm","notes":[],"authors":["Alex Taylor","Donald Sutter","El'dar Ismagilov","James Jessiman","Mark Kennedy","Philippe Hurbain"]},
 "white-staff-with-green-rock":{"name":"White staff with a green rock on top","use":"polearm","notes":[],"authors":["Alex Taylor","El'dar Ismagilov","James Jessiman","Magnus Forsberg","Michael Heidemann","Orion Pobursky","Rolf Osterthun"]},
 "wrench":{"name":"Wrench","use":"heavy","notes":[],"authors":["James Jessiman","John Van Zwieten"]},
