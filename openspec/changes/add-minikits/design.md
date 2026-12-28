@@ -109,12 +109,13 @@ trying a model; to correct it, name the groups and run it again.
 
 The game has two moments, and a pack has room for both: you find the canister in the level, and the model is put together at the end.
 
-1. **The canister comes out of the bag first**, where the sticker was: large, turning, with the count under it. A press goes on to the cards.
-2. The cards, worst to best, and the unlock show, as today.
-3. **Then the minikit show**: 2.9 s, or about 6 with the burst. The buttons for the next pack come after it, with *See the minikit*.
+1. The cards, worst to best. The wrapper waits under them.
+2. **Then the wrapper throws out the canister**, in the look of the pack's theme: large, turning, with the count under it. At first it came
+   before the cards. A pack with a Legendary or Gold card throws out the pieces of that figure instead, and has no canister.
+3. The unlock show, as today, and **then the minikit show**: 2.9 s, or about 6 with the burst. The buttons for the next pack come after it, with *See the minikit*.
 
 The best card keeps its place at the end of the cards. A press skips the show to its end, and *Reveal all* goes straight to the unlock.
-A pack of any size has one canister. *Lucky* keeps its 10 cards; the presets that follow *Normal* get 6.
+A pack of any size has at most one canister. *Lucky* keeps its 10 cards; the presets that follow *Normal* get 6.
 
 **The tenth pack does not build the whole model**, only its last group, and then it bursts. That is what the game does. The whole build is in the gallery, one press away.
 
@@ -160,12 +161,12 @@ middle of the row runs its engine; the published site has no sound for either. T
 ## Risks
 
 - **It may not feel like the game.** The times are known, but not how far a group starts from its place on the screen, how bright it all is, or what the canister looks like. Group 1 comes first for that reason.
-- **It adds up.** Every pack gets 3 s longer. If that is too much by the tenth, the canister of the start can go.
+- **It adds up.** Every pack gets 3 s longer. If that is too much by the tenth, the canister's own show can go.
 - **Few kits.** With only the DeLorean, ten packs finish everything there is. That is fine for finding out if it is fun, and the next ones are only models.
 - **Large models.** A detailed car can have several hundred bricks. 30 to 70 is enough at this size, and the script warns above 150.
 - **Large pushes fail.** One commit for each kit.
 
 ## Open questions
 
-1. What does the canister look like? We draw our own, from the video.
+1. ~~What does the canister look like?~~ One for each theme, built in Stud.io: Marvel, Batman, Star Wars and a ship in a bottle.
 2. Which kits come after the DeLorean? Suggested: Ecto-1 (you have 71228), Samurai Mech (9448) and X-wing (9493), so that three more themes have one.

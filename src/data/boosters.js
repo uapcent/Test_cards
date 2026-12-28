@@ -36,5 +36,10 @@ export const shelf = [...boosters, MIXED];
 // knows the cards
 for (const booster of shelf) booster.title = cardConfig.boosters?.[booster.key]?.title ?? booster.name;
 
+// The canister that comes out of each: the name of a model in assets/figures_3d/canisters/
+const ANY_CANISTER = "star-wars";
+for (const booster of shelf) booster.canister = cardConfig.boosters?.[booster.key]?.canister ?? ANY_CANISTER;
+
 const byTheme = new Map(boosters.flatMap(booster => booster.themes.map(key => [key, booster])));
 export const boosterOfTheme = key => byTheme.get(key);
+export const canisterOfTheme = key => boosterOfTheme(key)?.canister ?? ANY_CANISTER;

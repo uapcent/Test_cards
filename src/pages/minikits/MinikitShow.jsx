@@ -10,9 +10,10 @@ import styles from "./minikits.module.css";
 // The minikit screen at the end of a level: the model comes down with the groups it had, and the new ones are put on.
 // A press or a key takes it to its end. It is shown over the whole page after a pack, with what to do next as
 // `children`, or with `inPlace` where it stands, in the gallery.
+//   canister  which one the pieces came in
 //   bricks  how many gold bricks there are with this one, and `of` how many there can be
 //   onEnd   it is over, or was skipped
-export default function MinikitShow({ kit, had, added, bricks, of, inPlace, onEnd, children }) {
+export default function MinikitShow({ kit, canister: which, had, added, bricks, of, inPlace, onEnd, children }) {
   const full = finishes(had, added);
   const [calm] = useState(prefersReducedMotion);
   const canvas = useRef(null);
@@ -96,7 +97,7 @@ export default function MinikitShow({ kit, had, added, bricks, of, inPlace, onEn
       {!flat && <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />}
       <h2 className={styles.title}>Minikit</h2>
       <p className={`${styles.counter}${flat && !brick ? ` ${styles.counterAlone}` : ""}`}>
-        <span ref={canister}><Canister size={flat && !brick ? 140 : 72} /></span>
+        <span ref={canister}><Canister of={which} size={flat && !brick ? 160 : 92} /></span>
         <b ref={counter} aria-live="polite">{count}/{GROUPS}</b>
       </p>
       {brick && (

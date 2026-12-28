@@ -71,18 +71,23 @@ shared_booster:
 # What is printed on each booster: a title, and the characters who star on it, by BrickLink
 # ID: the one in front, then the two behind. One that is not in the collection is replaced by
 # the booster's best card. `shared` is the booster above and `mixed` the one with every theme.
+# `canister` is what the piece of a minikit comes in, by the name of its list in scripts/canister-builds/
+# (`npm run canisters`). Without one it is the one of Star Wars.
 boosters:
   marvel:
     title: Heroes Assemble
+    canister: marvel
     stars: [sh0038, sh0177, sh0164]
   dc:
     title: Gotham Nights
+    canister: batman
     stars: [sh0151, sh0353, sh0456]
   ninjago:
     title: Masters of Spinjitzu
     stars: [njo0123, njo0121, njo0210]
   star-wars:
     title: Dark Side Rising
+    canister: star-wars
     stars: [sw1273, sw1262, sw0707]
   lord-of-the-rings:
     title: The Long Road
@@ -98,6 +103,7 @@ boosters:
     stars: [cty0356, tlm094, pi148]
   shared:
     title: Lost Treasures
+    canister: pirate-bottle
     stars: [op016, dim036, cas514]
   mixed:
     title: Lucky Dip

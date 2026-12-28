@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FigureCredits from "../../components/FigureCredits.jsx";
 import FigureSheet from "../../components/FigureSheet.jsx";
 import { Button, KeyHints, PageHeader, ThemeTabs } from "../../components/ui/ui.jsx";
+import { canisterOfTheme } from "../../data/boosters.js";
 import { themes } from "../../data/collection.js";
 import { minikits } from "../../data/minikits.js";
 import { prefersReducedMotion, useMediaQuery } from "../../lib/hooks.js";
@@ -140,11 +141,11 @@ export default function MinikitsPage() {
 
       <section ref={stage} className={styles.stage} aria-label={kit.name}>
         {watching ? (
-          <MinikitShow key={kit.id} kit={kit} had={0} added={have} bricks={bricks} of={minikits.length} inPlace onEnd={() => setWatching(false)} />
+          <MinikitShow key={kit.id} kit={kit} canister={canisterOfTheme(kit.theme)} had={0} added={have} bricks={bricks} of={minikits.length} inPlace onEnd={() => setWatching(false)} />
         ) : (
           <>
             {flat ? (
-              <span className={styles.still}>{finished ? <img src={`${ICONS}${kit.id}.webp`} alt="" /> : <Canister size={150} />}</span>
+              <span className={styles.still}>{finished ? <img src={`${ICONS}${kit.id}.webp`} alt="" /> : <Canister of={canisterOfTheme(kit.theme)} size={170} />}</span>
             ) : (
               <KitRow kits={row} move={move} places={places} held={held} onFail={() => setFlat(true)} />
             )}
@@ -152,7 +153,7 @@ export default function MinikitsPage() {
               {finished ? (
                 <b>{kit.name}</b>
               ) : (
-                <b className={styles.count}><Canister size={44} /> {have}/{GROUPS}</b>
+                <b className={styles.count}><Canister of={canisterOfTheme(kit.theme)} size={54} /> {have}/{GROUPS}</b>
               )}
               <span>{finished ? kit.themeName : `${kit.name} · ${kit.themeName}`}</span>
             </div>

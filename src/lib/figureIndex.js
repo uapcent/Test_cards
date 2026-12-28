@@ -32,6 +32,11 @@ let minikits = null;
 
 export const loadMinikitIndex = () => (minikits ??= loadPlain("minikits"));
 
+// And for the canisters their pieces come in, from the last `npm run canisters`
+let canisters = null;
+
+export const loadCanisterIndex = () => (canisters ??= loadPlain("canisters"));
+
 // After models were built again
 export function readFigureIndexAgain() {
   index = items = null;

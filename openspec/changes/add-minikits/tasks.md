@@ -51,7 +51,7 @@ open, the kit that left the row was gone at once, an unfinished one covered its 
 - [x] 6.1 Six cards and no sticker: `packs.js`, the settings, the text on the pack, the bench in `docs/prototypes/unlock/`
 - [x] 6.2 Show the sticker filter in the album only to who has some
 - [x] 6.3 Save the canister in `openPack`, and keep it out of the gallery until its show has played
-- [x] 6.4 Bring the canister out of the bag first, and play the show after the unlock
+- [x] 6.4 Throw the canister out after the last card, in the look of the pack, unless there was a figure to build; and play the show after the unlock
 - [x] 6.5 Clear the minikits with *Start over*
 - [x] 6.6 Test 1,000 packs: six cards, no sticker, and a kit finished every ten
 - [x] 6.7 Check: an album saved before with stickers in it, a tab closed halfway, *Reveal all*, a pack of 100, and every kit finished

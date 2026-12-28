@@ -217,10 +217,18 @@ closing the tab halfway loses nothing. Filling half the roster takes about 52 pa
 it about 400. The album and the roster leave out the cards still face down, so
 they do not give a pack away. "Start over" is at the end of the settings, asks twice, and clears the minikits too.
 
-**Six cards and a canister.** Next to the cards every pack has a canister with a piece of a
-[minikit](#packs-minikits), as long as there is one to build. It comes out of the bag first and says which piece it is.
-The piece is put on after the unlock, so a pack ends with the model growing. *Reveal all* skips the
-canister and the cards, but not those two shows, which a press skips. A pack of 100 cards still has one canister.
+**Six cards and something to build.** That is either a figure, which is one of the cards (Legendary or Gold), or, in a pack
+without one, a canister with a piece of a [minikit](#packs-minikits), as long as there is one to build. About one pack in five
+has a figure, so a minikit takes about 13 packs. The canister comes last and says which piece it is; the piece is put on
+after the unlock, so a pack ends with the model growing. *Reveal all* skips the canister and the cards, but not those
+two shows, which a press skips. A pack of 100 cards still has at most one canister.
+
+**The canister is that of the pack**, not of the minikit in it: Marvel, Batman and Star Wars have their own, Odds & Ends has a
+ship in a bottle, and the others get the one of Star Wars (`canister` in `cards.yaml`).
+
+**The wrapper stays under the cards**, because what there is to build is still in it, and rattles after the last card if a canister
+is. Then it throws it out, as the foil bags do in *The LEGO Ninjago Movie Video Game*: it flies up, comes back upside down
+at the top, shakes over a blaze of light, and the pieces fall into place.
 
 **Rarity ladder.** Each tier is a template, an effect and a border:
 
@@ -315,8 +323,8 @@ then flash, shake and burst. Cards come worst to best, and a run of
 good pulls raises the chime's pitch. Reveal all skips ahead and plays only the best
 card's sound. Reduced motion turns off tilt, shake and the flash.
 
-**A Legendary is built before its card is turned.** As in the LEGO games, the pieces drop,
-bounce, and jump together from the feet to the hair, the camera closes in, and studs burst out
+**A Legendary is built before its card is turned.** The wrapper throws out its pieces, and they
+fall into place from the legs to the hair; the camera closes in, and studs burst out
 under the name; then the card turns over. It takes about seven seconds, and a click, Enter or
 Space skips it. Building it first keeps the surprise: the hair or helmet, which gives away who
 it is, comes last. A Gold card gets it too if its figure has a 3D model, and then the

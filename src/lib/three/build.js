@@ -44,13 +44,10 @@ function bounce(t) {
   return 0;
 }
 
-// Takes a figure that is not on the stage yet apart, and puts it together there.
-//   onDrop()                  a piece touches the floor
-//   onPlace(number, isLast)   a piece is pressed home
-//   onBuilt(actor)            the figure is whole, and an ordinary one on the stage from here on
-// Returns a function that stops it.
-export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
-  const { scene } = stage;
+// Takes a figure that is not on the stage yet apart there: { group, pieces, together }. The pieces are
+// { name, holder, size, home }, from the feet to the hair, each in a holder in the group that moves and turns about the
+// piece's own middle, and `home` is where that goes. together() makes it one figure again, not on the stage yet.
+export function takeApart({ scene }, figure) {
   scene.add(figure.root);
   figure.root.updateMatrixWorld(true);
 
@@ -77,6 +74,28 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
     return { name: node.name, holder, size, home: holder.position.clone() };
   });
   pieces.sort((a, b) => rankOf(a.name) - rankOf(b.name));
+
+  function together() {
+    // parents first
+    for (const { node, parent, position, quaternion } of homes) {
+      parent.add(node);
+      node.position.copy(position);
+      node.quaternion.copy(quaternion);
+      node.scale.setScalar(1);
+    }
+    scene.remove(group);
+  }
+  return { group, pieces, together };
+}
+
+// Puts a figure that is not on the stage yet together there, from pieces that drop on the floor.
+//   onDrop()                  a piece touches the floor
+//   onPlace(number, isLast)   a piece is pressed home
+//   onBuilt(actor)            the figure is whole, and an ordinary one on the stage from here on
+// Returns a function that stops it.
+export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
+  const { scene } = stage;
+  const { group, pieces, together } = takeApart(stage, figure);
 
   const pace = Math.min(1, MANY / pieces.length);
   let start = FIRST;
@@ -147,14 +166,7 @@ export function buildUp(stage, figure, { onDrop, onPlace, onBuilt }) {
   const spot = new THREE.Vector3();
 
   function whole() {
-    // parents first
-    for (const { node, parent, position, quaternion } of homes) {
-      parent.add(node);
-      node.position.copy(position);
-      node.quaternion.copy(quaternion);
-      node.scale.setScalar(1);
-    }
-    scene.remove(group);
+    together();
     studs = burst(scene);
     onBuilt?.(stage.add(figure));
   }

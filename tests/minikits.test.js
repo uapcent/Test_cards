@@ -7,6 +7,7 @@ import { load } from "js-yaml";
 import { loadThemes, localImageIds } from "../scripts/lib/collection.js";
 import { groupsOf } from "../scripts/lib/studio.js";
 import { AWARD, BURST, EACH, ENTER, GROUPS, GROW, HOLD, HOVER, KNOCK, SLIDE, cuesOf, lengthOf, nextOnRow, rowOf, seatOf, showAt } from "../src/lib/minikitShow.js";
+import { AWAY, FALL, FIRST, LEAVE, UP, bagAt, lightAt, startsOf } from "../src/lib/throwShow.js";
 import { buildingOf, countOf, isFinished, withPiece, withoutPiece } from "../src/lib/minikits.js";
 
 const root = path.join(import.meta.dirname, "..");
@@ -167,7 +168,7 @@ before(async () => {
 });
 after(() => server?.close());
 
-test("a thousand packs: six cards, no sticker, and a kit finished every ten", async () => {
+test("a thousand packs: six cards, no sticker, and a kit finished every ten canisters", async () => {
   const { DEFAULT_SETTINGS, rollPack } = await server.ssrLoadModule("/src/lib/packs.js");
   const { shelf } = await server.ssrLoadModule("/src/data/boosters.js");
   const { minikits } = await server.ssrLoadModule("/src/data/minikits.js");
@@ -184,14 +185,60 @@ test("a thousand packs: six cards, no sticker, and a kit finished every ten", as
   }
 });
 
-test("opening a pack saves one canister, whatever its size, and starting over clears it", async () => {
+test("a pack has a canister or a figure to build, never both, and starting over clears the pieces", async () => {
   const packs = await server.ssrLoadModule("/src/lib/packStore.js");
   const { addPiece } = await server.ssrLoadModule("/src/lib/minikitStore.js");
-  packs.updateSettings({ size: 100 });
+  const only = tier => ({ common: 0, rare: 0, epic: 0, legendary: 0, gold: 0, [tier]: 100 });
+  // whatever its size
+  packs.updateSettings({ size: 100, guarantee: false, odds: only("common") });
   packs.openPack();
   assert.equal(addPiece().had, 1);
+  for (const tier of ["legendary", "gold"]) {
+    packs.updateSettings({ size: 1, odds: only(tier) });
+    packs.openPack();
+  }
+  assert.equal(addPiece().had, 2);
   packs.startOver();
   assert.equal(addPiece().had, 0);
+});
+
+test("every pack has a canister with a model and a picture", async () => {
+  const { shelf } = await server.ssrLoadModule("/src/data/boosters.js");
+  const folder = path.join(root, "assets/figures_3d/canisters");
+  const index = JSON.parse(fs.readFileSync(path.join(folder, "index.json"), "utf8"));
+  for (const { key, canister } of shelf) {
+    assert.ok(index[canister], `${key}: there is no canister ${canister}: npm run canisters`);
+    assert.ok([".glb", ".glb.gz"].some(ending => fs.existsSync(path.join(folder, canister + ending))), `${canister} has a model`);
+    assert.ok(fs.existsSync(path.join(folder, `${canister}.webp`)), `${canister} has a picture`);
+  }
+});
+
+// ---------- the pack throwing it out ----------
+
+test("a pack flies up, comes back upside down, and leaves once it is empty", () => {
+  assert.deepEqual([bagAt(0).up, bagAt(0).seen], [0, 0]);
+  assert.deepEqual([bagAt(UP + AWAY).up, bagAt(UP + AWAY).seen], [1, 0]);
+  // it stays for as long as the model takes to load
+  for (let t = FIRST; t < 30; t += 0.05) assert.ok(bagAt(t).seen > 0.7);
+  const emptied = 5;
+  assert.ok(bagAt(emptied, emptied).seen > 0.7);
+  assert.equal(bagAt(emptied + FALL + LEAVE, emptied).seen, 0);
+});
+
+test("the pieces come one after another, and many of them take no longer than a few seconds", () => {
+  for (const count of [1, 5, 13, 300]) {
+    const starts = startsOf(count);
+    assert.equal(starts.length, count);
+    assert.equal(starts[0], FIRST);
+    assert.ok(starts.every((at, index) => index === 0 || at > starts[index - 1]));
+    assert.ok(starts.at(-1) - FIRST < 3);
+  }
+});
+
+test("the light is up when the first piece falls, and out after the last", () => {
+  assert.equal(lightAt(UP), 0);
+  assert.equal(lightAt(FIRST), 1);
+  assert.equal(lightAt(6, 5), 0);
 });
 
 // ---------- the kits of the site ----------

@@ -103,7 +103,8 @@ the unlock show, the roster and the album. Still open:
 Built: the canister in the packs, the show, the gallery and `npm run minikits`. The plan is in
 [openspec/changes/add-minikits/](../openspec/changes/add-minikits/tasks.md). Still open:
 
-- **There are 37 kits:** the DeLorean, and the 36 of *LEGO Star Wars: The Complete Saga*, so 370 packs finish everything there is.
+- **There are 37 kits:** the DeLorean, and the 36 of *LEGO Star Wars: The Complete Saga*, so about 460 packs finish everything there is.
+- **Canisters:** Ninjago, Harry Potter, The Lord of the Rings, D&D, LEGO City and the mixed pack still have the one of Star Wars.
 - **What the Star Wars ones lack:** the Gungan Bongo's hook is the nearest LDraw has, a grappling hook, and nothing that is printed on a brick in the game is there.
 - **Compare it with the game**, side by side with the video, and tune the sounds by ear. The times come from the game's files, but
   how far a group starts from its place and the sizes are guesses.

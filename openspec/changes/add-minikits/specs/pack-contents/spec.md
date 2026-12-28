@@ -14,14 +14,18 @@ An ordinary pack SHALL have six cards and no sticker.
 - **THEN** it has six cards, worst to best, and can unlock six characters
 
 ### Requirement: One canister
-Every pack SHALL have one canister, for the next group of the minikit being built. It SHALL come out before the cards, and the group SHALL be put on after the characters were unlocked.
+A pack without a Legendary or Gold card SHALL have one canister, for the next group of the minikit being built. It SHALL come out after the cards, look like the theme of the pack, and the group SHALL be put on after the characters were unlocked.
+
+#### Scenario: A figure to build
+- **WHEN** a pack has a Legendary or Gold card
+- **THEN** it throws out the pieces of that figure, and has no canister
 
 #### Scenario: Ten packs
-- **WHEN** the visitor opens ten packs of any theme without changing the minikit
+- **WHEN** the visitor opens ten packs with a canister, of any theme, without changing the minikit
 - **THEN** a minikit that had no pieces is finished
 
 #### Scenario: Large pack
-- **WHEN** the pack has 100 cards
+- **WHEN** the pack has 100 cards, none of them Legendary or Gold
 - **THEN** it has one canister
 
 #### Scenario: Reveal all

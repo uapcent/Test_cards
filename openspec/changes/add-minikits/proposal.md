@@ -15,7 +15,7 @@ edges of the next. To try it, run `npm run dev` and open
 ## What Changes
 
 - **Minikits**: small models built from bricks in Stud.io, each in **exactly ten groups of pieces**. One canister is one group.
-- **Every pack holds a canister** of the minikit you are building, so ten packs finish one. You choose which one that is.
+- **Every pack without a figure to build holds a canister** of the minikit you are building, so about 13 packs finish one. You choose which one that is.
 - **The sticker goes, and a pack has 6 cards instead of 5.** Stickers already pulled stay in the album, and who they unlocked stays unlocked.
 - **The build is that of *LEGO Star Wars: The Complete Saga***, to its timings: the model comes down turning, the new group appears beside it, slides in and
   knocks it, and the count goes up. The tenth makes it burst into studs.

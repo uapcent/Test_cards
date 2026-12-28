@@ -11,13 +11,13 @@ const HOLD = 90;
 const RISE = 720;
 const DROP = 520;
 
-// The cards coming out of the torn pack. The page draws the two halves of the open bag with
-// the deck between them (`stage`, `deck`, `back` and `front` go on those elements); this puts
-// the bag where the sealed pack was, slides the deck up out of it, and drops the bag while
-// the deck grows into its place. `from` is null when there is nothing to play.
+// The cards coming out of the torn pack. The page draws the two halves of the open bag under
+// the deck (`deck`, `back` and `front` go on those elements); this starts with
+// the bag where the sealed pack was, slides the deck up out of it, and then both go to their
+// places, the bag to wait under the cards. `from` is null when there is nothing to play.
 export function useEmerge(from) {
   const [playing, setPlaying] = useState(Boolean(from) && !prefersReducedMotion());
-  const refs = { stage: useRef(null), deck: useRef(null), back: useRef(null), front: useRef(null) };
+  const refs = { deck: useRef(null), back: useRef(null), front: useRef(null) };
   const sequence = useRef(null);
 
   // before the first paint, so that the pack never jumps
@@ -25,14 +25,10 @@ export function useEmerge(from) {
     if (!playing) return;
     const seq = new Sequence();
     sequence.current = seq;
-    const stage = refs.stage.current.getBoundingClientRect();
     const deck = refs.deck.current.getBoundingClientRect();
     const halves = [refs.back.current, refs.front.current];
-    for (const half of halves) {
-      half.style.width = `${from.width}px`;
-      half.style.left = `${from.left - stage.left}px`;
-      half.style.top = `${from.top - stage.top}px`;
-    }
+    const rest = refs.front.current.getBoundingClientRect();
+    const sealed = `translate(${from.left - rest.left}px, ${from.top - rest.top}px) scale(${from.width / rest.width})`;
 
     const scale = (from.width * INSIDE) / deck.width;
     const height = deck.height * scale;
@@ -49,13 +45,14 @@ export function useEmerge(from) {
 
     (async () => {
       animate(refs.deck.current, [{ transform: hidden }, { transform: hidden }], { duration: 1 });
+      halves.forEach(half => animate(half, [{ transform: sealed }, { transform: sealed }], { duration: 1 }));
       await seq.wait(HOLD);
       if (seq.cancelled) return;
       playCardsOut();
       animate(refs.deck.current, [{ transform: hidden }, { transform: out }], { duration: RISE, easing: "cubic-bezier(0.3, 0, 0.15, 1)" });
       await seq.wait(RISE);
       if (seq.cancelled) return;
-      halves.forEach(half => animate(half, [{ transform: "none", opacity: 1 }, { transform: "translateY(70vh) rotate(5deg)", opacity: 0 }], { duration: DROP, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" }));
+      halves.forEach(half => animate(half, [{ transform: sealed }, { transform: "none" }], { duration: DROP, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }));
       animate(refs.deck.current, [{ transform: out }, { transform: "none" }], { duration: DROP, easing: "cubic-bezier(0.3, 1.25, 0.5, 1)" });
       await seq.wait(DROP);
       if (seq.cancelled) return;

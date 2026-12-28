@@ -13,6 +13,9 @@ export const TIER_INFO = {
   sticker: { label: "Die-cut", layout: "sticker", finish: "none", border: "white", color: "#f4f1e8" }
 };
 
+// The special ones: their figure is thrown out of the pack in pieces and built, before its card is turned over
+export const isBuilt = tier => tier === "legendary" || tier === "gold";
+
 // Where a tier stands on the ladder, for sorting and comparing. A sticker is not on
 // it, so it comes out below everything.
 export const tierRank = tier => TIERS.indexOf(tier);

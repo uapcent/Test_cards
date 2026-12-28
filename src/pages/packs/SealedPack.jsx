@@ -29,7 +29,7 @@ export default function SealedPack({ booster, contents, onOpen = openPack }) {
     playRip();
     const open = () => {
       const { left, top, width } = root.current.getBoundingClientRect();
-      onOpen({ left, top, width });
+      onOpen({ left, top, width }, contents);
     };
     if (prefersReducedMotion()) return open();
     tearTo(1);

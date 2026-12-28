@@ -64,10 +64,8 @@
 .picture b { color: var(--minikit); font: 700 var(--t-5) var(--display); }
 
 /* ---------- a canister ---------- */
-.canister { display: block; overflow: visible; animation: tilt 3.2s ease-in-out infinite alternate; }
-.pieces { animation: round 4s linear infinite; }
+.canister { display: block; object-fit: contain; animation: tilt 3.2s ease-in-out infinite alternate; }
 @keyframes tilt { from { rotate: -10deg; } to { rotate: 10deg; } }
-@keyframes round { from { transform: translateX(-44px); } to { transform: none; } }
 
 /* ---------- the show ---------- */
 .show { cursor: pointer; background: radial-gradient(90% 90% at 50% 35%, #26324a, #0b0d13); }
@@ -105,5 +103,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .canister, .pieces, .name, .award, .next, .playing .title, .playing .counter, .overAll { animation: none; }
+  .canister, .name, .award, .next, .playing .title, .playing .counter, .overAll { animation: none; }
 }

@@ -157,7 +157,7 @@ The minikits know nothing of the packs. `addPiece()` in `src/lib/minikitStore.js
 in `src/lib/minikitShow.js`. Both are plain JS, which the tests run.
 
 **The packs are a folder**, `src/pages/packs/`: a file for each of the three pages, and for the
-sealed pack, the pack being opened, the build of a legendary figure, the settings and the confetti, with `packs.css` beside
+sealed pack, the pack being opened, what it throws out (`ThrowShow.jsx`, for a figure to build and for a canister), the settings and the confetti, with `packs.css` beside
 them. The unlock show is in `unlock/`: `UnlockShow.jsx` plays it, `lib/sequence.js` runs its
 waits and animations so that they can all be skipped at once. `collection.js` exports a flat `variants` list, which
 this page and Versus both use, since both work one picture at a time.

@@ -1,5 +1,6 @@
 import { MIXED, boosters, shelf } from "../data/boosters.js";
 import { cardsById } from "../data/cardPool.js";
+import { isBuilt } from "../data/tiers.js";
 import { addPiece, forgetMinikits } from "./minikitStore.js";
 import { DEFAULT_SETTINGS, rollPack } from "./packs.js";
 import { createStore } from "./store.js";
@@ -31,16 +32,19 @@ const keyOf = ({ card, tier }) => `${card.id}|${tier}`;
 
 // The cards and the piece of a minikit are saved here, before any is shown, so closing the tab halfway loses
 // nothing. `from` is where the torn pack is on the screen, for the cards to come out of it.
+// A pack has either a figure to build, which is one of its cards, or a canister.
 // `canister` is the piece, { id, had, found, built }: found once it was seen coming out of the pack, and built once it
-// was put on. Null if there is nothing left to build.
-export function openPack(from = null) {
-  const piece = addPiece();
+// was put on. Null if there is a figure to build, or no minikit left.
+// `printed` is what the wrapper says is in it: it was written before anyone knew what that is
+export function openPack(from = null, printed = "") {
+  const { settings, booster } = store.get();
+  const cards = rollPack(settings, boosterByKey(booster));
+  const piece = cards.some(({ tier }) => isBuilt(tier)) ? null : addPiece();
   const canister = piece && { ...piece, found: false, built: false };
-  store.set(({ settings, booster, counts, packsOpened }) => {
-    const cards = rollPack(settings, boosterByKey(booster));
+  store.set(({ counts, packsOpened }) => {
     const next = { ...counts };
     for (const item of cards) next[keyOf(item)] = (next[keyOf(item)] ?? 0) + 1;
-    return { pack: { cards, canister, revealed: 0, from, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
+    return { pack: { cards, canister, printed, revealed: 0, from, before: unlockedFrom(counts) }, counts: next, packsOpened: packsOpened + 1 };
   });
 }
 

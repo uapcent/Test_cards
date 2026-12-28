@@ -1,0 +1,63 @@
+// The canister with a piece of a minikit in it, made by `npm run canisters`: it falls out of a pack, and then hangs in
+// the air and turns, as in the games.
+import * as THREE from "three";
+import { loadModel } from "./figures.js";
+import { thingToPour } from "./pour.js";
+
+// how large it is from corner to corner, where a minifigure is 4 high
+const SIZE = 4.6;
+// Its middle hangs this high, clear of the words below, and gets there in so many seconds. A bottle on its side has further to go
+const HANGS = 2.5;
+const RISE = 0.9;
+// once round, in seconds, as in the games
+const ROUND = 4;
+// How much of its glass shows, where there is something behind it to see: a wall is several layers thick, and at the half
+// that is right for a lamp the ship would be lost in white
+const GLASS = { "pirate-bottle": 0.2 };
+const LEANS = THREE.MathUtils.degToRad(9);
+
+const ease = t => t * t * (3 - 2 * t);
+
+// Around its own middle, standing on y = 0
+export async function createCanister(name) {
+  const model = await loadModel(`canisters/${name}`);
+  model.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const scale = SIZE / size.length();
+  const middle = box.getCenter(new THREE.Vector3());
+  model.position.sub(middle).multiplyScalar(scale);
+  model.scale.multiplyScalar(scale);
+  model.traverse(node => {
+    if (!node.isMesh) return;
+    node.castShadow = !node.material.transparent;
+    // what is inside a bottle is drawn before the glass
+    if (!node.material.transparent) return;
+    node.material.depthWrite = false;
+    if (GLASS[name]) Object.assign(node.material, { opacity: GLASS[name], side: THREE.FrontSide });
+  });
+  const canister = new THREE.Group();
+  canister.add(model);
+  canister.position.y = (size.y * scale) / 2;
+  return canister;
+}
+
+// As pour.js wants it. What it gives to onBuilt() makes it hang and turn on that stage
+export function canisterToPour(stage, canister) {
+  const start = canister.position.y;
+  return {
+    ...thingToPour(stage, canister),
+    whole: () => () => {
+      let began = null;
+      stage.onFrame((camera, seconds) => {
+        began ??= seconds;
+        const since = seconds - began;
+        const up = ease(Math.min(1, since / RISE));
+        canister.position.y = start + up * (HANGS - start + 0.08 * Math.sin(since * 1.7));
+        // from still to its pace, without a jerk
+        canister.rotation.y = ((since < RISE ? (since * since) / (2 * RISE) : since - RISE / 2) / ROUND) * Math.PI * 2;
+        canister.rotation.x = LEANS * up;
+      });
+    }
+  };
+}
