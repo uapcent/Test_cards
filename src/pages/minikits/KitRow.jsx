@@ -24,7 +24,7 @@ export default function KitRow({ kits, move, places, held, onFail }) {
     import("../../lib/three/minikits.js")
       .then(({ createRow }) => {
         if (left) return;
-        row.current = createRow(canvas.current, { calm: prefersReducedMotion(), onStep: step => play("land", { step }), onLost: () => onFail() });
+        row.current = createRow(canvas.current, { calm: prefersReducedMotion(), onStep: step => play("form", { step }), onLost: () => onFail() });
         show(0);
       })
       .catch(() => !left && onFail());

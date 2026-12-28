@@ -9,7 +9,7 @@ open, the kit that left the row was gone at once, an unfinished one covered its 
 
 - [ ] 1.1 Find a level's end and the gallery in the video, and compare them with the prototype: how far a group starts from its place, how far the model gives way, sizes, light, what the canister looks like
 - [ ] 1.2 Correct `src/lib/minikitShow.js`, and the table in `design.md` where the video says something else
-- [ ] 1.3 Look up by ear which of the game's files are the effects in that table, and put them in `docs/prototypes/unlock/game-audio/`, which git ignores
+- [ ] 1.3 Check by ear the game's files for the effects in that table. They are in `docs/prototypes/unlock/game-audio/`, which git ignores, matched by name
 - [ ] 1.4 Check: the owner has watched both side by side and is happy with it
 
 ## 2. Build a minikit from a file

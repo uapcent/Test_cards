@@ -183,6 +183,10 @@ export const voices = {
     air(kit, t + 0.4, { from: 6000, to: 9500, length: 0.7, gain: 0.05, attack: 0.15, wet: 0.4 });
   }
 };
+// a group of a minikit lands, and one goes on or off while a kit is taken apart: the same click, but the game has another
+// recording for each
+voices.panel = voices.land;
+voices.form = voices.land;
 
 // how long after touching the slot the portrait is pressed home, in milliseconds
 export const PRESS = 100;
@@ -198,8 +202,11 @@ export const PRESS = 100;
 // same game for moments its own unlock does not have. The gains keep the video's balance
 // between effects and music.
 //
-// The three of the minikits that only have a voice, spring, unfinished and burst, go in here once their files are in that
-// folder and not before: if one is missing, none is played.
+// Those of the minikits are the ones the game itself uses, by the names in openspec/changes/add-minikits/design.md, except
+// the burst: its Explode1 is not in the packs, so another explosion stands in.
+//   files    one is picked at random
+//   fadeAt   cuts it short, in milliseconds
+//   also     another sound with it, [name, how many milliseconds later]
 const RECORDINGS = {
   appear: { files: ["CHAR_ICON_APP.WAV"], gain: 0.45 },
   launch: { files: ["CHAR_ICON_SLIDE.WAV"], gain: 0.4 },
@@ -208,6 +215,12 @@ const RECORDINGS = {
   slide: { files: ["WIPESCREEN.WAV"], gain: 0.3 },
   tap: { files: ["MENUNOENTRY.WAV"], gain: 0.25 },
   fanfare: { files: ["TRUEJEDI_100PC.WAV"], gain: 0.55 },
+  spring: { files: ["figures/JP_ANA_JUMP.WAV"], gain: 0.35 },
+  panel: { files: ["MK-PANEL.WAV"], gain: 0.32 },
+  form: { files: ["LEGOFORM1.WAV"], gain: 1.1, fadeAt: 350 },
+  unfinished: { files: ["TRUEJEDI_NOT.WAV"], gain: 0.45 },
+  burst: { files: ["EP3_1_EXPLOSIONM.WAV"], gain: 0.55, also: ["studs", 450] },
+  studs: { files: ["COINSLAND.WAV"], gain: 1.6 },
   // a button; it goes on ringing when the show it closes is silenced
   select: { files: ["MENUSELECT.WAV"], gain: 0.5, keep: true },
   // the game raises its roster in silence, under the music
@@ -253,7 +266,7 @@ async function readRecordings() {
   return buffers.size === names.length;
 }
 
-function playRecording({ files, gain, keep }, start, { pan = 0, fadeAt = null }) {
+function playRecording({ files, gain, keep, fadeAt: short = null }, start, { pan = 0, fadeAt = short }) {
   if (!files.length) return;
   const source = ctx.createBufferSource();
   source.buffer = buffers.get(files[Math.floor(Math.random() * files.length)]);
@@ -344,8 +357,10 @@ export function play(name, { at = 0, ...options } = {}) {
   const start = ctx.currentTime + 0.005 + at / 1000;
   const recording = RECORDINGS[name];
   // all or nothing, so real and made-up sounds never mix
-  if (recording && buffers.has(MUSIC) && recording.files.every(file => buffers.has(file))) playRecording(recording, start, options);
-  else voices[name]?.(target, start, options);
+  if (recording && buffers.has(MUSIC) && recording.files.every(file => buffers.has(file))) {
+    playRecording(recording, start, options);
+    if (recording.also) play(recording.also[0], { at: at + recording.also[1] });
+  } else voices[name]?.(target, start, options);
 }
 
 // Silences whatever is ringing or booked, for a skipped show. The music carries on.

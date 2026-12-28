@@ -187,11 +187,12 @@ does not look for it.
 
 In the same way, `src/lib/figureSound.js` makes the sounds of thrusters and lightsabers, of a figure being picked and of a blow
 in Versus and Battle, and under `npm run dev` hands them to `gameSounds.js`: figures then speak,
-and strike with the sound of the weapon in `data/held-items.yaml`. Who has which voice and which
-weapon sounds like what are the tables in that file. It reads `game-audio/figures/`, which needs
-every file those tables name, as `NAME.WAV`; if one is missing, all the figures keep the made-up
-sounds and the console says which. They come from the Character Voices, Weapons and Miscellaneous
-Sound Effects packs of The Complete Saga.
+strike with the sound of the weapon in `data/held-items.yaml`, and their lightsabers hum. The same file has the game's menu
+sounds, which take the place of some of those in `sound.js`, the canister of a minikit, and the engines of the minikits. Who has
+which voice, and what sounds like what, are the tables in it. It reads `game-audio/figures/`, which needs
+every file those tables name, as `NAME.WAV`; if one is missing, all of this keeps the made-up
+sounds, or none, and the console says which. They come from the Character Voices, Weapons, Vehicles and Miscellaneous
+Sound Effects packs of The Complete Saga. `src/lib/recordings.js` is the only way in: it is null in a build.
 
 **Full arts** in `assets/full_arts/<id>.png|webp` are found by `vite.config.js`,
 which lists the folder once and hands the names to the page as `__FULL_ARTS__`. A

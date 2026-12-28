@@ -93,7 +93,7 @@ test("a whole kit goes on one group after another, and its count never goes back
   }
   assert.equal(count, GROUPS);
   const cues = cuesOf(0, GROUPS);
-  assert.equal(cues.filter(({ sound }) => sound === "land").length, GROUPS);
+  assert.equal(cues.filter(({ sound }) => sound === "panel").length, GROUPS);
   assert.deepEqual(cues.map(({ at }) => at), cues.map(({ at }) => at).toSorted((a, b) => a - b));
   assert.equal(cues.at(-1).sound, "fanfare");
 });

@@ -153,8 +153,9 @@ The site makes its own in `unlockSound.js`, and the game's stay on the owner's c
 | Gold brick | `fanfare` |
 | The row moves | `slide` |
 
-The names in the first table are the game's own names for its effects. Which file each is has to be looked up by ear, as for the unlock.
-Since recordings are used all or none, none of these may be added to `RECORDINGS` until its file is in `game-audio/`.
+Under `npm run dev` the game's own play instead. Their files have the names in the first table, except `Explode1`, which is not in the
+packs: `EP3_1_EXPLOSIONM` and `COINSLAND` stand in for it. The canister shimmers when it comes out of a pack, and a finished kit in the
+middle of the row runs its engine; the published site has no sound for either. They were matched by name and not yet by ear.
 
 ## Risks
 

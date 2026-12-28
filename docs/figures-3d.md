@@ -332,7 +332,8 @@ the blade, whose length and colour are read from the model. A new colour only ne
 - A fast swing leaves a trail for a sixth of a second. It is drawn through where the blade really was, so every move has one without
   being told. `SLOW` and `FAST` say from what speed.
 - With reduced motion the blade glows evenly.
-- It hums in the details and in Versus. A blow has a sound of its own, unless the game's recordings are there, which have theirs.
+- It hums in the details and in Versus. A blow has a sound of its own. If the game's recordings are there, both are theirs, and it is
+  heard going out.
 
 ## Shots
 

@@ -471,6 +471,13 @@ export function startHum(kind, { level = 1, pan = 0 } = {}) {
   };
 }
 
+// Under `npm run dev` the game's own can take the place of some of these (gameSounds.js). It is asked by name, and
+// says whether it had one.
+let recorded = null;
+export const setRecordedUi = player => {
+  recorded = player;
+};
+
 let lastTick = 0;
 
 export function playUi(name, options) {
@@ -480,5 +487,6 @@ export function playUi(name, options) {
     if (!ctx || performance.now() - lastTick < 50) return;
     lastTick = performance.now();
   }
+  if (recorded?.(name)) return;
   if (UI[name] && context()) UI[name](options);
 }

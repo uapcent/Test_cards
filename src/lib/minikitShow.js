@@ -70,10 +70,10 @@ export function showAt(t, had, added, calm = false) {
 // The sounds of a show in the order they come: [{ at, sound, step }], in seconds. A landing is heard as the group touches
 export function cuesOf(had, added, calm = false) {
   const full = finishes(had, added);
-  if (calm) return Array.from({ length: added }, (_, step) => ({ at: step * STILL, sound: "land", step })).concat(full ? [{ at: added * STILL, sound: "fanfare" }] : []);
+  if (calm) return Array.from({ length: added }, (_, step) => ({ at: step * STILL, sound: "panel", step })).concat(full ? [{ at: added * STILL, sound: "fanfare" }] : []);
   const groups = Array.from({ length: added }, (_, step) => ENTER + step * EACH).flatMap((start, step) => [
     { at: start + GROW + HOVER, sound: "spring" },
-    { at: start + GROW + HOVER + SLIDE, sound: "land", step, big: had + step + 1 === GROUPS }
+    { at: start + GROW + HOVER + SLIDE, sound: "panel", step, big: had + step + 1 === GROUPS }
   ]);
   const end = ENTER + added * EACH;
   return [...groups, ...(full ? [{ at: end + HOLD, sound: "burst" }, { at: end + HOLD + BURST, sound: "fanfare" }] : [{ at: end, sound: "unfinished" }])];

@@ -76,7 +76,7 @@ export default function MinikitShow({ kit, had, added, bricks, of, inPlace, onEn
   const skip = () => {
     if (isOver.current) return;
     cut();
-    play(full ? "fanfare" : "land", { big: true });
+    play(full ? "fanfare" : "panel", { big: true });
     show.current?.finish();
     end();
   };

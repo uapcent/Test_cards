@@ -9,7 +9,9 @@ import { GROUPS, nextOnRow } from "../../lib/minikitShow.js";
 import { chooseMinikit, useMinikitStore } from "../../lib/minikitStore.js";
 import { buildingOf, countOf, isFinished, withoutPiece } from "../../lib/minikits.js";
 import { pieceToCome, usePackStore } from "../../lib/packStore.js";
+import { recordings } from "../../lib/recordings.js";
 import { playUi } from "../../lib/sound.js";
+import { loadRecordings } from "../../lib/unlockSound.js";
 import { canDraw3D } from "../../lib/webgl.js";
 import Canister from "./Canister.jsx";
 import GoldBrick from "./GoldBrick.jsx";
@@ -56,6 +58,13 @@ export default function MinikitsPage() {
   const [details, setDetails] = useState(null);
   const [flat, setFlat] = useState(() => !canDraw3D());
   const places = useMediaQuery("(max-width: 760px)") ? 3 : 5;
+
+  useEffect(() => {
+    loadRecordings();
+  }, []);
+  // a finished one runs its engine while it is in the middle, if the game's recordings are here
+  const runs = finished && !watching && !details;
+  useEffect(() => (runs ? recordings()?.engine(kit.id) : undefined), [runs, kit.id]);
 
   const showTheme = key => {
     setWatching(false);

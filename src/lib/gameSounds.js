@@ -1,10 +1,10 @@
 import { heldBy } from "../data/heldItems.js";
 import { loadItemIndex } from "./figureIndex.js";
-import { audio } from "./sound.js";
+import { audio, setRecordedUi } from "./sound.js";
 
-// DEV ONLY. What the figures say and how their weapons sound, in the recordings of LEGO Star
-// Wars: The Complete Saga. They are copyrighted, like those of the unlock (unlockSound.js): they are
-// read from a folder that git ignores, figureSound.js imports this file only under `npm run dev`, and
+// DEV ONLY. What the figures say, how their weapons sound, the menus and the engines of the minikits, in the recordings of
+// LEGO Star Wars: The Complete Saga. They are copyrighted, like those of the unlock (unlockSound.js): they are
+// read from a folder that git ignores, recordings.js imports this file only under `npm run dev`, and
 // a build has neither the sounds nor this list.
 //
 // The names are those of the files, without .WAV. Where there are several, one is picked at random.
@@ -33,6 +33,7 @@ const VOICES = {
   jango: { hello: ["JGHURT"], fall: ["JGDEATH"] },
   // the packs have no other voice of Lando's
   lando: { hello: ["REBEL_GRUNT"], fall: ["LANDO_DEATH_06"] },
+  royalGuard: { hello: ["CHR_IMPGUARD_HIT_01"], fall: ["CHR_IMPGUARD_DEATH_01"] },
   ackbar: { hello: ["CHR_ACKBAR_HIT_01"], fall: ["CHR_ACKBAR_DEATH_01"] },
   trooper: { hello: ["STROOP_GRUNT"], fall: ["STROOP_DEATH"] },
   rebel: { hello: ["REBEL_GRUNT"], fall: ["REBEL_DEATH"] },
@@ -61,6 +62,8 @@ const WHO = {
   "Darth Maul": "maul",
   "Darth Vader": "vader",
   "Chancellor Palpatine": "emperor",
+  "Emperor Palpatine": "emperor",
+  "Imperial Royal Guard": "royalGuard",
   "Jar Jar Binks": "jarJar",
   "Gungan Soldier": "jarJar",
   Chewbacca: "chewbacca",
@@ -183,6 +186,50 @@ function weaponOf({ id, name }) {
   return own ? { ...weapon, shot: [own] } : weapon;
 }
 
+// ---------- menus, canisters and engines ----------
+
+// The everyday sounds of sound.js that the game has too, by their name there, and how loud. The others stay the site's own
+const MENUS = {
+  tick: ["MENUMOVE", 0.03],
+  click: ["MENUSELECT", 0.07],
+  back: ["MENUBACK", 0.07],
+  locked: ["MENUNOENTRY", 0.1],
+  heal: ["HEART", 0.13],
+  victory: ["VICTORY1", 0.16]
+};
+
+// A minikit's canister: it appears, shimmers for as long as it is there, and is picked up
+const CANISTER = { appears: "MK-APPEAR", shimmers: "MK-LOOP", taken: "MK-PICKUP" };
+
+// A lightsaber that is lit, and it going out
+const HUM = "SABERLOOPJ";
+const HUM_ENDS = "SABEROFFJ";
+
+// The engine of a minikit, by its id in minikits.yaml. The packs have none for the others
+const ENGINES = {
+  "royal-starship": "NABOOSTARSHIP_LP",
+  "sebulbas-podracer": "POD_ENGSEBULBA_LP",
+  "naboo-starfighter": "EP1_7_SFHOVERLP",
+  "zams-airspeeder": "ZAMSPEEDER_LP",
+  "jedi-starfighter": "DOG_JEDISTFIGHTERENGLP",
+  "republic-gunship": "GC_GUNSHIPENGINELP",
+  "jedi-interceptor": "DOG_JEDISTFIGHTERENGLP",
+  "arc-170": "DOG_CLONEARC170ENGLP",
+  landspeeder: "LANDSPEEDER_ENGINELP",
+  "millennium-falcon": "MFALCON_ENGINELP",
+  "tie-fighter": "TIE_ENGINELP",
+  "x-wing": "XWING_ENGINELP",
+  "y-wing": "YWING_ENGINELP",
+  "star-destroyer": "STARDEST_ENGINELP",
+  snowspeeder: "SNOWSPEEDER_ENG_LP",
+  "at-at": "AT_AT_ENGINELP",
+  "tie-bomber": "TIE_BOM_ENGINELP",
+  "slave-i": "SLAVE1_ENGINELP",
+  "at-st": "AT_ST_ENGINELP",
+  "tie-interceptor": "TIE_ENGINELP",
+  "tie-advanced": "TIE_ADV_ENGINELP"
+};
+
 // ---------- the recordings ----------
 
 const every = [
@@ -191,7 +238,12 @@ const every = [
   ...Object.values(BLASTERS),
   "TROOPER_FIRE1",
   BLOCKED,
-  FALL_APART
+  FALL_APART,
+  ...Object.values(MENUS).map(([name]) => name),
+  ...Object.values(CANISTER),
+  HUM,
+  HUM_ENDS,
+  ...Object.values(ENGINES)
 ].flat();
 
 // name: { buffer, starts, peak, loudness }. They were not made equally loud, nor do they begin
@@ -227,8 +279,10 @@ export async function load() {
   }
   const results = await Promise.allSettled([loadItemIndex().then(index => (items = index)), ...names.slice(1).map(read)]);
   const missing = names.filter(name => !sounds.has(name));
-  if (missing.length) console.warn(`The figures keep their made-up sounds: ${missing.join(", ")} missing in game-audio/figures/`);
-  return results.every(({ status }) => status === "fulfilled");
+  if (missing.length) console.warn(`The site keeps its made-up sounds: ${missing.join(", ")} missing in game-audio/figures/`);
+  const complete = results.every(({ status }) => status === "fulfilled");
+  if (complete) setRecordedUi(playMenu);
+  return complete;
 }
 
 // Plays one of these. `at` is when, in seconds from now, `by` which moment of the sound falls then:
@@ -250,7 +304,67 @@ function play(names, { at = 0, by = "starts", level, pan = 0 }) {
   return { source, amp, ctx };
 }
 
+// Goes round for as long as it is there to see. `level` is as above, `after` how many seconds until it starts. Returns
+// what ends it, and says whether it had been heard for a moment. Before the first press the browser would refuse it.
+function loop(name, { level, pan = 0, after = 0 }) {
+  const shared = navigator.userActivation?.hasBeenActive !== false && audio();
+  if (!shared) return () => false;
+  const { ctx, out } = shared;
+  const { buffer, loudness } = sounds.get(name);
+  const start = ctx.currentTime + after;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.loop = true;
+  const amp = ctx.createGain();
+  amp.gain.value = 0;
+  const panner = ctx.createStereoPanner();
+  panner.pan.value = pan;
+  source.connect(amp).connect(panner).connect(out);
+  // nothing is seen of it in another tab, so nothing is heard either
+  const loudEnough = () => {
+    amp.gain.cancelScheduledValues(ctx.currentTime);
+    amp.gain.setTargetAtTime(document.hidden ? 0 : level / loudness, Math.max(start, ctx.currentTime), 0.15);
+  };
+  loudEnough();
+  source.start(start);
+  document.addEventListener("visibilitychange", loudEnough);
+  return () => {
+    document.removeEventListener("visibilitychange", loudEnough);
+    amp.gain.cancelScheduledValues(ctx.currentTime);
+    amp.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+    source.stop(ctx.currentTime + 0.5);
+    source.onended = () => panner.disconnect();
+    return !document.hidden && ctx.currentTime > start + 0.3;
+  };
+}
+
 // ---------- what the pages ask for ----------
+
+// One of the everyday sounds. Returns whether the game has it
+function playMenu(name) {
+  if (!Object.hasOwn(MENUS, name)) return false;
+  const [file, level] = MENUS[name];
+  play([file], { level });
+  return true;
+}
+
+// A lit lightsaber. Returns what puts it out
+export function humSaber(pan) {
+  const end = loop(HUM, { level: 0.045, pan });
+  return () => {
+    if (end()) play([HUM_ENDS], { level: 0.07, pan });
+  };
+}
+
+// The engine of the minikit in the middle of the row, once the row has moved. Returns what stops it, if it has one
+export const engine = id => (Object.hasOwn(ENGINES, id) ? loop(ENGINES[id], { level: 0.06, after: 0.35 }) : undefined);
+
+// A canister comes out of a pack. Returns what silences it
+export function canister() {
+  play([CANISTER.appears], { level: 0.14 });
+  return loop(CANISTER.shimmers, { level: 0.05, after: 0.6 });
+}
+export const takeCanister = () => play([CANISTER.taken], { level: 0.15 });
 
 let speaking = null;
 
