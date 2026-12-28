@@ -46,6 +46,7 @@ out towards the left, so wide calm pictures work better than busy ones. Without
 | Field | Meaning |
 | --- | --- |
 | `name` | Shown everywhere. Duplicates across the file are expected — see below. |
+| `appears` | Optional, Star Wars only. Where the character appears, as the *LEGO Star Wars Character Encyclopedia* marks it: `[IV, V, VI]`, out of `I` to `VI`, `CW` (The Clone Wars) and `EU` (Expanded Universe). `VII`, `VIII` and `IX` are ours, for the sequels the book is too old for. It is for the character and not for each variant, as in the book, and Anakin from Episode I and from Episode III are two characters here, each with its own. Leave it out when you are not sure. The list is in `src/data/appearances.js`. |
 | `variants` | At least one. A figure with a single version still has a one-entry list. |
 
 ### Variant fields

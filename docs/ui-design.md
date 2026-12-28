@@ -554,6 +554,10 @@ variants, and the facts. Only facts that exist are listed (few variants have a d
 source or a year), and since they come last, nothing moves when they change. In a sheet, the
 left and right arrow keys step through the variants.
 
+**Star Wars characters show where they appear** as a row of marks under the name, I to VI, CW and EU, like
+the character encyclopedia: the ones they are in are lit. The sequels only have a mark for whoever is in one.
+Without `appears` in the data there is no row.
+
 **The figure can be seen in 3D.** If it has a model, that takes the place of the picture, and
 dragging it sideways, or the arrow keys while it is in focus, turns it. The **3D** button goes back to the
 picture, and the choice is remembered. The picture stands there until the model has arrived, and

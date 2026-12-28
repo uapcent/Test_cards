@@ -30,6 +30,21 @@
 .bars { display: flex; flex-wrap: wrap; gap: 3px; }
 .bars i { width: 18px; height: 8px; border-radius: 2px; background: rgb(255 255 255 / 0.2); transform: skewX(-10deg); }
 .bars .have { background: var(--gold); }
+/* where they appear, as the character encyclopedia marks it */
+.appears { display: flex; flex-wrap: wrap; gap: 5px; }
+.appears i {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 13px;
+  background: rgb(12 14 19 / 0.6);
+  color: #b9bfca;
+  font: 700 var(--t-1)/1 var(--display);
+}
+.appears .lit { border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
 
 /* ---------- the figure ---------- */
 .stage { position: relative; grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; min-height: 0; container-type: size; }

@@ -4,6 +4,7 @@ import { setsByFigure } from "../data/sets.js";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
 import { canDraw3D } from "../lib/webgl.js";
+import Appearances from "./Appearances.jsx";
 import FigureCredits from "./FigureCredits.jsx";
 import { Icon, ThemeIcon } from "./icons.jsx";
 import { Backdrop } from "./ui/ui.jsx";
@@ -65,6 +66,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
           </span>
           {several ? `${character.ownedCount} of ${character.variants.length} owned` : variant.owned ? "Owned" : "Not owned"}
         </span>
+        {character.appears && <Appearances appears={character.appears} />}
       </header>
 
       <div className={`${styles.stage}${variant.owned ? "" : ` ${styles.missing}`}${variant.hasCutout ? "" : ` ${styles.photo}`}`}>
@@ -125,7 +127,7 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
           {variant.replica && <Fact name="Kind">Replica, not official LEGO</Fact>}
           {variant.source && <Fact name="Inspired by">{variant.source}</Fact>}
           {variant.year && <Fact name="Released">{variant.year}</Fact>}
-          {variant.set && <Fact name="Appears in"><Out href={variant.set}>Set page</Out></Fact>}
+          {variant.set && <Fact name="Comes in"><Out href={variant.set}>Set page</Out></Fact>}
           {inSets.length > 0 && (
             <Fact name="In your sets">
               {inSets.map((set, index) => (

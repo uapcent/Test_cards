@@ -1,36 +1,43 @@
 # TODO: These pictures are in source_images/ but have no entry here: sw1419. Register
 # them, or remove them (npm run images:unused lists them).
 - name: Qui-Gon Jinn
+  appears: [I]
   variants:
     - image: sw1334b
       owned: true
     - image: sw1404
       owned: false
 - name: Obi-Wan Kenobi
+  appears: [I]
   variants:
     - label: Padawan
       image: sw0812
       owned: false
 - name: TC-14
+  appears: [I]
   variants:
     - image: sw0385
       owned: false
 - name: Jar Jar Binks
+  appears: [I]
   variants:
     - label: Episode I
       image: sw0301
       owned: true
 - name: Queen Amidala
+  appears: [I]
   variants:
     - label: Episode I
       image: sw0387
       owned: false
 - name: Captain Panaka
+  appears: [I]
   variants:
     - label: Episode I
       image: sw0321
       owned: false
 - name: Padmé Amidala
+  appears: [I]
   variants:
     - label: Battle
       image: sw1303
@@ -41,6 +48,7 @@
       owned: true
       scale: astromech
 - name: Anakin Skywalker
+  appears: [I]
   variants:
     - label: Boy
       image: sw1332
@@ -50,22 +58,26 @@
     - image: sw0649
       owned: false
 - name: Darth Maul
+  appears: [I]
   variants:
     - image: sw1415
       owned: true
     - image: sw1333
       owned: true
 - name: Obi-Wan Kenobi
+  appears: [II]
   variants:
     - label: Episode II
       image: sw1255
       owned: true
 - name: Jango Fett
+  appears: [II]
   variants:
     - image: sw1406
       owned: false
       wishlist: true
 - name: Boba Fett
+  appears: [II]
   variants:
     - label: Boy
       image: sw0844
@@ -75,6 +87,7 @@
     - image: sw0442
       owned: false
 - name: Obi-Wan Kenobi
+  appears: [CW]
   variants:
     - label: Clone Wars
       image: sw1424
@@ -84,11 +97,13 @@
       image: sw0449
       owned: true
 - name: Anakin Skywalker
+  appears: [CW]
   variants:
     - label: Clone Wars
       image: sw0939
       owned: false
 - name: Ahsoka Tano
+  appears: [CW]
   variants:
     - label: Padawan
       image: sw1396
@@ -99,11 +114,13 @@
       owned: false
       scale: astromech
 - name: Anakin Skywalker
+  appears: [II]
   variants:
     - label: Padawan
       image: sw0488
       owned: false
 - name: Padmé Amidala
+  appears: [II]
   variants:
     - label: Geonosis
       image: sw0490
@@ -113,41 +130,51 @@
     - image: sw0365
       owned: true
 - name: Mace Windu
+  appears: [I, II, III]
   variants:
     - image: sw1205
       owned: false
 - name: Plo Koon
+  appears: [I, II, III, CW]
   variants:
     - image: sw1414
       owned: false
 - name: Ki-Adi-Mundi
+  appears: [I, II, III, CW]
   variants:
     - image: sw0911
       owned: false
 - name: Kit Fisto
+  appears: [II, III, CW]
   variants:
     - image: sw0422
       owned: false
 - name: Yoda
+  appears: [I, II, III, V, VI, CW]
   variants:
     - image: sw0707
       owned: false
       wishlist: true
 - name: Obi-Wan Kenobi
+  appears: [III]
   variants:
     - label: Episode III
       image: sw0362
       owned: false
 - name: Anakin Skywalker
+  appears: [III]
   variants:
     - label: Episode III
       image: sw1398
       owned: true
 - name: Chancellor Palpatine
+  # From the films: the book has him with the Emperor, and the Chancellor only in CW
+  appears: [I, II, III, CW]
   variants:
     - image: sw1306
       owned: false
 - name: Captain Rex
+  appears: [CW]
   variants:
     - image: sw0450
       owned: true
@@ -194,6 +221,7 @@
     - label: Bespin
       owned: false
 - name: Captain Antilles
+  appears: [IV]
   variants:
     - image: sw1328
       owned: false
@@ -202,6 +230,7 @@
     - image: sw1285
       owned: true
 - name: Luke Skywalker
+  appears: [IV]
   variants:
     - label: Tatooine
       image: sw0778
@@ -216,6 +245,7 @@
       owned: false
       wishlist: true
 - name: Han Solo
+  appears: [IV, V, VI]
   variants:
     - image: sw0539
       owned: true
@@ -232,6 +262,7 @@
       image: sw0644
       owned: false
 - name: Luke Skywalker
+  appears: [IV, V]
   variants:
     - label: X-Wing Pilot
       image: sw0295
@@ -243,6 +274,7 @@
       image: sw0971
       owned: false
 - name: Jek Porkins
+  appears: [IV]
   variants:
     - image: sw0372
       owned: true
@@ -257,6 +289,7 @@
     - image: sw0973
       owned: false
 - name: Luke Skywalker
+  appears: [VI]
   variants:
     - label: Jedi
       image: sw1262
@@ -264,6 +297,7 @@
     - label: Endor
       owned: false
 - name: Princess Leia
+  appears: [VI]
   variants:
     - label: Boushh
       image: sw0407
@@ -275,6 +309,7 @@
       owned: false
     - owned: true
 - name: Wicket
+  appears: [VI]
   variants:
     - image: sw1435
       owned: false
@@ -292,6 +327,7 @@
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1483
 - name: Emperor Palpatine
+  appears: [III, V, VI, CW]
   variants:
     - label: Yellow Eyes
       image: sw1263
@@ -340,6 +376,7 @@
       image: sw1340
       owned: true
 - name: Gungan Soldier
+  appears: [I]
   variants:
     - label: Episode I
       image: sw0302
@@ -380,16 +417,19 @@
       image: sw1245
       owned: true
 - name: Rey
+  appears: [VII]
   variants:
     - label: Episode VII
       image: sw0677
       owned: true
 - name: Unkar's Thug
+  appears: [VII]
   variants:
     - label: Episode VII
       image: sw0655
       owned: true
 - name: Asajj Ventress
+  appears: [CW]
   variants:
     - label: Dark Purple Torso
       image: sw1426
