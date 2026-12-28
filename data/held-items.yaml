@@ -424,6 +424,7 @@ sw1233: { right: blaster } # Commander Cody
 sw1245: { right: long-blaster-rifle } # Boba Fett
 sw1255: { right: lightsaber-blue-blade } # Obi-Wan Kenobi
 sw1262: { right: lightsaber-green-blade } # Luke Skywalker
+sw1263: { right: lightning-blue, left: lightning-blue } # Emperor Palpatine
 sw1273: { right: lightsaber-red-blade } # Darth Vader
 sw1278: { left: long-blaster-rifle } # Clone Trooper, 501st Legion, 332nd Company (Phase 2)
 sw1285: { right: blaster } # Rebel Friend

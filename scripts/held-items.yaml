@@ -98,6 +98,7 @@ parts:
   "43887": { move: [0, -20, 0], or: [60752, 2530] }
   "4497": { or: [93789] }
   "59233": { or: [27256] }
+  "59233pb01": { file: 59233p01.dat }     # LDraw's with the marbled purple
   "60752": { or: [43887, 2530], back: true }
   "6123": { or: [3848] }
   "66909": { or: [64567] }
@@ -707,6 +708,11 @@ items:
     use: magic
     parts:
       - { part: "59233", colour: Trans-Yellow }
+  lightning-blue:
+    name: "Lightning, blue and purple"
+    use: magic
+    parts:
+      - { part: "59233pb01", colour: Trans-Light Blue }
   lightning-bolt:
     name: "Lightning bolt"
     use: blade

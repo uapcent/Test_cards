@@ -291,6 +291,20 @@
       owned: true
       year: 2025
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1483
+- name: Emperor Palpatine
+  variants:
+    - label: Yellow Eyes
+      image: sw1263
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1263
+- name: Imperial Royal Guard
+  variants:
+    - label: Dark Red Arms
+      image: sw1478
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sw1478
 - name: Imperial Stormtrooper
   variants:
     - image: sw1327

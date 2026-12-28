@@ -402,6 +402,7 @@ sw1233: {sets: 1, lots: 314, year: 2022, date: '2026-09-30'}
 sw1245: {sets: 1, lots: 657, year: 2023, date: '2026-09-30'}
 sw1255: {sets: 1, lots: 279, year: 2023, date: '2026-09-30'}
 sw1262: {sets: 1, lots: 165, year: 2023, date: '2026-09-30'}
+sw1263: {sets: 3, lots: 425, year: 2023, date: '2026-12-28'}
 sw1273: {sets: 5, lots: 363, year: 2023, date: '2026-09-30'}
 sw1285: {sets: 4, lots: 1229, year: 2023, date: '2026-09-30'}
 sw1303: {sets: 1, lots: 259, year: 2023, date: '2026-09-30'}
@@ -425,9 +426,13 @@ sw1414: {sets: 1, lots: 511, year: 2025, date: '2026-09-30'}
 sw1415: {sets: 1, lots: 225, year: 2025, date: '2026-09-30'}
 sw1424: {sets: 1, lots: 183, year: 2025, date: '2026-09-30'}
 sw1435: {sets: 1, lots: 40, year: 2025, date: '2026-09-30'}
+sw1478: {sets: 1, lots: 121, year: 2025, date: '2026-12-28'}
 sw1483: {sets: 1, lots: 357, year: 2025, date: '2026-12-25'}
+tlm001: {sets: 1, lots: 58, year: 2014, date: '2026-12-28'}
+tlm013: {sets: 1, lots: 97, year: 2014, date: '2026-12-28'}
 tlm014: {sets: 1, lots: 124, year: 2014, date: '2026-09-30'}
 tlm021: {sets: 2, lots: 86, year: 2014, date: '2026-09-30'}
+tlm023: {sets: 1, lots: 189, year: 2014, date: '2026-12-28'}
 tlm029: {sets: 1, lots: 48, year: 2014, date: '2026-12-25'}
 tlm034: {sets: 1, lots: 100, year: 2014, date: '2026-09-30'}
 tlm035: {sets: 1, lots: 50, year: 2014, date: '2026-09-30'}

@@ -216,6 +216,7 @@ parts:
   "34045": { file: 34045.dat, on: hips, fromPicture: { figure: njo0354, corners: [[125, 491], [401, 492], [406, 698], [121, 691]] } }     # drawn by us
   # Star Wars
   "64802": { file: 64802.dat }                  # drawn by us
+  "x132": { file: 30561.dat }
   "7218": { file: 7218.dat, on: head, move: [-16.5, 1.5, 0] }
   "61190d": { file: 63586.dat, on: head, move: [-17, 4, 0] }
   "61190c": { file: 61190f.dat, on: head, move: [0, -2, 0] }    # LDraw has another part under this number
@@ -464,6 +465,13 @@ parts:
   "973pb3146c01": { fromPicture: { back: false, figure: sw0844, corners: [[118, 182], [256, 182], [282, 347], [94, 347]] } }
   "973pb0416c01": { photoCorners: [[[116.5, 76], [248.5, 76], [272.5, 220], [92.5, 220]]] }
   "973pb0959c01": { photoCorners: [[[85.4, 80.7], [170.9, 80.0], [189.0, 174.1], [68.0, 177.6]], [[316.4, 82.2], [401.9, 82.2], [417.7, 175.7], [300.6, 175.7]]] }
+  "13746pb002": { file: 13746p02.dat, move: [0, -8.8, -1.9] }     # its pin in the hole of the hair
+  "973pb1587c01": { fromPicture: { figure: tlm001, corners: [[74, 143], [155, 143], [173, 238], [57, 238]] }, photoCorners: [null, [[309, 82], [418.5, 77.5], [431.5, 180], [294.5, 188]]] }
+  "3678bpb068": { fromPicture: { figure: tlm001, box: [55, 226, 174, 391], within: [55, 239, 174, 391], plain: true } }
+  "973pb1611c01": { fromPicture: { back: false, figure: tlm013, corners: [[68, 141], [161, 141], [180, 250], [49, 250]] } }
+  "973pb1567c01": { fromPicture: { figure: tlm023, corners: [[71.5, 149], [162, 149], [181, 253], [52, 253]] }, photoCorners: [null, [[302, 78], [407, 78], [428.5, 200], [280, 200]]] }
+  "970c00pb0286": { fromPicture: { figure: tlm023, box: [51, 214, 181, 390], within: [51, 254, 181, 390], plain: true } }
+  "15424pb01": { fromPicture: { figure: tlm023, box: [35, 5, 197, 105], within: [35, 5, 197, 79], plain: true } }
   "973pb1051c01": { photoCorners: [[[110.0, 79.2], [219.2, 79.2], [238.0, 204.0], [90.0, 204.0]]] }
   "973pb1178c01": { fromPicture: { figure: sh0034, corners: [[57.8, 93.0], [128.6, 93.0], [141.3, 173.2], [45.1, 173.2]] }, photoCorners: [null, [[335.8, 75.8], [451.7, 75.8], [467.1, 200.0], [316.7, 200.0]]] }
   "973pb1419c01": { fromPicture: { figure: sh0078, corners: [[93.5, 161.0], [210.9, 161.0], [234.8, 299.0], [69.7, 299.0]] } }
@@ -611,6 +619,7 @@ figures:
   # BrickLink's part list forgets their capes
   idea188: { add: [{ file: 50231c01.dat, colour: Dark Purple }] }
   sh0658: { add: [{ file: 56630c01.dat, colour: "#1A5A70" }] }
+  sw1478: { add: [{ file: 50231c01.dat, colour: Red }] }
   mof013: { add: [{ file: vampyrecape.dat, colour: Black }] }          # drawn by us, from his card
   sh0461: { add: [{ file: hawkwings.dat, colour: Pearl Gold }] }       # drawn by us, they are in the picture only
   # its handle in the clip at the back of his hood

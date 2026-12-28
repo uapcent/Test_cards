@@ -962,6 +962,18 @@
   theme: lego-city
   owned: true
   figures: [col460]
+- id: coltlm-1
+  name: Calamity Drone, The LEGO Movie Series
+  year: 2014
+  theme: lego-city
+  owned: false
+  figures: [tlm001]
+- id: coltlm-13
+  name: '"Where are my Pants?" Guy, The LEGO Movie Series'
+  year: 2014
+  theme: lego-city
+  owned: false
+  figures: [tlm013]
 - id: coltlm-14
   name: Wiley Fusebot, The LEGO Movie Series
   year: 2014

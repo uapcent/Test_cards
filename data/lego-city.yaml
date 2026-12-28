@@ -121,6 +121,27 @@
     - label: The Lego Movie
       image: tlm014
       owned: true
+- name: Calamity Drone
+  variants:
+    - label: The Lego Movie
+      image: tlm001
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=coltlm-1
+- name: Sheriff Not-a-robot
+  variants:
+    - label: The Lego Movie
+      image: tlm023
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=tlm023
+- name: '"Where are my Pants?" Guy'
+  variants:
+    - label: The Lego Movie
+      image: tlm013
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=coltlm-13
 - name: Frank the Foreman
   variants:
     - label: The Lego Movie
