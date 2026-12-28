@@ -223,6 +223,14 @@
     "holds": "",
     "note": "feather is in wrong place"
   },
+  "sw0373": {
+    "picture": [],
+    "model": [
+      "print"
+    ],
+    "holds": "",
+    "note": "body texture is really bad"
+  },
   "sw1285": {
     "picture": [],
     "model": [],
