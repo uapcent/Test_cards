@@ -338,7 +338,7 @@ export default function RegisterPage() {
               </div>
               <p className="ed-hint">
                 New figures go at the end of their character, or of the theme file, and the figures a set brings are marked as
-                owned. <code>sets.yaml</code> gets the sets.
+                owned. <code>sets.yaml</code> gets the sets. Afterwards, <a href="#/rarity">Rarity</a> asks where the new ones belong.
               </p>
             </>
           )}

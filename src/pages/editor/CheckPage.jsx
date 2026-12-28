@@ -4,6 +4,8 @@ import { catalogUrl, ID_PATTERN } from "../../../scripts/lib/bricklink.js";
 import { themes } from "../../data/collection.js";
 import { inWords, markOf, useFigureMarks } from "./figureMarks.js";
 import { themeText } from "./registerYaml.js";
+import { readRarity } from "./rarity/raritySort.js";
+import { callDevServer } from "./registerShared.js";
 import "./editor.css";
 
 const BASE = import.meta.env.BASE_URL;
@@ -19,6 +21,7 @@ const CHECKS = {
   "no-thumbnail": { level: "problem", label: "No thumbnail", help: "Run npm run thumbnails." },
   "two-favourites": { level: "problem", label: "Two favourites", help: "Only one variant of a character can be its favourite; the first is used." },
   "no-owned": { level: "problem", label: "No owned field", help: "Every variant writes owned out, true or false." },
+  "no-rarity": { level: "problem", label: "No rarity", help: "In no line of data/rarity.yaml. The Rarity page asks who it is and compares it." },
   "no-source": { level: "note", label: "No original picture", help: "Not in source_images/, so cutouts and thumbnails cannot be redone." },
   "remote-image": { level: "note", label: "Picture is a web link", help: "It has no files of its own, so no cutout and no card." },
   "no-year": { level: "note", label: "No year", help: "Optional." },
@@ -48,7 +51,7 @@ function readVariants() {
   });
 }
 
-function checkVariants(rows, files, marks) {
+function checkVariants(rows, files, marks, ranked) {
   const has = {
     source: new Set(files.source.map(idOf)),
     cutouts: new Set(files.cutouts.map(idOf)),
@@ -75,6 +78,7 @@ function checkVariants(rows, files, marks) {
       if (uses.get(id) > 1) issues.push("duplicate-code");
       if (!has.cutouts.has(id)) issues.push("no-cutout");
       if (!has.thumbnails.has(id)) issues.push("no-thumbnail");
+      if (!ranked.has(id)) issues.push("no-rarity");
       if (!has.source.has(id)) issues.push("no-source");
     }
     if (variant?.favourite && favourites.get(row.characterKey) > 1) issues.push("two-favourites");
@@ -115,6 +119,7 @@ function strayFiles(rows, files) {
 // DEV ONLY, like the card editor.
 export default function CheckPage() {
   const [files, setFiles] = useState(null);
+  const [ranked, setRanked] = useState(new Set());
   const [error, setError] = useState("");
   const [themeKey, setThemeKey] = useState("");
   const [shown, setShown] = useState(SHOWN_BY_DEFAULT);
@@ -123,9 +128,9 @@ export default function CheckPage() {
   const scan = useCallback(async () => {
     setError("");
     try {
-      const response = await fetch("/__dev/files");
-      if (!response.ok) throw new Error();
-      setFiles(await response.json());
+      const [found, rarity] = await Promise.all([callDevServer("files"), callDevServer("rarity")]);
+      setRanked(new Set(Object.values(readRarity(rarity.text)).flatMap(theme => Object.values(theme.looks).flat())));
+      setFiles(found);
     } catch {
       setError("The dev server did not answer. This page only works under npm run dev.");
     }
@@ -135,7 +140,7 @@ export default function CheckPage() {
   }, [scan]);
 
   const { marks } = useFigureMarks();
-  const rows = useMemo(() => (files ? checkVariants(readVariants(), files, marks) : []), [files, marks]);
+  const rows = useMemo(() => (files ? checkVariants(readVariants(), files, marks, ranked) : []), [files, marks, ranked]);
   const stray = useMemo(() => (files ? strayFiles(rows, files) : []), [rows, files]);
 
   if (!import.meta.env.DEV) return null;

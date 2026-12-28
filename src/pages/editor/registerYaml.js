@@ -2,8 +2,9 @@ import { parseDocument } from "yaml";
 import { OUTPUT } from "./useYamlDoc.js";
 
 // Every theme file as written on disk, by theme key. Read raw so the file comes back out
-// the way it went in, comments and all.
-const files = import.meta.glob("../../../data/*.yaml", { query: "?raw", import: "default", eager: true });
+// the way it went in, comments and all. Not rarity.yaml: the page that saves it does so after every
+// few answers, and a file used here loads the page again when it changes.
+const files = import.meta.glob(["../../../data/*.yaml", "!**/rarity.yaml"], { query: "?raw", import: "default", eager: true });
 export const themeText = key => files[`../../../data/${key}.yaml`] ?? "";
 
 // What a figure written to a theme file looks like, in the order the files keep: the label

@@ -1,0 +1,48 @@
+/* The rarity sorter: the Versus screen (components/versus/versus.css) with a list by rarity beside it */
+.rs-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 10px; }
+.rs-header h1 { margin: 0; font: 600 var(--t-5) var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.rs-error { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 10px; color: var(--red); }
+
+.rs-tier { color: var(--tier); font: 700 var(--t-2) var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* hundreds of answers in a row: no blow, only who it was */
+.rs .contender--won, .rs .contender--won .contender__figure, .rs .contender--lost .contender__figure { animation: none; }
+.rs .contender--lost { opacity: 0.4; }
+
+.rs-new, .rs-done { grid-row: 1 / -1; min-height: 0; border-radius: 8px; background: var(--panel); }
+.rs-new { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 32px; padding: 32px; overflow-y: auto; }
+.rs-new > img { width: 100%; max-height: 56vh; object-fit: contain; }
+.rs-new h2, .rs-done h2 { margin: 0 0 8px; font: 600 var(--t-5) var(--display); }
+.rs-new p, .rs-done p { margin: 0; color: var(--muted); line-height: 1.5; }
+.rs-new b { color: var(--text); }
+.rs-new label { display: block; margin: 24px 0 8px; font-size: var(--t-2); }
+.rs-new__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.rs-new__row select, .rs-new__row input { flex: 1 1 200px; min-width: 0; min-height: 40px; padding: 0 10px; border: 1px solid var(--ring); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.rs-new .rs-new__hint { margin-top: 8px; color: var(--gold); font-size: var(--t-2); }
+.rs-done { display: grid; align-content: center; justify-items: center; gap: 12px; padding: 32px; text-align: center; }
+
+/* positioned, so that a row's offsetTop is counted from it */
+.rs-ranking { position: relative; min-height: 0; overflow-y: auto; scrollbar-color: var(--ring) transparent; scrollbar-width: thin; }
+.rs-ranking h3 { position: sticky; z-index: 1; top: 0; display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; padding: 0 4px; background: var(--panel); }
+.rs-ranking h3 small { color: var(--muted); font-size: var(--t-2); font-weight: 400; }
+.rs-ranking ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.rs-ranking li { border-radius: 6px; }
+.rs-ranking li.is-recent { background: var(--panel-soft); box-shadow: inset 3px 0 0 var(--gold); }
+.rs-ranking li > button { display: grid; grid-template-columns: 22px 34px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.rs-ranking li > button:hover { background: var(--panel-soft); }
+.rs-ranking li > button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.rs-ranking .leaderboard__disc { width: 34px; height: 34px; padding: 2px; }
+.rs-ranking .is-waiting .leaderboard__name, .rs-rank { color: var(--muted); }
+.rs-rank { font: 700 var(--t-2) var(--display); text-align: center; }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 8px 10px 38px; }
+.rs-places { display: flex; gap: 4px; margin-left: auto; }
+.rs-places button { width: 32px; height: 28px; border: 1px solid var(--ring); border-radius: 4px; background: none; color: var(--text); font: 700 var(--t-3) var(--display); cursor: pointer; }
+.rs-places button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.rs-places button:disabled { opacity: 0.35; cursor: default; }
+.rs-room { margin-left: 6px; padding: 4px 10px; border: 1px solid var(--ring); border-radius: 4px; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.rs-room:hover { border-color: var(--gold); color: var(--gold); }
+
+@media (max-width: 820px) {
+  .rs-new { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; }
+  .rs-new > img { max-height: 30vh; }
+}

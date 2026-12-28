@@ -179,6 +179,9 @@ of a theme file:
   at the first sign of blocking, and running it again continues where it left off; add
   `--refresh` to redo every figure. Nothing edits it by hand.
 
+**`rarity.yaml`** is for the battle game, and the cards do not read it: the characters of each theme by rarity, a line for each with
+the IDs of its looks. [`#/rarity`](ui-design.md#rarity-local-only) sorts it, and it can be edited by hand; its comments say how.
+
 The theme files know nothing about cards. It is a second layer joined to the collection
 by name or ID, in `src/data/cardPool.js`; see [architecture.md](architecture.md) and the
 Packs section of [ui-design.md](ui-design.md).
