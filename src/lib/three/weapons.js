@@ -1,7 +1,8 @@
 // How the figures use what they hold. Each item says itself in which way, as `use` in scripts/held-items.yaml.
 // Everything here is for a weapon in the right hand: `wield` in poses.js gives it to the left, or
 // to both. A hand is tilted, so a blade is upright and a gun level with the arm at -45.
-import { ease, hovers, now, PERSONALITIES, swell, wave } from "./personalities.js";
+import { ease, now, swell, wave } from "./motion.js";
+import { hovers, PERSONALITIES } from "./personalities.js";
 import { stalk, wield } from "./poses.js";
 
 // Standing ready: a pose at a moment, like the personalities

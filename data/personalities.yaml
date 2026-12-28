@@ -5,18 +5,19 @@
 # ID is one variant, and goes before the name. Whoever is not here is calm, and a skeleton
 # nobody named is rickety.
 #
-#   rickety   cannot keep its balance; its head spins all the way round now and then
-#   afraid    trembles, looks over its shoulder, hides behind its hands
-#   brave     chest out, and a fist in the air now and then
-#   flying    hangs in the air and moves its legs
-#   jetpack   hangs in the air, steering with both hands
-#   sinister  hunched, slowly swaying; now and then it laughs
-#   brute     breathes heavily, and beats its chest
-#   robot     moves one joint at a time, in steps
+#   rickety   falls two ways at once and folds over; its head spins all the way round now and then
+#   afraid    cowers and trembles, looks over its shoulders, jumps back and hides behind its hands
+#   brave     fists on the hips, a fist in the air, and points onwards
+#   flying    hangs in the air, banks to both sides, and darts off fist first
+#   jetpack   hangs in the air, steering with both hands, while its legs dangle
+#   sinister  sideways, looking over a shoulder; reaches for you, rubs its hands and laughs
+#   brute     low and wide; stamps, beats its chest and roars
+#   hyper     never still: bounces, runs on the spot, taps a foot, darts to the sides
+#   robot     moves one motor at a time, and gets stuck now and then
 #   waddle    walks on the spot, rocking from one short leg to the other; for one built from bricks
 #   wise      hardly moves; a bow now and then
 #   still     a statue
-#   calm      breathes, and looks around
+#   calm      shifts its weight, looks around, scratches its head and shrugs
 
 calm:
   - sh0565 # Iron Man Mark 1, too heavy to fly like the others
@@ -142,7 +143,6 @@ sinister:
   - The Riddler
   - Lex Luthor
   - Brainiac
-  - Reverse Flash
   - Ra's Al Ghul
   - Garmadon
   - Lord Garmadon
@@ -202,6 +202,12 @@ brute:
   - Stone Army Swordsman
   - Fenrir Greyback
   - Walden Macnair
+
+hyper:
+  - The Flash
+  - Flash - Jay Garrick
+  - Reverse Flash
+  - Quicksilver
 
 robot:
   - Ultron

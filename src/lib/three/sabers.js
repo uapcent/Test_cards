@@ -184,6 +184,11 @@ export function swingSabers(actor, seconds, delta, still) {
     if (before && passed <= 0) continue;
     // after a pause, as in another tab, there is no way from there to here
     if (passed > LASTS) moments.length = 0;
+    // it is held still between two poses (see figureTiming.js), so it did not move, however fast it is going to
+    if (moments.length && tip.distanceTo(before.tip) < 1e-6) {
+      drawTrail(trail, moments, seconds);
+      continue;
+    }
     const speed = moments.length && level === 1 ? tip.distanceTo(before.tip) / passed : 0;
     moments.unshift({ hilt, tip, when: seconds, strength: trailStrength(speed) });
     while (moments.length > MOMENTS || seconds - moments.at(-1).when > LASTS) moments.pop();

@@ -10,6 +10,7 @@ import { faceFront, freeSkull, maskOf } from "./faces.js";
 import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
 import { jetsOf, palmsOf } from "./jets.js";
+import { measureJoints } from "./joints.js";
 import { FLYING, hovers } from "./personalities.js";
 import { applyPose } from "./poses.js";
 import { sabersOf } from "./sabers.js";
@@ -25,7 +26,7 @@ const models = new Map();
 // Every figure stands on y = 0 with its face to +z. A figure is
 //   { root, body, bones, rest, height, personality, weapon, idle, hoses, skull, mask, faces, visors, jets, palms, sabers, guns }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
-// bones are its joints by name. A flat one has no bones. The weapon is as in weapons.js,
+// bones are its joints by name. A flat one has no bones. What else is known of its joints is in joints.js. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
 // Only a head with two faces has a skull that turns, or a mask if it is built from bricks, and `faces` says which one is where (see faces.js).
 // Its visors are the pieces on its head that open (see visors.js).
@@ -194,6 +195,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   const skull = faces && head && freeSkull(head);
   const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, mask: faces && maskOf(scene), faces });
   faceFront(figure);
+  figure.joints = measureJoints(figure);
   figure.visors = visorsOf(figure.bones.head);
   const { armR, handR } = figure.bones;
   // after it was measured: a staff that reaches the floor should not lift it

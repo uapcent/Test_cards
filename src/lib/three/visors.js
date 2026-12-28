@@ -2,7 +2,7 @@
 // and `opens` says how far they go up, in degrees (`visors` in scripts/figures3d.yaml).
 import * as THREE from "three";
 import { isGlad } from "./faces.js";
-import { ease, now } from "./personalities.js";
+import { ease, now } from "./motion.js";
 
 // Up for a while, now and then, in seconds. It always starts shut
 const LIFTS = { first: 4, every: 25, lasts: 5 };

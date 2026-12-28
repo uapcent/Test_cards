@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { atLeast, figureTiming, heldAt, TIMINGS } from "../figureTiming.js";
 import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
 import { burnJets, douseJets, lightJets } from "./jets.js";
@@ -67,7 +68,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted }
+  // actor: { figure, idle, since, seed, move, began, last, hold, shows, until, lifted }, and `apply` where the poses are put
+  // on it in another way, to compare
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
@@ -95,16 +97,20 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     request = requestAnimationFrame(frame);
     timer.update(now);
     const seconds = timer.getElapsed();
+    const [idling, moving] = TIMINGS[figureTiming.get().timing] ?? TIMINGS.smooth;
     for (const actor of actors) {
+      const { apply = applyPose } = actor;
       actor.since ??= seconds;
-      const rest = actor.hold ?? (calm ? {} : actor.idle(seconds - actor.since, actor.seed));
+      // only the figures are held: the camera, the light and what they shoot go on
+      const posed = since => Math.max(0, heldAt(seconds, actor.move ? moving : atLeast(idling, actor.idle.fast)) - since);
+      const rest = actor.hold ?? (calm ? {} : actor.idle(posed(actor.since), actor.seed));
       if (actor.move) {
         actor.began ??= seconds;
-        const pose = movePose(actor.move, seconds - actor.began, actor.last ?? {}, rest, actor.figure.weapon);
+        const pose = movePose(actor.move, posed(actor.began), actor.last ?? {}, rest, actor.figure.weapon);
         if (!pose) actor.move = null;
-        applyPose(actor.figure, pose ?? rest);
+        apply(actor.figure, pose ?? rest);
       } else {
-        applyPose(actor.figure, rest);
+        apply(actor.figure, rest);
         actor.last = rest;
       }
       noteMove(actor, seconds);

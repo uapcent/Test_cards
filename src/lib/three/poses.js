@@ -1,8 +1,13 @@
 // How the figures move. A pose turns joints away from rest, in degrees: a number is about
 // the joint's own axis (an arm or a leg swings forward when negative), a list is x, y, z.
-//   body: { y, z, turn, lean, tilt }  moves the whole figure: up, forward, spin, bow, sideways
+//   body: { x, y, z, turn, lean, tilt }   moves the whole figure: to its left, up, forward, spin, bow, sideways
+//   chest: { turn, lean, tilt, y }     bends it at the waist, over legs that stay where they are
+//   reachR, reachL                     how far an arm comes out of its shoulder, from 0 to 1
+// How far the joints really go is up to joints.js, and how they get from one pose to the next up to motion.js.
 import * as THREE from "three";
 import { bendHoses } from "./hoses.js";
+import { bendWaist, liftOf, turnArm, turnHead, turnLeg, turnOther } from "./joints.js";
+import { angles, ease, mixPoses } from "./motion.js";
 
 const radians = THREE.MathUtils.degToRad;
 
@@ -22,6 +27,10 @@ const pair = (bone, x, z = 0, second = "") => ({ [`${bone}R${second}`]: [x, 0, z
 // All four of his arms: how far the first pair is raised, how far the second is turned round the upper arms of the first, and how
 // far the blades of each are turned in the hands
 const four = (first, second, blades = 0, others = 0) => ({ ...pair("arm", first), ...pair("arm", second, 0, "2"), ...pair("hand", 0, blades), ...pair("hand", 0, others, "2") });
+
+// An arm raised so far to the front, and so far away from the body. Below 0 it goes inwards, across the chest
+export const right = (raised, out = 0) => [-raised, 0, -out];
+export const left = (raised, out = 0) => [-raised, 0, out];
 
 export const POSES = {
   stand: {},
@@ -121,15 +130,12 @@ export const MOVES = {
   gloat: { four: true, seconds: 1.7, steps: [[0.14, "fanned"], [0.55, "fannedOut"], [0.86, "fannedOut"]] }
 };
 
-const BODY = { y: 0, z: 0, turn: 0, lean: 0, tilt: 0 };
-const angles = value => (Array.isArray(value) ? value : [value ?? 0, 0, 0]);
-const mix = (a, b, t) => a + (b - a) * t;
-const ease = t => t * t * (3 - 2 * t);
-
-const euler = new THREE.Euler();
-const turned = new THREE.Quaternion();
-// from the middle to the outer edge of a foot
+const turned = new THREE.Euler(0, 0, 0, "YXZ");
+const whole = new THREE.Quaternion();
+// from the middle to the outer edge of a foot, for whoever has none that were measured
 const FOOT = 0.4;
+// off the floor by this much, it does not matter any more how the feet are held
+const AIRBORNE = 0.3;
 
 export const poseOf = (name, extra) => ({ ...POSES[name], body: { ...POSES[name].body, ...extra } });
 // In a pose of General Grievous the body already moves, to keep his feet where they are, so what a move adds comes on top
@@ -143,10 +149,11 @@ const across = value => {
   return [x, -y, -z];
 };
 export function wield(pose, { hand, shield }) {
-  if (hand === "both") return { ...pose, armL: across(pose.armR), handL: across(pose.handR) };
-  const held = shield ? { ...pose, armL: SHIELD, handL: 0 } : pose;
+  if (hand === "both") return { ...pose, armL: across(pose.armR), handL: across(pose.handR), reachL: pose.reachR };
+  const held = shield ? { ...pose, armL: SHIELD, handL: 0, reachL: 0 } : pose;
   if (hand === "right") return held;
-  const { armR, armL, handR, handL, legR, legL, head, body } = held;
+  const { armR, armL, handR, handL, legR, legL, reachR, reachL, head, body, chest } = held;
+  const mirrored = part => ({ ...part, turn: -(part?.turn ?? 0), tilt: -(part?.tilt ?? 0) });
   return {
     armR: across(armL),
     armL: across(armR),
@@ -154,36 +161,34 @@ export function wield(pose, { hand, shield }) {
     handL: across(handR),
     legR: across(legL),
     legL: across(legR),
+    reachR: reachL,
+    reachL: reachR,
     head: across(head),
-    body: { ...body, turn: -(body?.turn ?? 0), tilt: -(body?.tilt ?? 0) }
+    body: mirrored(body),
+    chest: mirrored(chest)
   };
 }
 
-export function mixPoses(from, to, t) {
-  const pose = { body: {} };
-  for (const key of new Set([...Object.keys(from), ...Object.keys(to)])) {
-    if (key === "body") continue;
-    const [a, b] = [angles(from[key]), angles(to[key])];
-    pose[key] = a.map((value, axis) => mix(value, b[axis], t));
-  }
-  for (const key of Object.keys(BODY)) pose.body[key] = mix(from.body?.[key] ?? 0, to.body?.[key] ?? 0, t);
-  return pose;
-}
-
 export function applyPose(figure, pose) {
-  for (const [name, bone] of Object.entries(figure.bones)) {
+  const { bones } = figure;
+  const bends = bendWaist(figure, pose.chest ?? {});
+  for (const [name, bone] of Object.entries(bones)) {
+    if (bends && (name === "torso" || name === "hips")) continue;
     // a second pair of arms follows the first, a little behind, unless the pose says otherwise or it hangs from the first
     const first = name.endsWith("2") && !(name in pose) ? name.slice(0, -1) : null;
-    const follows = first && bone.parent !== figure.bones[first];
-    const value = angles(pose[follows ? first : name]);
-    const share = follows ? 0.6 : 1;
-    euler.set(...value.map(angle => radians(angle * share)));
-    bone.quaternion.copy(figure.rest[name].quaternion).multiply(turned.setFromEuler(euler));
+    const follows = first && bone.parent !== bones[first];
+    const value = follows ? angles(pose[first]).map(angle => angle * 0.6) : pose[name];
+    if (name === "head") turnHead(figure, value);
+    else if (name.startsWith("arm")) turnArm(figure, name, value, angles(pose[name.replace("arm", "reach")])[0]);
+    else if (name.startsWith("leg")) turnLeg(figure, name, value);
+    else turnOther(figure, name, value);
   }
   bendHoses(figure);
-  const { y, z, turn, lean, tilt } = { ...BODY, ...pose.body };
-  // tilted, it stands on the edge of one foot; without this the other would go into the floor
-  figure.body.position.set(0, y + Math.abs(Math.sin(radians(tilt))) * FOOT, z);
+  const { x = 0, y = 0, z = 0, turn = 0, lean = 0, tilt = 0 } = pose.body ?? {};
+  whole.setFromEuler(turned.set(radians(lean), 0, radians(tilt)));
+  // it stands on what is lowest of its feet; without this one would go into the floor, or both would hang above it
+  const lift = liftOf(figure, whole) ?? Math.abs(Math.sin(radians(tilt))) * FOOT;
+  figure.body.position.set(x, y + lift * (1 - THREE.MathUtils.smoothstep(y, 0, AIRBORNE)), z);
   figure.body.rotation.set(radians(lean), radians(turn), radians(tilt), "YXZ");
 }
 

@@ -1,0 +1,84 @@
+/* The temporary page that compares animations: see AnimationsPage.jsx */
+.an-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.an-tools .f3-choices {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.an-tools .ed-choice {
+  align-items: center;
+}
+
+.an-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+}
+
+/* smaller, so that all of a batch can be seen at once */
+.an-grid--now {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.an-tile {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.an-tile h2 {
+  margin: 0;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.an-stage {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.an-stage--both {
+  aspect-ratio: 1.4;
+}
+
+.an-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.an-label {
+  position: absolute;
+  bottom: 8px;
+  left: 25%;
+  z-index: 1;
+  translate: -50%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.an-label--now {
+  left: 75%;
+  color: var(--text);
+}
+
+.an-label--now:first-child {
+  left: 50%;
+}
+
+.an-who {
+  align-self: center;
+  color: var(--muted);
+  font-size: 14px;
+}

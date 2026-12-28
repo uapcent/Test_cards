@@ -385,15 +385,16 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 
 | Personality | What it does |
 | --- | --- |
-| `calm` | Breathes and looks around. Everyone not in the file. |
-| `rickety` | Cannot keep its balance, and now and then its head spins all the way round. Skeletons, without being in the file. |
-| `afraid` | Trembles, looks over its shoulder, and hides behind its hands. |
-| `brave` | Chest out, and now and then a fist in the air. |
-| `flying` | Hangs in the air, moving its legs. |
-| `jetpack` | Hangs in the air with both hands up in front, steering. For whoever holds the hoses of a jetpack. |
-| `sinister` | Leans forward, rubs its hands and laughs. |
-| `brute` | Stands wide, breathes heavily and shows its strength. |
-| `robot` | Turns in jerks. |
+| `calm` | At ease: shifts its weight, looks round, scratches its head, shrugs. Everyone not in the file. |
+| `rickety` | Falls to one side with its hips and to the other with its ribs, folds over, nearly goes over backwards, and its head spins all the way round. Skeletons, without being in the file. |
+| `afraid` | Cowers and trembles with its hands at its mouth, looks over its shoulders, jumps back, and hides behind its hands. |
+| `brave` | Fists on the hips and the chest out; a fist in the air, and points onwards. |
+| `flying` | Hangs in the air with one knee up, banks to both sides, and darts off with a fist ahead. |
+| `jetpack` | Hangs in the air with both hands up in front, steering, with legs that dangle; the engine splutters. For whoever holds the hoses of a jetpack. |
+| `sinister` | Stands sideways and looks at you over a shoulder; reaches for you, rubs its hands and laughs. |
+| `brute` | Low and wide; stamps, beats its chest and roars. |
+| `hyper` | Never still: bounces, runs on the spot, taps a foot, darts to the sides. For speedsters. |
+| `robot` | Moves one motor at a time, stops dead, and gets stuck now and then. |
 | `waddle` | Walks on the spot, rocking from one short leg to the other. For one built from bricks. |
 | `wise` | Hands together, nods. |
 | `still` | Does not move, like a statue. |
@@ -401,6 +402,19 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
 pose. *Try idle* on `#/figures-3d` tries any of them on any figure, without changing the file. With reduced
 motion nobody moves.
+
+- Those that act are a list of poses, `[takes, stays, pose]`, which `actOut` in `motion.js` goes through: the body goes first, the arms and the hands
+  follow, and each swings a little too far. Only small movements go on meanwhile.
+- `joints.js` decides how far each joint really goes, whatever a pose asks. **The neck never comes apart:** a head turns freely, but nods 8° at
+  most, about the neck and pressed onto it. The rest may cheat: `chest` bends a figure at the waist, arms go sideways, legs spread. A test goes
+  through every stance and move to see that the head stays on.
+- Bigfigs such as the Hulk, and some droids, have arms that are part of the body, so theirs do not move; the waist and the legs have to tell it.
+- *Timing* on `#/figures-3d` holds each pose for two or three pictures of a film, as in a brickfilm (`src/lib/figureTiming.js`). The browser remembers it
+  for every page. The site itself is `smooth` until `TIMING` there says otherwise.
+
+The animations are being redone in batches. `#/animations`, a **temporary** local page, shows those of a batch side by side, as they were and as they are now.
+Drafts of the later ones are in `src/pages/editor/animations/drafts/`, which nothing uses. When the last batch is done, that whole folder goes, with its line
+in `src/App.jsx`, `apply` in `stage.js` and this paragraph.
 
 ### With a weapon
 
@@ -441,7 +455,7 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 `src/lib/three/`:
 
 - `figures.js` loads models and makes the standing cutouts.
-- `poses.js` has the poses and the moves, as angles per bone.
+- `poses.js` has the poses and the moves, as angles per bone; `motion.js` goes from one pose to another, and `joints.js` puts them on a figure.
 - `hoses.js` bends the hoses from the hands to the back.
 - `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `shots.js` what guns
   shoot, and `glow.js` what they all need.
