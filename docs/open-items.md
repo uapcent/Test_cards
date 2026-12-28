@@ -103,7 +103,8 @@ the unlock show, the roster and the album. Still open:
 Built: the canister in the packs, the show, the gallery and `npm run minikits`. The plan is in
 [openspec/changes/add-minikits/](../openspec/changes/add-minikits/tasks.md). Still open:
 
-- **There is one kit,** the DeLorean, so ten packs finish everything there is. After that packs have no canister until there is another.
+- **There are 37 kits:** the DeLorean, and the 36 of *LEGO Star Wars: The Complete Saga*, so 370 packs finish everything there is.
+- **What the Star Wars ones lack:** the Gungan Bongo's hook is the nearest LDraw has, a grappling hook, and nothing that is printed on a brick in the game is there.
 - **Compare it with the game**, side by side with the video, and tune the sounds by ear. The times come from the game's files, but
   how far a group starts from its place and the sizes are guesses.
 - **Canisters from battles won**, in place of the ones in the packs or next to them. A battle only has to call `addPiece()`.

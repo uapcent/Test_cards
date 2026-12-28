@@ -486,6 +486,10 @@ npm run minikits -- "C:/Users/me/Downloads/delorean.io"
   look: it knows nothing of a wheel or a door.
 - Parts and prints come from ldraw.org as for a [figure built from bricks](#a-figure-built-from-bricks), and their authors are named under the gallery.
 
+The 36 of *LEGO Star Wars: The Complete Saga* were not drawn in Stud.io. Their bricks were matched by shape to the models in the game, and their
+groups, the order of these and the sides they come from are the game's own. Only the lists of parts are here: nothing of the game's own models is.
+To correct one, open its list in `scripts/minikit-builds/` with Stud.io, and give the corrected file to `npm run minikits`.
+
 Then add it to [`data/minikits.yaml`](data-model.md#minikits). `npm test` checks that everything it needs is there.
 
 The row and the show are drawn by `src/lib/three/minikits.js`.

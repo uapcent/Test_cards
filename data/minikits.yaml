@@ -13,3 +13,162 @@
   name: DeLorean Time Machine
   theme: miscellaneous
   figures: [idea001, btf001, dim015, btf002] # Marty McFly and Doc Brown
+
+# The minikits of LEGO Star Wars: The Complete Saga, by episode. Their bricks were matched to the models in the game, and
+# their groups and the sides these come from are the game's own.
+
+# Episode I
+- id: republic-cruiser
+  name: Republic Cruiser
+  theme: star-wars
+  figures: [sw1334b, sw0812] # Qui-Gon Jinn, Obi-Wan Kenobi
+- id: gungan-bongo
+  name: Gungan Bongo
+  theme: star-wars
+  figures: [sw0301, sw1334b, sw0812] # Jar Jar Binks, Qui-Gon Jinn, Obi-Wan Kenobi
+- id: royal-starship
+  name: Naboo Royal Starship
+  theme: star-wars
+  figures: [sw0387, sw0321, sw0217] # Queen Amidala, Captain Panaka, R2-D2
+- id: sebulbas-podracer
+  name: Sebulba's Podracer
+  theme: star-wars
+  figures: [sw1332, sw0649] # Anakin Skywalker, Watto
+- id: naboo-starfighter
+  name: Naboo Starfighter
+  theme: star-wars
+  figures: [sw1332, sw0217] # Anakin Skywalker, R2-D2
+- id: sith-infiltrator
+  name: Sith Infiltrator
+  theme: star-wars
+  figures: [sw1415] # Darth Maul
+
+# Episode II
+- id: zams-airspeeder
+  name: Zam Wesell's Airspeeder
+  theme: star-wars
+  figures: [sw0488, sw1255] # Anakin Skywalker, Obi-Wan Kenobi
+- id: jedi-starfighter
+  name: Jedi Starfighter
+  theme: star-wars
+  figures: [sw1255, sw1221] # Obi-Wan Kenobi, R4-P17
+- id: droideka
+  name: Droideka
+  theme: star-wars
+  figures: [sw1340] # Droideka
+- id: republic-gunship
+  name: Republic Gunship
+  theme: star-wars
+  figures: [sw0442, sw0707] # Clone, Yoda
+- id: at-te
+  name: AT-TE
+  theme: star-wars
+  figures: [sw0442, sw1233] # Clone, Commander Cody
+- id: solar-sailer
+  name: Count Dooku's Solar Sailer
+  theme: star-wars
+  figures: [sw0472] # Count Dooku
+
+# Episode III
+- id: dropship
+  name: Dropship
+  theme: star-wars
+  figures: [sw0001c, sw0092] # Battle Droid, Super Battle Droid
+- id: emergency-ship
+  name: Emergency Ship
+  theme: star-wars
+  figures: [sw0362, sw1306] # Obi-Wan Kenobi, Chancellor Palpatine
+- id: jedi-interceptor
+  name: Anakin's Jedi Interceptor
+  theme: star-wars
+  figures: [sw1398] # Anakin Skywalker
+- id: wookiee-catamaran
+  name: Wookiee Catamaran
+  theme: star-wars
+  figures: [sw0532, sw0707] # Chewbacca, Yoda
+- id: arc-170
+  name: ARC-170 Starfighter
+  theme: star-wars
+  figures: [sw1425, sw1233] # Clone Trooper Pilot (Phase 1), Commander Cody
+- id: v-wing
+  name: V-wing Starfighter
+  theme: star-wars
+  figures: [sw1425] # Clone Trooper Pilot (Phase 1)
+
+# Episode IV
+- id: sandcrawler
+  name: Sandcrawler
+  theme: star-wars
+  figures: [sw0365, sw0373, sw1380] # C-3PO, R5-D8 / R5-D4, Gonk Droid
+- id: landspeeder
+  name: Landspeeder
+  theme: star-wars
+  figures: [sw0778, sw0552] # Luke Skywalker, Ben Kenobi
+- id: millennium-falcon
+  name: Millennium Falcon
+  theme: star-wars
+  figures: [sw0539, sw0532] # Han Solo, Chewbacca
+- id: tie-fighter
+  name: TIE Fighter
+  theme: star-wars
+  figures: [sw1327] # Imperial Stormtrooper
+- id: x-wing
+  name: X-wing
+  theme: star-wars
+  figures: [sw0295, sw0372] # Luke Skywalker, Jek Porkins
+- id: y-wing
+  name: Y-wing
+  theme: star-wars
+  figures: [sw1285] # Rebel Friend
+
+# Episode V
+- id: star-destroyer
+  name: Star Destroyer
+  theme: star-wars
+  figures: [sw1273, sw1327] # Darth Vader, Imperial Stormtrooper
+- id: snowspeeder
+  name: Snowspeeder
+  theme: star-wars
+  figures: [sw0295] # Luke Skywalker
+- id: at-at
+  name: AT-AT
+  theme: star-wars
+  figures: [sw1327] # Imperial Stormtrooper
+- id: tie-bomber
+  name: TIE Bomber
+  theme: star-wars
+  figures: [sw1327] # Imperial Stormtrooper
+- id: cloud-car
+  name: Cloud Car
+  theme: star-wars
+  figures: [sw0973] # Lando Calrissian
+- id: slave-i
+  name: Slave I
+  theme: star-wars
+  figures: [sw0844, sw1245] # Boba Fett
+
+# Episode VI
+- id: desert-skiff
+  name: Desert Skiff
+  theme: star-wars
+  figures: [sw0973, sw1262] # Lando Calrissian, Luke Skywalker
+- id: sail-barge
+  name: Jabba's Sail Barge
+  theme: star-wars
+  figures: [sw1389, sw0407] # Princess Leia
+- id: at-st
+  name: AT-ST
+  theme: star-wars
+  figures: [sw1435, sw1327] # Wicket, Imperial Stormtrooper
+- id: imperial-shuttle
+  name: Imperial Shuttle
+  theme: star-wars
+  figures: [sw1263, sw1478] # Emperor Palpatine, Imperial Royal Guard
+- id: tie-interceptor
+  name: TIE Interceptor
+  theme: star-wars
+  figures: [sw1327] # Imperial Stormtrooper
+- id: tie-advanced
+  name: TIE Advanced
+  theme: star-wars
+  figures: [sw1273] # Darth Vader
