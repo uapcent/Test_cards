@@ -103,6 +103,7 @@
 "launcher-with-green-stud":{"name":"Launcher with green stud","use":"gun","notes":[],"authors":["Alex Taylor","Donald Sutter","James Jessiman","Mark Kennedy","Philippe Hurbain"]},
 "lifting-arm":{"name":"Powerlifter arm","use":"gun","notes":[],"authors":[]},
 "lightning":{"name":"Lightning","use":"magic","notes":[],"authors":["Andy Westrate","Donald Sutter","Evert-Jan Boer","James Jessiman","Mark Kennedy","Massimo Maso","Max Martin Richter","Philippe Hurbain","Steffen"]},
+"lightning-blue":{"name":"Lightning, blue and purple","use":"magic","notes":[],"authors":["Donald Sutter","Evert-Jan Boer","James Jessiman","Mark Kennedy","Massimo Maso","Max Martin Richter","Philippe Hurbain","Steffen"]},
 "lightning-bolt":{"name":"Lightning bolt","use":"blade","notes":[],"authors":["Alex Taylor","James Jessiman","Massimo Maso","Max Martin Richter","Steffen"]},
 "lightsaber-blue-blade":{"name":"Lightsaber, blue blade","use":"blade","notes":[],"authors":["James Jessiman","Magnus Forsberg","Mark Kennedy","Steve Bliss","Willy Tschager"]},
 "lightsaber-green-blade":{"name":"Lightsaber, green blade","use":"blade","notes":[],"authors":["James Jessiman","Magnus Forsberg","Mark Kennedy","Steve Bliss","Willy Tschager"]},
