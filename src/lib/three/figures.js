@@ -234,6 +234,10 @@ const lowestOf = (scene, nodes) => {
   return nodes.reduce((low, node) => Math.min(low, new THREE.Box3().setFromObject(node).min.y), Infinity);
 };
 
+// How far the head of a figure is above where it would be, for what lies around its neck. It is part of the shape of its
+// head and of its hat. LDraw's units are 40 to one of ours
+const raisedBy = async id => ((id && (await loadFigureIndex())[id]?.raised) || 0) / 40;
+
 // A figure of the parts of others, { head, torso, legs, headgear, back, right, left }: the ID of a figure that has
 // each part, or nothing, and what goes in the hands (see src/pages/creator/recipe.js). The joints of all of them are in
 // the same places, so the pieces only change figure. `face` is the one in front of a head with two, 1 or 2, if somebody
@@ -255,6 +259,10 @@ export async function createMixed({ head, torso, legs, headgear, back, right, le
   itsHead.remove(...take("head", "head"));
   const hat = take("headgear", "head");
   if (hat.length > 0) itsHead.add(...hat);
+  // the head goes as far up as what is around this neck needs, and the hat stays on it
+  const [headRaised, hatRaised, needed] = await Promise.all([head, headgear, back].map(raisedBy));
+  itsHead.position.y += needed - headRaised;
+  for (const piece of hat) piece.position.y += headRaised - hatRaised;
   const onTorso = take("back", "torso");
   body.add(itsHead, from.legs.hips, ...onTorso);
 

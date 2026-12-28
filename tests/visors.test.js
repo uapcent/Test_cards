@@ -21,10 +21,12 @@ test("a visor opens on whoever wears it, and nobody is named for it", () => {
     .filter(file => file.endsWith(".glb"))
     .map(file => file.slice(0, -4))
     .filter(id => nodesOf(id).some(node => node.extras?.opens));
-  // Iron Man, a Mars Mission astronaut, a scout trooper's helmet and a large visor
-  for (const id of ["sh0164", "mm007", "sw1285", "col436"]) assert.ok(opening.includes(id), id);
+  // Iron Man, a Mars Mission astronaut, a plain helmet of Lego City and a large visor
+  for (const id of ["sh0164", "mm007", "cty0003", "col436"]) assert.ok(opening.includes(id), id);
   // moulded on the helmet: no part of its own
   for (const id of ["col444", "col451"]) assert.ok(!opening.includes(id), id);
+  // up for good: the brim of a Rebel's helmet is in its way
+  for (const id of ["sw1285", "sw1328"]) assert.ok(!opening.includes(id), id);
   for (const { hinge, opens, ...rest } of Object.values(visors)) {
     assert.ok(hinge.length === 2 && opens > 0 && opens <= 120);
     assert.deepEqual(rest, {});

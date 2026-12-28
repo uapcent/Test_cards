@@ -102,6 +102,12 @@ SKELETON = {
     "legR": ("hips", move(-10, 12, 0)),
     "legL": ("hips", move(10, 12, 0)),
 }
+# Samukai's second pair hangs from the armour round his neck, above the first
+HIGHER_ARMS = {
+    **SKELETON,
+    "armR2": ("torso", move(-25.2, -15.6, 0.3) @ turn("z", 38) @ turn("x", 8)),
+    "armL2": ("torso", move(25.2, -15.6, 0.3) @ turn("z", -38) @ turn("x", 8)),
+}
 
 # a second torso on top of the first, with arms of its own: those have the hands that hold things, and
 # the pair of the lower torso follows them
@@ -448,6 +454,39 @@ def outline(points, size):
     return np.asarray(picture) > 0
 
 
+def find_skirts(rgb, colour):
+    """The outlines of a skirt in its photo, by each way that finds any: first taken as a front with its
+    back beside it, then as a front alone. The two can touch, and then there is little of them in between"""
+    alone, pairs = [], []
+    for separate in [*SEPARATORS, by_shade(0.45), by_shade(0.6)]:
+        solid = ndimage.binary_fill_holes(separate(rgb, colour))
+        if np.concatenate([solid[0], solid[-1], solid[:, 0], solid[:, -1]]).mean() > 0.12:
+            continue
+        areas, count = ndimage.label(solid)
+        if not count:
+            continue
+        sizes = ndimage.sum(solid, areas, range(1, count + 1))
+        found = [areas == 1 + each for each in np.where(sizes > max(sizes) * 0.5)[0]]
+        if len(found) == 1:
+            high = found[0].sum(0)
+            left, right = np.where(high)[0][[0, -1]]
+            middle = np.arange(left + (right - left) * 2 // 5, left + (right - left) * 3 // 5 + 1)
+            cut = middle[high[middle].argmin()]
+            if high[cut] < high.max() * 0.4:
+                columns = np.arange(solid.shape[1])
+                found = [found[0] & (columns < cut), found[0] & (columns > cut)]
+        found.sort(key=lambda each: np.where(each.any(0))[0][0])
+        spans = np.array([[each.any(way).sum() for way in (0, 1)] for each in found])
+        if len(found) == 2 and (spans.min(0) > spans.max(0) * 0.7).all():
+            pairs.append(found)
+        alone.append([ndimage.binary_fill_holes(solid & (areas == 1 + sizes.argmax()))])
+    # ways that find almost the same outline need only one try
+    return [
+        [[each for at, each in enumerate(side) if not any((each ^ other).sum() < each.sum() * 0.02 for other in side[:at])] for side in map(list, zip(*ways))]
+        for ways in (pairs, alone) if ways
+    ]
+
+
 def find_camera(shot, corners, yaws, pitches, least=0.8, exact=False):
     """Heads and legs are photographed a little from above or the side. Tries each angle and
     keeps the one whose outline matches the photo best; None if nothing comes close. Only
@@ -496,17 +535,39 @@ def find_camera(shot, corners, yaws, pitches, least=0.8, exact=False):
     return best if best and best["match"] > least else None
 
 
-def to_part_colour(rgb, plain, base, near=False):
-    """Shifts the photo's colours so that its plain areas have the part's own. With `near`, only
-    colours close to the plain one, so that black stays black and other colours stay theirs"""
+def plain_colour(plain, base):
+    """What the part's own colour looks like in the photo. A black vest on a brown torso is close to brown too: when
+    most of it turns out grey, what has the hue of the part counts instead, if there is enough of that"""
+    def share(rgb):
+        return rgb / (rgb.sum(-1, keepdims=True) + 1e-9)
+
     middle = np.median(plain, 0)
+    if np.ptp(share(middle)) < 0.1 and np.ptp(share(base)) > 0.2:
+        alike = np.abs(share(plain) - share(base)).max(1) < 0.16
+        if alike.sum() > max(200, len(plain) * 0.06):
+            middle = np.median(plain[alike], 0)
+    return middle
+
+
+def to_part_colour(rgb, plain, base):
+    """Shifts the photo's colours so that its plain areas have the part's own. Only shades of that colour move, and
+    the darker the less, so that black stays black, white boots white and other colours stay theirs"""
+    middle = plain_colour(plain, base)
     shift = np.clip(base - middle, -0.2, 0.2)
-    if near:
-        shift = shift * np.exp(-((np.linalg.norm(rgb - middle, axis=2, keepdims=True) / 0.3) ** 2))
-    return np.clip(rgb + shift, 0, 1)
+    # how light it is as a shade of the plain colour, and how far it is from being one
+    along = rgb @ middle / (middle @ middle + 1e-9)
+    off = np.linalg.norm(rgb - along[..., None] * middle, axis=-1)
+    bright = np.linalg.norm(middle)
+    over = np.maximum(along - 1, 0) * bright
+    # a highlight on brown is brown too, while on grey it can as well be a white print
+    lighter = 0.3 + 2 * np.ptp(middle / (middle.sum() + 1e-9))
+    # on a black part it is black that is plain
+    dark = max(0, 0.35 - bright)
+    much = np.clip((along * bright + dark) / (bright + dark), 0, 1) * np.exp(-((off / (0.13 * np.clip(along, 0.7, 1.7))) ** 2) - (over / lighter) ** 2)
+    return np.clip(rgb + shift * much[..., None], 0, 1)
 
 
-def print_texture(shot, colour, camera=None, near=False):
+def print_texture(shot, colour, camera=None):
     """The photo with its background replaced by the part's colour, and its light evened out so
     that plain areas match the rest of the part"""
     outside, _ = ndimage.label(~(shot["solid"] & camera["shape"] if camera else shot["solid"]))
@@ -517,7 +578,7 @@ def print_texture(shot, colour, camera=None, near=False):
     area[shot["top"] : shot["bottom"], shot["left"] : shot["right"]] = True
     plain = rgb[inside & area & (np.abs(rgb - base).max(2) < 0.28)]
     if len(plain) > 200:
-        rgb = to_part_colour(rgb, plain, base, near)
+        rgb = to_part_colour(rgb, plain, base)
     soft = ndimage.gaussian_filter(inside.astype(float), 0.8)[..., None]
     return rgb * soft + base * (1 - soft)
 
@@ -579,7 +640,7 @@ def from_picture(picture, about, colour, sheet, edge=20):
     base = np.array(colour[:3])
     plain = picture[seen & (np.abs(picture - base).max(2) < 0.28)]
     if len(plain) > 200 and not about.get("asItIs"):
-        whole = to_part_colour(whole, plain, base, near=True)
+        whole = to_part_colour(whole, plain, base)
     whole = np.stack([ndimage.map_coordinates(whole[..., each], np.moveaxis(at, -1, 0), order=1, mode="nearest") for each in range(3)], -1)
     return np.clip(whole, 0, 1)
 
@@ -687,7 +748,7 @@ def nearest(places, depth, size):
     return in_front, shares, far
 
 
-def straight_front(rgb, solid, camera, body, colour, near):
+def straight_front(rgb, solid, camera, body, colour):
     """The front of a part as a sheet seen straight on, each spot taken from where the camera saw
     it. What it did not see, such as the top of the legs under the hips, gets what is beside it."""
     shot, straight, _ = own_side(body, 0, colour)
@@ -711,7 +772,7 @@ def straight_front(rgb, solid, camera, body, colour, near):
     photo = rgb
     plain = rgb[inside & (np.abs(rgb - base).max(2) < 0.28)]
     if len(plain) > 200:
-        photo = to_part_colour(rgb, plain, base, near)
+        photo = to_part_colour(rgb, plain, base)
     sheet = np.full((height, width, 3), base)
     sheet[on] = np.stack([ndimage.map_coordinates(photo[..., k], places.T[::-1], order=1, mode="nearest") for k in range(3)], -1)
     known = np.zeros((height, width), bool)
@@ -954,7 +1015,7 @@ def flat_side(rgb, photo, index, body, colour, as_it_is=False):
     base = np.array(colour[:3])
     plain = straight[inside & (np.abs(straight - base).max(2) < 0.28)]
     if len(plain) > 200:
-        straight = straight if as_it_is else to_part_colour(straight, plain, base, near=True)
+        straight = straight if as_it_is else to_part_colour(straight, plain, base)
     # the edge itself shines, or shows what is behind it: it gets what is beside it
     _, (row, column) = ndimage.distance_transform_edt(~inside, return_indices=True)
     return shot, camera, np.where(ndimage.binary_dilation(face, iterations=4)[..., None], straight[row, column], base)
@@ -997,7 +1058,7 @@ def print_part(corners, kind, shots, cameras, offset):
     centre = corners.mean(1)
     # rounded shapes: which side a triangle is on says more than where it points
     back = np.where(np.abs(centre[:, 2]) > 0.5, centre[:, 2] > 0, normal[:, 2] > 0)
-    facing = np.abs(normal[:, 2]) > (0.25 if kind == "head" else 0.5)
+    facing = np.abs(normal[:, 2]) > (0.25 if kind in ("head", "skirt") else 0.5)
     low, high = corners[..., 1].min(), corners[..., 1].max()
     shot_of = np.full(len(corners), -1)
     places = np.zeros((len(corners), 3, 2))
@@ -1199,7 +1260,7 @@ class Figure:
     def __init__(self, plan, palette):
         self.plan = plan
         self.palette = {**palette, **self.looks(palette)}
-        # by bone: (whether it comes off, its shape, its hinge if it is a visor that opens)
+        # by bone: (whether it comes off, its shape, how it turns if it is a visor or a propeller)
         self.pieces = {}
         self.notes = []
         # how many faces its head has
@@ -1252,6 +1313,10 @@ class Figure:
         """How a visor opens, if this file is one. A print on it changes nothing: 10908p02 is 10908"""
         return self.plan.get("visors", {}).get(re.sub(r"(p\w+)?\.dat$", "", file))
 
+    def propeller(self, file):
+        """Whether this file is a propeller, whatever its print"""
+        return re.sub(r"(p\w+)?\.dat$", "", file) in self.plan.get("propellers", [])
+
     def add(self, bone, file, colour, matrix=None, prints=None, loose=False, below=None, inside=None, visor=None):
         corners, colours, missing = self.load(file, colour)
         if missing:
@@ -1290,16 +1355,21 @@ class Figure:
             textures = prints["textures"]
         if tuple(np.round(colour[:3], 4)) in self.metal:
             self.metal_prints += textures
-        hinge = np.array([0, *visor["hinge"]], float) if visor else None
+        # what turns by itself: about which point, and what the site has to know of it
+        turns = (np.array([0, *visor["hinge"]], float), {"opens": visor["opens"]}) if visor else None
+        if loose and self.propeller(file):
+            # its axle goes through its origin, along z
+            axle = np.array([0, 0, 1.0]) if matrix is None else matrix[:3, 2] / np.linalg.norm(matrix[:3, 2])
+            turns = np.zeros(3), {"spins": (np.round(FLIP @ axle, 5) + 0.0).tolist()}
         if matrix is not None:
-            if visor:
-                hinge = matrix[:3, :3] @ hinge + matrix[:3, 3]
+            if turns:
+                turns = matrix[:3, :3] @ turns[0] + matrix[:3, 3], turns[1]
             corners = corners @ matrix[:3, :3].T + matrix[:3, 3]
             normals = normals @ matrix[:3, :3].T
         self.triangles += len(corners)
-        self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures), visor and (hinge @ FLIP * SCALE, visor["opens"])))
+        self.pieces.setdefault(bone, []).append((loose, (corners @ FLIP * SCALE, normals @ FLIP, colours, shot_of, places, textures), turns and (turns[0] @ FLIP * SCALE, turns[1])))
 
-    def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8, near=False):
+    def photo_print(self, part, kind, colour, corners, yaws, pitches, least=0.8):
         """A print from BrickLink's photo, or None, with a note either way"""
         # drawn straight on: the photo is left alone, and the print is on the same sheet as a side without one
         own = self.plan["parts"].get(part["id"], {})
@@ -1311,7 +1381,7 @@ class Figure:
             shots, cameras, laid = [shot], [camera], [from_picture(open_picture(about["figure"]), about, colour, sheet)]
             if "back" in about:
                 shot, camera = self.other_face(part, colour, corners, about, pitches)
-                shots, cameras, laid = [*shots, shot], [*cameras, camera], [*laid, print_texture(shot, colour, camera, near)]
+                shots, cameras, laid = [*shots, shot], [*cameras, camera], [*laid, print_texture(shot, colour, camera)]
         if kind == "torso":
             sides = self.torso_photos(part, rgb, colour, corners, own)
             if sides:
@@ -1327,12 +1397,26 @@ class Figure:
             # ways that find almost the same outline need only one try
             outlines = [each for at, each in enumerate(outlines) if not any((each ^ other).sum() < each.sum() * 0.02 for other in outlines[:at])]
             camera, at = known_camera(part["id"] + ("" if ways is SEPARATORS else "-shade"), rgb, corners, outlines)
-            found = straight_front(rgb, outlines[at], camera, corners, colour, near) if camera and camera["match"] > max(least, 0.92) else None
+            found = straight_front(rgb, outlines[at], camera, corners, colour) if camera and camera["match"] > max(least, 0.92) else None
             if found and (not shots or camera["match"] > cameras[0]["match"]):
                 shots, cameras, laid = [found[0]], [found[1] | {"match": camera["match"], "angles": camera["angles"]}], [found[2]]
+        if kind == "skirt" and rgb is not None:
+            # its front is flat, so it is laid straight like that of legs, and its back too if there is one
+            for photographed in find_skirts(rgb, colour):
+                sides = []
+                for index, outlines in enumerate(photographed):
+                    around = turn("y", 180 * index)[:3, :3]
+                    camera, at = known_camera(f"{part['id']}-skirt-{len(photographed)}-{index + 1}", rgb, corners @ around.T, outlines)
+                    found = straight_front(rgb, outlines[at], camera, corners @ around.T, colour) if camera and camera["match"] > 0.92 else None
+                    if not found:
+                        break
+                    sides.append((found[0], found[1] | {"rotation": around, "match": camera["match"], "angles": camera["angles"]}, found[2]))
+                if sides:
+                    shots, cameras, laid = map(list, zip(*sides))
+                    break
         # a photo that is wide enough shows both faces of a head that has two
         faces = 2 if kind == "head" and rgb is not None and "Dual Sided" in part["name"] and rgb.shape[1] > rgb.shape[0] * 1.2 else 1
-        for separate in SEPARATORS if rgb is not None and kind not in ("legs", "torso") else []:
+        for separate in SEPARATORS if rgb is not None and kind not in ("legs", "torso") and not laid else []:
             if separate is by_rows and best > 0:
                 break
             found = find_shots(rgb, kind, colour, separate, self.plan["parts"].get(part["id"], {}).get("photoBottom"))
@@ -1353,7 +1437,7 @@ class Figure:
                 break
         found = len(shots or [])
         cameras = list(cameras or [None] * found)
-        textures = list(laid) if laid else [print_texture(shot, colour, camera, near) for shot, camera in zip(shots or [], cameras)]
+        textures = list(laid) if laid else [print_texture(shot, colour, camera) for shot, camera in zip(shots or [], cameras)]
         shots = list(shots or [])
         fixed = [fixed_print(f"{part['id']}-{side}") for side in (1, 2)]
         for index in range(2):
@@ -1476,8 +1560,9 @@ class Figure:
                 if found[2] in ("s", f" {side}"):
                     arms[bone] = self.named_colour(found[1], colour)
             hands[bone] = arms[bone]
-            for found in re.finditer(r"/\s*([A-Z][\w\- ]*?) Hand(s| Left| Right)\b", name):
-                if found[2] in ("s", f" {side}"):
+            for found in re.finditer(r"/\s*([A-Z][\w\- ]*?) Hand(s Left|s Right|s| Left| Right)\b", name):
+                # "Lime Hands Right" are the two of an arm that has two
+                if found[2] in ("s", f" {side}", f"s {side}"):
                     hands[bone] = self.named_colour(found[1], colour)
             # both in one: "Orange Arm and Dark Bluish Gray Hand Left"
             both = re.search(rf"/\s*([A-Z][\w\- ]*?) Arm and (?:([A-Z][\w\- ]*?) )?\w+ {side}\b", name)
@@ -1527,7 +1612,7 @@ class Figure:
                 names[bone] = next((f for f in files if f.startswith(start)), names[bone])
         elif re.search(r"p[bx]\d", part["id"]):
             pieces = [self.load(names[bone], colour)[0] + (0, 0 if bone == "hips" else 12, 0) for bone in names]
-            prints = self.photo_print(part, "legs", colour, np.concatenate(pieces), range(-50, 51, 5), range(0, 41, 5), near=both is not colour)
+            prints = self.photo_print(part, "legs", colour, np.concatenate(pieces), range(-50, 51, 5), range(0, 41, 5))
         for bone, file in names.items():
             piece = {**prints, "offset": np.array([0, 0 if bone == "hips" else 12, 0])} if prints else None
             boot = self.boot(part) if bone != "hips" else None
@@ -1579,7 +1664,8 @@ class Figure:
         elif fix.get("photo") or fix.get("fromPicture"):
             corners = self.load(files[0], colour)[0] @ matrix[:3, :3].T
             # chosen by hand, so a rougher match will do
-            prints = self.photo_print({**part, "id": fix.get("photo", part["id"])}, "head", colour, corners, range(-60, 61, 10), range(0, 41, 5), 0.7)
+            kind = "skirt" if skirt or fix.get("on") == "hips" else "head"
+            prints = self.photo_print({**part, "id": fix.get("photo", part["id"])}, kind, colour, corners, range(-60, 61, 10), range(0, 41, 5), 0.7)
             if prints:
                 prints["turned"] = matrix[:3, :3]
         elif fix.get("plainShape"):
@@ -1589,7 +1675,7 @@ class Figure:
         bone = fix.get("on") or ("hips" if skirt or short else "head" if on_head else "torso")
         for place in fix.get("at", [[0, 0, 0]]):
             # one that is moulded on its helmet is in `also`, and stays shut
-            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, visor=self.visor(files[0]) if bone == "head" else None, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"))
+            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, visor=self.visor(files[0]) if bone == "head" and not fix.get("stays") else None, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"))
         for extra in fix.get("also", []):
             self.add(extra.get("on", bone), extra["file"], self.named_colour(extra.get("colour", ""), colour), placing(extra), loose=loose)
         return None
@@ -1618,6 +1704,8 @@ class Figure:
             return TWO_TORSOS
         if any(part["id"].startswith("87566") for part in parts):
             return GENERAL
+        if skeleton and any(self.plan["parts"][part["id"]].get("higherArms") for part in parts):
+            return HIGHER_ARMS
         return SKELETON if skeleton else MINIFIGURE
 
     def assemble(self, figure_id):
@@ -1625,7 +1713,8 @@ class Figure:
         own = self.plan["notes"].get(figure_id) or {}
         bricks = self.plan.get("builds", {}).get(figure_id)
         limbs = own.get("limbs")
-        self.raised = own.get("raise", 0)
+        # by the figure, or by what lies around its neck
+        self.raised = own.get("raise", max((self.plan["parts"].get(part["id"], {}).get("raise", 0) for part in self.plan["figures"].get(figure_id, [])), default=0))
         self.metal = {tuple(np.round(self.named_colour(name, None)[:3], 4)) for name in own.get("metallic", [])}
         bones = self.bricks(bricks, own.get("facing", 0)) if bricks and not limbs else self.build(self.plan["figures"][figure_id], own.get("parts"))
         if limbs:
@@ -1723,20 +1812,20 @@ class Figure:
             children = [names.index(child) for child in names if bones[child][0] == name]
             pieces = self.pieces.get(name, [])
             fixed = [piece for loose, piece, _ in pieces if not loose]
-            for number, (_, piece, hinge) in enumerate([each for each in pieces if each[0]]):
-                extras.append((name, f"{name}-{number + 1}", piece, hinge, self.seconds.get((name, number))))
+            for number, (_, piece, turns) in enumerate([each for each in pieces if each[0]]):
+                extras.append((name, f"{name}-{number + 1}", piece, turns, self.seconds.get((name, number))))
             if children:
                 node["children"] = children
             self.mesh(glb, node, fixed)
             glb.json["nodes"].append(node)
         # what can come off is a node of its own, so that a figure can be built piece by piece
-        for bone, name, piece, hinge, second in extras:
+        for bone, name, piece, turns, second in extras:
             glb.json["nodes"][names.index(bone)].setdefault("children", []).append(len(glb.json["nodes"]))
             node = {"name": name}
-            if hinge:
-                # it turns about its own origin, and the site only has to turn it (src/lib/three/visors.js)
-                place, opens = hinge
-                node.update(translation=place.tolist(), extras={"opens": opens})
+            if turns:
+                # it turns about its own origin, and the site only has to turn it (src/lib/three/visors.js and propellers.js)
+                place, how = turns
+                node.update(translation=place.tolist(), extras=how)
                 piece = (piece[0] - place, *piece[1:])
             glb.json["nodes"].append(node)
             if second is None:
@@ -1821,8 +1910,10 @@ def build(job):
         bones = figure.assemble(figure_id)
         size = figure.write(OUT, figure_id, bones)
         return figure_id, {
-            "rig": "skeleton" if bones is SKELETON else "general" if bones is GENERAL else "bricks" if bones is BRICKS else "minifigure",
+            "rig": "skeleton" if bones is SKELETON or bones is HIGHER_ARMS else "general" if bones is GENERAL else "bricks" if bones is BRICKS else "minifigure",
             **({"faces": 2} if figure.faces == 2 else {}),
+            # how far its head is above where it would be, in LDraw units, for the creator
+            **({"raised": figure.raised} if figure.raised else {}),
             "notes": figure.notes,
             "authors": sorted(figure.authors),
             "triangles": figure.triangles,

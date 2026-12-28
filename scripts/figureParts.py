@@ -9,6 +9,7 @@ since saved characters and links name it. Only icons of parts that changed are d
 give the same files. See docs/figures-3d.md.
 """
 import collections
+import functools
 import glob
 import hashlib
 import json
@@ -67,6 +68,13 @@ def slot_of(piece):
     return "legs" if bone in ("hips", "legR", "legL") else "torso"
 
 
+@functools.cache
+def raised():
+    """{figure: how far up its head is, in LDraw units}, from the builder"""
+    with open(os.path.join(FIGURES, "index.json"), encoding="utf8") as f:
+        return {figure: entry["raised"] for figure, entry in json.load(f)["figures"].items() if "raised" in entry}
+
+
 def print_of(shapes):
     """The same for two parts only if they look the same in every way"""
     whole = hashlib.md5()
@@ -88,11 +96,17 @@ def split(figure):
     places = {node.get("name"): node.get("translation", (0, 0, 0)) for node in gltf["nodes"]}
     if SECOND_ARMS & places.keys() or not all(name in places and np.allclose(places[name], place, atol=0.002) for name, place in JOINTS.items()):
         return figure, "other joints"
+    # all as if no head were raised: the same head is one part, and src/lib/three/figures.js raises it for what is around the
+    # neck. That goes down as far here, so that it cuts into a hat as much as it does there
+    down = np.array([0, raised().get(figure, 0) / 40, 0])
     parts = collections.defaultdict(list)
     for shape in shapes_of(gltf, binary):
         # a shape of several materials hangs from its piece, under a name of its own
         piece = next(name for name in reversed(shape[0]) if name.split("-")[0] in JOINTS)
-        parts[slot_of(piece)].append(shape)
+        slot = slot_of(piece)
+        if slot in ("head", "headgear", "back") and down.any():
+            shape = (shape[0], shape[1] - down, *shape[2:])
+        parts[slot].append(shape)
     if not {"head", "torso", "legs"} <= parts.keys():
         return figure, "no head, torso or legs of its own"
     return figure, {slot: (print_of(shapes), shapes) for slot, shapes in parts.items()}

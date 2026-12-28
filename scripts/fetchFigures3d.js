@@ -65,7 +65,7 @@ async function get(url) {
 
 // ---------- which LDraw file is which part ----------
 
-const { colours, looks = {}, visors = {}, parts: corrections = {}, figures: givenNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
+const { colours, looks = {}, visors = {}, propellers = [], parts: corrections = {}, figures: givenNotes = {} } = load(fs.readFileSync(path.join(ROOT, "scripts", "figures3d.yaml"), "utf8"));
 const { parts: hints = {}, items: givenItems } = load(fs.readFileSync(path.join(ROOT, "scripts", "held-items.yaml"), "utf8"));
 const items = itemsOf(givenItems);
 // as they are written; once their parts are known, what the rules add to them too (see lib/corrections.js)
@@ -466,7 +466,7 @@ console.log(`${printed.length} prints LDraw does not have: photos from BrickLink
 const photographed = parts.filter(({ id }) => chosen[id].photo).map(part => ({ ...part, id: chosen[part.id].photo }));
 await fetchPhotos([...printed, ...photographed]);
 
-writeJson(path.join(OUT, "plan.json"), { colours, looks, visors, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
+writeJson(path.join(OUT, "plan.json"), { colours, looks, visors, propellers, parts: chosen, figures, notes: figureNotes, builds: Object.groupBy(built, part => part.id) });
 if (fetchOnly) process.exit(0);
 console.log(texturesOnly ? "Writing the prints" : "Building the models");
 const run = runBuilder(...(texturesOnly ? ["--textures"] : []), ...Object.keys(figures));

@@ -41,7 +41,7 @@ So something under the feet is at y 40 on the `hips` and y 28 on a leg. A thrust
 **The wrong face in front**, on a head with two, does not go here either: `data/faces.yaml` says `front: 2`, and needs no build.
 See "Heads with two faces" in `docs/figures-3d.md`.
 
-**A visor that should open** needs no figure named: add its LDraw number to `visors` in `scripts/figures3d.yaml`, and build those that have it.
+**A visor that should open** needs no figure named: add its LDraw number to `visors` in `scripts/figures3d.yaml`, and build those that have it. **A propeller that should go round**: the same with `propellers`.
 
 **Something in a hand** does not go here. Who holds what is in `data/held-items.yaml`, which needs no build:
 `njo0007: { left: katana }`. If there is no such item yet, add it to `scripts/held-items.yaml`, with its parts and its `use` (what it is used like, which decides the animation), `hands: 2` if it takes both hands, and run
@@ -78,8 +78,8 @@ fit. Give the part `fromPicture`, the figure and the four corners of the torso's
 the `.original` if there is one), which is straight on. Hair, beard or armour in front of the print? Then `photoCorners`: the corners of its front in
 the photo and then those of its back (enlarge `figures-3d/photos/<part>.png` with a grid over it to read them).
 
-**Another print that sits crooked or shifted** comes from a slanted photo, so do not repaint it on the slant. Legs are
-straightened by themselves. For a helmet or a head, use `fromPicture` with a `box` (see *Correcting a print* in `docs/figures-3d.md`). If that
+**Another print that sits crooked or shifted** comes from a slanted photo, so do not repaint it on the slant. Legs and
+skirts are straightened by themselves. For a helmet or a head, use `fromPicture` with a `box` (see *Correcting a print* in `docs/figures-3d.md`). If that
 is not enough, give the part `straight: true` in `scripts/figures3d.yaml`, write the textures again to get a sheet seen straight on, and warp the
 print onto it from the figure's own picture, `source_images/<id>.png`: legs by straight rows (hips, thighs, knees, feet), a
 helmet by matching points (corners of the eyes, mouth, edge of the face). Leave out what is not the part, and shift the

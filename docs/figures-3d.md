@@ -78,6 +78,8 @@ taken from BrickLink's photo of the part. That gives the front, and the back onl
   outline fits a wrong angle almost as well as the right one, and that put the feet of most figures crooked. The front
   is then laid flat on a sheet seen straight on. What the camera could not see, such as the top of the legs under the hips, gets
   what is beside it. Cameras found are kept in `figures-3d/cameras/`; delete one to have it looked for again.
+- **Skirts and dresses** are laid flat in the same way. Some photos have the back beside the front, even touching it: then
+  each gets a camera of its own.
 - **Heads, hats and the like** are matched by their outline too, with the camera level or above, because from below the
   outline looks nearly the same.
 - **Torsos** get a camera too, one for the front and one for the back. The photos have the arms on, so these are part of
@@ -170,14 +172,19 @@ tlm029: { limbs: { right leg: { on: legR, move: [0, 336, -21.25] }, right leg_mi
 ### A part LDraw lacks
 
 A simple one can be drawn by us, as an LDraw file in `scripts/figures3d-parts/`, named after its BrickLink number,
-and it is used from then on, without a line in `scripts/figures3d.yaml` unless it has to be moved. The builder looks there first. It holds six capes, a Batman's breastplate, another's space wings, the Joker's
-coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the print of a shield, the lifting arm of M-Tron's Powerlifter with its hose, the wings and propeller of Agent Chase's jetpack with their stickers, and Sinestro's axe blade, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
-Delete it once ldraw.org has the part.
+and it is used from then on, without a line in `scripts/figures3d.yaml` unless it has to be moved. The builder looks there first. It holds eight capes, a Batman's breastplate, another's space wings, the Joker's
+coattails, Alfred's collar, a jet pack, the super station master's face, Hawkgirl's wings, both Flash masks, Sensei Wu's skirt, the Lizard's tail, a hood, a ghost's shroud, the breathing regulator, two of Ninjago's shoulder pads with a scabbard, the ribs of its skeletons with their prints, Samukai's armour and skull, two of its wraps, the helmet of Gondor, those of the Rebel fleet troopers, a clone pilot, Star-Lord, the Jetpack Racer with its visor, the Mouth of Sauron, Chen and the Lady of Pain, the hats of the Monster Hunter, Tasha and Jay Garrick, Batgirl's cowl with its ponytail, the skirts of the Monster Hunter's and Scarlet Witch's coats, the skirts of Poison Ivy and of Nya, hers with its print, Poison Ivy's hair with its rose, the hair with a braid and ears of Arwen and Elrond, Two-Face's hair, Ahsoka's headdress with its stripes and crown, the patch on the Scarecrow's hat, the print of a shield, the lifting arm of M-Tron's Powerlifter with its hose, the wings and propeller of Agent Chase's jetpack with their stickers, and Sinestro's axe blade, all drawn from photos; some add to a part LDraw has. It must be our own drawing, never a shape from Stud.io.
+One in two colours that differ from figure to figure is two files, as the wrap `4910.dat` and `4910wrap.dat`: an `also` gives the second its colour.
+Delete it once ldraw.org has the part. One that lies around the neck, under the head, has a `raise` in `scripts/figures3d.yaml`: how far
+the head goes up for it, on every figure that wears it. The builder notes it as `raised` in `index.json`, and the creator raises whatever head
+and hat go with that piece, and no others.
 
 ### Two torsos, and metal
 
 - `secondTorso: true` on a part puts a short torso on top of the ordinary one, as Jungle Garmadon has. Its arms hold
   things, and those of the torso below follow them (`armR2` and `armL2`). The figure also needs `raise: 24`, and a cape a `move` as far up.
+- `higherArms: true` on a part hangs a skeleton's second pair of arms from it, above the first: Samukai's are on the armour round his neck,
+  which carries his lower jaw too. Without it they are held out behind the first pair.
 - `metallic: [Flat Silver]` on a figure makes what has those colours look like metal paint, prints and all, as Zane's.
 
 ### A figure without a part list
@@ -209,7 +216,7 @@ from there. `box` is where the part's outer edges are in the original in `source
 covered it. For a head under a hat, that is 26 units wide and 28 high, down to the top of the torso.
 
 ```yaml
-"87610pb28": { file: 87610.dat, fromPicture: { figure: sw1486, box: [90, 4, 208, 124] } }
+"87610pb28": { file: 87610.dat, fromPicture: { figure: sw1486, box: [90, 4, 208, 124], asItIs: true } }
 "3626pb1003": { fromPicture: { figure: sw0490, box: [86, 23, 160, 103], within: [86, 44, 160, 100], plain: true } }
 ```
 
