@@ -90,6 +90,11 @@ taken from BrickLink's photo of the part. That gives the front, and the back onl
   `photoCorners` in `scripts/figures3d.yaml` gives the corners by hand, and `fromPicture` takes the front from
   a figure's own picture, which is always straight on: for photos that are bad, or have a hand in front of the print.
   Many older photos show the front only. Then the back stays plain, and the notes of the figure say "front only".
+- **Colours**: a photo never has exactly LDraw's colour, so the print is shifted until its plain places have the
+  part's own. Only shades of that colour move, the dark ones less, and the rest of the print stays as it is in the photo.
+  Until 28 December 2026 everything moved, and that made black green, white eyes pink and yellow belts orange. When most of a
+  print has nearly the part's colour without being it, like a black vest on a brown torso, the wrong one can be taken for
+  plain. Then correct the print by hand.
 
 ldraw.org's search for `973px11` also finds `973px113`, so of several printed parts the one with
 BrickLink's whole number in its keywords is used.

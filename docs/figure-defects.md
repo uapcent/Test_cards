@@ -92,6 +92,10 @@ Skirts leaned to one side here, because their photo was slanted. They are laid f
 Nothing is left here. You marked seven, and they were corrected on 28 December 2026. The part's own colour had been
 laid over the dark places of some photos, which made black green and purple maroon.
 
+That rule was wrong for every print from a photo, so all 1459 parts with one were compared with their photos afterwards. The rule was
+corrected, and 298 figures where it shows were built again. In the others the change is too small to see; they get
+it the next time they are built.
+
 ## 5. A piece is out of place
 
 **Marked**
