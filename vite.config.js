@@ -196,6 +196,11 @@ function devTools() {
   return {
     name: "dev-tools",
     apply: "serve",
+    // The cards read rarity.yaml, and #/rarity saves it after every answer: without this each one
+    // would load the page again, and what can be undone would be lost. The cards follow on a reload.
+    handleHotUpdate({ file }) {
+      if (file.endsWith("/data/rarity.yaml")) return [];
+    },
     configureServer(server) {
       server.middlewares.use("/__dev", async (req, res) => {
         const url = new URL(req.url, "http://localhost");

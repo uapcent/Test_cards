@@ -1,4 +1,5 @@
-# How rare each character is, for the battle game (docs/game-proposals.md). The cards on the site do not use it yet.
+# How rare each character is: on the cards of the site, and later in the battle game (docs/game-proposals.md).
+# `overrides` in cards.yaml can still pin a single card, and a figure in no line here gets a rarity from its score.
 #
 # Sort it by comparing two at a time on #/rarity, under "npm run dev", or move lines by hand.
 # A line is a character and the BrickLink IDs of all its looks, which share its rarity and its abilities.
@@ -359,7 +360,7 @@ lego-city:
     - Wyldstyle: [tlm099]
     - Vitruvius: [tlm021, tlm092]
     - Benny: [tlm094]
-    - Unikitty: [tlm093, tlm091, tlm077, tlm073]
+    - Unikitty: [tlm093, tlm091, tlm077]
     - Bad Cop: [tlm098]
   rare:
     - Johnny Thunder: [adv010, cty1765]

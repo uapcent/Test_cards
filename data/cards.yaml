@@ -1,12 +1,13 @@
 # The trading-card layer, on top of the collection. Nothing here is required:
-# a figure that is not mentioned still becomes a card, with a rarity worked out
-# from the rules in src/data/cardPool.js and the look of its theme.
+# a figure that is not mentioned still becomes a card, with the look of its theme.
+# How rare it is, is in rarity.yaml, by character.
 #
 # Names are matched against a character's NAME as written in the theme files, or
 # against a variant's LABEL. A trailing * matches anything starting with what comes
 # before it ("Clone*" covers every clone trooper), and a lone * matches everything.
 
-# Names that fame alone lifts into the top rarities. The order does not matter.
+# Names that fame alone lifts into the top rarities, for a figure that is not in rarity.yaml
+# yet. The order does not matter.
 iconic:
   # Star Wars
   - Darth Vader
@@ -55,7 +56,7 @@ mega_builds:
   - sh0110 # Dr. Octopus
 
 # Every theme is a booster of its own, except these, which are too small to fill one: they
-# share it. Rarity is ranked among the figures of a booster, so each has its own best cards.
+# share it.
 shared_booster:
   name: Odds & Ends
   icon: brick
@@ -392,7 +393,7 @@ subthemes:
 
 
 # Single-figure corrections, keyed by BrickLink ID. `rarity` is one of common, rare,
-# epic, legendary; `subtheme` is a sub-theme key from the figure's own theme; `icon`
+# epic, legendary, for this card alone: for a character with all its looks use rarity.yaml; `subtheme` is a sub-theme key from the figure's own theme; `icon`
 # is any drawing. Use it where the rules get one wrong, the way `scale` is used for
 # the odd-sized figures.
 overrides:

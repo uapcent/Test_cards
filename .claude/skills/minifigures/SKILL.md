@@ -64,7 +64,7 @@ on the owner's computer that is `py`, not `python`, so use `py scripts/makeCutou
    Look at the cutout (Read opens `assets/minifigures_images/cutouts/<id>.webp`, or use `recut.py`'s
    preview). White figures lose parts; see [Fix a cutout](#fix-a-cutout).
 
-5. Its card's rarity needs BrickLink's numbers: `node scripts/fetchCardStats.js --only sw0812`.
+5. Until it is in `data/rarity.yaml` (step 7), its card's rarity is a guess from BrickLink's numbers: `node scripts/fetchCardStats.js --only sw0812`.
 
 6. Build its 3D model: `npm run figures-3d -- sw0812`, then look at it as
    [references/fix-3d.md](references/fix-3d.md) says. A bad model is worse than none, because the

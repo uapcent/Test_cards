@@ -75,11 +75,20 @@ export function rollPack(settings, booster) {
     return card;
   };
 
+  // Rarities are set by hand, so a booster can have a single Common, or none. Once they are all in
+  // the pack a Common becomes a Rare, which leaves the odds of anything better as they are.
+  const isLeft = tier => pools[tier].some(card => !used.has(card.id));
+  const oddsNow = () => {
+    const { common, rare } = settings.odds;
+    if (isLeft("common") || !isLeft("rare")) return settings.odds;
+    return { ...settings.odds, common: 0, rare: Math.max(0, Number(common) || 0) + Math.max(0, Number(rare) || 0) };
+  };
+
   const size = Math.max(1, Math.min(MAX_PACK_SIZE, Math.round(settings.size) || 1));
   const cards = [];
 
   for (let i = 0; i < size; i++) {
-    const tier = rollTier(settings.odds, pools);
+    const tier = rollTier(oddsNow(), pools);
     cards.push(entry(pickNew(pools[tier]), tier));
   }
 

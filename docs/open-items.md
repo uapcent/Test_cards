@@ -151,7 +151,7 @@ marked as done have a 3D model.
 6. Theme icons are drawn here rather than taken from brand artwork.
 7. The cards pulled are saved in the browser. (They were session-only until the roster.)
 8. A trading card is one variant, and its rarity is fixed per figure; only the pull is random.
-   Rarity is ranked within each booster.
+   Rarity is chosen by hand for each character, in `data/rarity.yaml`; only a figure not there yet is ranked, within its booster.
 9. Boosters are by theme, and a mixed one holds at most three themes.
 10. The game's own recordings never leave this computer.
 11. The 3D figures are on the website, prints from photos included; if someone objects, that

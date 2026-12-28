@@ -1,10 +1,21 @@
 import cardConfig from "../../data/cards.yaml";
+import rarityConfig from "../../data/rarity.yaml";
 import { boosterOfTheme, boosters, shelf } from "./boosters.js";
 import { characters, variants } from "./collection.js";
 import { TIERS } from "./tiers.js";
 
-// What share of a booster lands in each base tier, best first. Gold is not
-// a base tier: it is a rare upgrade of an Epic or Legendary figure, rolled per pull.
+// The rarity chosen by hand for each character, by the IDs of its looks. A look can be listed
+// under another theme than its own, so the themes of the file do not matter here.
+const chosenTiers = new Map(
+  Object.values(rarityConfig).flatMap(theme =>
+    ["legendary", "epic", "rare", "common"].flatMap(tier =>
+      (theme[tier] ?? []).flatMap(line => Object.values(line).flatMap(ids => ids.map(id => [String(id), tier])))
+    )
+  )
+);
+
+// For a figure not chosen yet: what share of a booster lands in each base tier, best first. Gold
+// is not a base tier: it is a rare upgrade of an Epic or Legendary figure, rolled per pull.
 const BASE_SHARES = [
   ["legendary", 0.05],
   ["epic", 0.1],
@@ -166,9 +177,9 @@ function buildPool() {
     });
   }
 
-  // Rank by score and cut into tiers by share, one booster at a time, so that each has its
-  // own best cards and the mix stays the same however the collection grows. An override in
-  // cards.yaml wins over the rank.
+  // Rank by score and cut into tiers by share, one booster at a time. That is only a guess, for
+  // figures that are not in rarity.yaml yet: what was chosen there wins over it, and an override
+  // in cards.yaml, which is for a single card, over both.
   for (const booster of boosters) {
     const ranked = cards
       .filter(card => boosterOfTheme(card.themeKey) === booster)
@@ -180,7 +191,7 @@ function buildPool() {
     }
     for (; cursor < ranked.length; cursor++) ranked[cursor].tier = "common";
   }
-  for (const card of cards) card.tier = overrides[card.id]?.rarity ?? card.tier;
+  for (const card of cards) card.tier = overrides[card.id]?.rarity ?? chosenTiers.get(card.id) ?? card.tier;
 
   return cards;
 }

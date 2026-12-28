@@ -233,12 +233,18 @@ Gold is the top of the ladder and is drawn from the Epic and Legendary figures, 
 Gold Common cannot exist. Packs had one die-cut sticker each until the canisters came. Whoever has some
 keeps them in the album, with their filter; nobody else sees it.
 
-**A figure's tier is fixed, a pull is random.** Each variant has a base tier, worked
-out in `src/data/cardPool.js` from a score and cut into shares (5% Legendary, 10% Epic,
-25% Rare, the rest Common). The shares are cut within each booster, so every one has its own
-best cards; ranked across the whole collection, seven themes had no Legendary and Dungeons &
-Dragons nothing but Commons. A pull first rolls a tier from the odds, then draws a figure
-of that tier, so Darth Vader is always Legendary and Jar Jar always is not. The score
+**A figure's tier is fixed, a pull is random.** The tier is chosen by hand for each character,
+in `data/rarity.yaml`, and all its looks share it; [`#/rarity`](#rarity-local-only) sorts it. A pull
+first rolls a tier from the odds, then draws a figure of that tier, so Darth Vader is always
+Legendary and Jar Jar always is not.
+
+**Few Commons in a booster.** Only nameless kinds are Common, so DC has a single one and Dungeons &
+Dragons none. Once a pack holds all of its booster's, a Common that is rolled becomes a Rare. The odds of
+anything better stay the same, and a pack is not the same Common four times.
+
+**A figure that is not in `rarity.yaml` yet** gets a guess, from a score in `src/data/cardPool.js` cut
+into shares within its booster (5% Legendary, 10% Epic, 25% Rare, the rest Common). Until the rarities
+were chosen by hand every card had this, and a classic fireman was Legendary while Sauron was Epic. The score
 is fame plus scarcity plus size:
 
 - **Fame:** 5 points for being in the `iconic` list in `data/cards.yaml`, and half a
@@ -258,7 +264,7 @@ is fame plus scarcity plus size:
 `mega_builds` in `data/cards.yaml` lists them.
 
 A figure with no stats counts as middling, not rare or common. `overrides` in
-`cards.yaml` pin single figures by BrickLink ID.
+`cards.yaml` pin single figures by BrickLink ID, over `rarity.yaml` too.
 
 **Full art is the exception to "no hand-made images".** `assets/full_arts/<id>.webp`
 replaces the cutout on Epic and Legendary cards; without one the cutout is used. Drop a
@@ -491,7 +497,7 @@ files carrying a flag for it; *Show answered* brings them back.
 ## Rarity (local only)
 
 **`#/rarity`** sorts the characters of a theme by rarity, two at a time, on the Versus screen: *Who would you rather pull?* It
-writes `data/rarity.yaml`, which the [battle game](game-proposals.md#1-rarity-belongs-to-the-character) is meant to use. The cards do not yet.
+writes `data/rarity.yaml`, which the [cards](#packs) use, and the [battle game](game-proposals.md#1-rarity-belongs-to-the-character) is meant to.
 
 - **As few questions as the rarity needs.** Legendaries and Epics get an exact order, by a binary search that starts in the rarity
   they have now. A Rare is only asked whether it beats the lowest Epic. A Common is a nameless kind, which is a fact and not a contest. That
@@ -505,7 +511,8 @@ writes `data/rarity.yaml`, which the [battle game](game-proposals.md#1-rarity-be
 - It saves whenever somebody has their place, so there is no *Save* button. *Undo* takes back answer after answer, in the file too.
 
 The code is in `src/pages/editor/rarity/`; `raritySort.js` decides who meets whom and is checked by `tests/raritySort.test.js`. The
-page does not import the file, or each save would load it again.
+page does not import the file, and the dev server tells no open page that it changed (`handleHotUpdate` in `vite.config.js`), or
+each save would load the page again. So reload to see new rarities on the cards.
 
 ## 3D figures (local only)
 

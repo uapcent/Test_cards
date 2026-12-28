@@ -141,6 +141,7 @@ addition: card facts that are not about the figure itself live in their own file
 
 ```
 data/cards.yaml ─┐
+data/rarity.yaml ┤
                  ├─> src/data/cardPool.js ──> src/lib/packs.js ──> src/lib/packStore.js ──> pages/packs/
                  │     (+ data/tiers.js: the rarity ladder)
 collection.js ───┘        (one card per          (rolls a pack)       (saved progress)

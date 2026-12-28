@@ -16,9 +16,10 @@ it can do in [game-roster.yaml](game-roster.yaml): both drafts, the first to be 
 
 ## 1. Rarity belongs to the character
 
-**What is wrong today.** `src/data/cardPool.js` works rarity out per figure: fame, plus how scarce it is on BrickLink. That gives:
+**What was wrong.** When this was written, `src/data/cardPool.js` worked rarity out per figure: fame, plus how scarce it is on BrickLink. The cards
+have used `data/rarity.yaml` since 28 December 2026. The score gave:
 
-| Figure | Today | Because |
+| Figure | By the score | Because |
 | --- | --- | --- |
 | Darth Vader | Legendary | Only by hand, in `overrides`. The rules put him 24th of 88 in Star Wars: a Rare |
 | Boba Fett as a boy | Epic | Scarce. He is 10th, and the grown one is a Rare |
@@ -80,7 +81,7 @@ and three clones around Rex stay worth it for ever.
 A pack rolls the rarity, then **the character**, then the look. Today it picks among all the cards of a rarity. With the new
 list that would give Luke, who has 6 looks, a quarter of all Star Wars Legendaries, and Vader, with 2, one in twelve. Character first makes it one in eight for each.
 
-DC and Dungeons & Dragons have no Commons in the draft: everybody there has a name. Their packs need some from elsewhere, such as Townsfolk
+DC and Dungeons & Dragons have no Commons in the draft: everybody there has a name. For now a Common that is rolled there becomes a Rare. Better would be some from elsewhere, such as Townsfolk
 for DC and Skeletons for D&D, or a few Rares moved down.
 
 ## 2. Everyone has a purpose
