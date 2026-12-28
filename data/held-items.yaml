@@ -22,6 +22,7 @@ sh0011: { right: black-staff } # Robin - Tim Drake
 sh0012: { right: studded-blaster } # Lex Luthor
 sh0024: { right: brick-hammer } # Harley Quinn
 sh0049: { right: brick-freeze-gun } # Mr Freeze
+sh0621: { right: brick-freeze-gun } # Mr Freeze, with the ice gun pack
 sh0050: { right: golden-trident } # Aquaman
 sh0063: { right: black-pistol } # Commissioner Gordon
 sh0075: { right: camera } # Lois Lane

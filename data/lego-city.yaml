@@ -48,6 +48,11 @@
     - label: The Lego Movie
       image: tlm096
       owned: true
+    - label: Piece of Resistance
+      image: tlm018
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=tlm018
 - name: Benny
   variants:
     - label: The Lego Movie

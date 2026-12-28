@@ -698,6 +698,24 @@ figures:
     raise: 3     # the bracket on his neck
     hoses:
       right: { turn: [0, 0, -90], move: [10, 50, 35] }
+  # Emmet with the Piece of Resistance: the stud of his bracket is in its square hole
+  tlm018:
+    parts: { "15444": { file: 15444.dat, on: torso, move: [0, -8, 23] } }
+    raise: 3     # the bracket on his neck
+  # Mr. Freeze: what is on his bracket is from the .io file of the owner, with both sides made alike. The set has another
+  # pack. The gun is what he holds (held-items.yaml), and its hose goes into the tube on the pack
+  sh0621:
+    add:
+      - { file: 11090.dat, colour: Dark Bluish Gray, on: torso, turn: [-90, -47.7, 157.5], move: [-18.5, 25.7, 19.8] }
+      - { file: 48729b.dat, colour: Light Bluish Gray, on: torso, turn: [0, -90, -135], move: [14.9, 4.5, 19.8] }
+      - { file: 48729b.dat, colour: Light Bluish Gray, on: torso, turn: [0, -90, 135], move: [-14.9, 4.5, 19.8] }
+      - { file: 3062b.dat, colour: Trans-Light Blue, on: torso, turn: [180, 0, 45], move: [24.8, -5.4, 19.8] }
+      - { file: 3062b.dat, colour: Trans-Light Blue, on: torso, turn: [180, 0, -45], move: [-24.8, -5.4, 19.8] }
+      - { file: 6141.dat, colour: Flat Silver, on: torso, turn: [180, 0, 45], move: [41.7, -22.4, 19.8] }
+      - { file: 6141.dat, colour: Flat Silver, on: torso, turn: [180, 0, -45], move: [-41.7, -22.4, 19.8] }
+    raise: 3     # the bracket on his neck
+    hoses:
+      right: { turn: [90, 47.7, -22.5], move: [-32.1, 31.4, 6.3] }
   # Iron Man's thrusters: one under each foot, that moves with the leg. Those of the hands are in data/held-items.yaml
   sh0164: { feet: { part: "3062", file: 3062b.dat } }
   sh0127: { feet: { part: "3062", file: 3062b.dat } }

@@ -203,6 +203,11 @@
     - image: sh0049
       owned: false
       wishlist: true
+    - label: Ice gun pack
+      image: sh0621
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=sh0621
 - name: Killer Crock
   variants:
     - owned: false

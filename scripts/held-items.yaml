@@ -271,6 +271,7 @@ items:
       - { part: "11090", colour: Dark Bluish Gray, turn: [-13.9, 22.4, 57.2], move: [0, -17.4, -15.4] }
       - { part: "3062", colour: Trans-Light Blue, turn: [-89.8, -26.1, -90], move: [0, -35.7, -25.9] }
       - { part: "4073", colour: Flat Silver, turn: [-90.2, 26.1, 90], move: [0, -46.2, -47.4] }
+    hose: { part: "88704", colour: Black, turn: [-90, 0, 0], move: [0, -19, 8] }
   briefcase:
     name: "Briefcase"
     use: none
@@ -687,16 +688,18 @@ items:
       - { part: "61184", colour: Light Bluish Gray, turn: [0, -90, 0], move: [0, -24.1, -60] }
       - { part: "32187", colour: Light Bluish Gray, turn: [0, 0, 0], move: [0, -24, -69] }
       - { part: "85861", colour: White, turn: [90, 0, -90], move: [0, -24, -91.7] }
-  # LEGO made no stickers for this one: it has those of the large one, at half the size
+  # Not in any set: laid in the hand as in the video game, low at the side and level,
+  # with its label to the outside. It has the stickers of the large one, at half the size
   small-kragle:
     name: "The Kragle, small"
-    use: gun
+    use: hip
+    wrist: false
     parts:
-      - { part: "3623", colour: Green, turn: [0, 90, 0], move: [0, -10.9, 19.6] }
-      - { part: "54200", colour: White, turn: [0, 180, 0], move: [0, -11, 39.6], print: 54200kragle }
-      - { part: "11477", colour: White, turn: [0, 180, 0], move: [0, -10.9, 9.6], print: 93606pb017 }
-      - { part: "32828", colour: Light Bluish Gray, turn: [0, 90, 0], move: [0, -18.6, -0.4] }
-      - { part: 32123a, colour: Light Bluish Gray, turn: [0, 0, 0], move: [0, -16.6, -16] }
+      - { part: "3623", colour: Green, turn: [0, 20, -90], move: [-1.9, -7, -2.5] }
+      - { part: "54200", colour: White, turn: [0, -70, -90], move: [-2, 11.8, 4.3], print: 3300pb01 }
+      - { part: "11477", colour: White, turn: [180, 70, 90], move: [-1.9, -16.4, -6], print: 93606pb017 }
+      - { part: "32828", colour: Light Bluish Gray, turn: [0, 20, -90], move: [-9.6, -25.7, -9.4] }
+      - { part: 32123a, colour: Light Bluish Gray, turn: [0, -70, -90], move: [-7.6, -40.4, -14.7] }
   lasso:
     name: "Lasso"
     use: heavy
