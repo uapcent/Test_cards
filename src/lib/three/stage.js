@@ -224,6 +224,10 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       camera.position.set(...position);
       controls.update();
     },
+    // how fast time goes by here: 1, or less to see a move slowly
+    pace(times) {
+      timer.setTimescale(times);
+    },
     // the camera goes round what it looks at, by an angle in radians
     turn(angle) {
       camera.position.sub(controls.target).applyAxisAngle(camera.up, -angle).add(controls.target);

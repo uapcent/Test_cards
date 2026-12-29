@@ -1,0 +1,25 @@
+/* The page that compares the two ways to stretch. It uses the classes of the other local pages (ed-, f3-); its own have st- in front */
+.st { display: grid; gap: 14px; }
+
+.st-set { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.st-set label { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.st-set select { min-width: 0; max-width: min(420px, 70vw); }
+.st-check { cursor: pointer; }
+
+.st-both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.st-both section { min-width: 0; }
+.st-both h2 { margin: 0 0 8px; font-size: var(--t-3); }
+.st-both h2 code { color: var(--muted); font-size: var(--t-1); font-weight: 400; }
+
+.st-both canvas {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 46vh, 520px);
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, #4a5470, #20242e);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.st-doing { display: flex; justify-content: space-between; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+.st-doing span { color: var(--muted); }
