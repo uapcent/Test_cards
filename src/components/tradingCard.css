@@ -59,6 +59,23 @@
   backface-visibility: hidden;
 }
 
+/* One of many on a page. A card in 3D is several layers for the graphics card, so it is only while the pointer is on it. */
+.tcard--flat:not(.hover) .tcard__tilt,
+.tcard--flat:not(.hover) .tcard__flip,
+.tcard--flat:not(.hover) .tcard__front {
+  transform: none;
+  transform-style: flat;
+}
+
+.tcard--flat:not(.hover) .tcard__front,
+.tcard--flat:not(.hover) .tcard__front * {
+  backface-visibility: visible;
+}
+
+.tcard--flat:not(.hover) .tcard__back {
+  display: none;
+}
+
 /* ---------- the back ---------- */
 .tcard__back {
   transform: rotateY(180deg);
@@ -184,25 +201,32 @@
 /* Foil: bands of the whole spectrum that stream across the card, faster and further
    the more the pointer moves, and keep drifting by themselves at rest; a soft bright
    band that follows the pointer; and a few sparkles at irregular spots, since evenly
-   spaced dots read as a grid. --flow is what moves at rest, and it is registered so
-   the browser can animate it. */
-@property --flow {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
+   spaced dots read as a grid. At rest the bands are drawn once and slide, which the
+   graphics card does by itself; moving their colours instead has every card drawn again
+   each time. They are wider than the card by one round of the spectrum, 144px along
+   115 degrees, which is 158.89px to the side. */
 .finish-foil .glare {
-  --shift: calc(var(--flow) + var(--px) * 260px + var(--py) * 160px);
   opacity: 1;
   mix-blend-mode: screen;
+  background: none;
+}
+
+.foil__light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent calc(var(--mx) - 22%),
+    rgba(255, 255, 255, 0.4) var(--mx),
+    transparent calc(var(--mx) + 22%)
+  );
+}
+
+.foil {
+  --shift: calc(var(--px) * 260px + var(--py) * 160px);
+  position: absolute;
+  inset: 0 0 0 -158.89px;
   background:
-    linear-gradient(
-      105deg,
-      transparent calc(var(--mx) - 22%),
-      rgba(255, 255, 255, 0.4) var(--mx),
-      transparent calc(var(--mx) + 22%)
-    ),
     repeating-linear-gradient(
       115deg,
       hsl(340 100% 62% / 0.5) calc(var(--shift) + 0px),
@@ -219,6 +243,7 @@
 .finish-foil .glare::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: 0;
   animation: foil-twinkle 1.9s ease-in-out infinite alternate;
 }
@@ -240,13 +265,19 @@
     radial-gradient(circle at 81% 86%, #fff 0 1px, rgba(255, 255, 255, 0.45) 2px, transparent 7px);
 }
 
-.tcard:not(.hover).finish-foil .glare {
+.tcard:not(.hover) .foil {
   animation: foil-flow 2.6s linear infinite;
+}
+
+.is-paused .finish-foil .foil,
+.is-paused .finish-foil .glare::before,
+.is-paused .finish-foil .glare::after {
+  animation-play-state: paused;
 }
 
 @keyframes foil-flow {
   to {
-    --flow: 144px;
+    transform: translateX(158.89px);
   }
 }
 
@@ -594,7 +625,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tcard:not(.hover).finish-foil .glare,
+  .tcard:not(.hover) .foil,
   .finish-foil .glare::before,
   .finish-foil .glare::after {
     animation: none;

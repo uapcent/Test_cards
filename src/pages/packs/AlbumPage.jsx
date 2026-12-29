@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import TradingCard from "../../components/TradingCard.jsx";
+import PauseButton from "../../components/PauseButton.jsx";
+import TradingCard, { CARD_HEIGHT, CARD_WIDTH } from "../../components/TradingCard.jsx";
 import { FilterBar, PageHeader } from "../../components/ui/ui.jsx";
 import { cardPool } from "../../data/cardPool.js";
 import { TIERS, TIER_INFO, tierRank } from "../../data/tiers.js";
@@ -19,6 +20,7 @@ export default function AlbumPage() {
       ),
     [counts, pack]
   );
+  const scale = narrow ? 0.68 : 0.76;
   const shown = entries.filter(entry => filter === "all" || entry.tier === filter);
   const total = entries.reduce((sum, entry) => sum + entry.count, 0);
   const figures = new Set(entries.map(entry => entry.card.id)).size;
@@ -37,6 +39,7 @@ export default function AlbumPage() {
         <span className="packs__score">
           <b>{figures}</b> of {cardPool.length} figures · <b>{total}</b> cards pulled
         </span>
+        {entries.some(entry => TIER_INFO[entry.tier].finish === "foil") && <PauseButton />}
       </PageHeader>
       <FilterBar label="Rarity" options={options} value={filter} onChange={setFilter} />
 
@@ -47,10 +50,10 @@ export default function AlbumPage() {
       ) : shown.length === 0 ? (
         <p className="empty">No {TIER_INFO[filter].label} cards yet.</p>
       ) : (
-        <div className="album__grid" key={filter}>
+        <div className="album__grid" key={filter} style={{ "--card-width": `${CARD_WIDTH * scale}px`, "--card-height": `${CARD_HEIGHT * scale}px` }}>
           {shown.map(({ card, tier, count }, index) => (
             <div key={`${card.id}|${tier}`} className="album__item" style={{ "--i": Math.min(index, 24) }}>
-              <TradingCard card={card} tier={tier} scale={narrow ? 0.68 : 0.76} />
+              <TradingCard flat card={card} tier={tier} scale={scale} />
               {count > 1 && <span className="album__count">×{count}</span>}
             </div>
           ))}

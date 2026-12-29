@@ -412,7 +412,20 @@
   display: block;
 }
 
-.album__grid .album__item { animation: pop-in 0.32s calc(var(--i) * 22ms) var(--settle) backwards; }
+/* Cards that are not on the screen are not drawn, which cuts whatever reaches out of an item. So each has a margin around its
+   card for its shadow, its count and wide wings; the next card is over it. The one under the pointer grows further than that. */
+.album__grid .album__item {
+  --around: 30px;
+  margin: calc(var(--around) * -1);
+  padding: var(--around);
+  animation: pop-in 0.32s calc(var(--i) * 22ms) var(--settle) backwards;
+  content-visibility: auto;
+  contain-intrinsic-size: var(--card-width) var(--card-height);
+  pointer-events: none;
+}
+.album__grid .album__item > * { pointer-events: auto; }
+.album__grid .album__item:hover { z-index: 1; content-visibility: visible; }
+.album__grid .album__count { top: calc(var(--around) - 8px); right: calc(var(--around) - 8px); }
 
 .rosters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .rosters .roster { content-visibility: auto; contain-intrinsic-size: auto 400px; animation: rise-in 0.4s var(--settle); }

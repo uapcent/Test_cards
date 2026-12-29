@@ -74,7 +74,7 @@ function Front({ card, tier, info }) {
     return (
       <>
         <div className="clip">
-          <div className="glare" />
+          <div className="glare">{info.finish === "foil" && <><i className="foil" /><i className="foil__light" /></>}</div>
         </div>
         <div className="fig" />
         <div className="holo" />
@@ -119,7 +119,8 @@ function Front({ card, tier, info }) {
 // One trading card. `tier` is a rarity, or "sticker". `flipped` false shows the
 // back, which glows in `tell`'s colour: a hint of what is coming, like the
 // foil edge on a pack. `scale` shrinks it without changing the drawing.
-export default function TradingCard({ card, tier, flipped = true, tell = null, scale = 1, interactive = true, onClick }) {
+// `flat` is for a page of many: only the one under the pointer is in 3D.
+export default function TradingCard({ card, tier, flipped = true, tell = null, scale = 1, interactive = true, flat = false, onClick }) {
   const ref = useRef(null);
   const info = TIER_INFO[tier];
 
@@ -165,7 +166,8 @@ export default function TradingCard({ card, tier, flipped = true, tell = null, s
     `finish-${info.finish}`,
     `border-${info.border}`,
     flipped ? "tcard--up" : "tcard--down",
-    tell ? "tcard--tell" : ""
+    tell ? "tcard--tell" : "",
+    flat ? "tcard--flat" : ""
   ].join(" ");
 
   return (
