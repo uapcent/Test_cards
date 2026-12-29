@@ -16,7 +16,7 @@
 #   robot     moves one motor at a time, and gets stuck now and then
 #   waddle    rocks along on two short legs, loses its way, and hops; for one built from bricks
 #   wise      unhurried: strokes a beard, raises a finger, and bows
-#   stretchy  made of rubber: grows, reaches far with its arms and snaps back; with empty hands it fights like that too
+#   rubber    made of rubber: grows, reaches far with its arms and snaps back; with empty hands it fights like that too
 #   still     a statue
 #   calm      shifts its weight, looks around, scratches its head and shrugs
 
@@ -261,7 +261,7 @@ wise:
   - Aberforth Dumbledore
   - Rowena Ravenclaw
 
-stretchy:
+rubber:
   - Plastic Man
 
 still:

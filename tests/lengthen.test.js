@@ -117,11 +117,11 @@ test("only who stretches gets the shapes for it", () => {
   const { root, body, bones, rest } = figureOf();
   const some = { root, body, bones: { head: bones.head }, rest };
   some.joints = measureJoints(some);
-  applyPose(some, PERSONALITIES.stretchy(5, 0));
+  applyPose(some, PERSONALITIES.rubber(5, 0));
 });
 
 test("who is made of rubber fights with it, but a weapon comes first", () => {
-  const rubber = { personality: "stretchy" };
+  const rubber = { personality: "rubber" };
   const weapon = { style: "blade", hand: "right", shield: false };
   for (const move of [...attacksOf(rubber), guardOf(rubber), cheerOf(rubber)]) {
     const { seconds } = MOVES[move];

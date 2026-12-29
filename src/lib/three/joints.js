@@ -83,7 +83,7 @@ function lowestSole({ bones, rest, joints, stretched }, turned) {
   for (const { bone, corners } of joints.soles) {
     for (const each of corners) {
       corner.copy(each);
-      // a leg that got longer (see stretch.js)
+      // a leg that got longer (see lengthen.js)
       corner.y -= stretched?.[bone] ?? 0;
       if (bone !== "hips") corner.applyQuaternion(bones[bone].quaternion).add(rest[bone].position);
       corner.add(joints.hips).applyQuaternion(turned);
@@ -147,7 +147,7 @@ export function turnLeg(figure, name, value) {
 
 export const turnOther = (figure, name, value) => turnJoint(figure, name, angles(value));
 
-// Bends the figure at the waist: everything above its hips turns, and they stay where they are. A longer waist (see stretch.js)
+// Bends the figure at the waist: everything above its hips turns, and they stay where they are. A longer waist (see lengthen.js)
 // lifts it off them. Returns whether it has one
 export function bendWaist({ bones, rest, stretched }, { turn: twist = 0, lean = 0, tilt = 0, y = 0 }) {
   const { torso, hips } = bones;

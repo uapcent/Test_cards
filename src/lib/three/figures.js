@@ -215,7 +215,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use])), !!figure.bones.handR2) : null;
   figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
   if (hovers(figure.personality) && figure.idle === "personality") figure.height += FLYING;
-  if (figure.personality === "stretchy" && figure.idle === "personality") figure.height += TALLER;
+  if (figure.personality === "rubber" && figure.idle === "personality") figure.height += TALLER;
   return figure;
 }
 

@@ -389,7 +389,7 @@ function wise(s, seed) {
 const SLACK = { armR: right(2, 8), armL: left(12, 9), legR: [5, 0, -4], legL: [-7, 0, 4], head: looks(-6), body: { turn: 5 }, chest: { tilt: -4, turn: -4 }, stretch: { torso: 0.05 } };
 const TALL = { armR: right(-6, 10), armL: left(128, -6), legR: [0, 0, -5], legL: [0, 0, 5], head: looks(46), body: {}, chest: { lean: 4, turn: 8 }, stretch: { legR: 0.55, legL: 0.55, torso: 0.3 } };
 const SNAPPED = { ...SLACK, armR: right(30, 34), armL: left(24, 34), head: looks(0), body: {}, chest: { lean: 12, y: -0.05 }, stretch: {}, trembles: 1 };
-const STRETCHY = [
+const RUBBERY = [
   [0.6, 1.3, SLACK],
   // what is over there? And there?
   [0.6, 1.2, TALL],
@@ -405,8 +405,8 @@ const STRETCHY = [
   [0.35, 1.3, { armR: right(74, 8), armL: left(-14, 22), legR: [-12, 0, -4], legL: [14, 0, 4], head: looks(-24), body: { turn: -8 }, chest: { lean: 6, turn: 12 }, stretch: { armR: 1.1, bowR: 0.35 }, pokes: 1 }],
   [0.14, 0.9, SNAPPED]
 ];
-function stretchy(s, seed) {
-  const { trembles = [0], sways = [0], swings = [0], pokes = [0], ...pose } = actOut(STRETCHY, s + seed * 2.8);
+function rubber(s, seed) {
+  const { trembles = [0], sways = [0], swings = [0], pokes = [0], ...pose } = actOut(RUBBERY, s + seed * 2.8);
   const breath = wave(s, 1.9, seed * 1.7);
   const tremble = wave(s, 29) * trembles[0];
   const sway = wave(s, 2.2, seed) * sways[0];
@@ -424,6 +424,6 @@ export const TALLER = 1;
 
 const still = () => ({});
 
-export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, stretchy, still };
+export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, rubber, still };
 // the ones that never touch the floor
 export const hovers = personality => personality === "flying" || personality === "jetpack";

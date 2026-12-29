@@ -3,14 +3,14 @@
 //   body: { x, y, z, turn, lean, tilt }   moves the whole figure: to its left, up, forward, spin, bow, sideways
 //   chest: { turn, lean, tilt, y }     bends it at the waist, over legs that stay where they are
 //   reachR, reachL                     how far an arm comes out of its shoulder, from 0 to 1
-//   stretch: { armR, armL, legR, legL, torso, bowR, bowL }   how much longer they get, like rubber, and how far the arms bow up (see stretch.js)
+//   stretch: { armR, armL, legR, legL, torso, bowR, bowL }   how much longer they get, like rubber, and how far the arms bow up (see lengthen.js)
 //   both                               what is different with a weapon in each hand, in a move
 // How far the joints really go is up to joints.js, and how they get from one pose to the next up to motion.js.
 import * as THREE from "three";
 import { bendHoses } from "./hoses.js";
 import { bendWaist, liftOf, turnArm, turnHead, turnLeg, turnOther } from "./joints.js";
 import { angles, ease, follow, mixPoses } from "./motion.js";
-import { carryHands, stretchLimbs } from "./stretch.js";
+import { carryHands, stretchLimbs } from "./lengthen.js";
 
 const radians = THREE.MathUtils.degToRad;
 
@@ -68,9 +68,9 @@ export const POSES = {
   unwound: { armR: right(74, 8), armL: left(28, 40), legR: [-28, 0, -5], legL: [28, 0, 5], body: { lean: 3 }, chest: { turn: 14, lean: 11, y: -0.04 } },
 
   // like rubber. The fist is drawn far back, gets there long before its owner, and snaps home
-  drawnOut: { armR: right(-46, 6), armL: left(66, 6), legR: [20, 0, -4], legL: [-24, 0, 4], head: [0, 16, 0], body: { turn: -14, lean: -5 }, chest: { turn: -18, lean: -6 }, stretch: { armR: 0.9, torso: 0.1 } },
+  farDrawn: { armR: right(-46, 6), armL: left(66, 6), legR: [20, 0, -4], legL: [-24, 0, 4], head: [0, 16, 0], body: { turn: -14, lean: -5 }, chest: { turn: -18, lean: -6 }, stretch: { armR: 0.9, torso: 0.1 } },
   reachesFar: { armR: right(66, -4), reachR: 1, armL: left(-30, 30), legR: [-30, 0, -3], legL: [32, 0, 3], head: [0, -12, 0], body: { turn: 10, lean: 6 }, chest: { turn: 16, lean: 10 }, stretch: { armR: 2.2, torso: 0.15 } },
-  snapsBack: { armR: right(84, 26), armL: left(20, 40), legR: [-14, 0, -4], legL: [10, 0, 4], head: [0, 8, 0], body: { lean: -7 }, chest: { lean: -10, turn: -8 } },
+  farBack: { armR: right(84, 26), armL: left(20, 40), legR: [-14, 0, -4], legL: [10, 0, 4], head: [0, 8, 0], body: { lean: -7 }, chest: { lean: -10, turn: -8 } },
   // the same with a foot: the other one stays where it is
   footBack: { armR: right(20, 40), armL: left(20, 40), legR: [36, 0, 0], legL: [-8, 0, 3], head: [0, 10, 0], body: { turn: -8, lean: 5 }, chest: { lean: 10, y: -0.04 }, stretch: { legR: 0.2 } },
   footFar: { armR: right(-24, 44), armL: left(40, 44), legR: [-78, 0, 0], legL: [16, 0, 4], head: [0, -8, 0], body: { turn: 12, lean: -16 }, chest: { turn: 10, lean: 12 }, stretch: { legR: 1.6, legL: 0.15, torso: 0.2 } },
@@ -197,7 +197,7 @@ export const MOVES = {
   land: { seconds: 1, from: { y: 4.5, turn: -720 }, steps: [[0.32, "touchdown", { y: 0, turn: 0 }], [0.52, "touchdown"], [0.76, "risen"]] },
 
   // for who is made of rubber: from its place, since the arm or the leg goes there alone
-  farPunch: { seconds: 0.95, steps: [[0.16, "drawnOut", { z: -0.1 }], [0.32, "reachesFar", { z: 0.3 }], [0.5, "reachesFar", { z: 0.3 }], [0.68, "snapsBack", { z: 0.1 }]] },
+  farPunch: { seconds: 0.95, steps: [[0.16, "farDrawn", { z: -0.1 }], [0.32, "reachesFar", { z: 0.3 }], [0.5, "reachesFar", { z: 0.3 }], [0.68, "farBack", { z: 0.1 }]] },
   farKick: { seconds: 0.95, steps: [[0.16, "footBack"], [0.32, "footFar"], [0.5, "footFar"], [0.7, "landed"]] },
   stepOver: { seconds: 0.85, steps: [[0.2, "stepsOver"], [0.6, "stepsOver"], [0.8, "pressed"]] },
   springs: { seconds: 1.6, steps: [[0.1, "pressed"], [0.26, "allOfIt", { y: 0.3 }], [0.38, "pressed"], [0.54, "allOfIt", { y: 0.3 }], [0.66, "allOfIt"], [0.86, "allOfIt"]] },
