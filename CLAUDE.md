@@ -27,6 +27,7 @@ On `#/figures-3d` you choose what each one holds, which decides how it fights, a
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.
 After a change to the models, `#/compare-3d` shows every one that differs from what is live, before and after.
+`#/compare-speed` has what was made faster beside how it was; see [docs/ui-design.md](docs/ui-design.md#compare-speed-local-only).
 
 Image helpers:
 

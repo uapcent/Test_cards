@@ -521,10 +521,27 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 - `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `throws.js` what is thrown: which item is thrown in which way (`THROWN`) and how each flies (`FLIGHTS`), `shots.js` what guns
   shoot, and `glow.js` what they all need.
 - `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too.
+- `pace.js` says when `stage.js` draws (see below), and `roomLight.js` makes the light that the figures reflect.
 - `build.js` builds a figure out of its pieces.
 
 `src/pages/battle/three/Board3D.jsx` turns what happens in the fight into moves, and lays the
 labels over it.
+
+## How often it is drawn
+
+Drawing a figure is what costs a slow computer most, so a stage does it only as often as it can be seen (`pace.js`):
+
+- every time the screen is, during a move, while something flies, and while it is turned by hand;
+- 30 times a second while the figures only stand there;
+- not at all while nothing changes: the animations are paused, something is scrolled, a figure has just come (`rests`), or the
+  system asks for less motion. A figure in the middle of something finishes that first.
+
+So **whatever changes the scene from outside has to say so**, or it is not seen: `stage.wake()` has it drawn once more, and a
+listener of `onFrame` that is moving something returns true until it is done. A stage with `saves: false` draws all the time, as
+on the review page and when a pack throws something out.
+
+The first figure needs shaders that take the graphics card up to half a second. `stage.prepare(figure)` asks for them in the
+background; without it the page stands still meanwhile. The stage of the details is kept when it leaves the page, for the next time.
 
 ## In the details of a figure
 

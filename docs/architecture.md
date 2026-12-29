@@ -123,6 +123,7 @@ browser. Nothing is written back to the YAML from the browser.
 | `collection` | tokens or tiles, and the theme | `pages/collection/collectionStore.js` |
 | `sound` | muted, volume, music | `lib/soundSettings.js` |
 | `packs` | the cards pulled, packs opened, the last booster | `lib/packStore.js` |
+| `animations` | whether the animations are paused | `lib/animations.js` |
 | `minikits` | the pieces found of each minikit, and which one is being built | `lib/minikitStore.js` |
 | `ratings` | the Elo ratings of Versus, by image ID | `pages/VersusPage.jsx` |
 | `creator-draft` | the character being made in the creator, and its locks | `pages/creator/creatorStore.js` |

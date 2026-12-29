@@ -31,6 +31,10 @@ change of screen, 0.6 s and up for a show. Pages slide in from the side their ta
 tiles pop in one after another, and anything pressed dips like a stud. With reduced motion
 turned on in the system, all of it is off.
 
+**Pause stops what moves by itself**: the 3D figures and the foil of the cards, on every page. The button is beside *3D* in the
+details and in Versus, and on the Creator, the Album and the battle's 3D board. What you do yourself still moves, such as an
+attack or turning a figure. The browser remembers it (`src/lib/animations.js`).
+
 **Sound means the same everywhere**: a tick for moving over a figure, a click for pressing,
 a lower one for closing, air for changing theme or place, a dull knock for someone you do not
 have, and a drop for someone you do. They are played in one place (`src/lib/uiSound.js`), so a
@@ -313,7 +317,11 @@ which is what made some figures seem to hover.
 the more the pointer moves, and drift by themselves while nothing is hovering. A soft
 bright band follows the pointer, and a few sparkles twinkle at irregular spots (evenly
 spaced dots read as a grid). It uses `screen` blending so it shows on dark art, and
-reduced motion switches the drift and the twinkle off.
+reduced motion switches the drift and the twinkle off. The bands are drawn once and slide: when their colours moved
+instead, every card was drawn again each time, and a full album was slow even with nobody touching it.
+
+**In the album only the card under the pointer is in 3D**, and those off the screen are not drawn at all. Whatever reaches out of
+a card has to fit in the margin around it (`--around` in `packs.css`), or it is cut.
 
 **Gold is always a dark card**, whatever the theme, so the gold has something to
 stand out against.
@@ -549,6 +557,12 @@ so the figure is always in sight; under 1100 px they are one above the other.
 Items lie on a lighter ground than the panels, or the black ones could not be seen. The code is in
 `src/pages/editor/figures3d/`; only `useReviewStage.js` touches the 3D. See [figures-3d.md](figures-3d.md).
 
+## Compare speed (local only)
+
+**`#/compare-speed`** has what was made faster beside how it was, to judge both the gain and the look: a 3D figure, with how often
+each is drawn; the album's cards, with *Measure both*; and how long the page stands still when a figure is shown for the first
+time. The old way of the cards lives on only in `src/pages/editor/speed/speed.css`. The page can go once nobody doubts the new one.
+
 ## Marking what is wrong (local only)
 
 Under `npm run dev` the details of every figure end with *Mark what is wrong*, which is also on
@@ -582,6 +596,9 @@ stays if there is none or it fails. On a phone a finger moving up or down still 
 you do not have stays dark in 3D too. Wings, long blades and the like are not cut where the figure's column ends:
 they reach over the whole panel, behind the text, and whoever is too wide even for that stands
 a little further away. See [figures-3d.md](figures-3d.md).
+
+**It stands still for two seconds before it moves**, so that going through many figures does not start an animation for each,
+and while anything is scrolled, since nobody looks at it then.
 
 ## Accessibility
 
