@@ -15,6 +15,7 @@ colours:
   Dark Gray: [10, 8]
   Black: [11, 0]
   Trans-Clear: [12, 47]
+  Trans-Black: [251, 40]
   Trans-Brown: [13, 40]
   Trans-Dark Blue: [14, 33]
   Trans-Light Blue: [15, 43]
@@ -193,6 +194,38 @@ parts:
   "25379": { file: 30608.dat, standIn: older flat-top hair }
   "25411": { file: 98385.dat, standIn: other spiked hair }
   "40925pb05": { file: 30177.dat, standIn: older ninja wrap }
+  # the band is the crown of the wrap that stands in, and the wrap itself the mask; their letters are not on it
+  "40925pb07": { file: 4910.dat, colour: Dark Red, also: [{ file: 4910wrap.dat, colour: Red }], standIn: newer ninja wrap without its letter }
+  "40925pb08": { file: 4910.dat, colour: Orange, also: [{ file: 4910wrap.dat, colour: Black }], standIn: newer ninja wrap without its letter }
+  "40925pb09": { file: 4910.dat, colour: Light Bluish Gray, also: [{ file: 4910wrap.dat, colour: White }], standIn: newer ninja wrap without its letter }
+  "40925pb10": { file: 4910.dat, colour: Dark Blue, also: [{ file: 4910wrap.dat, colour: Blue }], standIn: newer ninja wrap without its letter }
+  "40925pb11": { file: 4910.dat, colour: Dark Azure, also: [{ file: 4910wrap.dat, colour: Pearl Dark Gray }], standIn: newer ninja wrap without its letter }
+  "40925pb12": { file: 4910.dat, colour: Dark Green, also: [{ file: 4910wrap.dat, colour: Green }], standIn: newer ninja wrap without its letter }
+  "40925pb22": { file: 4910.dat, colour: White, also: [{ file: 4910wrap.dat, colour: Pearl Gold }], standIn: newer ninja wrap without its letter }
+  "40925pb23": { file: 4910.dat, colour: Blue, also: [{ file: 4910wrap.dat, colour: Pearl Gold }], standIn: newer ninja wrap without its letter }
+  "40925pb24": { file: 4910.dat, colour: Black, also: [{ file: 4910wrap.dat, colour: Pearl Gold }], standIn: newer ninja wrap without its letter }
+  "40925pb25": { file: 4910.dat, colour: Dark Green, also: [{ file: 4910wrap.dat, colour: Green }], standIn: newer ninja wrap without its letter }
+  "40925pb26": { file: 4910.dat, colour: Red, also: [{ file: 4910wrap.dat, colour: Pearl Gold }], standIn: newer ninja wrap without its letter }
+  "40925pb27": { file: 4910.dat, colour: Blue, also: [{ file: 4910wrap.dat, colour: Dark Blue }], standIn: newer ninja wrap without its letter }
+  "40925pb28": { file: 4910.dat, colour: Orange, also: [{ file: 4910wrap.dat, colour: Black }], standIn: newer ninja wrap without its letter }
+  "40925pb29": { file: 4910.dat, colour: Dark Red, also: [{ file: 4910wrap.dat, colour: Red }], standIn: newer ninja wrap without its letter }
+  "40925pb30": { file: 4910.dat, colour: Medium Azure, also: [{ file: 4910wrap.dat, colour: White }], standIn: newer ninja wrap without its letter }
+  "41163pb01": { file: 30177.dat, standIn: older ninja wrap without the crystals on top }
+  "41163pb02": { file: 30177.dat, standIn: older ninja wrap without the crystals on top }
+  "41163pb03": { file: 30177.dat, standIn: older ninja wrap without the crystals on top }
+  "41163pb04": { file: 30177.dat, standIn: older ninja wrap without the crystals on top }
+  "5990pb02": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Red }], standIn: ninja wrap without the armour }
+  "5990pb03": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Dark Azure }], standIn: ninja wrap without the armour }
+  "5990pb04": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Bright Green }], standIn: ninja wrap without the armour }
+  "5990pb06": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Black }], standIn: ninja wrap without the armour }
+  "69562pb01": { file: 61183.dat, standIn: the same hair without its headband }
+  "69558pb01": { file: 62810.dat, standIn: other tousled hair without the headband }
+  "25750pb04": { file: 61183.dat, standIn: other tousled hair without the top knot and the headband }
+  "76917pb01": { file: 25405.dat, standIn: other hair with a ponytail and without the headband }
+  "76917pb02": { file: 25405.dat, standIn: other hair with a ponytail and without the headband }
+  "7104pb01": { file: 98132.dat, colour: Pearl Gold, standIn: other shoulder armour without the scarf and the dragon }
+  "3216": { file: 12618.dat, standIn: other spiked shoulder armour }
+  "5309": { file: 12618.dat, standIn: other spiked shoulder armour without the fur }
   "4910pb02": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Bright Green }] }
   "4910pb03": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Pearl Gold }] }
   "4910pb04": { file: 4910.dat, also: [{ file: 4910wrap.dat, colour: Red }] }
@@ -318,6 +351,8 @@ parts:
   "3626pb1618": { fromPicture: { figure: sh0282, box: [84, 7, 186, 121] } }
   "3626pb1698": { fromPicture: { figure: sh0308, box: [103, 31, 195, 130], within: [104, 64, 174, 107], plain: true, back: 1 } }
   "3626pb0767": { photoBottom: 161 }
+  "98154pb04": { file: 98154.dat, fromPicture: { figure: njo0777, box: [155, 7, 222, 194], within: [155, 7, 222, 126], plain: true } }
+  "3626pb1583": { fromPicture: { figure: njo0192, box: [106, 30, 196, 127], within: [109, 62, 193, 116], plain: true, back: 1, backAbove: 15 } }
   "3626pb0756": { fromPicture: { figure: mof005, box: [86, 36, 156, 111], within: [87, 65, 155, 105], plain: true } }
   "3626pb0648": { fromPicture: { figure: sh0007, box: [87, 50, 187, 158], within: [90, 86, 184, 148], plain: true } }
   "3626pb1385": { fromPicture: { figure: sh0043, box: [177, 38, 295, 165], within: [183, 76, 290, 150], plain: true, back: 2, backAbove: 19 } }
@@ -542,6 +577,7 @@ parts:
   "18986": { file: 18986.dat, turn: [0, 180, 0] }
   # Batman's space wings, and the engines they hide
   # a short torso, with a second pair of arms
+  "98127c01": { file: 98127.dat, secondTorso: true, turn: [0, 180, 0] }
   "98127pb03c01": { file: 98127.dat, secondTorso: true, photo: 98127pb03c01, straight: true }
   "20273a": { photo: 20273a, straight: true, move: [0, 0, 16] }     # drawn by us
   "3839b": { skip: it is hidden behind the wings, unseen: true }
@@ -609,10 +645,82 @@ figures:
   njo1016: { parts: { "93160": { on: head, turn: [0, 0, 90], move: [0, -8, -21] } } }
   njo0050: { parts: { "95344": { on: head, turn: [0, 0, 180], move: [0, -28, -21] } } }
   njo0983: { parts: { "13564": { on: head, turn: [0, 0, 90], at: [[-12, 24, 0], [12, 24, 0]] } } }
+  njo0042: { raise: 24, parts: { "93160": { on: head, turn: [0, 0, 90], move: [0, -8, -21] } } }
+  njo0078: { raise: 24 }
+  njo0105: { parts: { "95344": { on: head, turn: [0, 0, 180], move: [0, -28, -21] } } }
+  njo0132: { parts: { "95344": { on: head, turn: [0, 0, 180], move: [0, -28, -21] } } }
+  njo0400: { parts: { "85861": { on: head, move: [0, -8, 0] }, "22411": { on: head, move: [0, -8, 0] } } }
+  # the scarf that is one piece with their shoulder armour
+  njo0967: { add: [{ file: 15619.dat, colour: Red, on: head, move: [0, 22.5, 0] }] }
+  njo0969: { add: [{ file: 15619.dat, colour: Dark Azure, on: head, move: [0, 22.5, 0] }] }
+  njo0970: { add: [{ file: 15619.dat, colour: Black, on: head, move: [0, 22.5, 0] }] }
+  njo0971: { add: [{ file: 15619.dat, colour: White, on: head, move: [0, 22.5, 0] }] }
+  njo0974: { add: [{ file: 15619.dat, colour: Bright Green, on: head, move: [0, 22.5, 0] }] }
+  njo0079: { parts: { "30173b": { skip: the swords that are the wings of his jet pack } } }
   # snake people whose head LDraw lacks: without it they are nobody
   njo0062: { flat: LDraw lacks the head }
   njo0063: { flat: LDraw lacks the head }
   njo0113: { flat: LDraw lacks the head }
+  # Ninjago, whose headgear LDraw lacks
+  njo0040: { flat: LDraw lacks the head }
+  njo0049: { flat: LDraw lacks the head }
+  njo0066: { flat: LDraw lacks the head }
+  njo0067: { flat: LDraw lacks the head }
+  njo0540: { flat: LDraw lacks the head }
+  njo0677: { flat: LDraw lacks the head }
+  njo0697: { flat: LDraw lacks the head }
+  njo0812: { flat: LDraw lacks the head }
+  njo0862: { flat: LDraw lacks the head }
+  njo0935: { flat: LDraw lacks the head }
+  njo0074: { flat: LDraw lacks the helmet with the ears and the second pair of arms }
+  njo0088: { flat: LDraw lacks the half of his face that is a machine }
+  njo0092: { flat: LDraw lacks the mask with the eyepiece }
+  njo0143: { flat: LDraw lacks the hood }
+  njo0154: { flat: LDraw lacks the hood }
+  njo0155: { flat: LDraw lacks the hood }
+  njo0174: { flat: LDraw lacks the hood }
+  njo0291: { flat: LDraw lacks the hood }
+  njo0292: { flat: LDraw lacks the hood }
+  njo0195: { flat: LDraw lacks the shoulder armour and the second pair of arms }
+  njo0293: { flat: LDraw lacks the armour with the snakes }
+  njo0294: { flat: LDraw lacks the helmet with the snakes }
+  njo0364: { flat: LDraw lacks the helmet and the second pair of arms }
+  njo0382: { flat: LDraw lacks the helmet and the second pair of arms }
+  njo0766: { flat: LDraw lacks the helmet and the second pair of arms }
+  njo0383: { flat: LDraw lacks the hair with the mask }
+  njo0402: { flat: LDraw lacks the body }
+  njo0563: { flat: LDraw lacks the mask of the hood }
+  njo0568: { flat: LDraw lacks the mask of the hood }
+  njo0570: { flat: LDraw lacks the mask of the hood }
+  njo0579: { flat: LDraw lacks the mask of the hood }
+  njo0586: { flat: LDraw lacks the mask of the hood }
+  njo0572: { flat: LDraw lacks the hair and the beard }
+  njo0601: { flat: LDraw lacks the hood with the visor }
+  njo0602: { flat: LDraw lacks the hood with the visor }
+  njo0604: { flat: LDraw lacks the hood with the visor }
+  njo0605: { flat: LDraw lacks the hood with the visor }
+  njo0606: { flat: LDraw lacks the hood with the visor }
+  njo0626: { flat: LDraw lacks the hood with the visor }
+  njo0607: { flat: LDraw lacks the hat with the wings }
+  njo0695: { flat: LDraw lacks the diving helmet }
+  njo0699: { flat: LDraw lacks the diving helmet }
+  njo0700: { flat: LDraw lacks the diving helmet }
+  njo0701: { flat: LDraw lacks the diving helmet }
+  njo0702: { flat: LDraw lacks the diving helmet }
+  njo0703: { flat: LDraw lacks the diving helmet }
+  njo0755: { flat: LDraw lacks the dragon's helmet and the wings }
+  njo0757: { flat: LDraw lacks the dragon's helmet and the wings }
+  njo0770: { flat: LDraw lacks the dragon's helmet and the wings }
+  njo0781: { flat: LDraw lacks the dragon's helmet and the wings }
+  njo0774: { flat: LDraw lacks the Oni mask }
+  njo0778: { flat: LDraw lacks the Oni mask }
+  njo0948: { flat: LDraw lacks the helmet }
+  njo1029: { flat: LDraw lacks the dragon's helmet and the tail }
+  njo1035: { flat: LDraw lacks the dragon's helmet and the tail }
+  njo1039: { flat: LDraw lacks the dragon's helmet and the tail }
+  njo1043: { flat: LDraw lacks the dragon's helmet and the tail }
+  njo1047: { flat: LDraw lacks the dragon's helmet and the tail }
+  njo1048: { flat: LDraw lacks the dragon's helmet and the tail }
   # what is held or hangs behind
   colsh15: { parts: { "27256": { skip: the lightning bolts behind the back } } }
   # Condiment King: the bottles on his back are from a .io file. The one there has both studs behind in yellow, but

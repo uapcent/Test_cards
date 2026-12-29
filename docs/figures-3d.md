@@ -188,6 +188,7 @@ and hat go with that piece, and no others.
 
 - `secondTorso: true` on a part puts a short torso on top of the ordinary one, as Jungle Garmadon has. Its arms hold
   things, and those of the torso below follow them (`armR2` and `armL2`). The figure also needs `raise: 24`, and a cape a `move` as far up.
+  Jungle Garmadon has its ridges behind; with `turn: [0, 180, 0]` they are in front, as on his armour with four arms.
 - `higherArms: true` on a part hangs a skeleton's second pair of arms from it, above the first: Samukai's are on the armour round his neck,
   which carries his lower jaw too. Without it they are held out behind the first pair.
 - `metallic: [Flat Silver]` on a figure makes what has those colours look like metal paint, prints and all, as Zane's.

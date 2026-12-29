@@ -1538,7 +1538,7 @@ class Figure:
             hands = [(loose, (corners @ FLIP @ own[:3, :3].T @ FLIP + FLIP @ own[:3, 3] * SCALE, normals @ FLIP @ own[:3, :3].T @ FLIP, *rest), None) for loose, (corners, normals, *rest), _ in self.pieces.pop(f"hand{side}", [])]
             self.pieces[f"arm{side}2"] = self.pieces.pop(f"arm{side}", []) + hands
         # LDraw draws it with its back to the front
-        matrix = move(0, -HIGHER, 0) @ turn("y", 180)
+        matrix = move(0, -HIGHER, 0) @ turn("y", 180) @ placing(self.plan["parts"][part["id"]])
         prints = self.photo_print(part, "head", colour, self.load(file, colour)[0] @ matrix[:3, :3].T, [0], [0])
         if prints:
             prints["turned"] = matrix[:3, :3]
