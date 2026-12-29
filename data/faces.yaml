@@ -72,8 +72,11 @@ btf002: { front: 2, fight: 1 } # Doc Brown
 njo0211: { front: 2 } # Cyren
 njo0262: { fight: 1 } # Cole
 njo0360: { front: 2 } # Kai
+njo0474: { front: 2 } # Lloyd
 njo0492: { front: 2 } # Kai
 njo0575: { front: 2 } # Cole
+njo0861: { front: 2 } # Cinder
+njo0990: { front: 2 } # Kai
 njo0997: { front: 2 } # Kai ZX
 njo0998: { front: 2 } # Jay ZX
 njo1002: { fight: 1 } # Samurai X (Nya)

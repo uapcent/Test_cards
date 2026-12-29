@@ -144,18 +144,18 @@ dc:
 ninjago:
   legendary:
     - Sensei Wu: [njo0354, njo0064, njo0996]
-    - Zane: [njo0018, njo0031, njo0111, njo0266, njo0922, njo0306, njo1003, njo0001, njo0228, njo0189, njo0319, njo0819, njo0859, njo0044, njo0069]
-    - Cole: [njo0262, njo0575, njo0900, njo0015, njo1004, njo1027, njo0006, njo0124, njo0201, njo0256, njo0323, njo0816, njo0863, njo0041, njo0057]
+    - Zane: [njo0018, njo0031, njo0111, njo0266, njo0922, njo0306, njo1003, njo0001, njo0228, njo0189, njo0319, njo0819, njo0859, njo0044, njo0069, njo0076, njo0099, njo0151, njo0159, njo0237, njo0285, njo0393, njo0405, njo0396, njo0458, njo0453, njo0537, njo0545, njo0522, njo0561, njo0626, njo0687, njo0699, njo0763, njo0760, njo0770, njo0837, njo0891, njo0971, njo1033, njo1039]
+    - Cole: [njo0262, njo0575, njo0900, njo0015, njo1004, njo1027, njo0006, njo0124, njo0201, njo0256, njo0323, njo0816, njo0863, njo0041, njo0057, njo0080, njo0090, njo0140, njo0157, njo0280, njo0386, njo0408, njo0460, njo0449, njo0532, njo0546, njo0579, njo0559, njo0606, njo0678, njo0700, njo0782, njo0758, njo0781, njo0894, njo0936, njo0970, njo1038, njo1035]
   epic:
-    - Lloyd: [njo0123, njo0209, njo0853, njo1005, njo0108, njo0129, njo0226, njo0311, njo0813, njo0860]
-    - Kai: [njo0007, njo0009, njo0121, njo0360, njo0492, njo1008, njo0997, njo1015, njo0117, njo0198, njo0265, njo0811, njo0858, njo0052, njo0055]
-    - Jay: [njo0004, njo0137, njo0210, njo0986, njo0852, njo0998, njo1017, njo0016, njo0128, njo0258, njo0314, njo0814, njo0043, njo0061]
-    - Nya: [njo0012, njo0050, njo0245, njo1007, njo1002, njo1056, njo0227, njo0321, njo0824, njo0865]
-    - Lord Garmadon: [njo0013, njo0310, njo1016]
+    - Lloyd: [njo0123, njo0209, njo0853, njo1005, njo0108, njo0129, njo0226, njo0311, njo0813, njo0860, njo0038, njo0073, njo0097, njo0167, njo0154, njo0283, njo0387, njo0403, njo0474, njo0544, njo0519, njo0570, njo0571, njo0602, njo0682, njo0702, njo0767, njo0774, njo0810, njo0911, njo0928, njo0974, njo1041, njo1029]
+    - Kai: [njo0007, njo0009, njo0121, njo0360, njo0492, njo1008, njo0997, njo1015, njo0117, njo0198, njo0265, njo0811, njo0858, njo0052, njo0055, njo0071, njo0091, njo0153, njo0161, njo0274, njo0391, njo0406, njo0457, njo0452, njo0531, njo0538, njo0568, njo0567, njo0605, njo0680, njo0695, njo0762, njo0772, njo0757, njo0808, njo0830, njo0896, njo0930, njo0967, njo0990, njo1046, njo1048]
+    - Jay: [njo0004, njo0137, njo0210, njo0986, njo0852, njo0998, njo1017, njo0016, njo0128, njo0258, njo0314, njo0814, njo0043, njo0061, njo0079, njo0089, njo0152, njo0160, njo0281, njo0389, njo0407, njo0459, njo0451, njo0548, njo0536, njo0563, njo0569, njo0601, njo0679, njo0701, njo0764, njo0775, njo0755, njo0892, njo1049, njo1047, njo0192]
+    - Nya: [njo0012, njo0050, njo0245, njo1007, njo1002, njo1056, njo0227, njo0321, njo0824, njo0865, njo0105, njo0132, njo0165, njo0278, njo0398, njo0404, njo0475, njo0547, njo0542, njo0586, njo0560, njo0604, njo0683, njo0703, njo0705, njo0776, njo0809, njo0912, njo0932, njo0969, njo1036, njo1043]
+    - Lord Garmadon: [njo0013, njo0310, njo1016, njo0042, njo0078, njo0364, njo0382, njo0778]
     - First Spinjitzu Master: [njo1000]
     - Samukai: [njo0014]
     - Morro: [njo0158]
-    - Harumi: [njo1023]
+    - Harumi: [njo1023, njo0383, njo0768]
   rare:
     - Bonezai: [njo0008]
     - Chopov: [njo0005]

@@ -2,16 +2,16 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 802 figures with a card, 620 have a complete 3D model, 136 have one with something missing or
-replaced, and 46 have none and keep their picture. A figure can be in more than one list.
+Of the 994 figures with a card, 681 have a complete 3D model, 208 have one with something missing or
+replaced, and 105 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 46 | A new LDraw part, or a part list |
-| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 14 | A new LDraw part |
-| [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 116 | A new LDraw part |
-| [A piece without its print](#a-piece-without-its-print) | 13 | A usable photo, or a new LDraw part |
+| [No model](#no-model) | 105 | A new LDraw part, or a part list |
+| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 19 | A new LDraw part |
+| [A piece nobody has placed](#a-piece-nobody-has-placed) | 6 | Working out where it goes |
+| [Another piece in its place](#another-piece-in-its-place) | 176 | A new LDraw part |
+| [A piece without its print](#a-piece-without-its-print) | 21 | A usable photo, or a new LDraw part |
 | [Marked by hand](#marked-by-hand) | 28 | Correcting it |
 
 ## When there is a solution
@@ -88,9 +88,68 @@ Can cape feel like fabric instead of plastic? |
 | Gorilla Grodd | sh0147 | DC Comics | LDraw lacks the body |
 | Green Lantern | tp302 | DC Comics | BrickLink has no part list of it |
 | Hawkgirl | tp301 | DC Comics | BrickLink has no part list of it |
+| Acidicus | njo0066 | Ninjago | LDraw lacks the head |
+| Acronix | njo0292 | Ninjago | LDraw lacks the hood |
+| Aspheera | njo0540 | Ninjago | LDraw lacks the head |
+| Bansha | njo0174 | Ninjago | LDraw lacks the hood |
 | Bytar | njo0062 | Ninjago | LDraw lacks the head |
+| Chief Mammatus | njo0677 | Ninjago | LDraw lacks the head |
 | Chop'rai | njo0113 | Ninjago | LDraw lacks the head |
+| Cole | njo0579 | Ninjago | LDraw lacks the mask of the hood |
+| Cole | njo0606 | Ninjago | LDraw lacks the hood with the visor |
+| Cole | njo0700 | Ninjago | LDraw lacks the diving helmet |
+| Cole | njo0781 | Ninjago | LDraw lacks the dragon's helmet and the wings |
+| Cole | njo1035 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Commander Blunck | njo0293 | Ninjago | LDraw lacks the armour with the snakes |
+| Commander Raggmunk | njo0294 | Ninjago | LDraw lacks the helmet with the snakes |
+| Cyrus Borg | njo0088 | Ninjago | LDraw lacks the half of his face that is a machine |
+| Fangtom | njo0049 | Ninjago | LDraw lacks the head |
+| Garmadon | njo0364 | Ninjago | LDraw lacks the helmet and the second pair of arms |
+| General Cryptor | njo0092 | Ninjago | LDraw lacks the mask with the eyepiece |
+| General Kozu | njo0074 | Ninjago | LDraw lacks the helmet with the ears and the second pair of arms |
+| Harumi | njo0383 | Ninjago | LDraw lacks the hair with the mask |
+| Jay | njo0563 | Ninjago | LDraw lacks the mask of the hood |
+| Jay | njo0601 | Ninjago | LDraw lacks the hood with the visor |
+| Jay | njo0701 | Ninjago | LDraw lacks the diving helmet |
+| Jay | njo0755 | Ninjago | LDraw lacks the dragon's helmet and the wings |
+| Jay | njo1047 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Kai | njo0568 | Ninjago | LDraw lacks the mask of the hood |
+| Kai | njo0605 | Ninjago | LDraw lacks the hood with the visor |
+| Kai | njo0695 | Ninjago | LDraw lacks the diving helmet |
+| Kai | njo0757 | Ninjago | LDraw lacks the dragon's helmet and the wings |
+| Kai | njo1048 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Killow | njo0402 | Ninjago | LDraw lacks the body |
+| Krux | njo0291 | Ninjago | LDraw lacks the hood |
+| Lloyd | njo0154 | Ninjago | LDraw lacks the hood |
+| Lloyd | njo0570 | Ninjago | LDraw lacks the mask of the hood |
+| Lloyd | njo0602 | Ninjago | LDraw lacks the hood with the visor |
+| Lloyd | njo0702 | Ninjago | LDraw lacks the diving helmet |
+| Lloyd | njo0774 | Ninjago | LDraw lacks the Oni mask |
+| Lloyd | njo1029 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Lord Garmadon | njo0382 | Ninjago | LDraw lacks the helmet and the second pair of arms |
+| Lord Garmadon | njo0778 | Ninjago | LDraw lacks the Oni mask |
+| Lord Ras | njo0812 | Ninjago | LDraw lacks the head |
+| Lord Ras | njo0862 | Ninjago | LDraw lacks the head |
+| Lord Ras | njo0935 | Ninjago | LDraw lacks the head |
+| Nadakhan | njo0195 | Ninjago | LDraw lacks the shoulder armour and the second pair of arms |
+| Nya | njo0586 | Ninjago | LDraw lacks the mask of the hood |
+| Nya | njo0604 | Ninjago | LDraw lacks the hood with the visor |
+| Nya | njo0703 | Ninjago | LDraw lacks the diving helmet |
+| Nya | njo1043 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Prince Kalmaar | njo0697 | Ninjago | LDraw lacks the head |
+| Skales | njo0040 | Ninjago | LDraw lacks the head |
+| Skalidor | njo0067 | Ninjago | LDraw lacks the head |
+| Skull Sorcerer | njo0607 | Ninjago | LDraw lacks the hat with the wings |
 | Snike | njo0063 | Ninjago | LDraw lacks the head |
+| Soul Archer | njo0143 | Ninjago | LDraw lacks the hood |
+| The Overlord | njo0766 | Ninjago | LDraw lacks the helmet and the second pair of arms |
+| Unagami | njo0572 | Ninjago | LDraw lacks the hair and the beard |
+| Wrayth | njo0155 | Ninjago | LDraw lacks the hood |
+| Zane | njo0626 | Ninjago | LDraw lacks the hood with the visor |
+| Zane | njo0699 | Ninjago | LDraw lacks the diving helmet |
+| Zane | njo0770 | Ninjago | LDraw lacks the dragon's helmet and the wings |
+| Zane | njo1039 | Ninjago | LDraw lacks the dragon's helmet and the tail |
+| Zarkt | njo0948 | Ninjago | LDraw lacks the helmet |
 | Commando Droid | sw0359 | Star Wars | LDraw lacks the head |
 | Ki-Adi-Mundi | sw0911 | Star Wars | LDraw lacks the tall head |
 | Plo Koon | sw1414 | Star Wars | LDraw lacks the head |
@@ -127,6 +186,11 @@ These figures are shown without the piece.
 | Blue Beetle | sh0278 | DC Comics | Blue Neck Collar Insect with Black Dot | [25886pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25886pb01) |
 | Catwoman | sh0330 | DC Comics | Dark Purple Headgear Mask Catwoman with Silver Goggles | [27326pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27326pb01) |
 | Catwoman | sh0595 | DC Comics | Black Headgear Mask Catwoman with Silver Goggles | [27326pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27326pb01) |
+| Ghoultar | njo0147 | Ninjago | Pearl Dark Gray Armor Shoulder Pads with Molded Dark Blue Tattered Robe | [20566pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=20566pb02) |
+| Iron Baron | njo0464 | Ninjago | Black Armor Breastplate with Shoulder Pad Left Spiked with Molded Flat Silver Face Bars,… | [36015pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=36015pb01) |
+| Lord Garmadon | njo0078 | Ninjago | Black Visor Chin Guard Elaborate with Silver Fangs | [11691pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11691pb01) |
+| Nya | njo0398 | Ninjago | Dark Bluish Gray Skirt Cloth with Armor Plates | [36731](https://www.bricklink.com/v2/catalog/catalogitem.page?P=36731) |
+| Nya | njo0776 | Ninjago | Pearl Gold Weapon Hook with Double Blades, Handle Barbs | [86125e](https://www.bricklink.com/v2/catalog/catalogitem.page?P=86125e) |
 | Qui-Gon Jinn | sw1334b | Star Wars | Dark Tan Poncho Cloth with Rounded Edges, Symmetric | [106632](https://www.bricklink.com/v2/catalog/catalogitem.page?P=106632) |
 | Swamp Creature | mof014 | Monster Fighters | Green Headgear Head Cover, Swamp Creature with Eye Holes, Fins and Spikes | [10227](https://www.bricklink.com/v2/catalog/catalogitem.page?P=10227) |
 | Elf Bard | coldnd09 | Dungeons & Dragons | Magenta Scarf Short Wrapped | [34685](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34685) |
@@ -145,6 +209,7 @@ does not say where they go, so each one has to be placed by hand (`on`, `move` a
 | Iron Man | sh0213 | Marvel | The small armour tiles have nothing to sit on | [4085d](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4085d), [54200](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200), [98138pb035](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb035) |
 | Iron Man | sh0232 | Marvel | The armour tile has nothing to sit on | [3070pb094](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070pb094), [3069pb0443](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069pb0443) |
 | Flash - Jay Garrick | colsh15 | DC Comics | The lightning bolts behind the back | [27256](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27256) |
+| Jay | njo0079 | Ninjago | The swords that are the wings of his jet pack | [30173b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30173b) |
 | Clone ARC Trooper Hammer | sw0377 | Star Wars | The gear on his back | [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [3070](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070), [2540](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2540) |
 | Ann Lee | mof002 | Monster Fighters | The harpoon on the back | [57467a](https://www.bricklink.com/v2/catalog/catalogitem.page?P=57467a) |
 
@@ -155,7 +220,15 @@ put right.
 
 | Part | What it should be | What is there now | Figures |
 | --- | --- | --- | --- |
-| [41162](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41162) | Pearl Gold Armor Shoulder Pad with Debossed Shuriken Throwing Star and Scabbard for 1 Ka… | Other shoulder armour with two scabbards (`98132.dat`) | Lloyd njo0860, Zane njo0859, Mysterious Ronin col483 |
+| [41162](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41162) | Pearl Dark Gray Armor Shoulder Pad with Debossed Shuriken Throwing Star and Scabbard for… | Other shoulder armour with two scabbards (`98132.dat`) | Cole njo0532, Cole njo0678, Cole njo0758, Cole njo0782, Jay njo0548, Jay njo0679, Jay njo0764, Jay njo0775, Kai njo0531, Kai njo0680, Kai njo0762, Kai njo0772, Lloyd njo0544, Lloyd njo0682, Lloyd njo0767, Lloyd njo0860, Nya njo0547, Nya njo0683, Zane njo0537, Zane njo0760, Zane njo0763, Zane njo0859, Mysterious Ronin col483 |
+| [69560pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69560pb01) | Dark Brown Hair Long and Spiky with Molded Red Bandana Headband | Other spiked hair (`98385.dat`) | Kai njo0680, Kai njo0830, Kai njo0896, Kai njo0967, Kai njo0990, Kai njo1008, Kai njo1015, Kai njo1046 |
+| [5501](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5501) | Black Armor Shoulder Pad with Wing End and Scabbard for 2 Katanas | Other shoulder armour with two scabbards (`98132.dat`) | Cole njo0936, Jay njo0892, Kai njo0896, Lloyd njo0911, Nya njo0912, Nya njo0932, Nya njo1002 |
+| [25379](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25379) | White Hair Flat Top with Straight Even Sections | Older flat-top hair (`30608.dat`) | Zane njo0319, Zane njo0396, Zane njo0687, Zane njo0891, Zane njo0922, Zane njo0971, Zane njo1033 |
+| [7104pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7104pb01) | Black Armor Shoulder Pads and Scarf with Molded Pearl Gold Dragon Head, Tail and Scabbar… | Other shoulder armour without the scarf and the dragon (`98132.dat`) | Cole njo0970, Kai njo0967, Lloyd njo0974, Nya njo0969, Zane njo0971 |
+| [69562pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69562pb02) | Tan Hair Swept Back Tousled with Molded Bright Green Bandana Headband | The same hair without its headband (`61183.dat`) | Lloyd njo0853, Lloyd njo0911, Lloyd njo0974, Lloyd njo1041 |
+| [86124](https://www.bricklink.com/v2/catalog/catalogitem.page?P=86124) | Pearl Dark Gray Armor Shoulder with Crystal Shards, 2 Studs on Back | Other spiked shoulder armour (`12618.dat`) | Drix njo0924, Pythor Chumsworth njo0777, The Mechanic njo0779 |
+| [15705](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15705) | Dark Brown Hair Spiked and Tousled | Other spiked hair (`98385.dat`) | Kai njo0091, Kai njo0117, Kai njo0274 |
+| [76917pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=76917pb01) | Black Hair Female with Ponytail with Molded Dark Azure Bandana Headband | Other hair with a ponytail and without the headband (`25405.dat`) | Nya njo0912, Nya njo0969, Nya njo1036 |
 | [30410](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30410) | Black Hair Pulled Back | Other hair pulled back (`92756.dat`) | Young Acronix njo1018, Qui-Gon Jinn sw1334b, Qui-Gon Jinn sw1404 |
 | [68498pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=68498pb01) | White Hair Short, Swept Back with Molded Light Nougat Elf / Goblin / Orc Ears | Other hair with pointed ears (`93230.dat`) | Bogrod hp455, Griphook hp318, Griphook hp445 |
 | [68520](https://www.bricklink.com/v2/catalog/catalogitem.page?P=68520) | Black Hair Female Long with Bangs and Front Pigtails - Flexible Rubber | Long hair with bangs instead of the pigtails (`17346.dat`) | Moaning Myrtle hp372, Moaning Myrtle hp618, Susan Bones hp406 |
@@ -165,9 +238,15 @@ put right.
 | [34316](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34316) | Dark Tan Hair Long, Parted in Front | Other long hair (`36806.dat`) | Thor sh0734, Aquaman colsh03 |
 | [18987](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18987) | Flat Silver Headgear Mask Batman Cowl (Open Chin) | Other Batman cowl (`55704.dat`) | Batman sh0146, Batman sh0151 |
 | [18936](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18936) | Pearl Gold Headgear Helmet with Wings and Open Chin (Hawkman) | Other winged helmet (`24088.dat`) | Hawkgirl sh0461, Hawkman sh0154 |
+| [41163pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41163pb01) | Black Headgear Ninjago Wrap Type 5 with Molded Trans-Orange Flames | Older ninja wrap without the crystals on top (`30177.dat`) | Cole njo0546, Kai njo0538 |
 | [5985](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5985) | Pearl Dark Gray Armor Shoulder Pads Spiked with Dragon Lower Jaw and 2 Studs on Long Back | Other spiked shoulder armour (`12618.dat`) | Dragonian Scout njo0926, Spectral Dragonian Scout njo0983 |
-| [69560pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69560pb01) | Dark Brown Hair Long and Spiky with Molded Red Bandana Headband | Other spiked hair (`98385.dat`) | Kai njo1008, Kai njo1015 |
-| [25379](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25379) | White Hair Flat Top with Straight Even Sections | Older flat-top hair (`30608.dat`) | Zane njo0319, Zane njo0922 |
+| [3216](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3216) | Pearl Gold Armor Shoulder Pads Spiked with Stud on Back | Other spiked shoulder armour (`12618.dat`) | Empress Beatrix njo0826, Rapton njo0821 |
+| [41158pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41158pb01) | Pearl Dark Gray Armor Breastplate with Shoulder Pads with Molded Trans-Light Blue Crystals | Other shoulder armour (`15437.dat`) | General Vex njo0523, Zane njo0522 |
+| [41153pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41153pb01) | Pearl Dark Gray Headgear Helmet Ninja (Ninjago Samurai) with Molded Trans-Light Blue Cry… | Samurai helmet without the crystals (`30175.dat`) | General Vex njo0523, Zane njo0522 |
+| [75867](https://www.bricklink.com/v2/catalog/catalogitem.page?P=75867) | White Hair Female Long Straight with Bangs - Hard Plastic | Other long straight hair (`36806.dat`) | Harumi njo0768, Harumi njo1023 |
+| [69558pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69558pb01) | Dark Brown Hair Tousled with Molded Blue Bandana Headband | Other tousled hair without the headband (`62810.dat`) | Jay njo0679, Jay njo1049 |
+| [25411](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25411) | Dark Brown Hair Tousled and Spiked Up Very High | Other spiked hair (`98385.dat`) | Kai njo0360, Kai njo0567 |
+| [41163pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41163pb02) | Pearl Dark Gray Headgear Ninjago Wrap Type 5 with Molded Trans-Light Blue Flames | Older ninja wrap without the crystals on top (`30177.dat`) | Nya njo0542, Zane njo0545 |
 | [74664](https://www.bricklink.com/v2/catalog/catalogitem.page?P=74664) | Black Armor Kama Cloth | Hard kama instead of cloth (`61190c.dat`) | Captain Rex sw0450, Clone ARC Trooper Hammer sw0377 |
 | [15491pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15491pb02) | Light Nougat Hair Male Bald Top with Dark Bluish Gray Hair and Combed Back Hair Lines | Other bald top with shorter hair (`s/12893s02.dat`) | Argus Filch hp353, Argus Filch hp621 |
 | [73213pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=73213pb02) | Black Hair Combo, Hair with Hat, Short with Molded Medium Nougat Floppy Witch Hat | Other witch hat with longer hair (`s/20606s02.dat`) | Aurora Sinistra hp310, Witch hp502 |
@@ -195,19 +274,36 @@ put right.
 | [27325](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27325) | White Neck Collar Fur, Smooth | Other fur collar (`26066.dat`) | The Penguin sh0314 |
 | [93056pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93056pb01) | Black Armor Breastplate with Shoulder Spikes Dark Bluish Gray and Red Cracked Skull in C… | Other spiked shoulder armour (`12618.dat`) | Chopov (Skulkin) njo0005 |
 | [25750pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25750pb01) | Black Hair Mid-Length Tousled, Top Knot Bun with Molded Dark Brown Headband and Hair Tie | Other tousled hair without the top knot and the headband (`61183.dat`) | Cole njo0323 |
-| [86124](https://www.bricklink.com/v2/catalog/catalogitem.page?P=86124) | Pearl Dark Gray Armor Shoulder with Crystal Shards, 2 Studs on Back | Other spiked shoulder armour (`12618.dat`) | Drix njo0924 |
-| [41158pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41158pb01) | Pearl Dark Gray Armor Breastplate with Shoulder Pads with Molded Trans-Light Blue Crystals | Other shoulder armour (`15437.dat`) | General Vex njo0523 |
-| [41153pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41153pb01) | Pearl Dark Gray Headgear Helmet Ninja (Ninjago Samurai) with Molded Trans-Light Blue Cry… | Samurai helmet without the crystals (`30175.dat`) | General Vex njo0523 |
-| [75867](https://www.bricklink.com/v2/catalog/catalogitem.page?P=75867) | White Hair Female Long Straight with Bangs - Hard Plastic | Other long straight hair (`36806.dat`) | Harumi njo1023 |
-| [15705](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15705) | Dark Brown Hair Spiked and Tousled | Other spiked hair (`98385.dat`) | Kai njo0117 |
-| [25411](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25411) | Dark Brown Hair Tousled and Spiked Up Very High | Other spiked hair (`98385.dat`) | Kai njo0360 |
+| [40925pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb08) | Black Headgear Ninjago Wrap Type 4 with Molded Orange Headband and Printed Black Ninjago… | Newer ninja wrap without its letter (`4910.dat`) | Cole njo0532 |
+| [25750pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25750pb04) | Black Hair Mid-Length Tousled, Top Knot Bun with Molded Orange Headband and Hair Tie | Other tousled hair without the top knot and the headband (`61183.dat`) | Cole njo0678 |
+| [40925pb24](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb24) | Pearl Gold Headgear Ninjago Wrap Type 4 with Molded Black Headband and Printed Gold Ninj… | Newer ninja wrap without its letter (`4910.dat`) | Cole njo0758 |
+| [40925pb28](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb28) | Black Headgear Ninjago Wrap Type 4 with Molded Orange Headband and Printed White Ninjago… | Newer ninja wrap without its letter (`4910.dat`) | Cole njo0782 |
+| [5990pb06](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb06) | Orange Headgear Ninjago Wrap Type 10 with Molded Black Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Cole njo0936 |
+| [41163pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41163pb04) | Blue Headgear Ninjago Wrap Type 5 with Molded Trans-Neon Green Flames | Older ninja wrap without the crystals on top (`30177.dat`) | Jay njo0536 |
+| [40925pb10](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb10) | Blue Headgear Ninjago Wrap Type 4 with Molded Dark Blue Headband and Printed Yellow Ninj… | Newer ninja wrap without its letter (`4910.dat`) | Jay njo0548 |
+| [40925pb27](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb27) | Dark Blue Headgear Ninjago Wrap Type 4 with Molded Blue Headband and Printed White Ninja… | Newer ninja wrap without its letter (`4910.dat`) | Jay njo0764 |
+| [40925pb23](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb23) | Pearl Gold Headgear Ninjago Wrap Type 4 with Molded Blue Headband and Printed Gold Ninja… | Newer ninja wrap without its letter (`4910.dat`) | Jay njo0775 |
+| [5309](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5309) | Flat Silver Armor Shoulder Pads with Fur and 3 Spikes / Claws | Other spiked shoulder armour without the fur (`12618.dat`) | Jordana njo0897 |
 | [40925pb05](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb05) | Red Headgear Ninjago Wrap Type 4 with Molded Dark Red Headband  | Older ninja wrap (`30177.dat`) | Kai njo0492 |
-| [69562pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69562pb02) | Tan Hair Swept Back Tousled with Molded Bright Green Bandana Headband | The same hair without its headband (`61183.dat`) | Lloyd njo0853 |
+| [40925pb07](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb07) | Red Headgear Ninjago Wrap Type 4 with Molded Dark Red Headband and Printed Yellow Ninjag… | Newer ninja wrap without its letter (`4910.dat`) | Kai njo0531 |
+| [40925pb29](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb29) | Red Headgear Ninjago Wrap Type 4 with Molded Dark Red Headband and Printed White Ninjago… | Newer ninja wrap without its letter (`4910.dat`) | Kai njo0762 |
+| [40925pb26](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb26) | Pearl Gold Headgear Ninjago Wrap Type 4 with Molded Red Headband and Printed Gold Ninjag… | Newer ninja wrap without its letter (`4910.dat`) | Kai njo0772 |
+| [5990pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb02) | Dark Red Headgear Ninjago Wrap Type 10 with Molded Red Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Kai njo0930 |
+| [41163pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=41163pb03) | Green Headgear Ninjago Wrap Type 5 with Molded Trans-Bright Green Flames | Older ninja wrap without the crystals on top (`30177.dat`) | Lloyd njo0519 |
+| [40925pb12](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb12) | Green Headgear Ninjago Wrap Type 4 with Molded Dark Green Headband and Printed Gold Ninj… | Newer ninja wrap without its letter (`4910.dat`) | Lloyd njo0544 |
+| [69562pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69562pb01) | Tan Hair Swept Back Tousled with Molded Green Bandana Headband | The same hair without its headband (`61183.dat`) | Lloyd njo0682 |
+| [40925pb25](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb25) | Green Headgear Ninjago Wrap Type 4 with Molded Dark Green Headband and Printed White Nin… | Newer ninja wrap without its letter (`4910.dat`) | Lloyd njo0767 |
+| [5990pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb04) | Dark Green Headgear Ninjago Wrap Type 10 with Molded Bright Green Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Lloyd njo0928 |
 | [93056pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93056pb02) | Black Armor Breastplate with Shoulder Spikes Blue and Red Cracked Skull in Circle | Other spiked shoulder armour (`12618.dat`) | Nuckal njo0003 |
-| [5501](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5501) | Pearl Gold Armor Shoulder Pad with Wing End and Scabbard for 2 Katanas | Other shoulder armour with two scabbards (`98132.dat`) | Nya njo1002 |
+| [40925pb11](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb11) | Pearl Dark Gray Headgear Ninjago Wrap Type 4 with Molded Dark Azure Headband and Printed… | Newer ninja wrap without its letter (`4910.dat`) | Nya njo0547 |
+| [76917pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=76917pb02) | Satin Trans-Light Blue Hair Female with Ponytail with Molded Dark Blue Bandana Headband | Other hair with a ponytail and without the headband (`25405.dat`) | Nya njo0705 |
+| [5990pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb03) | Pearl Dark Gray Headgear Ninjago Wrap Type 10 with Molded Dark Azure Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Nya njo0932 |
 | [5983](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5983) | Pearl Dark Gray Headgear Helmet Dragon Upper Jaw with Bar Holes | Samurai helmet instead of the dragon (`30175.dat`) | Spectral Dragonian Scout njo0983 |
 | [4919pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4919pb01) | Dark Blue Headgear Mask Wolf with Knot on Back with Molded Dark Azure Eyes, Teeth, and H… | Ninja wrap instead of the wolf mask (`24496.dat`) | Wolf Mask Claw Warrior njo0851 |
 | [93057pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93057pb02) | Black Armor Breastplate with Shoulder Spikes White Up and Ninjago Cracked Red Skull | Other spiked shoulder armour (`12618.dat`) | Wyplash njo0028 |
+| [40925pb09](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb09) | White Headgear Ninjago Wrap Type 4 with Molded Light Bluish Gray Headband and Printed Da… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0537 |
+| [40925pb22](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb22) | Pearl Gold Headgear Ninjago Wrap Type 4 with Molded White Headband and Printed Gold Ninj… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0760 |
+| [40925pb30](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb30) | White Headgear Ninjago Wrap Type 4 with Molded Medium Azure Headband and Printed White N… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0763 |
 | [92762pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92762pb01) | Reddish Brown Headgear Hat, Neck Protector with Dark Red Top and Gold Bill | Cap instead of the captain's hat (`30171b.dat`) | Captain Panaka sw0321 |
 | [48431pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=48431pb03) | Blue Armor Pauldron Cloth with Black Neck, Convex Top, and 2 Thick Black Stripes | Hard shoulder piece instead of cloth (`61190b.dat`) | Captain Rex sw0450 |
 | [15307pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15307pb01) | Dark Brown Head, Modified SW Wookiee, Chewbacca with Medium Nougat Face Fur and Teeth | Older Wookiee head (`30483.dat`) | Chewbacca sw0532 |
@@ -262,11 +358,16 @@ put right.
 
 | Part | What it should be | What is there now | Figures |
 | --- | --- | --- | --- |
+| [24496pb12](https://www.bricklink.com/v2/catalog/catalogitem.page?P=24496pb12) | Red Headgear Ninjago Wrap Type 3 with Molded Black Bandana and Knot and Printed Bright L… | No usable photo of its print, so it is plain | Kai njo0391, Kai njo0452, Kai njo0457 |
 | [522pb006](https://www.bricklink.com/v2/catalog/catalogitem.page?P=522pb006) | White Cape Cloth, Standard - Starched Fabric - 4.0cm Height with Silver Iridescent Dots | LDraw has it without this print only | Galadriel lor103, Vitruvius tlm021, Vitruvius tlm092 |
+| [98127c01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98127c01) | Pearl Dark Gray Torso, Modified Short with Ridged Armor / Black Arms / Black Hands | No usable photo of its print, so it is plain | Lord Garmadon njo0042, Lord Garmadon njo0078 |
 | [64798pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=64798pb01) | Black Hair Swept Back with Widow's Peak with White Side Streaks | No usable photo of its print, so it is plain | Ra's Al Ghul sh0290 |
 | [95674pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95674pb04) | Lime Headgear Hat, Bowler with Dark Purple Question Mark Large | No usable photo of its print, so it is plain | The Riddler sh0593 |
 | [95674pb05](https://www.bricklink.com/v2/catalog/catalogitem.page?P=95674pb05) | Bright Green Headgear Hat, Bowler with Gold Question Mark | No usable photo of its print, so it is plain | The Riddler sh1081 |
+| [98154pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98154pb01) | Dark Purple Head, Modified Snake Long Neck with Open Mouth and Black and Gold Scales | No usable photo of its print, so it is plain | Pythor Chumsworth njo0060 |
 | [970c00pb0710](https://www.bricklink.com/v2/catalog/catalogitem.page?P=970c00pb0710) | White Hips and Legs with Black Belt, Silver and Black Knee Pads and Toes | No usable photo of its print, so it is plain | Zane njo0319 |
+| [970c00pb0773](https://www.bricklink.com/v2/catalog/catalogitem.page?P=970c00pb0773) | White Hips and Legs with Black Belt, Gray Triangle Dots, Silver Vertical Lines on Knees | No usable photo of its print, so it is plain | Zane njo0393 |
+| [970c00pb0988](https://www.bricklink.com/v2/catalog/catalogitem.page?P=970c00pb0988) | White Hips and Legs with Silver Belt, Trim, Toes and Medium Azure Icicles | No usable photo of its print, so it is plain | Zane njo0522 |
 | [92743pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92743pb02) | Tan Head, Modified SW Gungan Flat Eyes with Nougat Top and Dark Brown Mask | No usable photo of its print, so it is plain | Gungan Soldier sw0302 |
 | [92743pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92743pb01) | Tan Head, Modified SW Gungan Flat Eyes with Nougat Top | No usable photo of its print, so it is plain | Jar Jar Binks sw0301 |
 | [24076pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=24076pb03) | Light Bluish Gray Headgear Head Cover, Costume Shark Head, Tail and Fin with Black Eyes… | LDraw has it without this print only | Viktor Krum hp414 |

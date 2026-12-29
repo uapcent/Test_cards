@@ -1,7 +1,7 @@
 # Each section is a season, in the order they came out, and each suit of a ninja is a character of its own:
 # see "Characters versus variants" in docs/data-model.md.
-# TODO: These pictures are in source_images/ but have no entry here: njo0990, njo0991.
-# Register them, or remove them (npm run images:unused lists them).
+# TODO: This picture is in source_images/ but has no entry here: njo0991.
+# Register it, or remove it (npm run images:unused lists it).
 - name: Kai
   section: The Golden Weapons
   variants:
@@ -308,6 +308,15 @@
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Lloyd
+  section: Rise of the Snakes
+  variants:
+    - label: Young, Hood
+      image: njo0038
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9443-1
+      scale: child
 - name: Sensei Wu
   section: Rise of the Snakes
   variants:
@@ -315,6 +324,49 @@
       image: njo0064
       owned: true
       year: 2012
+- name: Lord Garmadon
+  section: Rise of the Snakes
+  variants:
+    - label: Four Arms
+      image: njo0042
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9450-1
+- name: Pythor Chumsworth
+  section: Rise of the Snakes
+  variants:
+    - image: njo0060
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9449-1
+- name: Skales
+  section: Rise of the Snakes
+  variants:
+    - image: njo0040
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9444-1
+- name: Fangtom
+  section: Rise of the Snakes
+  variants:
+    - image: njo0049
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9445-1
+- name: Acidicus
+  section: Rise of the Snakes
+  variants:
+    - image: njo0066
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9450-1
+- name: Skalidor
+  section: Rise of the Snakes
+  variants:
+    - image: njo0067
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9450-1
 - name: Snike
   section: Rise of the Snakes
   variants:
@@ -344,6 +396,61 @@
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai
+  section: The Final Battle
+  variants:
+    - label: Kimono
+      image: njo0071
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70500-1
+- name: Jay
+  section: The Final Battle
+  variants:
+    - label: Kimono
+      image: njo0079
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70501-1
+- name: Zane
+  section: The Final Battle
+  variants:
+    - label: Kimono
+      image: njo0076
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70504-1
+- name: Cole
+  section: The Final Battle
+  variants:
+    - label: Kimono
+      image: njo0080
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70502-1
+- name: Lloyd
+  section: The Final Battle
+  variants:
+    - label: Golden Ninja
+      image: njo0073
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70503-1
+- name: Lord Garmadon
+  section: The Final Battle
+  variants:
+    - label: Helmet of Shadows
+      image: njo0078
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70505-1
+- name: General Kozu
+  section: The Final Battle
+  variants:
+    - image: njo0074
+      owned: false
+      year: 2013
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70504-1
 - name: Stone Army Scout
   section: The Final Battle
   variants:
@@ -356,6 +463,77 @@
     - label: Day of the Departed
       image: njo0222
       owned: true
+- name: Kai
+  section: Rebooted
+  variants:
+    - label: Techno Robe
+      image: njo0091
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70721-1
+- name: Jay
+  section: Rebooted
+  variants:
+    - label: Techno Robe
+      image: njo0089
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70723-1
+- name: Zane
+  section: Rebooted
+  variants:
+    - label: Techno Robe
+      image: njo0099
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70726-1
+- name: Cole
+  section: Rebooted
+  variants:
+    - label: Techno Robe
+      image: njo0090
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70720-1
+- name: Lloyd
+  section: Rebooted
+  variants:
+    - label: Techno Robe
+      image: njo0097
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70725-1
+- name: Nya
+  section: Rebooted
+  variants:
+    - label: Samurai X
+      image: njo0105
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70728-1
+- name: The Overlord
+  section: Rebooted
+  variants:
+    - label: Golden Master
+      image: njo0107
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70728-1
+- name: General Cryptor
+  section: Rebooted
+  variants:
+    - image: njo0092
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70725-1
+- name: Cyrus Borg
+  section: Rebooted
+  variants:
+    - label: OverBorg
+      image: njo0088
+      owned: false
+      year: 2014
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70722-1
 - name: Dareth
   section: Rebooted
   variants:
@@ -444,6 +622,14 @@
       owned: false
       year: 2015
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0129
+- name: Nya
+  section: Tournament of Elements
+  variants:
+    - label: Samurai X
+      image: njo0132
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70750-1
 - name: Chen
   section: Tournament of Elements
   variants:
@@ -494,6 +680,126 @@
       owned: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71866-1
+- name: Kai
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0153
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70732-1
+- name: Jay
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0152
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70732-1
+- name: Zane
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0151
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70737-1
+- name: Cole
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0140
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70733-1
+- name: Lloyd
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0167
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70738-1
+- name: Nya
+  section: Possession
+  variants:
+    - label: Deepstone Armor
+      image: njo0165
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70738-1
+- name: Kai
+  section: Possession
+  variants:
+    - label: Airjitzu
+      image: njo0161
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70739-1
+- name: Jay
+  section: Possession
+  variants:
+    - label: Airjitzu
+      image: njo0160
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70740-1
+- name: Zane
+  section: Possession
+  variants:
+    - label: Airjitzu
+      image: njo0159
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70742-1
+- name: Cole
+  section: Possession
+  variants:
+    - label: Airjitzu
+      image: njo0157
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70741-1
+- name: Lloyd
+  section: Possession
+  variants:
+    - label: Possessed
+      image: njo0154
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70732-1
+- name: Soul Archer
+  section: Possession
+  variants:
+    - label: Bow Master
+      image: njo0143
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70734-1
+- name: Bansha
+  section: Possession
+  variants:
+    - label: Blade Master
+      image: njo0174
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70738-1
+- name: Ghoultar
+  section: Possession
+  variants:
+    - label: Scythe Master
+      image: njo0147
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70732-1
+- name: Wrayth
+  section: Possession
+  variants:
+    - label: Chain Master
+      image: njo0155
+      owned: false
+      year: 2015
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70732-1
 - name: Morro
   section: Possession
   variants:
@@ -537,6 +843,11 @@
     - label: Skybound
       image: njo0210
       owned: true
+    - label: Skybound, Pirate, Eyepatch
+      image: njo0192
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70605-1
 - name: Zane
   section: Skybound
   variants:
@@ -567,6 +878,21 @@
       owned: true
       year: 2016
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?id=146125
+- name: Zane
+  section: Skybound
+  variants:
+    - label: Echo Zane
+      image: njo0237
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70594-1
+- name: Nadakhan
+  section: Skybound
+  variants:
+    - image: njo0195
+      owned: false
+      year: 2016
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70605-1
 - name: Flintlocke
   section: Skybound
   variants:
@@ -640,6 +966,83 @@
     - label: RX
       image: njo0262
       owned: true
+- name: Kai
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0274
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70621-1
+- name: Jay
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0281
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70622-1
+- name: Zane
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0285
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70624-1
+- name: Cole
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0280
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70623-1
+- name: Lloyd
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0283
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70626-1
+- name: Nya
+  section: The Hands of Time
+  variants:
+    - label: The Hands of Time
+      image: njo0278
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70625-1
+- name: Acronix
+  section: The Hands of Time
+  variants:
+    - image: njo0292
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70626-1
+- name: Krux
+  section: The Hands of Time
+  variants:
+    - label: Old
+      image: njo0291
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70626-1
+- name: Commander Blunck
+  section: The Hands of Time
+  variants:
+    - image: njo0293
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70626-1
+- name: Commander Raggmunk
+  section: The Hands of Time
+  variants:
+    - image: njo0294
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70624-1
 - name: Young Wu
   section: The Hands of Time
   variants:
@@ -762,6 +1165,14 @@
       owned: true
       year: 2017
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: Garmadon
+  section: The Lego Ninjago Movie
+  variants:
+    - label: Lego Ninjago Movie, Armor
+      image: njo0364
+      owned: false
+      year: 2017
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70656-1
 - name: GPL Tech
   section: The Lego Ninjago Movie
   variants:
@@ -782,6 +1193,148 @@
       owned: true
       year: 2017
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70608-1
+- name: Kai
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0391
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70638-1
+- name: Jay
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0389
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70642-1
+- name: Zane
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0393
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70639-1
+- name: Cole
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0386
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70643-1
+- name: Lloyd
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0387
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70641-1
+- name: Nya
+  section: Sons of Garmadon
+  variants:
+    - label: Sons of Garmadon
+      image: njo0398
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70641-1
+- name: Kai
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0406
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70633-1
+- name: Jay
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0407
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70635-1
+- name: Zane
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0405
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70636-1
+- name: Cole
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0408
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70637-1
+- name: Lloyd
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0403
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70640-1
+- name: Nya
+  section: Sons of Garmadon
+  variants:
+    - label: Spinjitzu Master
+      image: njo0404
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70634-1
+- name: Zane
+  section: Sons of Garmadon
+  variants:
+    - label: Snake Jaguar
+      image: njo0396
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70640-1
+- name: Lord Garmadon
+  section: Sons of Garmadon
+  variants:
+    - label: Resurrected
+      image: njo0382
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70643-1
+- name: Harumi
+  section: Sons of Garmadon
+  variants:
+    - label: Cape
+      image: njo0383
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70643-1
+- name: Killow
+  section: Sons of Garmadon
+  variants:
+    - image: njo0402
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70642-1
+      scale: big_figure
+- name: Mr. E
+  section: Sons of Garmadon
+  variants:
+    - image: njo0385
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70643-1
+- name: Ultra Violet
+  section: Sons of Garmadon
+  variants:
+    - image: njo0400
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70640-1
 - name: Harumi
   section: Sons of Garmadon
   variants:
@@ -793,6 +1346,93 @@
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0457
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70650-1
+- name: Jay
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0459
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70652-1
+- name: Zane
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0458
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70652-1
+- name: Cole
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0460
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70653-1
+- name: Lloyd
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0474
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70651-1
+- name: Nya
+  section: Hunted
+  variants:
+    - label: Hunted
+      image: njo0475
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70651-1
+- name: Kai
+  section: Hunted
+  variants:
+    - label: Dragon Master
+      image: njo0452
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70647-1
+- name: Jay
+  section: Hunted
+  variants:
+    - label: Dragon Master
+      image: njo0451
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70646-1
+- name: Zane
+  section: Hunted
+  variants:
+    - label: Dragon Master
+      image: njo0453
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70648-1
+- name: Cole
+  section: Hunted
+  variants:
+    - label: Dragon Master
+      image: njo0449
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70645-1
+- name: Iron Baron
+  section: Hunted
+  variants:
+    - image: njo0464
+      owned: false
+      year: 2018
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70654-1
 - name: Faith
   section: Hunted
   variants:
@@ -802,12 +1442,550 @@
       wishlist: true
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71861-1
+- name: Kai
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0531
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70672-1
+- name: Jay
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0548
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70677-1
+- name: Zane
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0537
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70673-1
+- name: Cole
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0532
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70672-1
+- name: Lloyd
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0544
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70676-1
+- name: Nya
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Forbidden Spinjitzu
+      image: njo0547
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70677-1
+- name: Kai
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0538
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70674-1
+- name: Jay
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0536
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70673-1
+- name: Zane
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0545
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70676-1
+- name: Cole
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0546
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70677-1
+- name: Lloyd
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0519
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70678-1
+- name: Nya
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: FS
+      image: njo0542
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70675-1
+- name: Zane
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - label: Ice Emperor
+      image: njo0522
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70678-1
+- name: Aspheera
+  section: Secrets of the Forbidden Spinjitzu
+  variants:
+    - image: njo0540
+      owned: false
+      year: 2019
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=70677-1
 - name: General Vex
   section: Secrets of the Forbidden Spinjitzu
   variants:
     - label: Secrets of the Forbidden Spinjitzu
       image: njo0523
       owned: true
+- name: Kai
+  section: Prime Empire
+  variants:
+    - label: Digi
+      image: njo0568
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71707-1
+- name: Jay
+  section: Prime Empire
+  variants:
+    - label: Digi
+      image: njo0563
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71708-1
+- name: Cole
+  section: Prime Empire
+  variants:
+    - label: Digi
+      image: njo0579
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71706-1
+- name: Lloyd
+  section: Prime Empire
+  variants:
+    - label: Digi
+      image: njo0570
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71709-1
+- name: Nya
+  section: Prime Empire
+  variants:
+    - label: Digi
+      image: njo0586
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71711-1
+- name: Kai
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0567
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71714-1
+- name: Jay
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0569
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71715-1
+- name: Zane
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0561
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71708-1
+- name: Cole
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0559
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71708-1
+- name: Lloyd
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0571
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71716-1
+- name: Nya
+  section: Prime Empire
+  variants:
+    - label: Avatar
+      image: njo0560
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71708-1
+- name: Unagami
+  section: Prime Empire
+  variants:
+    - image: njo0572
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71713-1
+- name: Kai
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0605
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71720-1
+- name: Jay
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0601
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71717-1
+- name: Zane
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0626
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71719-1
+- name: Cole
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0606
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71719-1
+- name: Lloyd
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0602
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71717-1
+- name: Nya
+  section: Master of the Mountain
+  variants:
+    - label: Hero
+      image: njo0604
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71717-1
+- name: Skull Sorcerer
+  section: Master of the Mountain
+  variants:
+    - image: njo0607
+      owned: false
+      year: 2020
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71721-1
+- name: Kai
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0680
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71747-1
+- name: Jay
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0679
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71747-1
+- name: Zane
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0687
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71746-1
+- name: Cole
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0678
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71747-1
+- name: Lloyd
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0682
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71745-1
+- name: Nya
+  section: The Island
+  variants:
+    - label: The Island
+      image: njo0683
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71745-1
+- name: Chief Mammatus
+  section: The Island
+  variants:
+    - image: njo0677
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71747-1
+- name: Kai
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0695
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71755-1
+- name: Jay
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0701
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71752-1
+- name: Zane
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0699
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71754-1
+- name: Cole
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0700
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71752-1
+- name: Lloyd
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0702
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71750-1
+- name: Nya
+  section: Seabound
+  variants:
+    - label: Scuba Gear
+      image: njo0703
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71756-1
+- name: Nya
+  section: Seabound
+  variants:
+    - label: NRG
+      image: njo0705
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71754-1
+- name: Prince Kalmaar
+  section: Seabound
+  variants:
+    - image: njo0697
+      owned: false
+      year: 2021
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71755-1
+- name: Kai
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0762
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71771-1
+- name: Jay
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0764
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71771-1
+- name: Zane
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0763
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71771-1
+- name: Cole
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0782
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71771-1
+- name: Lloyd
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0767
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71772-1
+- name: Kai
+  section: Crystalized
+  variants:
+    - label: Golden Ninja
+      image: njo0772
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71773-1
+- name: Jay
+  section: Crystalized
+  variants:
+    - label: Golden Ninja
+      image: njo0775
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71774-1
+- name: Zane
+  section: Crystalized
+  variants:
+    - label: Golden Ninja
+      image: njo0760
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71770-1
+- name: Cole
+  section: Crystalized
+  variants:
+    - label: Golden Ninja
+      image: njo0758
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71769-1
+- name: Lloyd
+  section: Crystalized
+  variants:
+    - label: Golden Oni
+      image: njo0774
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71774-1
+- name: Nya
+  section: Crystalized
+  variants:
+    - label: Samurai X
+      image: njo0776
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71775-1
+- name: Kai
+  section: Crystalized
+  variants:
+    - label: Golden Dragon
+      image: njo0757
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71769-1
+- name: Jay
+  section: Crystalized
+  variants:
+    - label: Golden Dragon
+      image: njo0755
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71768-1
+- name: Zane
+  section: Crystalized
+  variants:
+    - label: Golden Dragon
+      image: njo0770
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71773-1
+- name: Cole
+  section: Crystalized
+  variants:
+    - label: Golden Dragon
+      image: njo0781
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71770-1
+- name: The Overlord
+  section: Crystalized
+  variants:
+    - label: Crystal King, Four Arms
+      image: njo0766
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71771-1
+- name: Harumi
+  section: Crystalized
+  variants:
+    - label: Crystalized
+      image: njo0768
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71772-1
+- name: Pythor Chumsworth
+  section: Crystalized
+  variants:
+    - label: General Pythor
+      image: njo0777
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71775-1
+- name: The Mechanic
+  section: Crystalized
+  variants:
+    - image: njo0779
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71775-1
+- name: Lord Garmadon
+  section: Crystalized
+  variants:
+    - label: Oni Mask
+      image: njo0778
+      owned: false
+      year: 2022
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71775-1
 - name: Pixal
   section: Crystalized
   variants:
@@ -862,6 +2040,68 @@
       owned: false
       year: 2023
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo0824
+- name: Kai
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dragon Power
+      image: njo0808
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71777-1
+- name: Lloyd
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dragon Power
+      image: njo0810
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71779-1
+- name: Nya
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dragon Power
+      image: njo0809
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71778-1
+- name: Kai
+  section: Dragons Rising Season 1
+  variants:
+    - label: Blacksmith
+      image: njo0830
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71799-1
+- name: Zane
+  section: Dragons Rising Season 1
+  variants:
+    - label: Detective
+      image: njo0837
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71799-1
+- name: Empress Beatrix
+  section: Dragons Rising Season 1
+  variants:
+    - image: njo0826
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71796-1
+- name: Lord Ras
+  section: Dragons Rising Season 1
+  variants:
+    - label: Dark Red Robe
+      image: njo0812
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71793-1
+- name: Rapton
+  section: Dragons Rising Season 1
+  variants:
+    - image: njo0821
+      owned: false
+      year: 2023
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71797-1
 - name: Administration Agent
   section: Dragons Rising Season 1
   variants:
@@ -928,6 +2168,76 @@
     - label: Mech Cole
       image: njo0900
       owned: true
+- name: Kai
+  section: Dragons Rising Season 2
+  variants:
+    - label: Tournament Armor
+      image: njo0896
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71818-1
+- name: Zane
+  section: Dragons Rising Season 2
+  variants:
+    - label: Tournament Armor
+      image: njo0891
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71816-1
+- name: Cole
+  section: Dragons Rising Season 2
+  variants:
+    - label: Tournament Armor
+      image: njo0894
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71814-1
+- name: Lloyd
+  section: Dragons Rising Season 2
+  variants:
+    - label: Tournament Armor
+      image: njo0911
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71814-1
+- name: Nya
+  section: Dragons Rising Season 2
+  variants:
+    - label: Tournament Armor
+      image: njo0912
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71814-1
+- name: Jay
+  section: Dragons Rising Season 2
+  variants:
+    - label: Evil Jay
+      image: njo0892
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71818-1
+- name: Lord Ras
+  section: Dragons Rising Season 2
+  variants:
+    - label: Dark Purple Robe
+      image: njo0862
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71809-1
+- name: Cinder
+  section: Dragons Rising Season 2
+  variants:
+    - image: njo0861
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71809-1
+- name: Jordana
+  section: Dragons Rising Season 2
+  variants:
+    - image: njo0897
+      owned: false
+      year: 2024
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71814-1
 - name: Wolf Mask Guard
   section: Dragons Rising Season 2
   variants:
@@ -952,6 +2262,108 @@
     - label: Titanium
       image: njo0922
       owned: true
+- name: Kai
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0930
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71830-1
+- name: Cole
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0936
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71834-1
+- name: Lloyd
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0928
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71828-1
+- name: Nya
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragons Rising Season 3
+      image: njo0932
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71830-1
+- name: Kai
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragon Shoulder Armor
+      image: njo0967
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71838-1
+- name: Zane
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragon Shoulder Armor
+      image: njo0971
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71848-1
+- name: Cole
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragon Shoulder Armor
+      image: njo0970
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71844-1
+- name: Lloyd
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragon Shoulder Armor
+      image: njo0974
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71842-1
+- name: Nya
+  section: Dragons Rising Season 3
+  variants:
+    - label: Dragon Shoulder Armor
+      image: njo0969
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71848-1
+- name: Kai
+  section: Dragons Rising Season 3
+  variants:
+    - label: Master of Fire
+      image: njo0990
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71846-1
+- name: Lord Ras
+  section: Dragons Rising Season 3
+  variants:
+    - label: Red Markings
+      image: njo0935
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71833-1
+- name: Nokt
+  section: Dragons Rising Season 3
+  variants:
+    - image: njo0938
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71834-1
+- name: Zarkt
+  section: Dragons Rising Season 3
+  variants:
+    - image: njo0948
+      owned: false
+      year: 2025
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71836-1
 - name: Wildfire
   section: Dragons Rising Season 3
   variants:
@@ -977,6 +2389,102 @@
     - label: Dragons Rising Season 3
       image: njo0983
       owned: true
+- name: Kai
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1046
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71857-1
+- name: Jay
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1049
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71856-1
+- name: Zane
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1033
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71857-1
+- name: Cole
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1038
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71854-1
+- name: Lloyd
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1041
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71850-1
+- name: Nya
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Head Tunic
+      image: njo1036
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71849-1
+- name: Kai
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1048
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71856-1
+- name: Jay
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1047
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71857-1
+- name: Zane
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1039
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71854-1
+- name: Cole
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1035
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71859-1
+- name: Lloyd
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1029
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71859-1
+- name: Nya
+  section: Dragons Rising Season 4
+  variants:
+    - label: Dragon Form
+      image: njo1043
+      owned: false
+      year: 2026
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=71855-1
 - name: Loyalist Leader
   section: Dragons Rising Season 4
   variants:
