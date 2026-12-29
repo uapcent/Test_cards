@@ -26,6 +26,7 @@ the sets and the figures disagree and asks which is true; see
 On `#/figures-3d` you choose what each one holds, which decides how it fights, and whether it also stands that way.
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.
+After a change to the models, `#/compare-3d` shows every one that differs from what is live, before and after.
 
 Image helpers:
 

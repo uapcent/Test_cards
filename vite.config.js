@@ -6,6 +6,7 @@ import yaml from "@rollup/plugin-yaml";
 import { parseDocument } from "yaml";
 import { withFaces } from "./scripts/lib/faces.js";
 import { withHands } from "./scripts/lib/heldItems.js";
+import { commitOf, modelChanges, readModel } from "./scripts/lib/modelChanges.js";
 import { fingerprint, modelFile, packModels } from "./scripts/lib/models.js";
 import { ID_PATTERN, SET_ID_PATTERN, fetchCatalogPage, fetchSet, parseCatalogPage, pictureUrl } from "./scripts/lib/bricklink.js";
 
@@ -170,6 +171,8 @@ async function rebuildWith(id, name) {
 //   POST /__dev/figure-marks       { id, entry }: changes one, or without entry removes it
 //   GET  /__dev/figure-checks      which 3D figures were looked at: "same", or "changed" since
 //   POST /__dev/figure-checks      { id, right }: looks right, or takes that back
+//   GET  /__dev/model-changes?base=  the figures whose model differs from that commit, for #/compare-3d
+//   GET  /__dev/model?id=&base=    a model unpacked, as it was in that commit or, without base, as it is
 //   POST /__dev/figure?id=         builds the model of one figure again
 //   POST /__dev/held-items         { id, right, left, idle, name, theme }: what a figure holds
 //   POST /__dev/faces              { id, front, fight, name, theme }: which of its two faces is where
@@ -288,6 +291,15 @@ ${result.output}
               if (!result.ok) return json(res, 200, { ok: false, output: log });
             }
             return json(res, 200, { ok: true, output: log });
+          }
+          if (url.pathname === "/model-changes") return json(res, 200, modelChanges(".", url.searchParams.get("base") ?? ""));
+          if (url.pathname === "/model") {
+            const base = url.searchParams.get("base");
+            const model = readModel(".", id, base && commitOf(".", base).commit);
+            if (!model) return json(res, 404, { error: "There is no model of it." });
+            res.setHeader("Content-Type", "model/gltf-binary");
+            res.setHeader("Cache-Control", "no-store");
+            return res.end(model);
           }
           if (url.pathname === "/bricklink-set") {
             if (!SET_ID_PATTERN.test(id)) return json(res, 400, { error: "That is not a BrickLink set number like 76026-1." });
