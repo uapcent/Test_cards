@@ -170,5 +170,5 @@ the simulator, never by playing.
 
 A prototype in [prototypes/stretch/](prototypes/stretch/), not part of the site. Run `npm run dev` and open
 `/Test_cards/docs/prototypes/stretch/index.html`. `stretch.js` pulls the parts of any figure apart and fills the gaps with bendy tubes,
-so no model is built again; `moves.js` has the poses, eight moves and a way of standing; `testFigure.js` is a figure of our own
+so no model is built again; `moves.js` has the poses, nine moves, their left-handed twins and a way of standing; `testFigure.js` is a figure of our own
 to try them on. The page lists who would use what and the steps to add it. It was not yet tried on a model of the collection.

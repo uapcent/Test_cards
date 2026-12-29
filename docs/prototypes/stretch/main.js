@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { applyPose, movePose, MOVES, unturned } from "../../../src/lib/three/poses.js";
-import { elastic } from "./moves.js";
+import { elastic, SIDED } from "./moves.js";
 import { makeStretchy, stretch } from "./stretch.js";
 import { COLOURS, createSack, createTestFigure } from "./testFigure.js";
 
@@ -56,12 +56,22 @@ watcher.observe(canvas);
 resize();
 
 // when it lands, in seconds, and how hard
-const HITS = { snap: [0.31, 1], whip: [0.33, 0.8], hammer: [0.35, 1.3], stilts: [0.92, 0.9] };
+const HITS = { snap: [0.31, 1], whip: [0.33, 0.8], hammer: [0.35, 1.3], clap: [0.33, 0.25], stilts: [0.92, 0.9] };
 let [time, move, began, last, pose, speed] = [0, null, 0, elastic(0), null, 1];
 let swing = { angle: 0, speed: 0, struck: true };
+// how flat the sack is from side to side, after a clap
+const squeeze = { much: 0, speed: 0 };
+// whether the last one was with the left; `asked` is the move whose button was pressed
+const lefts = {};
+let asked = null;
 
 function play(name) {
   if (!name) return;
+  asked = name;
+  if (SIDED.includes(name)) {
+    lefts[name] = !(lefts[name] ?? true);
+    if (lefts[name]) name += "Left";
+  }
   [move, began, last] = [name, time, pose ? unturned(pose) : elastic(time)];
   swing.struck = false;
 }
@@ -77,19 +87,23 @@ function step(delta) {
   }
   applyPose(figure, pose);
   stretch(figure, pose, delta);
-  const hit = HITS[move];
+  const hit = move && HITS[asked];
   if (hit && !swing.struck && time - began >= hit[0]) Object.assign(swing, { struck: true, speed: swing.speed + 5.5 * hit[1] });
+  if (hit && asked === "clap" && time - began >= hit[0] && time - began < 0.58) Object.assign(squeeze, { much: 0.5, speed: 0 });
   swing.speed += (-90 * swing.angle - 4 * swing.speed) * delta;
   swing.angle += swing.speed * delta;
   sack.swings.rotation.x = swing.angle;
+  squeeze.speed += (-260 * squeeze.much - 9 * squeeze.speed) * delta;
+  squeeze.much += squeeze.speed * delta;
+  sack.swings.scale.set(1 - squeeze.much, 1 + squeeze.much * 0.25, 1 + squeeze.much * 0.45);
 }
 
 const GROUPS = [
-  ["Attacks", [["snap", "Long punch"], ["whip", "Whip"], ["hammer", "Big hand"], ["stilts", "Stilts"]]],
+  ["Attacks", [["snap", "Long punch"], ["whip", "Whip"], ["hammer", "Big hand"], ["clap", "Clap"], ["stilts", "Stilts"]]],
   ["Reactions", [["splat", "Guard: flat"], ["boggle", "Hit"], ["sway", "Cheer"], ["arrive", "Arrive"]]]
 ];
 $("moves").innerHTML = GROUPS.map(([title, moves]) => `<div role="group" aria-label="${title}">${moves.map(([key, label]) => `<button type="button" id="move-${key}" data-move="${key}">${label}</button>`).join("")}</div>`).join("");
-const mark = () => document.querySelectorAll("[data-move]").forEach(each => each.setAttribute("aria-pressed", String(each.dataset.move === move)));
+const mark = () => document.querySelectorAll("[data-move]").forEach(each => each.setAttribute("aria-pressed", String(!!move && each.dataset.move === asked)));
 $("moves").addEventListener("click", ({ target }) => {
   play(target.closest("[data-move]")?.dataset.move);
   mark();
