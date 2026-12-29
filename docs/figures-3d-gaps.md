@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 794 figures with a card, 612 have a complete 3D model, 136 have one with something missing or
+Of the 802 figures with a card, 620 have a complete 3D model, 136 have one with something missing or
 replaced, and 46 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |

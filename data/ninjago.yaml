@@ -233,6 +233,70 @@
       owned: false
       year: 2026
       set: https://www.bricklink.com/v2/catalog/catalogitem.page?M=njo1056
+- name: Kai
+  section: Rise of the Snakes
+  variants:
+    - label: Kendo
+      image: njo0052
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9456-1
+- name: Jay
+  section: Rise of the Snakes
+  variants:
+    - label: Kendo
+      image: njo0043
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9446-1
+- name: Zane
+  section: Rise of the Snakes
+  variants:
+    - label: Kendo
+      image: njo0044
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9446-1
+- name: Cole
+  section: Rise of the Snakes
+  variants:
+    - label: Kendo
+      image: njo0041
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9455-1
+- name: Kai
+  section: Rise of the Snakes
+  variants:
+    - label: NRG
+      image: njo0055
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9591-1
+- name: Jay
+  section: Rise of the Snakes
+  variants:
+    - label: NRG
+      image: njo0061
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9570-1
+- name: Zane
+  section: Rise of the Snakes
+  variants:
+    - label: NRG
+      image: njo0069
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9590-1
+- name: Cole
+  section: Rise of the Snakes
+  variants:
+    - label: NRG
+      image: njo0057
+      owned: false
+      year: 2012
+      set: https://www.bricklink.com/v2/catalog/catalogitem.page?S=9572-1
 - name: Nya
   section: Rise of the Snakes
   variants:
