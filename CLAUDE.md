@@ -23,7 +23,6 @@ the sets and the figures disagree and asks which is true; see
 [docs/ui-design.md](docs/ui-design.md#review-sets-local-only). `#/rarity` sorts the characters by rarity, two at a time, into
 `data/rarity.yaml`; see [docs/ui-design.md](docs/ui-design.md#rarity-local-only). `#/figures-3d` shows the
 3D figures beside their pictures, to look them over and to correct their prints; see [docs/figures-3d.md](docs/figures-3d.md).
-`#/stretch` compares the two ways to stretch a 3D figure; see [docs/figures-3d.md](docs/figures-3d.md#limbs-that-get-longer).
 On `#/figures-3d` you choose what each one holds, which decides how it fights, and whether it also stands that way.
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.

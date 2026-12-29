@@ -3,7 +3,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { applyPose, movePose, SIDED, unturned } from "../../../src/lib/three/poses.js";
 import { PERSONALITIES } from "../../../src/lib/three/personalities.js";
-import { forgetStretch, makeStretchy } from "../../../src/lib/three/stretch.js";
+import { makeStretchy } from "../../../src/lib/three/stretch.js";
 import { createSack, createTestFigure } from "./testFigure.js";
 
 const $ = id => document.getElementById(id);
@@ -109,10 +109,6 @@ $("moves").addEventListener("click", ({ target }) => {
   mark();
 });
 $("slow").addEventListener("change", ({ target }) => (speed = target.checked ? 0.25 : 1));
-$("bare").addEventListener("change", ({ target }) => {
-  forgetStretch(figure);
-  makeStretchy(figure, { arms: target.checked ? "skin" : "suit" });
-});
 mark();
 
 // for looking at single moments

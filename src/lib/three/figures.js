@@ -12,7 +12,7 @@ import { gripsOf } from "./grips.js";
 import { connectHoses } from "./hoses.js";
 import { jetsOf, palmsOf } from "./jets.js";
 import { measureJoints } from "./joints.js";
-import { FLYING, hovers, TALLER } from "./personalities.js";
+import { FLYING, hovers } from "./personalities.js";
 import { applyPose } from "./poses.js";
 import { propellersOf } from "./propellers.js";
 import { sabersOf } from "./sabers.js";
@@ -37,7 +37,7 @@ const models = new Map();
 // The jets are the thrusters under its feet, and the palms the repulsors in its hands (see jets.js);
 // the sabers are the blades of its lightsabers (see sabers.js), and the guns
 // what shoots (see shots.js). Only who stretches is `stretchy` (see stretch.js).
-// The height is as it stands or, if it flies or stretches, as far up as it gets.
+// The height is as it stands or, if it flies, as it hangs there.
 // Its lowest point is on the floor, unless `floor` says how high in the model that is.
 function standUp(model, bones, floor = null) {
   const box = new THREE.Box3().setFromObject(model);
@@ -196,7 +196,7 @@ const STRETCHES_UP = 0.9;
 //   idle          whether it stands with its weapon, if somebody said
 //   floor         as in standUp
 //   faces         { front, fight }, if its head has two
-//   stretches     how it stretches, if it does: { attack, arms }
+//   stretches     how it stretches, if it does: { attack }
 function bringToLife(scene, held, { id, personality, idle, floor, faces, stretches }) {
   const { head } = bonesOf(scene);
   const skull = faces && head && freeSkull(head);
@@ -221,7 +221,6 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces, stretch
   figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use])), !!figure.bones.handR2) : null;
   figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
   if (hovers(figure.personality) && figure.idle === "personality") figure.height += FLYING;
-  if (figure.personality === "rubber" && figure.idle === "personality") figure.height += TALLER;
   // its neck and its arms go up now and then
   if (figure.stretchy && figure.personality === "elastic" && figure.idle === "personality") figure.height += STRETCHES_UP;
   return figure;

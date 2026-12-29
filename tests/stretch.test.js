@@ -10,9 +10,10 @@ import { attacksOf, cheerOf, guardOf, hitOf, landingOf } from "../src/lib/three/
 
 const read = file => load(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 const ATTACKS = ["snap", "whip", "hammer", "clap", "stilts"];
-const stretchyOne = options => {
+// how the pieces themselves stretch is in lengthen.test.js
+const stretchyOne = () => {
   const figure = createTestFigure();
-  makeStretchy(figure, options);
+  makeStretchy(figure);
   return figure;
 };
 const placeOf = (figure, bone) => {
@@ -23,10 +24,9 @@ const placeOf = (figure, bone) => {
 test("everybody who stretches is there, with attacks that exist", () => {
   const themes = fs.readdirSync(new URL("../data/", import.meta.url)).map(file => read(`data/${file}`)).filter(Array.isArray);
   const known = new Set(themes.flat().flatMap(({ name, variants = [] }) => [name, ...variants.map(({ image }) => image)]));
-  for (const [who, { attack = [], arms = "suit" }] of Object.entries(read("data/stretchy.yaml").figures ?? {})) {
+  for (const [who, { attack = [] }] of Object.entries(read("data/stretchy.yaml").figures ?? {})) {
     assert.ok(known.has(who), who);
     for (const move of attack) assert.ok(ATTACKS.includes(move), `${who}: ${move}`);
-    assert.ok(["suit", "skin"].includes(arms), who);
   }
 });
 
@@ -60,18 +60,6 @@ test("the left does what the right does, on the other side", () => {
   }
 });
 
-test("a hand goes as far as it is told, with a tube to it, and comes back", () => {
-  const figure = stretchyOne();
-  applyPose(figure, {});
-  const before = placeOf(figure, "handR");
-  applyPose(figure, { stretchR: [0, 0, 3] });
-  assert.ok(Math.abs(placeOf(figure, "handR").z - before.z - 3) < 0.3);
-  assert.ok(figure.stretchy.armR.mesh.visible && !figure.stretchy.armL.mesh.visible);
-  applyPose(figure, {});
-  assert.ok(placeOf(figure, "handR").distanceTo(before) < 1e-6);
-  assert.ok(!figure.stretchy.armR.mesh.visible);
-});
-
 test("nothing in its moves goes through the floor by much, or gets lost", () => {
   const figure = stretchyOne();
   for (const name of [...ATTACKS, "splat", "boggle", "sway", "arrive"]) {
@@ -85,17 +73,11 @@ test("nothing in its moves goes through the floor by much, or gets lost", () => 
   }
 });
 
-test("its arms are of its suit unless they are bare", () => {
-  const colour = options => stretchyOne(options).stretchy.armR.mesh.material.color.getHexString();
-  assert.equal(colour(), "2fae93");
-  assert.equal(colour({ arms: "skin" }), "f2b48c");
-});
-
-test("without its tubes it is an ordinary figure again", () => {
+test("who stops stretching is an ordinary figure again", () => {
   const figure = stretchyOne();
   applyPose(figure, POSES.flat);
   forgetStretch(figure);
   assert.equal(figure.stretchy, null);
   assert.deepEqual(figure.body.scale.toArray(), [1, 1, 1]);
-  assert.ok(!figure.root.getObjectByName("tube-armR"));
+  assert.equal(figure.limbs, null);
 });

@@ -3,7 +3,6 @@
 //   body: { x, y, z, turn, lean, tilt }   moves the whole figure: to its left, up, forward, spin, bow, sideways
 //   chest: { turn, lean, tilt, y }     bends it at the waist, over legs that stay where they are
 //   reachR, reachL                     how far an arm comes out of its shoulder, from 0 to 1
-//   stretch: { armR, armL, legR, legL, torso, bowR, bowL }   how much longer they get, like rubber, and how far the arms bow up (see lengthen.js)
 //   stretchR, growR, neck, longR, squash    only for who stretches: see stretch.js
 //   both                               what is different with a weapon in each hand, in a move
 // How far the joints really go is up to joints.js, and how they get from one pose to the next up to motion.js.
@@ -11,8 +10,7 @@ import * as THREE from "three";
 import { bendHoses } from "./hoses.js";
 import { bendWaist, liftOf, turnArm, turnHead, turnLeg, turnOther } from "./joints.js";
 import { angles, ease, follow, mixPoses } from "./motion.js";
-import { carryHands, stretchLimbs } from "./lengthen.js";
-import { stretch } from "./stretch.js";
+import { noteLegs, stretch } from "./stretch.js";
 
 const radians = THREE.MathUtils.degToRad;
 
@@ -68,19 +66,6 @@ export const POSES = {
   coiled: { armR: right(60, -30), armL: left(-34, 20), legR: [16, 0, -5], legL: [-18, 0, 5], head: [0, 30, 0], body: { lean: 3 }, chest: { turn: -18, lean: 13, y: -0.05 } },
   cyclone: { armR: right(70, 48), armL: left(70, 48), legR: [6, 0, 5], legL: [-6, 0, -5], body: { lean: 7 }, chest: { lean: -5 } },
   unwound: { armR: right(74, 8), armL: left(28, 40), legR: [-28, 0, -5], legL: [28, 0, 5], body: { lean: 3 }, chest: { turn: 14, lean: 11, y: -0.04 } },
-
-  // like rubber. The fist is drawn far back, gets there long before its owner, and snaps home
-  farDrawn: { armR: right(-46, 6), armL: left(66, 6), legR: [20, 0, -4], legL: [-24, 0, 4], head: [0, 16, 0], body: { turn: -14, lean: -5 }, chest: { turn: -18, lean: -6 }, stretch: { armR: 0.9, torso: 0.1 } },
-  reachesFar: { armR: right(66, -4), reachR: 1, armL: left(-30, 30), legR: [-30, 0, -3], legL: [32, 0, 3], head: [0, -12, 0], body: { turn: 10, lean: 6 }, chest: { turn: 16, lean: 10 }, stretch: { armR: 2.2, torso: 0.15 } },
-  farBack: { armR: right(84, 26), armL: left(20, 40), legR: [-14, 0, -4], legL: [10, 0, 4], head: [0, 8, 0], body: { lean: -7 }, chest: { lean: -10, turn: -8 } },
-  // the same with a foot: the other one stays where it is
-  footBack: { armR: right(20, 40), armL: left(20, 40), legR: [36, 0, 0], legL: [-8, 0, 3], head: [0, 10, 0], body: { turn: -8, lean: 5 }, chest: { lean: 10, y: -0.04 }, stretch: { legR: 0.2 } },
-  footFar: { armR: right(-24, 44), armL: left(40, 44), legR: [-78, 0, 0], legL: [16, 0, 4], head: [0, -8, 0], body: { turn: 12, lean: -16 }, chest: { turn: 10, lean: 12 }, stretch: { legR: 1.6, legL: 0.15, torso: 0.2 } },
-  // up on long legs, and whatever comes goes by underneath
-  stepsOver: { armR: right(30, 44), armL: left(24, 46), legR: [0, 0, -13], legL: [0, 0, 13], head: [8, 0, 0], body: {}, chest: { lean: 12 }, stretch: { legR: 1.1, legL: 1.1, torso: 0.1 } },
-  // pressed together like a spring, and all of it goes off
-  pressed: { armR: right(-20, 30), armL: left(-20, 30), legR: [14, 0, -6], legL: [-14, 0, 6], head: [6, 0, 0], body: {}, chest: { lean: 14, y: -0.05 } },
-  allOfIt: { armR: right(150, 26), armL: left(150, 26), legR: [0, 0, -6], legL: [0, 0, 6], head: [-10, 0, 0], body: {}, chest: { lean: -8 }, stretch: { armR: 0.75, armL: 0.75, bowR: 0.2, bowL: 0.2, legR: 0.4, legL: 0.4, torso: 0.3 } },
 
   // with a weapon in the right hand: see `wield` and weapons.js
   swungBack: { armR: right(140, 32), armL: left(62, 6), legR: [16, 0, -4], legL: [-18, 0, 4], head: [0, 18, 0], body: { turn: -10, lean: -6 }, chest: { turn: -18, lean: -9, tilt: 6 } },
@@ -240,12 +225,6 @@ export const MOVES = {
   cheer: { seconds: 1.55, steps: [[0.1, "ducked"], [0.26, "leaps", { y: 0.9 }], [0.36, "landed"], [0.48, "whoops", { y: 0.2 }], [0.6, "whoopsToo", { y: 0.2 }], [0.72, "cheer"], [0.86, "cheer"]] },
   land: { seconds: 1, from: { y: 4.5, turn: -720 }, steps: [[0.32, "touchdown", { y: 0, turn: 0 }], [0.52, "touchdown"], [0.76, "risen"]] },
 
-  // for who is made of rubber: from its place, since the arm or the leg goes there alone
-  farPunch: { seconds: 0.95, steps: [[0.16, "farDrawn", { z: -0.1 }], [0.32, "reachesFar", { z: 0.3 }], [0.5, "reachesFar", { z: 0.3 }], [0.68, "farBack", { z: 0.1 }]] },
-  farKick: { seconds: 0.95, steps: [[0.16, "footBack"], [0.32, "footFar"], [0.5, "footFar"], [0.7, "landed"]] },
-  stepOver: { seconds: 0.85, steps: [[0.2, "stepsOver"], [0.6, "stepsOver"], [0.8, "pressed"]] },
-  springs: { seconds: 1.6, steps: [[0.1, "pressed"], [0.26, "allOfIt", { y: 0.3 }], [0.38, "pressed"], [0.54, "allOfIt", { y: 0.3 }], [0.66, "allOfIt"], [0.86, "allOfIt"]] },
-
   slash: { weapon: true, seconds: 0.85, steps: [[0.19, "swungBack", { z: 0.1 }], [0.41, "cut", { z: 1.5 }], [0.7, "cut", { z: 1.5 }]] },
   stab: { weapon: true, seconds: 0.9, steps: [[0.19, "drawnBack", { z: -0.2 }], [0.38, "stab", { z: 1.5 }], [0.54, "stab", { z: 1.5 }], [0.72, "pulledOut", { z: 1.1 }]] },
   smash: { weapon: true, seconds: 1, steps: [[0.2, "overhead", { z: 0.5, y: 0.7 }], [0.34, "smashed", { z: 1.4 }], [0.41, "smashed", { z: 1.4, y: 0.12 }], [0.48, "smashed", { z: 1.4 }], [0.74, "smashed", { z: 1.4 }]] },
@@ -343,7 +322,7 @@ export function wield(pose, { hand, shield }) {
   if (hand === "both") return { ...pose, armL: across(pose.armR), handL: across(pose.handR), reachL: pose.reachR };
   const held = shield ? { ...pose, armL: SHIELD, handL: 0, reachL: 0 } : pose;
   if (hand === "right") return held;
-  const { armR, armL, handR, handL, legR, legL, reachR, reachL, head, body, chest, stretch = {} } = held;
+  const { armR, armL, handR, handL, legR, legL, reachR, reachL, head, body, chest } = held;
   const mirrored = part => ({ ...part, turn: -(part?.turn ?? 0), tilt: -(part?.tilt ?? 0) });
   return {
     armR: across(armL),
@@ -356,15 +335,14 @@ export function wield(pose, { hand, shield }) {
     reachL: reachR,
     head: across(head),
     body: mirrored(body),
-    chest: mirrored(chest),
-    stretch: { armR: stretch.armL, armL: stretch.armR, bowR: stretch.bowL, bowL: stretch.bowR, legR: stretch.legL, legL: stretch.legR, torso: stretch.torso }
+    chest: mirrored(chest)
   };
 }
 
 // `delta` is the seconds since the pose before, for what stretches; without it nothing swings after
 export function applyPose(figure, pose, delta = 0) {
   const { bones } = figure;
-  stretchLimbs(figure, pose.stretch);
+  noteLegs(figure, pose);
   const bends = bendWaist(figure, pose.chest ?? {});
   for (const [name, bone] of Object.entries(bones)) {
     if (bends && (name === "torso" || name === "hips")) continue;
@@ -377,7 +355,6 @@ export function applyPose(figure, pose, delta = 0) {
     else if (name.startsWith("leg")) turnLeg(figure, name, value);
     else turnOther(figure, name, value);
   }
-  carryHands(figure);
   bendHoses(figure);
   const { x = 0, y = 0, z = 0, turn = 0, lean = 0, tilt = 0 } = pose.body ?? {};
   whole.setFromEuler(turned.set(radians(lean), 0, radians(tilt)));

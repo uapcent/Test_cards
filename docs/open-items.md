@@ -168,4 +168,5 @@ the simulator, never by playing.
 
 ## Figures that stretch
 
-Built ([figures-3d.md](figures-3d.md#figures-that-stretch)), but `data/stretchy.yaml` names nobody yet.
+Built ([figures-3d.md](figures-3d.md#figures-that-stretch)), and `data/stretchy.yaml` names Plastic Man. Mr. Fantastic (`TP285`) would
+stretch too, but has no 3D model yet.

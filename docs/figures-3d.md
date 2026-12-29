@@ -423,7 +423,6 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `robot` | Moves one motor at a time, stops dead, and gets stuck now and then. |
 | `waddle` | Rocks along from one short leg to the other, stops short, looks about and hops. For one built from bricks. |
 | `wise` | Upright, hands folded: strokes a beard, raises a finger, bows. |
-| `rubber` | Made of rubber: grows on long legs to look around, stretches up to the fingers, lets its arms run out to the floor, and snaps back. See [below](#limbs-that-get-longer). |
 | `elastic` | An arm droops to the floor and is reeled in, the head goes up on a long neck to look round. For who stretches, without being in the file. |
 | `still` | Does not move, like a statue. |
 
@@ -444,31 +443,23 @@ motion nobody moves.
   lands 0.3 seconds after it began**, because the sounds and whoever falls by it on Versus go by that. Guns go off by `SHOTS` in
   `shiningItems.js`, repulsors by `GOES_OFF` in `jets.js`; the tests see to both. Whoever is hit staggers, and whoever comes on the board lands with a fist on the floor.
 
-There are two ways to stretch, and one of them has to be chosen. `#/stretch` under `npm run dev` shows both side by side, on a test figure or on any with a
-model: the same move at the same moment, at quarter speed if asked. They share nothing but the poses, so either can be taken out without the other.
-
-### Limbs that get longer
-
-Any figure with ordinary joints can get longer arms, legs and waist: a pose says how much in `stretch` (`armR`, `armL`, `legR`, `legL`, `torso`, and `bowR` and
-`bowL` for how far an arm bows), and `src/lib/three/lengthen.js` does it. Its model needs nothing for that.
-
-- Only a band in the middle of a limb gives, so shoulders, cuffs, feet and belts keep their shape (`BANDS`). On a leg it is right above the foot, below most
-  prints: a print in the band is stretched with it. The neck does not stretch, because a head never leaves it.
-- To make somebody rubber, put their name under `rubber` in `data/personalities.yaml`. With empty hands they also fight like that, from their place: `farPunch`
-  and `farKick`, `stepOver` to let a blow go by underneath, and `springs` to cheer. With a weapon they do what others do with it.
-- The shapes for it are made in the browser the first time a figure stretches, and all others keep theirs. Arms are cut finer than the rest, since they bow.
-
 ### Figures that stretch
 
-`data/stretchy.yaml` says who stretches, with which attacks, and whether the arms are of the suit or bare. It works on any model with hands, and nothing
-is built again: `src/lib/three/stretch.js` moves the parts away from each other and fills the gaps with bendy tubes, in the colour the model has there.
+`data/stretchy.yaml` says who stretches, and with which attacks. It works on any model with hands, and nothing is built again: the pieces themselves are drawn
+out (`src/lib/three/lengthen.js`), so an arm is still that arm, as thick as ever, and a leg still that leg.
 
 - A pose says how far with `stretchR` and `stretchL` (a place, from where the arm would have the hand), `growR`, `neck`, `longR` and `squash`. Any other
-  figure takes no notice of them.
+  figure takes no notice of them. `src/lib/three/stretch.js` reads them.
+- Only a band of each piece gives, so shoulders, cuffs, faces and feet keep their shape (`ARM`, `LEG`, `STEM`). On a leg it is right above the foot, below most
+  prints: a print in the band is stretched with it.
+- The neck is the stem below the head, which is in the torso until it stretches. Its ends stay in the torso and under the head, so the head never leaves
+  its neck; the tests see to that in every move. A head without a stem does not go up.
 - Attacks, for empty hands: `snap`, `whip`, `hammer`, `clap`, `stilts`. Those with one side are written for the right, and `SIDED` in `poses.js` makes
   the twin for the left (`snapLeft`). A weapon goes first.
-- They also go flat to guard (`splat`), and have their own hit, cheer and arrival.
-- To see it: `docs/prototypes/stretch/index.html` under `npm run dev`, with a figure of our own.
+- They also go flat to guard (`splat`), and have their own hit, cheer and arrival. While they stand, the head goes up to look round.
+- Their pieces are cut finer when the figure is made, so they have about four times the triangles; all others keep theirs.
+- To see it: `#/figures-3d` under `npm run dev` plays every move on any figure, and `docs/prototypes/stretch/index.html` on one of our own, at quarter speed
+  if asked.
 
 ### With a weapon
 

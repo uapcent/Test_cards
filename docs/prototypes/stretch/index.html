@@ -30,11 +30,11 @@ pre{overflow-x:auto}pre code{overflow-wrap:normal}code{font-size:.92em;overflow-
 <p>A test figure of our own, moved by the code of the site. Drag to turn it.</p>
 <canvas id="stage" aria-label="A toy figure with a bobble hat that stretches its arms, neck and legs in front of a stuffed sack"></canvas>
 <div id="moves"></div>
-<div class="how"><label><input type="checkbox" id="slow">Quarter speed</label><label><input type="checkbox" id="bare">Bare arms instead of the suit</label></div>
+<div class="how"><label><input type="checkbox" id="slow">Quarter speed</label></div>
 </header>
 <main>
 <section class="band"><h2>No model has to be built again</h2><div class="two">
-<dl><dt>Arms, neck and legs</dt><dd>The arm, hand, head and leg parts stay as they are and move apart. A bendy tube fills the gap, in the colour the model has there: the suit for arms, unless told otherwise. It gets thinner as it gets longer, and its middle comes after its ends, so it whips.</dd>
+<dl><dt>Arms, neck and legs</dt><dd>The pieces themselves are drawn out, as thick as ever, so an arm is still that arm. Only a band of each gives: shoulders, cuffs, faces and feet keep their shape. The neck is the stem below the head. The middle comes after the ends, so it whips.</dd>
 <dt>Hands</dt><dd>A hand can grow, and the wrist grows with it. What it holds goes along.</dd>
 <dt>Left and right</dt><dd>Each attack is written once and mirrored, and the hands take turns. Press a button twice to see both.</dd></dl>
 <dl><dt>The whole body</dt><dd>It goes flat and wide or tall and thin. This also softens every landing.</dd>
@@ -44,7 +44,7 @@ pre{overflow-x:auto}pre code{overflow-wrap:normal}code{font-size:.92em;overflow-
 <div><p style="margin-top:0">In <code>data/stretchy.yaml</code>, below <code>figures</code>, by the character's name or a BrickLink ID:</p>
 <pre><code>figures:
   Bobble Hat: { attack: [snap, clap] }
-  abc001: { attack: [whip, stilts], arms: skin }</code></pre></div>
+  abc001: { attack: [whip, stilts] }</code></pre></div>
 <dl><dt>The attacks</dt><dd><code>snap</code> is the long punch, then <code>whip</code>, <code>hammer</code> for the big hand, <code>clap</code> and <code>stilts</code>. They are for empty hands: a weapon goes first.</dd>
 <dt>What comes with it</dt><dd>The flat guard, the hit, the cheer, the arrival and the springy way of standing. It needs a 3D model with hands.</dd></dl>
 </div></section>

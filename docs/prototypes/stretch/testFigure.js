@@ -57,7 +57,9 @@ const leg = side => bone(side < 0 ? "legR" : "legL", [0, -0.3, 0],
 export function createTestFigure() {
   const smile = new THREE.TorusGeometry(0.11, 0.017, 8, 24, Math.PI * 0.8);
   const head = bone("head", [0, 0.6, 0],
-    mesh(new RoundedBoxGeometry(0.66, 0.6, 0.62, 8, 0.2), skin, [0, -0.29, 0]),
+    mesh(new RoundedBoxGeometry(0.66, 0.54, 0.62, 8, 0.2), skin, [0, -0.25, 0]),
+    // the stem it stands on, which is what gets longer
+    mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.12, 24), skin, [0, -0.54, 0]),
     ...[-0.12, 0.12].map(x => mesh(new THREE.SphereGeometry(0.043, 16, 12), dark, [x, -0.24, 0.295])),
     mesh(smile, dark, [0, -0.36, 0.305], [0, 0, Math.PI * 1.1]),
     bone("head-1", [0, 0, 0],

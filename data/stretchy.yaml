@@ -10,9 +10,10 @@
 #   clap      two of them, from both sides
 #   stilts    long legs, and a step onto them
 #
-# The arms are of its suit; `arms: skin` makes them bare. An entry looks like this, below `figures`:
+# An entry looks like this, below `figures`:
 #
 #   Bobble Hat: { attack: [snap, clap] }
-#   abc001: { attack: [whip, stilts], arms: skin }
+#   abc001: { attack: [whip, stilts] }
 
-figures: {}
+figures:
+  Plastic Man: { attack: [snap, whip, hammer, clap, stilts] }

@@ -359,15 +359,13 @@ export function weaponOf({ right, left }, four = false) {
 }
 
 const BARE = { attack: ["chop", "kick"], guard: "guard", cheer: "cheer" };
-// with empty hands, and arms and legs that get as long as they have to
-const RUBBER = { attack: ["farPunch", "farKick"], guard: "stepOver", cheer: "springs", far: true };
 
 // Who stretches fights like that with empty hands, first with one and then with the other
 const STRETCHY = { attack: ["snap", "whip"], guard: "splat", cheer: "sway", far: true };
 const withBoth = attack => [...attack, ...attack.filter(move => SIDED.includes(move)).map(move => `${move}Left`)];
 const stretches = ({ stretchy }) => ({ ...STRETCHY, attack: withBoth(stretchy.attack ?? STRETCHY.attack) });
 
-const bareOf = figure => (figure.stretchy ? stretches(figure) : figure.personality === "rubber" ? RUBBER : BARE);
+const bareOf = figure => (figure.stretchy ? stretches(figure) : BARE);
 const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? bareOf(figure)));
 // how somebody throws depends on what it is
 export function attacksOf(figure) {
