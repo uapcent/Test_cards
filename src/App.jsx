@@ -40,6 +40,7 @@ if (import.meta.env.DEV) {
     { route: "review-sets", label: "Review sets", Page: lazy(() => import("./pages/editor/ReviewSetsPage.jsx")) },
     { route: "rarity", label: "Rarity", Page: lazy(() => import("./pages/editor/rarity/RarityPage.jsx")) },
     { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/figures3d/Figures3dPage.jsx")) },
+    { route: "compare-3d", label: "Compare 3D", Page: lazy(() => import("./pages/editor/compare3d/ComparePage.jsx")) },
     { route: "animations", label: "Animations", Page: lazy(() => import("./pages/editor/animations/AnimationsPage.jsx")) }
   );
 }

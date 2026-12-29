@@ -20,7 +20,10 @@ those are not free to publish. The authors are credited by themselves.
    sides and its moves; the poses and all other moves are under *Animate*. *kick*, *strike* and *cheer* show whether a part follows the right joint.
    Judge from pictures, not from the numbers.
    The build also lists the parts again for `#/creator`, in `assets/figures_3d/parts/`: commit what changed there with the model.
-5. No better after a few tries? Put it back as it was, and say so. A figure that cannot be made good gets
+5. Open `#/compare-3d`: it lists every model that differs from what is live, before and after. Look at each, not only
+   the one you meant. Show the owner the pictures, name any other figure that changed and why, and commit one fix at a
+   time. It goes to `main` only once the owner has seen it.
+6. No better after a few tries? Put it back as it was, and say so. A figure that cannot be made good gets
    `flat: <why>`, and keeps its picture.
 
 ## Placing parts

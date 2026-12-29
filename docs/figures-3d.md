@@ -234,6 +234,17 @@ sheets of today, and nothing uses them. The picture is smaller than the photo, s
 
 `npm run figures-3d -- --textures njo0262` writes the same pictures to `figures-3d/textures/`.
 
+## Checking a change
+
+A correction to a part changes every figure that has it, so look at all that changed, not only the one that was meant.
+`#/compare-3d`, under `npm run dev`, lists every figure whose model differs from what is live (`origin/main`; another
+commit can be typed), with front, side and back before and after and what differs in magenta, the most changed first.
+It says which old models were marked as right. Whether it got better is for the eye to say. To undo one, take back the
+correction and build again.
+
+It compares the model files only. A change to what a figure holds, its face in front or the code that draws it does not
+show there.
+
 ## What a figure holds
 
 `data/held-items.yaml` says which item is in each hand, by BrickLink ID: `njo0007: { left: katana }`. *Left* and

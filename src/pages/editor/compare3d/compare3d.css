@@ -1,0 +1,67 @@
+/* Before and after of the 3D models. Prefixed cmp-, as all stylesheets are loaded on every page. */
+.cmp input {
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+.cmp-figure {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.cmp-figure h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.cmp-figure h2 a {
+  color: inherit;
+}
+
+.cmp-figure h2 span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.cmp-warn {
+  margin: 0 0 8px;
+  color: var(--red);
+}
+
+.cmp-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.cmp-view {
+  display: flex;
+  gap: 2px;
+}
+
+.cmp figure {
+  flex: none;
+  margin: 0;
+  text-align: center;
+}
+
+.cmp img {
+  width: 150px;
+  height: 200px;
+  object-fit: contain;
+  /* mid grey, so that white and black parts both show */
+  background: #9aa0ab;
+}
+
+.cmp figcaption {
+  color: var(--muted);
+  font-size: 12px;
+}
