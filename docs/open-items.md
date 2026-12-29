@@ -165,3 +165,7 @@ One starter deck (Sensei Wu's ninja) against the Skulkin, in a run of two fights
 planned next, and the icons that still need drawing, are in
 [battle-design.md](battle-design.md#not-built-yet). The balance has only been checked by
 the simulator, never by playing.
+
+## Figures that stretch
+
+Built ([figures-3d.md](figures-3d.md#figures-that-stretch)), but `data/stretchy.yaml` names nobody yet.

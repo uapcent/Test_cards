@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "../../../lib/hooks.js";
 import { UnitFloats, UnitStats, UnitStatuses } from "../BattleCard.jsx";
 import { createFigure } from "../../../lib/three/figures.js";
 import { createStage } from "../../../lib/three/stage.js";
-import { attacksOf, cheerOf, guardOf } from "../../../lib/three/weapons.js";
+import { attacksOf, cheerOf, guardOf, hitOf, landingOf } from "../../../lib/three/weapons.js";
 import "./board3d.css";
 
 // The board of a fight with 3D figures. It plays the same
@@ -27,8 +27,8 @@ const placeOf = ({ side, row, lane }) => [(lane - 1) * LANE_WIDTH, 0, ROW_DEPTH[
 // Only one move at a time: the weightiest of what happened to a unit in a frame
 function moveFor(kinds, unit, count, figure) {
   if (kinds.has("act")) return unit.tags.includes("ninja") && count % 3 === 2 ? "spinjitzu" : attacksOf(figure)[count % attacksOf(figure).length];
-  if (kinds.has("place")) return "land";
-  if (kinds.has("hit")) return "hit";
+  if (kinds.has("place")) return landingOf(figure);
+  if (kinds.has("hit")) return hitOf(figure);
   if (kinds.has("block")) return guardOf(figure);
   if (kinds.has("heal")) return cheerOf(figure);
   return null;

@@ -12,6 +12,7 @@ import { applyPose, movePose, unturned } from "./poses.js";
 import { spinPropellers } from "./propellers.js";
 import { igniteSabers, swingSabers, switchOffSabers } from "./sabers.js";
 import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
+import { forgetStretch, putAwayStretch } from "./stretch.js";
 import { putDown, takeUp, throwThings } from "./throws.js";
 import { liftVisors } from "./visors.js";
 import { idleOf } from "./weapons.js";
@@ -114,7 +115,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       } else {
         actor.last = rest;
       }
-      applyPose(actor.figure, pose);
+      applyPose(actor.figure, pose, calm ? 0 : timer.getDelta());
       actor.pose = pose;
       noteMove(actor, seconds);
       turnSkull(actor, timer.getDelta(), calm);
@@ -185,6 +186,9 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       unloadGuns(actor.figure);
       putDown(actor.figure);
       forgetHoses(actor.figure);
+      // it may be taken apart next, and nothing of it should be far away then
+      if (actor.figure.stretchy) applyPose(actor.figure, {});
+      putAwayStretch(actor.figure);
     },
     breakApart(actor) {
       if (calm) return stage.remove(actor);
@@ -193,6 +197,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       switchOffSabers(actor.figure);
       unloadGuns(actor.figure);
       putDown(actor.figure);
+      forgetStretch(actor.figure);
       const { root, bones, body } = actor.figure;
       root.updateMatrixWorld(true);
       // children first, or a leg would leave with the hips it hangs from
@@ -236,6 +241,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       cancelAnimationFrame(request);
       for (const { figure } of [...actors, ...falling]) {
         forgetHoses(figure);
+        forgetStretch(figure);
         douseJets(figure);
         switchOffSabers(figure);
         unloadGuns(figure);
