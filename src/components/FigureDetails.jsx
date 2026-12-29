@@ -3,10 +3,11 @@ import { themesByKey } from "../data/collection.js";
 import { setsByFigure } from "../data/sets.js";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
-import { canDraw3D } from "../lib/webgl.js";
+import { mayDraw3D } from "../lib/webgl.js";
 import Appearances from "./Appearances.jsx";
 import FigureCredits from "./FigureCredits.jsx";
 import { Icon, ThemeIcon } from "./icons.jsx";
+import PauseButton from "./PauseButton.jsx";
 import { Backdrop } from "./ui/ui.jsx";
 import styles from "./figureDetails.module.css";
 
@@ -30,7 +31,7 @@ const FigureMarks = import.meta.env.DEV ? lazy(() => import("../pages/editor/Fig
 // Whether this variant has a 3D model that this browser can show
 function useHasModel(id) {
   const index = useFigureIndex();
-  return !!id && hasModel(index?.[id]) && canDraw3D();
+  return !!id && hasModel(index?.[id]) && mayDraw3D();
 }
 
 // Everything about one character: the figure standing large in front of its theme, its
@@ -88,20 +89,23 @@ export default function FigureDetails({ character, variantIndex, onVariant, leve
           </Suspense>
         )}
         {available && (
-          <button
-            type="button"
-            className={styles.solid}
-            aria-pressed={solid}
-            aria-label="Show in 3D"
-            title={solid ? "Show the picture" : "Show in 3D"}
-            onClick={() => {
-              setModelOf(null);
-              figureView.set({ solid: !solid });
-            }}
-          >
-            <Icon name="solid" size={17} />
-            3D
-          </button>
+          <div className={styles.views}>
+            <button
+              type="button"
+              className={styles.solid}
+              aria-pressed={solid}
+              aria-label="Show in 3D"
+              title={solid ? "Show the picture" : "Show in 3D"}
+              onClick={() => {
+                setModelOf(null);
+                figureView.set({ solid: !solid });
+              }}
+            >
+              <Icon name="solid" size={17} />
+              3D
+            </button>
+            {solid && <PauseButton className={styles.solid} />}
+          </div>
         )}
       </div>
 

@@ -4,10 +4,13 @@ import { figureView } from "../lib/figureView.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { createModel, frameFor } from "../lib/three/figures.js";
 import { createStage } from "../lib/three/stage.js";
+import { cannotDraw3D } from "../lib/webgl.js";
 import styles from "./figureModel.module.css";
 
 // how long someone has to stay chosen before their model is fetched, in milliseconds
 const SETTLE = 180;
+// how long they stand still when they come, in seconds: whoever goes through many has no animation to wait for
+const RESTS = 2;
 // how far an arrow key turns it, in radians
 const TURN = Math.PI / 8;
 // how far below its place it may still be seen, in pixels
@@ -26,6 +29,51 @@ function spread(canvas, place, room) {
   Object.assign(canvas.style, { left: `${-left}px`, top: `${-top}px`, width: `${room.clientWidth}px`, height: `${top + place.clientHeight + below}px` });
 }
 
+// The stage of the last one that left the page, for the next one: to make another takes the graphics card a while.
+// { canvas, stage, calm, lost, onLost }
+let kept = null;
+
+function takeStage(place, room) {
+  const calm = prefersReducedMotion();
+  if (kept?.calm === calm) {
+    const held = kept;
+    kept = null;
+    place.append(held.canvas);
+    spread(held.canvas, place, room);
+    held.stage.moveTo(place);
+    return held;
+  }
+  const canvas = document.createElement("canvas");
+  place.append(canvas);
+  spread(canvas, place, room);
+  try {
+    const stage = createStage(canvas, { camera: [2.2, 3, 9], target: [0, 1.6, 0], shadow: 5, within: place, calm, rests: RESTS });
+    const held = { canvas, stage, calm, lost: false, onLost: null };
+    // sideways turns the figure, up and down still scrolls the page
+    canvas.style.touchAction = "pan-y";
+    canvas.addEventListener("webglcontextlost", () => {
+      held.lost = true;
+      if (kept === held) kept = null;
+      held.onLost?.();
+    });
+    return held;
+  } catch {
+    canvas.remove();
+    return null;
+  }
+}
+
+function leaveStage(held) {
+  held.onLost = null;
+  held.canvas.remove();
+  if (!held.lost && !kept) {
+    kept = held;
+    return;
+  }
+  held.stage.dispose();
+  held.canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+}
+
 // A figure in 3D, to turn with the pointer or the arrow keys. The scene stays while figures
 // come and go. This file brings the 3D library with it, so it is loaded only when needed.
 //   room          a ref to the positioned element around it, all of which it may reach over
@@ -40,32 +88,23 @@ export default function FigureModel({ id, name, room, onReady, onFail }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // a canvas of its own each time: one whose graphics were given back cannot draw again
-    const canvas = document.createElement("canvas");
-    place.current.append(canvas);
-    const fit = () => spread(canvas, place.current, room.current);
-    const watcher = new ResizeObserver(fit);
-    fit();
-    try {
-      stage.current = createStage(canvas, { camera: [2.2, 3, 9], target: [0, 1.6, 0], shadow: 5, within: place.current, calm: prefersReducedMotion() });
-    } catch {
-      canvas.remove();
+    // as they are now: they are gone before this is cleaned up
+    const [inside, around] = [place.current, room.current];
+    const held = takeStage(inside, around);
+    if (!held) {
+      cannotDraw3D();
       tell.current.onFail();
       return;
     }
-    watcher.observe(place.current);
-    watcher.observe(room.current);
-    // sideways turns the figure, up and down still scrolls the page
-    canvas.style.touchAction = "pan-y";
-    const lost = () => tell.current.onFail();
-    canvas.addEventListener("webglcontextlost", lost);
+    stage.current = held.stage;
+    held.onLost = () => tell.current.onFail();
+    const watcher = new ResizeObserver(() => spread(held.canvas, inside, around));
+    watcher.observe(inside);
+    watcher.observe(around);
     return () => {
       watcher.disconnect();
-      canvas.removeEventListener("webglcontextlost", lost);
-      stage.current.dispose();
       stage.current = null;
-      canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
-      canvas.remove();
+      leaveStage(held);
     };
   }, [room]);
 
@@ -73,9 +112,14 @@ export default function FigureModel({ id, name, room, onReady, onFail }) {
     let left = false;
     let actor = null;
     let quiet = null;
+    // it may be gone from the page before the figure is, and is kept for the next one
+    const on = stage.current;
     setReady(false);
     const timer = setTimeout(() => {
-      createModel(id).then(
+      createModel(id).then(async figure => {
+        if (!left) await on?.prepare(figure);
+        return figure;
+      }).then(
         figure => {
           if (left || !stage.current) return;
           const { clientWidth: width, clientHeight: height } = place.current;
@@ -95,7 +139,7 @@ export default function FigureModel({ id, name, room, onReady, onFail }) {
       left = true;
       clearTimeout(timer);
       quiet?.();
-      if (actor) stage.current?.remove(actor);
+      if (actor) on.remove(actor);
     };
   }, [id]);
 

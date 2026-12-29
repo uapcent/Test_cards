@@ -310,6 +310,8 @@ const UI_PATHS = {
     </g>
   ),
   // a spanner
+  pause: <path d="M8 5v14M16 5v14" {...stroke} strokeWidth="3" />,
+  resume: <path d="M8 5l11 7-11 7z" {...stroke} />,
   tools: <path d="M14.500 6.500a4.500 4.500 0 0 1 5.700-1.200L17 8.500l.5 2 2 .5 3-3.200a4.500 4.500 0 0 1-6.200 5.400L8.500 21 5 17.500l7.800-7.800a4.500 4.500 0 0 1 1.700-3.200z" {...stroke} transform="translate(-1.500 -.5)" />,
   // the two ways of seeing the collection
   heads: (

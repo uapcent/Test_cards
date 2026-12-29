@@ -198,6 +198,7 @@ export function buildUp(stage, figure, { mouth, spread = 1, onEmpty, onDrop, onP
     const since = seconds - began - knock;
     group.position.y = knock < 0 ? 0 : -0.07 * Math.exp(-since * 16) * Math.cos(since * 40);
     if (placed === pieces.length) whole();
+    return true;
   });
   return () => {
     stop();
@@ -206,7 +207,7 @@ export function buildUp(stage, figure, { mouth, spread = 1, onEmpty, onDrop, onP
   };
 }
 
-// The coins of the LEGO games, flying out of a finished figure. Returns what moves them.
+// The coins of the LEGO games, flying out of a finished figure. Returns what moves them, which says whether there are any left
 function burst(scene) {
   const group = new THREE.Group();
   const shape = new THREE.CylinderGeometry(0.15, 0.15, 0.07, 20);
@@ -232,13 +233,13 @@ function burst(scene) {
   let age = 0;
   return delta => {
     age += delta;
-    if (!group.parent) return;
+    if (!group.parent) return false;
     if (age > 2) {
       scene.remove(group);
       shape.dispose();
       knob.dispose();
       materials.forEach(material => material.dispose());
-      return;
+      return false;
     }
     for (const { coin, speed, turn } of coins) {
       speed.y -= GRAVITY * delta;
@@ -253,5 +254,6 @@ function burst(scene) {
       coin.rotation.z += turn.z * delta;
       coin.scale.setScalar(clamp((2 - age) / 0.4, 0.001));
     }
+    return true;
   };
 }

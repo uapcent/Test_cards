@@ -59,7 +59,7 @@ export function canisterToPour(stage, canister) {
           const t = Math.min(1, fallen);
           // faster and faster
           canister.position.lerpVectors(from, start, 0.35 * t + 0.65 * t * t);
-          if (t < 1) return;
+          if (t < 1) return true;
           since = 0;
           flash(start);
           onPlace?.(0, true);
@@ -71,6 +71,7 @@ export function canisterToPour(stage, canister) {
         // from still to its pace, without a jerk
         canister.rotation.y = ((since < RISE ? (since * since) / (2 * RISE) : since - RISE / 2) / ROUND) * Math.PI * 2;
         canister.rotation.x = LEANS * up;
+        return true;
       });
       return { stop, finish: () => (fallen = 1) };
     }

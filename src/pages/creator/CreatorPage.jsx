@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import FigureCredits from "../../components/FigureCredits.jsx";
+import PauseButton from "../../components/PauseButton.jsx";
 import { Button, PageHeader } from "../../components/ui/ui.jsx";
 import { useMediaQuery } from "../../lib/hooks.js";
 import { canDraw3D } from "../../lib/webgl.js";
@@ -222,6 +223,7 @@ function Creator({ catalog, shelves, find, hello }) {
               <Button key={move} small disabled={stage.building} onClick={() => stage.play(move)}>{move}</Button>
             ))}
           </span>
+          <PauseButton />
           <Button small className="cr-share" onClick={share}>Share</Button>
           <Button small onClick={() => (narrow ? setSheet("name") : keep(name))}>Save</Button>
         </div>

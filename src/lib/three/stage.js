@@ -3,13 +3,16 @@
 // the review page; neither React nor the rules of the game are known here.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { animations } from "../animations.js";
 import { atLeast, figureTiming, heldAt, TIMINGS } from "../figureTiming.js";
 import { noteMove, turnSkull } from "./faces.js";
 import { forgetHoses } from "./hoses.js";
+import { isScrolling, onScrolled } from "../scrolling.js";
 import { burnJets, douseJets, lightJets } from "./jets.js";
+import { isBusy, mayFreeze, nextStep } from "./pace.js";
 import { applyPose, movePose, unturned } from "./poses.js";
 import { spinPropellers } from "./propellers.js";
+import { createRoomLight } from "./roomLight.js";
 import { igniteSabers, swingSabers, switchOffSabers } from "./sabers.js";
 import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
 import { forgetStretch, putAwayStretch } from "./stretch.js";
@@ -32,16 +35,17 @@ const VIEW_ANGLE = 32;
 //   zoom            whether the pointer brings it closer too: the wheel towards where it points, and the
 //                   right button moves it. Only for a page that does not scroll
 //   calm            nothing moves by itself, for who asked for less motion
-export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, within = canvas, turns = true, zoom = false, calm = false }) {
+//   rests           how long a figure stands still when it comes, in seconds
+//   saves           whether it draws only as often as it has to (see pace.js), and the figures stand still while the
+//                   animations are paused or something is scrolled. If not, it draws every time the screen does
+export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, within = canvas, turns = true, zoom = false, calm = false, rests = 0, saves = true }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
 
   const scene = new THREE.Scene();
-  const light = new THREE.PMREMGenerator(renderer);
-  const room = light.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = room.texture;
+  const room = createRoomLight(renderer);
   scene.environmentIntensity = 0.7;
   const sun = new THREE.DirectionalLight("#fff4e0", 2.8);
   sun.position.set(-6, 14, 9);
@@ -71,14 +75,29 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
 
-  // actor: { figure, idle, since, seed, move, began, pose, last, hold, shows, until, lifted, power, turned }, and `apply` and `moves` where the
+  // actor: { figure, idle, since, seed, move, began, pose, last, hold, shows, until, lifted, power, turned, rested }, and `apply` and `moves` where the
   // poses are put on it, or its moves are made, in another way, to compare
   const actors = new Set();
   const falling = new Set();
   const listeners = new Set();
-  const timer = new THREE.Timer();
-  timer.connect(document);
   let request = 0;
+  // the time on this stage, in seconds: it stops while nothing is drawn
+  let seconds = 0;
+  // when it was last drawn, or null if it slept since
+  let last = null;
+  // something is not as it was drawn
+  let changed = true;
+  // one of the listeners is moving something
+  let stirring = false;
+  let gone = false;
+  // for comparing: how often it was drawn, and the milliseconds that took
+  const stats = { drawn: 0, spent: 0 };
+
+  // Something changed, so it has to be drawn again
+  const wake = () => {
+    changed = true;
+    if (!request && !gone) request = requestAnimationFrame(frame);
+  };
 
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = within;
@@ -90,19 +109,55 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     camera.fov = THREE.MathUtils.radToDeg(Math.atan(half)) * 2;
     if (within !== canvas) camera.setViewOffset(width, height, canvas.offsetLeft, canvas.offsetTop, canvas.clientWidth, canvas.clientHeight);
     camera.updateProjectionMatrix();
+    wake();
   };
   const watcher = new ResizeObserver(resize);
   watcher.observe(canvas);
   if (within !== canvas) watcher.observe(within);
   resize();
+  controls.addEventListener("change", wake);
+  const stops = saves ? [animations.subscribe(wake), onScrolled(wake)] : [];
+
+  // whether somebody stands as they are, for now
+  const isFrozen = (actor, now) => saves && mayFreeze(actor, seconds) && (calm || animations.get().paused || isScrolling() || now < actor.rested);
 
   function frame(now) {
-    request = requestAnimationFrame(frame);
-    timer.update(now);
-    const seconds = timer.getElapsed();
+    // it does not ask for the next one before it knows whether that is needed
+    request = -1;
+    const turning = controls.update();
+    const all = [...actors];
+    const busy = !saves || turning || stirring || falling.size > 0 || all.some(isBusy);
+    const step = nextStep({ busy, alive: all.some(actor => !isFrozen(actor, now)), changed }, last === null ? Infinity : now - last);
+    if (step === "sleep") last = null;
+    try {
+      if (step === "draw") draw(now);
+    } finally {
+      // a listener may have ended all of this
+      request = step === "sleep" || gone ? 0 : requestAnimationFrame(frame);
+    }
+  }
+
+  // longer than this since the last time, and the page was hidden, in milliseconds
+  const HIDDEN = 1500;
+
+  function draw(now) {
+    const started = performance.now();
+    const passed = last === null ? 0 : now - last;
+    const delta = passed > HIDDEN ? 0 : passed / 1000;
+    last = now;
+    seconds += delta;
+    changed = false;
     const [idling, moving] = TIMINGS[figureTiming.get().timing] ?? TIMINGS.smooth;
     for (const actor of actors) {
       actor.since ??= seconds;
+      const frozen = isFrozen(actor, now);
+      if (frozen && actor.pose && !calm) {
+        // it goes on from here afterwards
+        actor.since += delta;
+        continue;
+      }
+      // one that comes and stands still has its lights on already
+      const still = calm || frozen;
       // only the figures are held: the camera, the light and what they shoot go on
       const posed = since => Math.max(0, heldAt(seconds, actor.move ? moving : atLeast(idling, actor.idle.fast)) - since);
       const rest = actor.hold ?? (calm ? {} : actor.idle(posed(actor.since), actor.seed));
@@ -115,23 +170,25 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       } else {
         actor.last = rest;
       }
-      applyPose(actor.figure, pose, calm ? 0 : timer.getDelta());
+      applyPose(actor.figure, pose, still ? 0 : delta);
       actor.pose = pose;
       noteMove(actor, seconds);
-      turnSkull(actor, timer.getDelta(), calm);
-      liftVisors(actor, seconds, timer.getDelta(), calm || actor.hold);
-      spinPropellers(actor, pose, seconds, timer.getDelta(), calm || actor.hold);
-      burnJets(actor, seconds, timer.getDelta(), calm);
-      swingSabers(actor, seconds, timer.getDelta(), calm);
+      turnSkull(actor, delta, still);
+      liftVisors(actor, seconds, delta, still || actor.hold);
+      spinPropellers(actor, pose, seconds, delta, still || actor.hold);
+      burnJets(actor, seconds, delta, still);
+      swingSabers(actor, seconds, delta, still);
       fireGuns(actor, seconds);
       throwThings(actor, seconds);
     }
-    for (const fall of falling) stepFall(fall, Math.min(timer.getDelta(), 0.05));
-    controls.update();
+    for (const fall of falling) stepFall(fall, Math.min(delta, 0.05));
     renderer.render(scene, camera);
-    for (const listener of listeners) listener(camera, seconds, timer.getDelta());
+    stirring = false;
+    for (const listener of listeners) if (listener(camera, seconds, delta)) stirring = true;
+    stats.drawn += 1;
+    stats.spent += performance.now() - started;
   }
-  request = requestAnimationFrame(frame);
+  wake();
 
   // A fallen minifigure comes apart, as in the games: each piece flies off on its own
   function stepFall(fall, delta) {
@@ -161,7 +218,18 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
     scene,
     camera,
     canvas,
+    stats,
+    wake,
+    // Has the graphics card get ready for a figure in the background, before it is added: without this the page stands still
+    // until it is, for the first ones
+    async prepare(figure) {
+      await room.prepare(camera);
+      if (gone) return;
+      scene.environment = room.texture();
+      await renderer.compileAsync(figure.root, camera, scene);
+    },
     add(figure, { position = [0, 0, 0], facing = 0, seed = 0 } = {}) {
+      scene.environment ??= room.texture();
       figure.root.position.set(...position);
       figure.root.rotation.y = facing;
       scene.add(figure.root);
@@ -169,14 +237,20 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       igniteSabers(figure);
       loadGuns(figure);
       takeUp(figure);
-      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: 0, lifted: 0, power: 0, turned: 0 };
+      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: -Infinity, lifted: 0, power: 0, turned: 0, rested: 0 };
+      if (rests) {
+        actor.rested = performance.now() + rests * 1000;
+        setTimeout(wake, rests * 1000 + 20);
+      }
       actors.add(actor);
+      wake();
       return actor;
     },
     play(actor, move) {
       if (calm) return;
       // one that comes during another goes on from where that was
       Object.assign(actor, { move, began: null, last: actor.pose && unturned(actor.pose) });
+      wake();
     },
     remove(actor) {
       actors.delete(actor);
@@ -189,9 +263,11 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       // it may be taken apart next, and nothing of it should be far away then
       if (actor.figure.stretchy) applyPose(actor.figure, {});
       putAwayStretch(actor.figure);
+      wake();
     },
     breakApart(actor) {
       if (calm) return stage.remove(actor);
+      wake();
       actors.delete(actor);
       douseJets(actor.figure);
       switchOffSabers(actor.figure);
@@ -215,19 +291,24 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       scene.remove(root);
       falling.add({ age: 0, pieces, figure: actor.figure });
     },
+    // After each time it is drawn, with the camera, the time and how much of it passed. One that moves something says so by
+    // returning true, or it is not called again until something else changes
     onFrame(listener) {
       listeners.add(listener);
+      wake();
       return () => listeners.delete(listener);
     },
     look(position, at) {
       if (at) controls.target.set(...at);
       camera.position.set(...position);
       controls.update();
+      wake();
     },
     // the camera goes round what it looks at, by an angle in radians
     turn(angle) {
       camera.position.sub(controls.target).applyAxisAngle(camera.up, -angle).add(controls.target);
       controls.update();
+      wake();
     },
     // as many times closer, or further away below 1
     zoom(times) {
@@ -235,10 +316,21 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       const distance = THREE.MathUtils.clamp(from.length() / times, controls.minDistance, controls.maxDistance);
       camera.position.copy(controls.target).add(from.setLength(distance));
       controls.update();
+      wake();
+    },
+    // Its canvas is now around another element
+    moveTo(element) {
+      watcher.unobserve(within);
+      within = element;
+      watcher.observe(within);
+      watcher.observe(canvas);
+      resize();
     },
     // Everything goes: a page leaves nothing on the graphics card but the shared models
     dispose() {
+      gone = true;
       cancelAnimationFrame(request);
+      stops.forEach(stop => stop());
       for (const { figure } of [...actors, ...falling]) {
         forgetHoses(figure);
         forgetStretch(figure);
@@ -248,10 +340,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         putDown(figure);
       }
       watcher.disconnect();
-      timer.dispose();
       controls.dispose();
       room.dispose();
-      light.dispose();
       renderer.dispose();
     }
   };

@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "../../lib/hooks.js";
 import { strike } from "../../lib/figureSound.js";
 import { playUi } from "../../lib/sound.js";
 import { canDraw3D } from "../../lib/webgl.js";
+import PauseButton from "../../components/PauseButton.jsx";
 import { Button, PageHeader } from "../../components/ui/ui.jsx";
 import { HandCard, UnitTile } from "./BattleCard.jsx";
 import "./battle.css";
@@ -244,6 +245,7 @@ function Fight({ deck, encounter, onEnd, in3D, onView }) {
         <p className="fight__text" aria-live="polite">
           {frame.text}
         </p>
+        {in3D && <PauseButton />}
         {canDraw3D() && <Button onClick={() => onView(!in3D)}>{in3D ? "Flat board" : "3D board"}</Button>}
         <Button disabled={busy || !!state.over} onClick={() => setQueue(wait(state, defs).frames)}>
           Wait

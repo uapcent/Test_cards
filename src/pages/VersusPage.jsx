@@ -3,6 +3,7 @@ import { variants } from "../data/collection.js";
 import FigureCredits from "../components/FigureCredits.jsx";
 import { Icon } from "../components/icons.jsx";
 import { Button, KeyHints, PageHeader } from "../components/ui/ui.jsx";
+import PauseButton from "../components/PauseButton.jsx";
 import Contender, { entryOf } from "../components/versus/Contender.jsx";
 import { hasModel, useFigureIndex } from "../lib/figureIndex.js";
 import { figureView } from "../lib/figureView.js";
@@ -10,7 +11,7 @@ import { prefersReducedMotion } from "../lib/hooks.js";
 import { strike } from "../lib/figureSound.js";
 import { SHOTS } from "../lib/shiningItems.js";
 import { playUi } from "../lib/sound.js";
-import { canDraw3D } from "../lib/webgl.js";
+import { mayDraw3D } from "../lib/webgl.js";
 
 const STORAGE_KEY = "ratings";
 const K = 32;
@@ -98,7 +99,7 @@ export default function VersusPage() {
   // that did not load, or "all" if this browser shows none after all.
   const index = useFigureIndex();
   const { solid } = figureView.use();
-  const [failed, setFailed] = useState(() => new Set(canDraw3D() ? [] : ["all"]));
+  const [failed, setFailed] = useState(() => new Set(mayDraw3D() ? [] : ["all"]));
   const fail = id => setFailed(before => new Set(before).add(id ?? "all"));
   const canShow = entry => !failed.has("all") && !failed.has(entry.brickLinkId) && hasModel(index?.[entry.brickLinkId]);
   const inside = solid && pair.every(canShow);
@@ -221,6 +222,7 @@ export default function VersusPage() {
                 3D
               </button>
             )}
+            {inside && <PauseButton className="arena__solid" />}
           </div>
 
           <Contender

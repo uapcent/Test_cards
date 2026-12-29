@@ -3,6 +3,7 @@ import { hum } from "../lib/figureSound.js";
 import { prefersReducedMotion } from "../lib/hooks.js";
 import { createModel, frameFor, preloadModel } from "../lib/three/figures.js";
 import { createStage } from "../lib/three/stage.js";
+import { cannotDraw3D } from "../lib/webgl.js";
 import { attacksOf, fightsFromAfar } from "../lib/three/weapons.js";
 
 // One of the two figures on the Versus page, in 3D. The panel around it is a button, so it
@@ -38,12 +39,16 @@ export default function FighterModel({ id, round, side, outcome, next, className
       stage.current = createStage(canvas, { camera: [0, 2, 12], target: [0, 1.6, 0], shadow: 5, turns: false, calm: prefersReducedMotion() });
     } catch {
       canvas.remove();
+      cannotDraw3D();
       tell.current.onFail();
       return;
     }
     const stop = stage.current.onFrame((camera, seconds, delta) => {
       const turn = actor.current?.figure.root.rotation;
-      if (turn) turn.y += (facing.current - turn.y) * Math.min(1, delta * 16);
+      if (!turn) return false;
+      const left = facing.current - turn.y;
+      turn.y += left * Math.min(1, delta * 16);
+      return Math.abs(left) > 0.001;
     });
     const lost = () => tell.current.onFail();
     canvas.addEventListener("webglcontextlost", lost);
@@ -59,7 +64,10 @@ export default function FighterModel({ id, round, side, outcome, next, className
 
   useEffect(() => {
     let left = false;
-    createModel(id).then(
+    createModel(id).then(async figure => {
+      if (!left) await stage.current?.prepare(figure);
+      return figure;
+    }).then(
       figure => {
         if (left || !stage.current) return;
         const { position, target } = frameFor(figure, place.current.clientWidth / place.current.clientHeight);

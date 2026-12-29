@@ -33,5 +33,5 @@ export function createStore(initial, { key = null, save = state => state } = {})
     listeners.forEach(listener => listener());
   };
 
-  return { get, set, use: () => useSyncExternalStore(subscribe, get) };
+  return { get, set, subscribe, use: () => useSyncExternalStore(subscribe, get) };
 }

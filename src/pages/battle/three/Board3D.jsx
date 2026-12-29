@@ -90,6 +90,9 @@ function Board({ state, frame, targetAt, isDisguise, onPlay, onHover, onFail }) 
     };
   }, []);
 
+  // a slot or a name that is new has no place until the board is drawn again
+  useEffect(() => stageRef.current?.wake());
+
   // Brings the figures in line with the state after each frame of the fight
   useEffect(() => {
     const stage = stageRef.current;

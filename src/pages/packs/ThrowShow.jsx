@@ -45,7 +45,7 @@ export default function ThrowShow({ booster, contents, from, look, load, onBuilt
     let stage = null;
     const end = () => !left && now.current.onDone();
     try {
-      stage = createStage(canvas.current, CAMERA);
+      stage = createStage(canvas.current, { ...CAMERA, saves: false });
     } catch {
       // no 3D after all
       end();

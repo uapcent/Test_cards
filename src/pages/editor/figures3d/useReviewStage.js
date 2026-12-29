@@ -116,7 +116,7 @@ export function useReviewStage(figure, { hands, builds, faces }) {
   };
 
   useEffect(() => {
-    stage.current = createStage(canvas.current, { camera: VIEWS.front, target: MIDDLE, shadow: 5, zoom: true, calm: prefersReducedMotion() });
+    stage.current = createStage(canvas.current, { camera: VIEWS.front, target: MIDDLE, shadow: 5, zoom: true, saves: false, calm: prefersReducedMotion() });
     return () => {
       stage.current.dispose();
       stage.current = null;
