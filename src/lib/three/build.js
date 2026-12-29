@@ -2,6 +2,7 @@
 // floor, then hop up one after another and click into place, from the feet to the hair.
 import * as THREE from "three";
 import { SKULL } from "./faces.js";
+import { applyPose } from "./poses.js";
 
 // In seconds. A piece falls, waits its turn hopping on the spot, flies, and is pressed home.
 const DROP = 0.42;
@@ -50,6 +51,8 @@ function bounce(t) {
 // { name, holder, size, home }, from the feet to the hair, each in a holder in the group that moves and turns about the
 // piece's own middle, and `home` is where that goes. together() makes it one figure again, not on the stage yet.
 function takeApart({ scene }, figure) {
+  // whoever was stretched goes back to size first, or the pieces would be as long as they were
+  if (figure.limbs) applyPose(figure, {});
   scene.add(figure.root);
   figure.root.updateMatrixWorld(true);
 

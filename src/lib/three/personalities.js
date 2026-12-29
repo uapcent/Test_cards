@@ -384,8 +384,46 @@ function wise(s, seed) {
   });
 }
 
+// Made of rubber: nothing about it has to stay as long as it is. It reaches a new length slowly and snaps back from it, and
+// each snap goes on trembling for a moment
+const SLACK = { armR: right(2, 8), armL: left(12, 9), legR: [5, 0, -4], legL: [-7, 0, 4], head: looks(-6), body: { turn: 5 }, chest: { tilt: -4, turn: -4 }, stretch: { torso: 0.05 } };
+const TALL = { armR: right(-6, 10), armL: left(128, -6), legR: [0, 0, -5], legL: [0, 0, 5], head: looks(46), body: {}, chest: { lean: 4, turn: 8 }, stretch: { legR: 0.55, legL: 0.55, torso: 0.3 } };
+const SNAPPED = { ...SLACK, armR: right(30, 34), armL: left(24, 34), head: looks(0), body: {}, chest: { lean: 12, y: -0.05 }, stretch: {}, trembles: 1 };
+const STRETCHY = [
+  [0.6, 1.3, SLACK],
+  // what is over there? And there?
+  [0.6, 1.2, TALL],
+  [0.4, 1.1, { ...TALL, head: looks(-46), chest: { lean: 4, turn: -8 } }],
+  [0.16, 0.8, SNAPPED],
+  // a good long stretch, up to the fingers
+  [1, 1.1, { armR: right(146, 34), armL: left(146, 34), legR: [0, 0, -4], legL: [0, 0, 4], head: looks(0, -7), body: {}, chest: { lean: -12 }, stretch: { armR: 0.95, armL: 0.95, torso: 0.4 }, sways: 0.5 }],
+  [0.2, 0.7, { ...SNAPPED, chest: { lean: 6 } }],
+  // the arms run out, down to the floor, and swing there like ropes
+  [0.8, 1.9, { armR: right(-18, 16), armL: left(-18, 16), legR: [4, 0, -5], legL: [-4, 0, 5], head: looks(14, 6), body: {}, chest: { lean: 9 }, stretch: { armR: 0.62, armL: 0.62 }, swings: 1 }],
+  [0.4, 0.4, SLACK],
+  // a hand goes off to touch something, once and again, and comes home by itself
+  [0.35, 1.3, { armR: right(74, 8), armL: left(-14, 22), legR: [-12, 0, -4], legL: [14, 0, 4], head: looks(-24), body: { turn: -8 }, chest: { lean: 6, turn: 12 }, stretch: { armR: 1.1, bowR: 0.35 }, pokes: 1 }],
+  [0.14, 0.9, SNAPPED]
+];
+function stretchy(s, seed) {
+  const { trembles = [0], sways = [0], swings = [0], pokes = [0], ...pose } = actOut(STRETCHY, s + seed * 2.8);
+  const breath = wave(s, 1.9, seed * 1.7);
+  const tremble = wave(s, 29) * trembles[0];
+  const sway = wave(s, 2.2, seed) * sways[0];
+  const swing = wave(s, 3.4, seed) * swings[0];
+  const poke = Math.max(0, wave(s, 9)) * pokes[0];
+  return onTop(pose, {
+    armR: right(breath + swing * 15 + tremble * 3, sway * 14),
+    armL: left(breath - swing * 15 + tremble * 3, -sway * 14),
+    chest: { lean: -breath * 1.4, tilt: sway * 5, turn: swing * 5, y: breath * 0.006 },
+    stretch: { armR: poke * 0.3 + tremble * 0.06, armL: tremble * 0.06, bowR: swing * 0.12 - poke * 0.2 + sway * 0.2, bowL: -swing * 0.12 - sway * 0.2, torso: breath * 0.03 + tremble * 0.03 }
+  });
+}
+// how much taller it gets than it is, for whoever has to leave room
+export const TALLER = 1;
+
 const still = () => ({});
 
-export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, still };
+export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, stretchy, still };
 // the ones that never touch the floor
 export const hovers = personality => personality === "flying" || personality === "jetpack";

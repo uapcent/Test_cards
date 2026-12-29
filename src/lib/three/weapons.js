@@ -359,8 +359,10 @@ export function weaponOf({ right, left }, four = false) {
 }
 
 const BARE = { attack: ["chop", "kick"], guard: "guard", cheer: "cheer" };
+// with empty hands, and arms and legs that get as long as they have to
+const RUBBER = { attack: ["farPunch", "farKick"], guard: "stepOver", cheer: "springs", far: true };
 
-const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? BARE));
+const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? (figure.personality === "stretchy" ? RUBBER : BARE)));
 // how somebody throws depends on what it is
 export function attacksOf(figure) {
   const { style, hand } = figure.weapon ?? {};

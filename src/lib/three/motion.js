@@ -18,13 +18,13 @@ export const swell = (t, edge = 0.25) => (t === null ? 0 : ease(Math.min(1, t / 
 // ---------- adding poses up ----------
 
 // These are lists of their own; everything else in a pose is a joint, turned by an angle or by x, y, z
-const PARTS = { body: ["x", "y", "z", "turn", "lean", "tilt"], chest: ["turn", "lean", "tilt", "y"] };
+const PARTS = { body: ["x", "y", "z", "turn", "lean", "tilt"], chest: ["turn", "lean", "tilt", "y"], stretch: ["armR", "armL", "bowR", "bowL", "legR", "legL", "torso"] };
 export const angles = value => (Array.isArray(value) ? value : [value ?? 0, 0, 0]);
 
 // What is left from one pose to another is put on top of a third. `shareOf` says how much of it, for a joint or a part and how
 // far that has to go
 function carry(pose, from, to, shareOf) {
-  const all = { body: {}, chest: {} };
+  const all = { body: {}, chest: {}, stretch: {} };
   for (const joint of new Set([pose, from, to].flatMap(each => Object.keys(each)))) {
     if (joint in PARTS) continue;
     const [base, a, b] = [pose, from, to].map(each => angles(each[joint]));
@@ -44,7 +44,7 @@ export const mixPoses = (from, to, t) => carry(from, from, to, () => t);
 // ---------- getting there ----------
 
 // how long after the body each joint sets off, in seconds. The left arm is never quite with the right one
-const LAGS = { chest: 0.02, head: 0.05, armR: 0.045, armL: 0.07, handR: 0.08, handL: 0.1 };
+const LAGS = { chest: 0.02, stretch: 0.045, head: 0.05, armR: 0.045, armL: 0.07, handR: 0.08, handL: 0.1 };
 // further than this is a spin, which goes on evenly
 const SPINS = 150;
 

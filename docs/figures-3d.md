@@ -423,6 +423,7 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `robot` | Moves one motor at a time, stops dead, and gets stuck now and then. |
 | `waddle` | Rocks along from one short leg to the other, stops short, looks about and hops. For one built from bricks. |
 | `wise` | Upright, hands folded: strokes a beard, raises a finger, bows. |
+| `stretchy` | Made of rubber: grows on long legs to look around, stretches up to the fingers, lets its arms run out to the floor, and snaps back. See [below](#who-stretches). |
 | `still` | Does not move, like a statue. |
 
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
@@ -441,6 +442,17 @@ motion nobody moves.
 - A move is a list of poses in `poses.js` with the moment each is reached. The figure swings through them in the same way, and hops back. **A blow
   lands 0.3 seconds after it began**, because the sounds and whoever falls by it on Versus go by that. Guns go off by `SHOTS` in
   `shiningItems.js`, repulsors by `GOES_OFF` in `jets.js`; the tests see to both. Whoever is hit staggers, and whoever comes on the board lands with a fist on the floor.
+
+### Who stretches
+
+Any figure with ordinary joints can get longer arms, legs and waist: a pose says how much in `stretch` (`armR`, `armL`, `legR`, `legL`, `torso`, and `bowR` and
+`bowL` for how far an arm bows), and `src/lib/three/stretch.js` does it. Its model needs nothing for that.
+
+- Only a band in the middle of a limb gives, so shoulders, cuffs, feet and belts keep their shape (`BANDS`). On a leg it is right above the foot, below most
+  prints: a print in the band is stretched with it. The neck does not stretch, because a head never leaves it.
+- To make somebody stretchy, put their name under `stretchy` in `data/personalities.yaml`. With empty hands they also fight like that, from their place: `farPunch`
+  and `farKick`, `stepOver` to let a blow go by underneath, and `springs` to cheer. With a weapon they do what others do with it.
+- The shapes for it are made in the browser the first time a figure stretches, and all others keep theirs. Arms are cut finer than the rest, since they bow.
 
 ### With a weapon
 
