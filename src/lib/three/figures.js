@@ -5,6 +5,7 @@ import { facesOf } from "../../data/faces.js";
 import { heldBy } from "../../data/heldItems.js";
 import { personalityOf } from "../../data/personality.js";
 import { shotOf } from "../../data/shots.js";
+import { stretchyOf } from "../../data/stretchy.js";
 import { loadFigureIndex, loadItemIndex } from "../figureIndex.js";
 import { faceFront, freeSkull, maskOf } from "./faces.js";
 import { gripsOf } from "./grips.js";
@@ -16,6 +17,7 @@ import { applyPose } from "./poses.js";
 import { propellersOf } from "./propellers.js";
 import { sabersOf } from "./sabers.js";
 import { gunsOf } from "./shots.js";
+import { makeStretchy } from "./stretch.js";
 import { throwablesOf } from "./throws.js";
 import { visorsOf } from "./visors.js";
 import { idleBy, idleOf, weaponOf } from "./weapons.js";
@@ -26,7 +28,7 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, joints, height, personality, weapon, idle, hoses, skull, mask, faces, visors, propellers, jets, palms, sabers, guns, throwables }
+//   { root, body, bones, rest, joints, height, personality, weapon, idle, hoses, skull, mask, faces, visors, propellers, jets, palms, sabers, guns, throwables, stretchy }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. What else is known of its joints is in joints.js. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
@@ -34,7 +36,7 @@ const models = new Map();
 // Its visors are the pieces on its head that open (see visors.js), and its propellers what goes round (see propellers.js).
 // The jets are the thrusters under its feet, and the palms the repulsors in its hands (see jets.js);
 // the sabers are the blades of its lightsabers (see sabers.js), and the guns
-// what shoots (see shots.js).
+// what shoots (see shots.js). Only who stretches is `stretchy` (see stretch.js).
 // The height is as it stands or, if it flies, as it hangs there.
 // Its lowest point is on the floor, unless `floor` says how high in the model that is.
 function standUp(model, bones, floor = null) {
@@ -186,13 +188,16 @@ function bonesOf(scene) {
   return Object.fromEntries(JOINTS.filter(name => named[name]).map(name => [name, named[name]]));
 }
 
+const STRETCHES_UP = 0.9;
+
 // A figure from a model that is whole, with what it holds
 //   id            the figure its arms are from
 //   personality   how it stands with empty hands, if somebody said
 //   idle          whether it stands with its weapon, if somebody said
 //   floor         as in standUp
 //   faces         { front, fight }, if its head has two
-function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
+//   stretches     how it stretches, if it does: { attack, arms }
+function bringToLife(scene, held, { id, personality, idle, floor, faces, stretches }) {
   const { head } = bonesOf(scene);
   const skull = faces && head && freeSkull(head);
   const figure = Object.assign(standUp(scene, bonesOf(scene), floor), { skull, mask: faces && maskOf(scene), faces });
@@ -209,12 +214,15 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces }) {
   figure.sabers = sabersOf(inHands);
   figure.guns = gunsOf(inHands, item => shotOf(id, item));
   figure.throwables = throwablesOf(inHands);
+  if (stretches && handR) makeStretchy(figure, stretches);
   // a skeleton's hands are part of its arms, and something built from bricks has neither
-  figure.personality = personality ?? (handR || !armR ? "calm" : "rickety");
+  figure.personality = personality ?? (figure.stretchy ? "elastic" : handR || !armR ? "calm" : "rickety");
   // something without arms cannot use what it holds
   figure.weapon = armR ? weaponOf(Object.fromEntries(held.map(({ side, use }) => [side, use])), !!figure.bones.handR2) : null;
   figure.idle = figure.weapon ? (idle ?? idleBy(figure.personality)) : "personality";
   if (hovers(figure.personality) && figure.idle === "personality") figure.height += FLYING;
+  // its neck and its arms go up now and then
+  if (figure.stretchy && figure.personality === "elastic" && figure.idle === "personality") figure.height += STRETCHES_UP;
   return figure;
 }
 
@@ -223,7 +231,7 @@ const twoFaces = async id => ((await loadFigureIndex())[id]?.faces === 2 ? faces
 
 export async function createModel(id) {
   const [scene, held, faces] = await Promise.all([loadModel(id), loadHeld(heldBy(id)), twoFaces(id)]);
-  return bringToLife(scene, held, { id, personality: personalityOf(id), idle: heldBy(id).idle, faces });
+  return bringToLife(scene, held, { id, personality: personalityOf(id), idle: heldBy(id).idle, faces, stretches: stretchyOf(id) });
 }
 
 // ---------- put together from several ----------
@@ -274,7 +282,7 @@ export async function createMixed({ head, torso, legs, headgear, back, right, le
   const feet = lowestOf(scene, [from.legs.hips]);
   const faces = await twoFaces(head);
   const under = lowestOf(scene, onTorso);
-  return bringToLife(scene, held, { id: torso, personality: personalityOf(head), floor: under < SOLES ? Math.min(feet, under) : feet, faces: faces && face ? { ...faces, front: face } : faces });
+  return bringToLife(scene, held, { id: torso, personality: personalityOf(head), stretches: stretchyOf(head), floor: under < SOLES ? Math.min(feet, under) : feet, faces: faces && face ? { ...faces, front: face } : faces });
 }
 
 // The picture on a stand, for a figure without a model

@@ -3,7 +3,7 @@
 // to both. A hand is tilted, so a blade is upright and a gun level with the arm at -45.
 import { actOut, ease, now, onTop, swell, wave } from "./motion.js";
 import { hovers, PERSONALITIES } from "./personalities.js";
-import { left, right, stalk, wield } from "./poses.js";
+import { left, right, SIDED, stalk, wield } from "./poses.js";
 import { throwOf } from "./throws.js";
 
 // Standing ready: a pose at a moment, like the personalities, and the same for everybody with such a weapon. Those that act have
@@ -360,7 +360,13 @@ export function weaponOf({ right, left }, four = false) {
 
 const BARE = { attack: ["chop", "kick"], guard: "guard", cheer: "cheer" };
 
-const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? BARE));
+// Who stretches fights like that with empty hands, first with one and then with the other
+const STRETCHY = { attack: ["snap", "whip"], guard: "splat", cheer: "sway", far: true };
+const withBoth = attack => [...attack, ...attack.filter(move => SIDED.includes(move)).map(move => `${move}Left`)];
+const stretches = ({ stretchy }) => ({ ...STRETCHY, attack: withBoth(stretchy.attack ?? STRETCHY.attack) });
+
+const bareOf = figure => (figure.stretchy ? stretches(figure) : BARE);
+const styleOf = figure => (figure.weapon?.style === "four-blade" ? OF_FOUR : (STYLES[figure.weapon?.style] ?? bareOf(figure)));
 // how somebody throws depends on what it is
 export function attacksOf(figure) {
   const { style, hand } = figure.weapon ?? {};
@@ -369,6 +375,9 @@ export function attacksOf(figure) {
 }
 export const guardOf = figure => styleOf(figure).guard;
 export const cheerOf = figure => styleOf(figure).cheer;
+// what a blow does to it, and how it comes down onto the board, whatever it holds
+export const hitOf = figure => (figure.stretchy ? "boggle" : "hit");
+export const landingOf = figure => (figure.stretchy ? "arrive" : "land");
 export const fightsFromAfar = figure => !!styleOf(figure).far;
 
 export const standWith = weapon => (weapon.style === "four-blade" ? OF_FOUR.stand : (s, seed) => wield(STYLES[weapon.style].stand(s, seed), weapon));

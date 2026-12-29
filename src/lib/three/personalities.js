@@ -384,8 +384,32 @@ function wise(s, seed) {
   });
 }
 
+// ---------- springy: only for who stretches (stretch.js) ----------
+
+const SPRINGY = { armR: right(4, 5), armL: left(12, 6), legR: [5, 0, -4], legL: [-7, 0, 5], head: looks(-8), body: { turn: 5, tilt: 2 }, chest: { tilt: -4, turn: -5 } };
+const ELASTIC = [
+  [0.6, 1.5, SPRINGY],
+  // an arm has run out of its sleeve; it looks, and reels it in
+  [1.3, 0.5, { ...SPRINGY, armR: right(14, 12), stretchR: [-0.2, -0.7, 0.35], head: looks(12) }],
+  [0.4, 0.9, { ...SPRINGY, armR: right(20, 16), stretchR: [-0.3, -0.72, 0.5], head: looks(-34, 7, -5), chest: { tilt: -7, turn: -10, lean: 5 } }],
+  [0.22, 0.8, { ...SPRINGY, armR: right(62, 14), head: looks(-14), squash: -0.08, chest: { lean: -5, turn: -4 } }],
+  // what is over there? Its head goes to see
+  [0.6, 0.8, { ...SPRINGY, neck: [0, 0.95, 0.1], head: looks(0), body: {}, chest: { lean: -3 } }],
+  [0.4, 0.8, { ...SPRINGY, neck: [0.5, 0.85, 0.45], head: looks(58), body: {}, chest: { lean: 2 } }],
+  [0.5, 0.8, { ...SPRINGY, neck: [-0.5, 0.85, 0.45], head: looks(-58), body: {}, chest: { lean: 2 } }],
+  [0.24, 0.7, { ...SPRINGY, head: looks(0, 5), squash: -0.14 }],
+  // and a good long stretch
+  [0.8, 0.9, { armR: right(150, 26), stretchR: [-0.4, 0.8, 0], armL: left(150, 26), stretchL: [0.4, 0.8, 0], legR: [0, 0, -5], legL: [0, 0, 5], head: looks(0, -8), squash: 0.14, body: {}, chest: { lean: -11 } }],
+  [0.35, 0.5, { ...SPRINGY, squash: -0.1 }]
+];
+// how it stands: never quite still, like something on a spring
+function elastic(s, seed) {
+  const breath = wave(s, 1.9, seed);
+  return onTop(actOut(ELASTIC, s + seed * 3), { armR: right(breath * 2), armL: left(-breath * 2), squash: breath * 0.012, chest: { tilt: wave(s, 1.1, seed) * 1.4 } });
+}
+
 const still = () => ({});
 
-export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, still };
+export const PERSONALITIES = { calm, rickety, afraid, brave, flying, jetpack, sinister, brute, hyper, robot, waddle, wise, elastic, still };
 // the ones that never touch the floor
 export const hovers = personality => personality === "flying" || personality === "jetpack";

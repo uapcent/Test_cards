@@ -1,0 +1,18 @@
+# Who can stretch, in 3D. Read by src/data/stretchy.js; the stretching itself is in src/lib/three/stretch.js.
+#
+# A name is a character's, as in the theme files, and covers all of its variants. A BrickLink ID is one variant, and goes
+# before the name. Whoever is here stands springily, unless data/personalities.yaml says something else, and with empty
+# hands it attacks with these moves, each with the right hand and the left:
+#
+#   snap      a long punch
+#   whip      an arm all the way round
+#   hammer    one very large hand from above
+#   clap      two of them, from both sides
+#   stilts    long legs, and a step onto them
+#
+# The arms are of its suit; `arms: skin` makes them bare. An entry looks like this, below `figures`:
+#
+#   Bobble Hat: { attack: [snap, clap] }
+#   abc001: { attack: [whip, stilts], arms: skin }
+
+figures: {}

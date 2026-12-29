@@ -1,15 +1,15 @@
-// The part all stretchy figures share. It knows a figure only by its joints, so it works on any model that has them:
-// nothing is built again. Where a limb is pulled out, a bendy tube fills the gap between two parts, like a hose in
-// src/lib/three/hoses.js. It is meant to move to src/lib/three/ and be called at the end of applyPose.
+// Figures that stretch. This knows a figure only by its joints, so it works on every model that has them and none is built
+// again: the parts move away from each other, and a bendy tube fills the gap, like a hose in hoses.js. Who stretches is in data/stretchy.yaml.
 //
 // What it adds to a pose. All are x, y, z lists or numbers, so motion.js mixes them, and swings past the end, as with any joint:
 //   stretchR, stretchL   [x, y, z]  how far a hand is from where its arm would have it: to the figure's left, up, forward
 //   growR, growL         how much larger a hand is; 1 is twice as large
 //   neck                 [x, y, z]  the same for the head
-//   legs, legR, legL     longer: `longR`, `longL`, along the leg
+//   longR, longL         how much longer a leg is
 //   squash               below 0 flat and wide, above 0 tall and thin
+// Whoever does not stretch takes no notice of them.
 import * as THREE from "three";
-import { angles } from "../../../src/lib/three/motion.js";
+import { angles } from "./motion.js";
 
 const ALONG = 56;
 const ROUND = 16;
@@ -18,6 +18,9 @@ const LEAST = 0.015;
 // how fast the middle of a limb comes after its ends: this is what makes it whip
 const PULL = 190;
 const DRAG = 15;
+
+// from the joint of a head down to its chin
+const CHIN = 0.6;
 
 const vector = () => new THREE.Vector3();
 const [spot, along, side, front, facing, before] = Array.from({ length: 6 }, vector);
@@ -36,6 +39,8 @@ function tubeOn(parent, material, name) {
     }
   }
   geometry.setIndex(faces);
+  // whoever measures the figure should not count it: it is only there now and then
+  geometry.boundingBox = new THREE.Box3();
   const mesh = new THREE.Mesh(geometry, material);
   Object.assign(mesh, { name, castShadow: true, receiveShadow: true, frustumCulled: false, visible: false });
   parent.add(mesh);
@@ -110,18 +115,83 @@ function drawTube({ mesh, points }, far, [wideA, deepA], [wideB, deepB]) {
   position.needsUpdate = normal.needsUpdate = true;
 }
 
-// Makes a figure stretchy. `arms`, `neck` and `legs` are the materials of the tubes: skin, or what it wears
-export function makeStretchy(figure, { arms, neck, legs, thick = 1 }) {
-  const { torso, hips, handR, handL, head, legR, legL } = figure.bones;
+// ---------- what colour it is ----------
+
+const NEAREST = 60;
+const tint = new THREE.Color();
+// The colour a bone has near a place, as most of the corners there have it. A printed side does not count, unless there is nothing else
+function colourNear(bone, bones, place) {
+  const [plain, printed] = [[], []];
+  const walk = (node, seen) => {
+    if (node.isMesh) {
+      const { position, color } = node.geometry.attributes;
+      const into = node.material.map ? printed : plain;
+      for (let at = 0; at < position.count; at++) {
+        if (color) tint.fromBufferAttribute(color, at).multiply(node.material.color);
+        else tint.copy(node.material.color);
+        into.push({ far: spot.fromBufferAttribute(position, at).applyMatrix4(seen).distanceTo(place), colour: tint.getHex() });
+      }
+    }
+    for (const child of node.children) {
+      // not the next joint, nor what is loose on this one
+      if (Object.values(bones).includes(child) || child.name.startsWith(`${bone.name}-`)) continue;
+      child.updateMatrix();
+      walk(child, seen.clone().multiply(child.matrix));
+    }
+  };
+  walk(bone, new THREE.Matrix4());
+  const corners = (plain.length ? plain : printed).sort((a, b) => a.far - b.far).slice(0, NEAREST);
+  const many = new Map();
+  for (const { colour } of corners) many.set(colour, (many.get(colour) ?? 0) + 1);
+  return [...many].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0xffffff;
+}
+const plastic = color => new THREE.MeshStandardMaterial({ color, roughness: 0.35, side: THREE.DoubleSide });
+
+// Makes a figure stretchy. Its arms are of its suit, or of its skin
+//   attack   its moves, by their names in poses.js
+//   arms     "suit" or "skin"
+export function makeStretchy(figure, { attack, arms = "suit", thick = 1 } = {}) {
+  const { bones } = figure;
+  const { torso, hips, head } = bones;
+  if (!torso) return;
+  const armOf = (which, name) => {
+    const [arm, hand] = [bones[`arm${which}`], bones[`hand${which}`]];
+    // a hand without a shape is only a place
+    if (!arm || !hand) return null;
+    return tubeOn(torso, plastic(arms === "skin" ? colourNear(hand, bones, new THREE.Vector3()) : colourNear(arm, bones, new THREE.Vector3())), name);
+  };
+  const legOf = (which, name) => {
+    const leg = bones[`leg${which}`];
+    return hips && leg ? tubeOn(hips, plastic(colourNear(leg, bones, new THREE.Vector3(which === "R" ? -0.265 : 0.265, 0, 0))), name) : null;
+  };
   figure.stretchy = {
+    attack,
     thick,
-    armR: handR && tubeOn(torso, arms, "torso-80"),
-    armL: handL && tubeOn(torso, arms, "torso-81"),
-    neck: head && tubeOn(torso, neck, "torso-82"),
-    legR: legR && tubeOn(hips, legs, "hips-80"),
-    legL: legL && tubeOn(hips, legs, "hips-81")
+    armR: armOf("R", "tube-armR"),
+    armL: armOf("L", "tube-armL"),
+    neck: head ? tubeOn(torso, plastic(colourNear(head, bones, new THREE.Vector3(0, -CHIN, 0))), "tube-neck") : null,
+    legR: legOf("R", "tube-legR"),
+    legL: legOf("L", "tube-legL")
   };
 }
+
+// The tubes are its own, so they go with it, and it has its own size again. It does not stretch any more
+export function forgetStretch(figure) {
+  if (!figure.stretchy) return;
+  for (const tube of Object.values(figure.stretchy)) {
+    if (!tube?.mesh) continue;
+    tube.mesh.removeFromParent();
+    tube.mesh.geometry.dispose();
+    tube.mesh.material.dispose();
+  }
+  figure.stretchy = null;
+  figure.body.scale.setScalar(1);
+}
+
+// It leaves the stage, but may come back: only what is on the graphics card goes, and that is sent there again
+export const putAwayStretch = ({ stretchy }) => Object.values(stretchy ?? {}).forEach(tube => tube?.mesh?.geometry.dispose());
+
+// ---------- in a pose ----------
 
 const matrix = new THREE.Matrix4();
 const upright = new THREE.Quaternion();
@@ -166,7 +236,6 @@ function stretchArm({ bones, stretchy }, which, far, grown, delta) {
   drawTube(tube, long, [wrist, wrist], [wrist * (1 + (size - 1) * 0.55), wrist * (1 + (size - 1) * 0.55)]);
 }
 
-const CHIN = 0.6;
 function stretchNeck({ bones, stretchy }, far, delta) {
   const { head, torso } = bones;
   const tube = stretchy.neck;
@@ -195,7 +264,7 @@ function stretchLeg({ bones, stretchy }, which, far, delta) {
   return long * -leaves.y;
 }
 
-// After applyPose. `delta` is the seconds since the last time; 0 for a picture that stands still
+// At the end of applyPose. `delta` is the seconds since the last time; 0 for a picture that stands still
 export function stretch(figure, pose, delta) {
   if (!figure.stretchy) return;
   const { body } = figure;

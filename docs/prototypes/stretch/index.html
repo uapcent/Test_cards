@@ -3,7 +3,7 @@
      http://localhost:5173/Test_cards/docs/prototypes/stretch/index.html -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Stretchy figures</title>
-<meta name="claude:search" content="A working proposal for toy figures that stretch, for a figure checklist site. Press buttons to see a small 3D test figure punch and whip with either hand, clap with huge hands, walk on stilts and go flat against a sack. Below it: how the rig works, who would use which moves, and the steps to add it. Mint and coral.">
+<meta name="claude:search" content="A demo of toy figures that stretch, for a figure checklist site. Press buttons to see a small 3D test figure punch and whip with either hand, clap with huge hands, walk on stilts and go flat against a sack. Below it: how the rig works, and how to say who stretches. Mint and coral.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -22,38 +22,32 @@ button[aria-pressed=true]{background:#c2411f;color:#fff}:focus-visible{outline:3
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px}
 dl{margin:0}dt{font-weight:700;color:var(--hot)}dd{margin:0 0 14px;max-width:62ch}ol{margin:0;padding-left:22px}li{margin-bottom:10px;max-width:66ch}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
-code{font-size:.92em;overflow-wrap:anywhere}
+pre{overflow-x:auto}pre code{overflow-wrap:normal}code{font-size:.92em;overflow-wrap:anywhere}
 @media(max-width:760px){#moves{grid-template-columns:minmax(0,1fr)}#moves div{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#moves button:last-child:nth-child(odd){grid-column:span 2}thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:700}}
 </style></head><body>
 <header id="top" class="band">
 <h1>One stretch rig for every stretchy figure</h1>
-<p>A test figure of our own, moved by the site's animation code. Drag to turn it.</p>
+<p>A test figure of our own, moved by the code of the site. Drag to turn it.</p>
 <canvas id="stage" aria-label="A toy figure with a bobble hat that stretches its arms, neck and legs in front of a stuffed sack"></canvas>
 <div id="moves"></div>
-<div class="how"><label><input type="checkbox" id="slow">Quarter speed</label><label><input type="checkbox" id="sleeves">Long sleeves instead of bare arms</label></div>
+<div class="how"><label><input type="checkbox" id="slow">Quarter speed</label><label><input type="checkbox" id="bare">Bare arms instead of the suit</label></div>
 </header>
 <main>
 <section class="band"><h2>No model has to be built again</h2><div class="two">
-<dl><dt>Arms, neck and legs</dt><dd>The arm, hand, head and leg parts stay as they are and move apart. A bendy tube in the same colour fills the gap. It gets thinner as it gets longer, and its middle comes after its ends, so it whips.</dd>
+<dl><dt>Arms, neck and legs</dt><dd>The arm, hand, head and leg parts stay as they are and move apart. A bendy tube fills the gap, in the colour the model has there: the suit for arms, unless told otherwise. It gets thinner as it gets longer, and its middle comes after its ends, so it whips.</dd>
 <dt>Hands</dt><dd>A hand can grow, and the wrist grows with it. What it holds goes along.</dd>
 <dt>Left and right</dt><dd>Each attack is written once and mirrored, and the hands take turns. Press a button twice to see both.</dd></dl>
 <dl><dt>The whole body</dt><dd>It goes flat and wide or tall and thin. This also softens every landing.</dd>
 <dt>In a pose</dt><dd><code>stretchR: [0.4, 0.95, 4.1]</code> says how far the hand is from where the arm would have it. The poses already mix lists like this, so the spring at the end of a move comes free.</dd></dl>
 </div></section>
-<section class="band" style="padding-top:0"><h2>Who would use what</h2>
-<table><thead><tr><th>Figure</th><th>Main attacks</th><th>Tube colour</th><th>3D model today</th></tr></thead><tbody>
-<tr><td>Luffy</td><td>Long punch, whip</td><td>Skin</td><td>Yes, <code>op016</code></td></tr>
-<tr><td>Plastic Man</td><td>Whip, stilts, flat guard</td><td>Skin or suit, to check on the model</td><td>Yes, <code>sh0142</code></td></tr>
-<tr><td>Ms. Marvel</td><td>Big hand, clap, stilts</td><td>Sleeve</td><td>No: LDraw lacks her long-armed torso. An ordinary torso with this rig would replace it</td></tr>
-<tr><td>Mr. Fantastic</td><td>Long punch, big hand, flat guard</td><td>Sleeve</td><td>No: BrickLink has no part list for <code>TP285</code>, so its parts have to be listed by hand</td></tr>
-</tbody></table>
-<p>All four share the way of standing, the guard, the hit, the cheer and the arrival. Young Luffy (<code>op003</code>) stays as he is.</p></section>
-<section class="band" style="padding-top:0"><h2>Steps to add it</h2><ol>
-<li>Move the rig to <code>src/lib/three/stretch.js</code> and call it at the end of <code>applyPose</code>. Add the poses and moves, with their left-handed twins, to <code>poses.js</code>, and the way of standing, <code>elastic</code>, to <code>personalities.js</code>.</li>
-<li>Add <code>data/stretchy.yaml</code>: a name, its attacks, and whether the tubes are skin or sleeve. Anyone else who stretches is then one line.</li>
-<li>Let <code>attacksOf</code>, <code>guardOf</code> and <code>cheerOf</code> read it, for whoever has nothing in their hands.</li>
-<li>Take the tubes away before a fallen figure breaks apart, and leave a little more room above and beside it in the figure details.</li>
-<li>Get models for the two figures without one.</li></ol></section>
+<section class="band" style="padding-top:0"><h2>Who stretches is one line each</h2><div class="two">
+<div><p style="margin-top:0">In <code>data/stretchy.yaml</code>, below <code>figures</code>, by the character's name or a BrickLink ID:</p>
+<pre><code>figures:
+  Bobble Hat: { attack: [snap, clap] }
+  abc001: { attack: [whip, stilts], arms: skin }</code></pre></div>
+<dl><dt>The attacks</dt><dd><code>snap</code> is the long punch, then <code>whip</code>, <code>hammer</code> for the big hand, <code>clap</code> and <code>stilts</code>. They are for empty hands: a weapon goes first.</dd>
+<dt>What comes with it</dt><dd>The flat guard, the hit, the cheer, the arrival and the springy way of standing. It needs a 3D model with hands.</dd></dl>
+</div></section>
 </main>
 <script type="module" src="./main.js"></script>
 </body></html>

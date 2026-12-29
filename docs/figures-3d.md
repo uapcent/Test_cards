@@ -423,6 +423,7 @@ which, by the character's name, or by BrickLink ID where one variant differs:
 | `robot` | Moves one motor at a time, stops dead, and gets stuck now and then. |
 | `waddle` | Rocks along from one short leg to the other, stops short, looks about and hops. For one built from bricks. |
 | `wise` | Upright, hands folded: strokes a beard, raises a finger, bows. |
+| `elastic` | An arm droops to the floor and is reeled in, the head goes up on a long neck to look round. For who stretches, without being in the file. |
 | `still` | Does not move, like a statue. |
 
 The movements are in `src/lib/three/personalities.js`: a function of the seconds that returns a
@@ -441,6 +442,18 @@ motion nobody moves.
 - A move is a list of poses in `poses.js` with the moment each is reached. The figure swings through them in the same way, and hops back. **A blow
   lands 0.3 seconds after it began**, because the sounds and whoever falls by it on Versus go by that. Guns go off by `SHOTS` in
   `shiningItems.js`, repulsors by `GOES_OFF` in `jets.js`; the tests see to both. Whoever is hit staggers, and whoever comes on the board lands with a fist on the floor.
+
+### Figures that stretch
+
+`data/stretchy.yaml` says who stretches, with which attacks, and whether the arms are of the suit or bare. It works on any model with hands, and nothing
+is built again: `src/lib/three/stretch.js` moves the parts away from each other and fills the gaps with bendy tubes, in the colour the model has there.
+
+- A pose says how far with `stretchR` and `stretchL` (a place, from where the arm would have the hand), `growR`, `neck`, `longR` and `squash`. Any other
+  figure takes no notice of them.
+- Attacks, for empty hands: `snap`, `whip`, `hammer`, `clap`, `stilts`. Those with one side are written for the right, and `SIDED` in `poses.js` makes
+  the twin for the left (`snapLeft`). A weapon goes first.
+- They also go flat to guard (`splat`), and have their own hit, cheer and arrival.
+- To see it: `docs/prototypes/stretch/index.html` under `npm run dev`, with a figure of our own.
 
 ### With a weapon
 

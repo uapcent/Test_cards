@@ -1,13 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { applyPose, movePose, MOVES, unturned } from "../../../src/lib/three/poses.js";
-import { elastic, SIDED } from "./moves.js";
-import { makeStretchy, stretch } from "./stretch.js";
-import { COLOURS, createSack, createTestFigure } from "./testFigure.js";
+import { applyPose, movePose, SIDED, unturned } from "../../../src/lib/three/poses.js";
+import { PERSONALITIES } from "../../../src/lib/three/personalities.js";
+import { forgetStretch, makeStretchy } from "../../../src/lib/three/stretch.js";
+import { createSack, createTestFigure } from "./testFigure.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("stage");
+const elastic = s => PERSONALITIES.elastic(s, 0);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -28,7 +29,7 @@ floor.receiveShadow = true;
 scene.add(sun, floor);
 
 const figure = createTestFigure();
-makeStretchy(figure, { arms: COLOURS.skin, neck: COLOURS.skin, legs: COLOURS.trousers });
+makeStretchy(figure);
 figure.root.position.z = -2.4;
 const sack = createSack();
 sack.root.position.z = 2.9;
@@ -56,7 +57,7 @@ watcher.observe(canvas);
 resize();
 
 // when it lands, in seconds, and how hard
-const HITS = { snap: [0.31, 1], whip: [0.33, 0.8], hammer: [0.35, 1.3], clap: [0.33, 0.25], stilts: [0.92, 0.9] };
+const HITS = { snap: [0.31, 1], whip: [0.33, 0.8], hammer: [0.35, 1.3], clap: [0.33, 0.25], stilts: [0.33, 0.9] };
 let [time, move, began, last, pose, speed] = [0, null, 0, elastic(0), null, 1];
 let swing = { angle: 0, speed: 0, struck: true };
 // how flat the sack is from side to side, after a clap
@@ -85,8 +86,7 @@ function step(delta) {
     pose = rest;
     mark();
   }
-  applyPose(figure, pose);
-  stretch(figure, pose, delta);
+  applyPose(figure, pose, delta);
   const hit = move && HITS[asked];
   if (hit && !swing.struck && time - began >= hit[0]) Object.assign(swing, { struck: true, speed: swing.speed + 5.5 * hit[1] });
   if (hit && asked === "clap" && time - began >= hit[0] && time - began < 0.58) Object.assign(squeeze, { much: 0.5, speed: 0 });
@@ -109,8 +109,9 @@ $("moves").addEventListener("click", ({ target }) => {
   mark();
 });
 $("slow").addEventListener("change", ({ target }) => (speed = target.checked ? 0.25 : 1));
-$("sleeves").addEventListener("change", ({ target }) => {
-  for (const name of ["armR", "armL"]) figure.stretchy[name].mesh.material = target.checked ? COLOURS.jersey : COLOURS.skin;
+$("bare").addEventListener("change", ({ target }) => {
+  forgetStretch(figure);
+  makeStretchy(figure, { arms: target.checked ? "skin" : "suit" });
 });
 mark();
 
@@ -125,7 +126,6 @@ window.show = (name, seconds) => {
   for (let passed = 0; passed < seconds - 1e-6; passed += 1 / 120) step(1 / 120);
   renderer.render(scene, camera);
 };
-window.lengthOf = name => MOVES[name].seconds;
 
 const timer = new THREE.Timer();
 timer.connect(document);
