@@ -103,6 +103,8 @@ its cutout, never edited by hand itself.
 - [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
 - [docs/game-proposals.md](docs/game-proposals.md) — the battle game now proposed: rarity set by hand per character, roles, factions, and the tactics game to build; not built yet.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
+- [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, combos, missions, rarity, unlocking, the build plan and how Into the Breach works; not built yet.
+- [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing to build of that game: a one-battle test arena where each change to Into the Breach's rules is a switch; not built yet.
 
 ## History in one paragraph
 
