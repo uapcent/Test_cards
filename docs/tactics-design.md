@@ -1,7 +1,7 @@
 # Tactics game: design and prototype plan
 
 Third draft, 30 December 2026. **Built: [single battles](tactics-prototype.md) with the twelve figures and all the rules of one,
-and the run around them (section 1).** Not built: the collection that stays, with studs, unlocking and rarity (section 8).
+the run around them (section 1) and the collection that stays, with studs, unlocking and rarity (section 8).**
 It is a new game: the battle prototype and its documents are not its basis. For this computer only, never to be published or sold.
 
 ## The game in short
@@ -76,8 +76,7 @@ it repaired the city whenever that was needed and took weapons otherwise, 30% ta
 The city never fell in the first battle, and in 32% of those with Samukai. Somebody good at it should win more; nobody has played it yet.
 
 **Left out:** the second weapon, since the page and the rules know one attack for each figure, and it should wait until runs are fun
-without it; and the figure that keeps its levels into the next run, which belongs to the collection. Studs are counted, but
-buy nothing yet.
+without it; and the figure that keeps its levels into the next run.
 
 ## 2. A battle
 
@@ -202,11 +201,52 @@ choose the weapon and rule to fit. Today 338 characters are in a tier, and 273 o
 ### Unlocking
 
 - The collection is its own, apart from the pack album, whose odds can be changed. Figures you really own count for nothing.
-- Only figures with a weapon and rule written can appear. New ones are added a few at a time. While there are only twelve,
-  all are open.
+- Only figures with a weapon and rule written can appear. New ones are added a few at a time.
 - **Beating a run's boss:** keep one of the figures recruited in that run.
 - **Studs,** from every run, won or lost: buy a figure you choose, dearer the rarer.
 - **Packs,** once there are around 50 figures: bought with studs, at fixed odds, with the pack show that exists.
+
+### The collection as it is built
+
+*Collection*, in `#/arena`. The rules are in `src/game/tactics/collection.js`, the prices and who is open at first under `collection`
+in `data/tactics.yaml`, and the page in `src/pages/arena/collection/`. It is kept in the browser: clearing its data clears it.
+
+| Question | Decided (31 December 2026) |
+| --- | --- |
+| Who is open at first | The first twelve (section 5) |
+| Who is to unlock | Twelve new ones, below |
+| Who joins in a run | One of the three is always somebody you do not have, while there is anybody left |
+| Winning a run | Keep one of those who joined on the way |
+| Studs | Paid when a run ends, however it went, also when you give up |
+| Prices | Common 400, Rare 800, Epic 1300, Legendary 2000 |
+| How rare somebody is | Read from `data/rarity.yaml`, and written nowhere else: `#/rarity` changes the price here too |
+| Knocked out without a rule | Costs a Common nothing: it has none to lose |
+
+| Figure | Rarity | Weapon | Rule |
+| --- | --- | --- | --- |
+| Clone Trooper | Common | Pushes the four around the first thing in a line | – |
+| Guard of Gondor | Common | 2 damage to the two in front, and pushes the second | – |
+| Pawn | Common | 1 damage to the three in front, and pushes them apart | – |
+| Combat Robot | Common | Pushes the four around it | – |
+| Gimli | Rare | 2 damage, and pushes the four around it, himself too | Cannot be moved |
+| Hawkeye | Rare | Fire from afar, and pushes the four around | Moves 3 further on the first turn |
+| Storm | Rare | Smoke from afar, and pushes the two beside it | Enemies in smoke take 1 each turn |
+| She-Hulk | Rare | Leaps, hits and pushes the four around where she lands | Only attacks and fire hurt her |
+| Poison Ivy | Rare | Acid and a push along a line | 1 health back each turn |
+| Scarlet Witch | Epic | Pulls from afar | Enemies take 1 more from being pushed into things |
+| Doctor Strange | Epic | Changes places with whoever is one or two squares away | A new shield each turn |
+| Iron Man | Legendary | 1 damage to everybody along a line | Gets up once a battle |
+
+The weapons are named after those of Into the Breach that they copy. Unlike those of the first twelve, their numbers are from
+memory and not checked against the game.
+
+**What `npm run tactics-sim` says of it,** with 25 runs each:
+
+- **The test above is met.** A team of only Rares wins 64% of its runs, the first twelve 28% and only Legendaries 16%. So rarity is
+  not power, but the other way round: the Legendaries may be too weak, at least for a player that thinks one turn ahead.
+- **It takes** 1.3 runs to unlock somebody, 4.5 for half of them and 10 for all, at that player's pace.
+
+**Left out:** packs, until there are around 50 figures.
 
 ## 9. Building it
 
@@ -225,7 +265,7 @@ where the rest is added as switches and kept or dropped after playing it. The ru
 | 2. Choosing a team | Built: all twelve, the enemy preview, the mission types | Different teams do well at different missions: **open** |
 | 3. The run | Built: map, recruits, city health, levels, Samukai | A whole run can be won and lost: done |
 | 4. The 3D board | Built: figures, attacks, blocks, falling apart | As easy to read as the flat one: **open** |
-| 5. The collection | Next: studs, unlocking, rarity | |
+| 5. The collection | Built: studs, unlocking, rarity, twelve more figures | Unlocking somebody makes you want another run: **open** |
 
 What is open is for somebody to judge by playing. If it ever leaves the browser: [engine-choice.md](engine-choice.md).
 

@@ -168,12 +168,14 @@ the simulator, never by playing.
 
 ## The tactics game
 
-Runs are built ([tactics-design.md](tactics-design.md#the-run-as-it-is-built)). Still open:
+Runs ([tactics-design.md](tactics-design.md#the-run-as-it-is-built)) and [the collection](tactics-design.md#the-collection-as-it-is-built)
+are built. Still open:
 
 - **Play it.** Nobody has yet: which switches stay, whether the 3D board reads as quickly as the flat one, and whether a run is fun.
 - **Two bonuses are hardly ever met** by the player that plays by itself: stopping 3 arrivals (6%) and destroying 7 enemies (15 to 30%).
   If that is so for people too, ask for 2 and 5.
-- **Next:** the collection, with studs, unlocking and rarity. Then a second weapon.
+- **Legendaries may be too weak:** the player that plays by itself wins 16% of its runs with only them, and 64% with only Rares.
+- **Next:** more figures, a few at a time, and a second weapon. Packs once there are around 50.
 
 ## Figures that stretch
 

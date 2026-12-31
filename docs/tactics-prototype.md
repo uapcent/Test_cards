@@ -86,10 +86,11 @@ Not confirmed anywhere, so these are guesses:
 | `data/tactics.yaml` | Pieces, the map as eight lines of eight characters, the switches. To be edited by hand |
 | `src/game/tactics/replay.js` | What happened as beats, one after another, and what the board looks like after each. For the 3D board |
 | `src/game/tactics/run.js` | A run: its map, what a battle costs, levels and rewards |
-| `src/pages/arena/ArenaPage.jsx` | A run or a single battle |
+| `src/game/tactics/collection.js` | Which figures are yours, studs and prices |
+| `src/pages/arena/ArenaPage.jsx` | A run, the collection or a single battle |
 | `src/pages/arena/Battle.jsx`, `arena.css` | A battle, wherever it comes from: what is chosen, the controls, the log |
 | `src/pages/arena/SingleBattle.jsx` | The switches, the map and the seed |
-| `src/pages/arena/run/` | The pages of a run |
+| `src/pages/arena/run/`, `collection/` | The pages of a run, and of the collection |
 | `scripts/lib/tacticsPlayer.js` | Plays by itself, for the tests and for `npm run tactics-sim` |
 | `src/pages/arena/FlatBoard.jsx`, `view.js`, `parts.jsx` | The flat board, and what both boards show of a state |
 | `src/pages/arena/three/`, `playback.js`, `sounds.js` | The [3D board](arena-3d-proposal.md), chosen with the button *3D board* |
@@ -228,7 +229,8 @@ the rules were taken, no code.
 ### What there is
 
 - **The twelve figures** of [the design](tactics-design.md), each with its weapon and its rule. Before the battle, choose one of
-  your three and then another of the twelve to go in its place. The team is kept for the next battle.
+  your three and then another of them to go in its place. The team is kept for the next battle.
+- **Twelve more** since [the collection](tactics-design.md#the-collection-as-it-is-built), all of them open in the single battles.
 - **Fire** takes 1 before the enemies attack, whatever the armor. **Smoke** stops attacking and repairing, does away with an
   attack already shown, and puts out fire. **Acid** doubles attacks, undoes armor and is left behind by the dead. **Ice** stops
   everything, and the next hit only breaks it; a figure gets out by repairing. A **shield** takes one hit and keeps the rest off.
