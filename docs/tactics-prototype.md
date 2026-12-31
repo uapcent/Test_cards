@@ -1,6 +1,7 @@
 # Test arena of the tactics game
 
-31 December 2026. **Single battles are built, with all the rules of one** (section 4): `npm run dev`, then `#/arena`. It
+31 December 2026. **Single battles are built, with all the rules of one** (section 4): `npm run dev`, then `#/arena` and
+*Single battles*; it opens with [a run](tactics-design.md#the-run-as-it-is-built), where these are played one after another. It
 recreates Into the Breach with our figures on a flat board, to find out which of our changes to it are fun. What the game should
 become is in [tactics-design.md](tactics-design.md); its rules are proposals until tried here. Sections 1 to 3 are how it got here.
 
@@ -84,11 +85,16 @@ Not confirmed anywhere, so these are guesses:
 | `src/game/tactics/log.js` | What happened, in words |
 | `data/tactics.yaml` | Pieces, the map as eight lines of eight characters, the switches. To be edited by hand |
 | `src/game/tactics/replay.js` | What happened as beats, one after another, and what the board looks like after each. For the 3D board |
-| `src/pages/arena/ArenaPage.jsx`, `arena.css` | What is chosen, the controls, the log |
+| `src/game/tactics/run.js` | A run: its map, what a battle costs, levels and rewards |
+| `src/pages/arena/ArenaPage.jsx` | A run or a single battle |
+| `src/pages/arena/Battle.jsx`, `arena.css` | A battle, wherever it comes from: what is chosen, the controls, the log |
+| `src/pages/arena/SingleBattle.jsx` | The switches, the map and the seed |
+| `src/pages/arena/run/` | The pages of a run |
+| `scripts/lib/tacticsPlayer.js` | Plays by itself, for the tests and for `npm run tactics-sim` |
 | `src/pages/arena/FlatBoard.jsx`, `view.js`, `parts.jsx` | The flat board, and what both boards show of a state |
 | `src/pages/arena/three/`, `playback.js`, `sounds.js` | The [3D board](arena-3d-proposal.md), chosen with the button *3D board* |
 | `data/tactics-looks.yaml` | How each attack looks there. A new piece needs no entry: it then fights with the move of what it holds |
-| `tests/tactics.test.js` | The rules |
+| `tests/tactics.test.js`, `tacticsRun.test.js` | The rules, and those of a run |
 
 Also: the page `#/arena` in the `WORKSHOP` list of `src/App.jsx`, so it is never published, and `!**/tactics.yaml` in the
 file list of `src/data/collection.js`, so the site does not load it. Pictures come from `resolveImage`.
@@ -201,7 +207,7 @@ Captain America still has his shield. If it is to weigh more, he needs more heal
 | 6 | Healers (built, section 4) | Theirs | Sensei Wu or the Dwarf Cleric in place of one of the three | A team with one plays differently, and one without still works | |
 | 7 | Choose your team (built, section 4) | Ours | See the map and enemies, then pick three of the twelve | You change the team for the map | |
 | 8 | Missions (built, section 4) | Ours | Golden weapon, rescue, destroy the camp, hold the gate | Different figures shine in each | |
-| 9 | Several battles | Both | City health carries over, a wrecked figure loses its rule, recruit one of three | You guard figures and still dare to use them | |
+| 9 | Several battles (built: [the run](tactics-design.md#the-run-as-it-is-built)) | Both | City health carries over, a wrecked figure loses its rule, recruit one of three | You guard figures and still dare to use them | |
 | 10 | Samukai (built, section 4) | Theirs | The boss | Beating him takes the whole team | |
 | 11 | Large figure | Ours | A unit of 2×2 squares | It is a puzzle of its own, not a wall | |
 
@@ -235,22 +241,22 @@ the rules were taken, no code.
 - **They choose** as in the original: a building or a figure is worth 5 and one of their own −2, they would rather not aim at the
   same square twice, and one time in four they take the second best.
 - **Taking back:** moves, one by one, until somebody acts; and the whole turn, once a battle.
-- **Six battles**, each with two goals. A failed goal does not lose the battle.
+- **Eight battles**, each with two goals. A failed goal does not lose the battle.
 
 | Battle | Ground | Strikes by itself | Goals |
 | --- | --- | --- | --- |
-| The village | Water | – | 7 enemies, city loses less than 3 |
+| The village | Water | – | City loses less than 3, 7 enemies |
 | The golden weapon | Forest | – | Take it before it breaks, less than 4 health lost |
 | The rescue | Sand | Lightning, 4 squares | The postman alive, the marked building whole |
-| Hold the gate | Water | The sea, a row more each turn | Stop 3 arrivals, city loses less than 3 |
+| Hold the gate | Water | The sea, a row more each turn | City loses less than 3, stop 3 arrivals |
 | The camp | Ice | Snowstorm, 3×3 | Destroy the camp, less than 4 health lost |
+| The airfield | – | Bombs, a cross of five | The marked building whole, 7 enemies |
+| The monastery | – | The ground gives way, a column more each turn | City loses less than 3, less than 4 health lost |
 | Samukai | Lava and holes | – | Beat him, 7 enemies |
-
-Two more things can strike, `bombs` and `collapse`, which no battle uses yet.
 
 ### How hard it is
 
-40 seeds each, with a simple player that looks one figure ahead and does not go after the goals. Doing nothing won 2 of the 40 in
+Measured before the airfield and the monastery were there. 40 seeds each, with a simple player that looks one figure ahead and does not go after the goals. Doing nothing won 2 of the 40 in
 the camp and none elsewhere.
 
 | Battle | First team | Other teams |
@@ -272,4 +278,4 @@ Goals are the hard part: that player destroyed 7 enemies in 8 of 40 villages, an
   a shield keeps a figure from being held (here it does not), and whether who flies crosses buildings and enemies (here, yes).
 - **Not built:** weapon upgrades and second weapons, pilots' levels, the other enemies (those that lay eggs, burrow, dig, or
   come as blobs, and the robots), conveyor belts, wind, trains, dams and the other special missions. The design has none of them.
-- **Also not built:** several battles in a row (switch 9) and the large figure (switch 11).
+- **Also not built:** the large figure (switch 11).

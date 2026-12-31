@@ -166,6 +166,15 @@ planned next, and the icons that still need drawing, are in
 [battle-design.md](battle-design.md#not-built-yet). The balance has only been checked by
 the simulator, never by playing.
 
+## The tactics game
+
+Runs are built ([tactics-design.md](tactics-design.md#the-run-as-it-is-built)). Still open:
+
+- **Play it.** Nobody has yet: which switches stay, whether the 3D board reads as quickly as the flat one, and whether a run is fun.
+- **Two bonuses are hardly ever met** by the player that plays by itself: stopping 3 arrivals (6%) and destroying 7 enemies (15 to 30%).
+  If that is so for people too, ask for 2 and 5.
+- **Next:** the collection, with studs, unlocking and rarity. Then a second weapon.
+
 ## Figures that stretch
 
 Built ([figures-3d.md](figures-3d.md#figures-that-stretch)), and `data/stretchy.yaml` names Plastic Man. Mr. Fantastic (`TP285`) would

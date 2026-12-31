@@ -27,7 +27,7 @@ On `#/figures-3d` you choose what each one holds, which decides how it fights, a
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.
 After a change to the models, `#/compare-3d` shows every one that differs from what is live, before and after.
-`#/arena` is the test arena of the tactics game: one battle, to try its rules, on a flat board or in 3D; see [docs/tactics-prototype.md](docs/tactics-prototype.md).
+`#/arena` is the tactics game, on a flat board or in 3D: a whole run ([docs/tactics-design.md](docs/tactics-design.md#the-run-as-it-is-built)), or single battles to try its rules ([docs/tactics-prototype.md](docs/tactics-prototype.md)).
 `#/compare-speed` has what was made faster beside how it was; see [docs/ui-design.md](docs/ui-design.md#compare-speed-local-only).
 
 Image helpers:
@@ -42,7 +42,9 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
+npm run tactics-sim         # plays whole runs of the tactics game by itself, prints win rates and where they are lost (under a minute)
 npm test                    # the checks in tests/
+npm run lint                # finds likely mistakes in the code; this and the tests have to pass before anything is published
 npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those
 npm run minikits            # builds the minikits into assets/figures_3d/minikits/, from Stud.io files with ten named submodels: -- <file>.io; without a file, all again
 npm run canisters           # builds the canisters the packs throw out into assets/figures_3d/canisters/, from the lists in scripts/canister-builds/; -- <file>.io for a new one
@@ -108,6 +110,7 @@ its cutout, never edited by hand itself.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
 - [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, missions, rarity, unlocking, the build plan and how Into the Breach works; only its test arena is built.
 - [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing built of that game: a test arena with six single battles that follow the rules of Into the Breach, where those come from, and as switches what departs from them; several battles in a row are not built.
+- [docs/engine-choice.md](docs/engine-choice.md) — which engine the tactics game would move to, what that costs and when it is worth it.
 - [docs/arena-3d-proposal.md](docs/arena-3d-proposal.md) — that arena on a 3D board built from bricks: what was decided, how it is built, and what is left: judging it by playing.
 
 ## History in one paragraph

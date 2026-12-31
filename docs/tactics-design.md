@@ -1,7 +1,7 @@
 # Tactics game: design and prototype plan
 
-Third draft, 30 December 2026. **Only its [test arena](tactics-prototype.md) is built: single battles, with the twelve
-figures and all the rules of one. The run around them is not.**
+Third draft, 30 December 2026. **Built: [single battles](tactics-prototype.md) with the twelve figures and all the rules of one,
+and the run around them (section 1).** Not built: the collection that stays, with studs, unlocking and rarity (section 8).
 It is a new game: the battle prototype and its documents are not its basis. For this computer only, never to be published or sold.
 
 ## The game in short
@@ -53,6 +53,31 @@ These are the differences. Otherwise a battle is as in Into the Breach.
 7. Beat the boss.
 
 Upgrades last for the run only, so that every run starts fair.
+
+### The run as it is built
+
+`npm run dev`, then `#/arena`. The rules are in `src/game/tactics/run.js`, the numbers under `run` in `data/tactics.yaml`, and the
+pages in `src/pages/arena/run/`. The run is kept in the browser, and a battle goes on from where its turn began.
+
+| Question | Decided (31 December 2026) |
+| --- | --- |
+| The map | A first battle, then three times one of two, then Samukai. Seven maps, none twice in a run |
+| What a battle asks | A **mission**, its first goal, and a **bonus**, its second |
+| A mission that fails | Costs the city 1, but never its last. Against Samukai it loses the run: he has to be beaten |
+| The bonus | Gives the city 1 back, as in Into the Breach, and studs |
+| After a battle | Take **one**: one of three figures, a better weapon for one of yours, or 2 health for the city |
+| Levels | 1 more health after destroying 3 enemies, 1 more move after 7 |
+| Left knocked out | The rule is lost for the rest of the run. Weapon and levels stay |
+| Our changes to Into the Breach | Undo everything, no 15% chance and lock-on are on, as in *Where we differ*. `switches` turns them off |
+| Difficulty | Four enemies at a time in the first two battles, then five and the group that Garmadon leads |
+
+**How hard it is.** `npm run tactics-sim` plays whole runs with a player that thinks one turn ahead. Of 40 runs each it won 48% when
+it repaired the city whenever that was needed and took weapons otherwise, 30% taking only weapons and 28% taking whoever joined.
+The city never fell in the first battle, and in 32% of those with Samukai. Somebody good at it should win more; nobody has played it yet.
+
+**Left out:** the second weapon, since the page and the rules know one attack for each figure, and it should wait until runs are fun
+without it; and the figure that keeps its levels into the next run, which belongs to the collection. Studs are counted, but
+buy nothing yet.
 
 ## 2. A battle
 
@@ -196,11 +221,13 @@ where the rest is added as switches and kept or dropped after playing it. The ru
 
 | Step | What | Done when |
 | --- | --- | --- |
-| 1. The test arena ([its plan](tactics-prototype.md)) | One battle on a flat board | Each switch is kept or dropped |
-| 2. Choosing a team | The kept rules, all twelve, the enemy preview, the mission types | Different teams do well at different missions |
-| 3. The run | Map, recruits, city health, levels, Samukai | A whole run can be won and lost |
-| 4. The 3D board | Figures, attacks, blocks, falling apart | As easy to read as the flat one |
-| 5. The collection | Studs, unlocking, rarity | |
+| 1. The test arena ([its plan](tactics-prototype.md)) | Built: one battle on a flat board | Each switch is kept or dropped: **open** |
+| 2. Choosing a team | Built: all twelve, the enemy preview, the mission types | Different teams do well at different missions: **open** |
+| 3. The run | Built: map, recruits, city health, levels, Samukai | A whole run can be won and lost: done |
+| 4. The 3D board | Built: figures, attacks, blocks, falling apart | As easy to read as the flat one: **open** |
+| 5. The collection | Next: studs, unlocking, rarity | |
+
+What is open is for somebody to judge by playing. If it ever leaves the browser: [engine-choice.md](engine-choice.md).
 
 **The 3D board** has [a document of its own](arena-3d-proposal.md). It is built in the test arena: the board, walking, the signs,
 the weapons, the sounds and the scenery. How an attack looks is in a file of its own, `data/tactics-looks.yaml`, so rules and looks can change apart.

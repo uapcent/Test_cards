@@ -77,7 +77,7 @@ turned away half of the time.
 The rules do not change. They already give a new state and a list of what happened, and the 3D board plays that list.
 
 ```
-ArenaPage (what is chosen, the buttons, the log)
+Battle.jsx (what is chosen, the buttons, the log)
    ├── playback.js          the events, one beat after another; replay.js in the rules says what is one beat
    ├── FlatBoard            the board as it was
    └── three/Board3D        the same props, and the labels
