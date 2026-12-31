@@ -5,7 +5,7 @@
 //
 // The lists act: they go from one pose to the next, hold it so that it can be read, and only small movements go on
 // meanwhile. Each needs an outline that no other has, or nobody would know which is which.
-import { actOut, ease, now, onTop, swell, wave } from "./motion.js";
+import { actOut, ease, now, onTop, wave } from "./motion.js";
 import { left, right } from "./poses.js";
 
 const looks = (y, x = 0, z = 0) => [x, y, z];

@@ -37,7 +37,7 @@ function buildEntries() {
 }
 
 function loadRatings(entries) {
-  let saved = {};
+  let saved;
   try {
     saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
   } catch {

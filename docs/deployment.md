@@ -9,10 +9,13 @@ The site is published to GitHub Pages from GitHub Actions. Repository
 `.github/workflows/deploy.yml` runs on every push to `main` and on demand:
 
 1. `npm ci`
-2. `npm run build` — writes `dist/`, about 100 MB, and compresses the 3D models in it
-3. uploads `dist/` as a Pages artifact and deploys it
+2. `npm run lint` and `npm test` — if either fails, nothing is published and the live site stays as it was
+3. `npm run build` — writes `dist/`, about 100 MB, and compresses the 3D models in it
+4. uploads `dist/` as a Pages artifact and deploys it
 
-A run takes roughly half a minute. Pages is set to **build from GitHub Actions**,
+`.github/workflows/check.yml` does the first three on every other branch.
+
+A run took roughly half a minute before the tests were part of it. Pages is set to **build from GitHub Actions**,
 not from a branch. This matters: the branch mode would try to serve the repository
 as-is, and `index.html` at the root is a Vite entry point that refers to
 `/src/main.jsx`, which only exists during development. Switching Pages back to

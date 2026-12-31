@@ -47,7 +47,7 @@ function findExistingVariantById(id) {
 
 function yamlString(value) {
   // Only quote when the plain form would be ambiguous YAML.
-  if (/^$|[:#{}\[\],&*!|>'"%@`]|^[\s-]|\s$/.test(value)) {
+  if (/^$|[:#{}[\],&*!|>'"%@`]|^[\s-]|\s$/.test(value)) {
     return JSON.stringify(value);
   }
   return value;

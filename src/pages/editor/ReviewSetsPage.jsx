@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { isMap, isSeq } from "yaml";
 import { setCatalogUrl, setNumber } from "../../data/sets.js";
 import { themeName, themes } from "../../data/collection.js";

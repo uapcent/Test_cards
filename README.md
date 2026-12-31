@@ -29,6 +29,8 @@ pip install pillow numpy pyyaml
 | `npm run dev`     | Starts the dev server at `http://localhost:5173/Test_cards/` — the `/Test_cards/` path matters, the app is built to be served from a subpath. |
 | `npm run build`   | Builds the production site into `dist/`.                                                                                                      |
 | `npm run preview` | Serves the `dist/` build locally, as GitHub Pages would.                                                                                      |
+| `npm test`        | Runs the checks in `tests/`.                                                                                                                  |
+| `npm run lint`    | Finds likely mistakes in the code. This and the tests have to pass before anything is published.                                              |
 
 ## Adding a figure
 
