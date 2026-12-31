@@ -12,7 +12,7 @@ the battle, turn one switch on, play it again, then keep it or drop it.
 **In it:** one page, one map, three figures, two kinds of enemy, four turns, win or lose, restart. A preview of each attack,
 undo, a seed and a text log of what happened. Figures are their thumbnails.
 
-**Not in it:** 3D, animation, sound, menus, choosing a team, runs, unlocking, rarity, saving.
+**Not in it:** 3D and animation (a [3D board](arena-3d-proposal.md) came later), sound, menus, choosing a team, runs, unlocking, rarity, saving.
 
 ### The pieces
 
@@ -83,7 +83,10 @@ Not confirmed anywhere, so these are guesses:
 | `src/game/tactics/enemies.js` | Where each enemy goes and what it aims at |
 | `src/game/tactics/log.js` | What happened, in words |
 | `data/tactics.yaml` | Pieces, the map as eight lines of eight characters, the switches. To be edited by hand |
-| `src/pages/arena/ArenaPage.jsx`, `arena.css` | The board and the controls |
+| `src/game/tactics/replay.js` | What happened as beats, one after another, and what the board looks like after each. For the 3D board |
+| `src/pages/arena/ArenaPage.jsx`, `arena.css` | What is chosen, the controls, the log |
+| `src/pages/arena/FlatBoard.jsx`, `view.js`, `parts.jsx` | The flat board, and what both boards show of a state |
+| `src/pages/arena/three/`, `playback.js` | The [3D board](arena-3d-proposal.md), chosen with the button *3D board* |
 | `tests/tactics.test.js` | The rules |
 
 Also: the page `#/arena` in the `WORKSHOP` list of `src/App.jsx`, so it is never published, and `!**/tactics.yaml` in the

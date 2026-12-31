@@ -1,13 +1,12 @@
 # The arena in 3D: proposal
 
-31 December 2026. **Not built.** A 3D board for the [test arena](tactics-prototype.md) of the [tactics game](tactics-design.md),
-made of LEGO as far as it goes. What exists is a mock that stands still, and what is measured below was measured on it.
+31 December 2026. **Part 1 is built,** but for its last step, which is to be judged by playing. A 3D board for the
+[test arena](tactics-prototype.md) of the [tactics game](tactics-design.md), made of LEGO as far as it goes. To see it, run
+`npm run dev`, open `#/arena` and choose *3D board* under the battle.
 
 ![Captain America is about to move in the village, and the Skulkin have shown their attacks](prototypes/games/arena3d-village.webp)
 
-This is a real battle: the rules and `data/tactics.yaml` say where everybody is, only the drawing is new. To turn it and try other
-maps, run `npm run dev` and open `/Test_cards/docs/prototypes/games/arena3d/index.html` (`?map=temple&seed=4`; the rest is at the top
-of its `main.js`).
+It began as a mock that stands still, `/Test_cards/docs/prototypes/games/arena3d/index.html`; what section 2 measures was measured on it.
 
 ## What was decided
 
@@ -16,6 +15,8 @@ of its `main.js`).
 | How figures move | They walk, as in the LEGO games |
 | How strict LEGO is | All that has a shape is a real part. Light is added only as lightsabers and thrusters have it |
 | Who builds the scenery | Claude drafts part lists, the owner corrects them in Stud.io. Ground and signs are drawn in code |
+| Around the board | It looks like part of a place that goes on: a plain without studs, where nobody can go, and a camera that never sees its end |
+| The rest of this document | Agreed |
 | When | The board, the figures and the signs now. Effects and scenery once it is decided which rules stay |
 
 ## 1. The board is one you could build
@@ -34,7 +35,13 @@ one stud free all around, and that is where the signs go.
 | Mountain | A top that comes off with the first hit | One hit left |
 | Your side, theirs | Blue and red stands | |
 
-![Above, the frozen lake: one house has lost a storey. Below, the temple of Samukai](prototypes/games/arena3d-lake-temple.webp)
+**Around it is a plain** in a darker shade of the same colour, without studs: what has no studs cannot be stood on. On the shore the side the
+tide comes from is sea. It goes on for 120 units each way, and the camera looks down at 42 to 68 degrees, goes no further than 54 away and
+moves aside by 9 at most, so its end is never in the picture. `tests/arena3d.test.js` checks that for every shape of window.
+
+![The shore: the plain goes on, and the sea on the side of the tide](prototypes/games/arena3d-shore.webp)
+
+![In the mock: above, the frozen lake: one house has lost a storey. Below, the temple of Samukai](prototypes/games/arena3d-lake-temple.webp)
 
 **The signs** lie flat on the ground, so they hide nobody:
 
@@ -42,11 +49,11 @@ one stud free all around, and that is where the signs go.
 | --- | --- |
 | A square that will be hit | A frame of red tiles |
 | The way of a shot | Clear red round plates |
-| Where you can go | A frame of clear blue tiles |
+| Where you can go | A clear blue plate, as a frame would be lost among the red ones |
 | Where an enemy comes up | A ring of black and yellow round plates |
-| A push in the preview | An arrow of yellow tiles, and the figure in clear plastic where it would end |
+| A push in the preview | An arrow of yellow tiles to where it would end |
 | Held | A chain from one to the other |
-| Locked on | A red ring under the figure |
+| Locked on | A red frame under the figure |
 
 Health and the order of the attacks stay as small labels over the heads, plain HTML. As bricks they would be too small to read, and
 turned away half of the time.
@@ -54,7 +61,7 @@ turned away half of the time.
 ## 2. What the mock showed
 
 - **From the corner is best.** The camera looks down at about 50 degrees from a corner, as in Into the Breach. Lower, a
-  house hides the square behind it. It can be turned by hand, and Q and E turn it a quarter.
+  house hides the square behind it. It can be turned by hand within its limits, and Q and E turn it a quarter.
 - **Red is for danger only.** Red roofs looked like threatened squares, so they are orange. Lava is yellow for the same reason, and
   the snow is greyish blue, because white skeletons vanished on white.
 - **Hulk is too big.** He is 4.4 wide and a square is 3, so he hid whoever was behind him. On this board he is made as wide as
@@ -70,31 +77,34 @@ The rules do not change. They already give a new state and a list of what happen
 
 ```
 ArenaPage (what is chosen, the buttons, the log)
-   ├── FlatBoard      the board of today
-   └── Board3D        the same props
-         ├── bricks.js     plates, tiles and studs, all of one size drawn at once
-         ├── stage.js      as it is: light, camera, figures, falling apart
-         └── play.js       the events, one after another
+   ├── playback.js          the events, one beat after another; replay.js in the rules says what is one beat
+   ├── FlatBoard            the board as it was
+   └── three/Board3D        the same props, and the labels
+         └── table.js       the scene: who is where, what an event looks like, the pointer
+               ├── scenery.js    a state as a list of bricks: ground, plain, houses, signs, stands
+               ├── bricks.js     (lib/three) plates, tiles and studs, all of one size drawn at once
+               └── stage.js      (lib/three) light, camera, figures, walking, falling apart
 ```
 
 - **The flat board stays,** with a button to change, as in the battle. It is the way out without 3D, and the quickest for trying rules.
 - **The events are enough.** This was tried: 150 battles played at random, 1,925 steps, with the pieces moved only by the events and
   compared with the state. 1,886 were right. In 19 a body was pushed after it was destroyed, which only has to be drawn that way.
-  In 20 a rock appeared: its event says where, but not which piece it is, and that has to be added.
+  In 20 a rock appeared: its event said where, but not which piece it is. Both are put right, and a test plays the battles again.
 - **After each step the board is set to the state,** so a mistake in an animation never lasts.
-- **Nobody waits.** The end of a turn is 17 events in the middle and 33 at most. What happens together is shown together, aiming at
-  6 seconds. A click ends what is playing and does what you clicked. With less motion, everything is simply there.
-- **Clicking:** the pointer finds the square on the ground, not the figure, so a tall one is never in the way. The 64 buttons of
-  the flat board stay for the keyboard and screen readers, unseen over the squares.
+- **Nobody waits.** What happens together is shown together: the end of a turn takes 3.8 seconds in the middle and 6.7 at most. A click or
+  *Skip* ends it, and does nothing else, so that you do not act by mistake. Your own actions can be clicked through. With less motion,
+  everything is simply there.
+- **Clicking:** a figure or a house stands for its own square, and otherwise it is the one on the ground. The other way round, a click on
+  somebody's head chose the square behind. The 64 buttons of the flat board stay for the keyboard and screen readers, unseen.
 
-**What the stage lacks**
+**What the stage lacked**
 
-| Missing | Why |
+| Missing | What became of it |
 | --- | --- |
-| A walk | There is no such move. Hulk and the skeletons have legs with the same names, so one may do for all; to be seen |
-| Going from one place to another | A figure is put down once and stays |
-| Hitting a target | Bolts fly on out of sight, and what is thrown always goes 15 units. Here both have to end on a square |
-| Light without figures | The room's light only comes with the first figure |
+| A walk | Built, in `walk.js`. One does for all, Hulk and the skeletons too |
+| Going from one place to another | Built: `go`, `put` and `face` of the stage |
+| Hitting a target | Part 2. Bolts fly on out of sight, and what is thrown always goes 15 units. Here both have to end on a square |
+| Light without figures | Only for a moment while they load, so it stayed |
 
 ## 4. The weapons
 
@@ -117,7 +127,8 @@ knocked out lies in pieces on the stand, and is built again when healed.
 
 ## 5. The order
 
-**Part 1, now**
+**Part 1.** Steps 1 to 4 are done. Known already for step 5: with many side by side, the label of one hides the number of a square behind it,
+and in the preview nobody is shown where they would end, only the arrow.
 
 | Step | What | Done when |
 | --- | --- | --- |
@@ -125,24 +136,22 @@ knocked out lies in pieces on the stand, and is built again when healed.
 | 2 | `bricks.js` in `src/lib/three/`: ground, houses and mountains as in the mock, signs | All six maps can be told apart and read |
 | 3 | Figures, labels, clicking, the camera | You can choose, move and aim, without animation |
 | 4 | Walking, pushes, blows, arrivals, falling apart | A whole battle can be played in 3D |
-| 5 | Play the same battle on both boards | **You see what an enemy will do as quickly as on the flat one.** If not, the signs change first |
+| 5 | **Open:** play the same battle on both boards | **You see what an enemy will do as quickly as on the flat one.** If not, the signs change first |
 
 **Part 2, once the switches have a verdict:** the weapons, the states, what strikes by itself (lightning, sea, snow), and sounds, each only for what
 stayed. Then the scenery: about eight models of 6 by 6 studs, made like the [minikits](figures-3d.md#minikits), with each storey a
 submodel of its own so that it can come off. The mock's houses and mountains stand in until then.
 
-**Tests:** the pieces moved by the events end where the state says; every piece has a model; nobody is wider than a square.
+**Tests** (`tests/arena3d.test.js`): the pieces moved by the events end where the state says; how long that takes; every piece has a model;
+every map can be built; the end of the plain is never seen.
 
-## 6. Still to decide
+## 6. Decided by saying nothing
 
-Each has an answer that will be used if you say nothing.
-
-| Question | If you say nothing |
+| Question | Answer |
 | --- | --- |
 | Is a smaller Hulk all right? | Yes, 70%. The other way is a figure of 2 by 2 squares, which is switch 11 and changes the rules |
 | Which board opens first? | The flat one until step 5 is passed, then 3D |
 | Do the bricks of a broken house stay? | They fly off and are gone. If they stayed, they would look like something in the way |
-| Is there a table or a room around the board? | No, the dark background of the site |
 | Phones? | Not looked after: the arena is only on this computer. In the mock a phone shows it best straight from the front |
 | Do enemies walk one by one? | Yes, but quickly, in the order they decide, since that order matters |
 

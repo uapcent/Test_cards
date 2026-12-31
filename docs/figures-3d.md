@@ -520,7 +520,8 @@ how: each has a `use` in `scripts/held-items.yaml`, which `npm run held-items --
 - `hoses.js` bends the hoses from the hands to the back.
 - `jets.js` has the flames of thrusters and the flash of repulsors, `sabers.js` the glow and the trail of lightsabers, `throws.js` what is thrown: which item is thrown in which way (`THROWN`) and how each flies (`FLIGHTS`), `shots.js` what guns
   shoot, and `glow.js` what they all need.
-- `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too.
+- `stage.js` is the scene: camera, light, moving, falling apart. The review page uses it too. `walk.js` is how somebody gets from one
+  place to another on it, and `bricks.js` draws plates, tiles and studs in code; only the [arena](arena-3d-proposal.md) uses those two.
 - `pace.js` says when `stage.js` draws (see below), and `roomLight.js` makes the light that the figures reflect.
 - `build.js` builds a figure out of its pieces.
 

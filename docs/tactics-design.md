@@ -202,9 +202,8 @@ where the rest is added as switches and kept or dropped after playing it. The ru
 | 4. The 3D board | Figures, attacks, blocks, falling apart | As easy to read as the flat one |
 | 5. The collection | Studs, unlocking, rarity | |
 
-**The 3D board** has [a proposal](arena-3d-proposal.md), whose first part comes before step 2. What exists: `createFigure`
-(`figures.js`), `add`, `play` and `breakApart` (`stage.js`), and `attacksOf`, `guardOf`, `hitOf` and `landingOf` (`weapons.js`).
-New: tiles, clicking them, moving between them, attack markers and effects for the weapons. A figure attacks with the move of
+**The 3D board** has [a document of its own](arena-3d-proposal.md). Its first part is built, in the test arena: the board, walking, the
+signs, and a whole battle played in 3D. The effects of the weapons and the scenery are not. Until then a figure attacks with the move of
 what it holds, so several weapons will look wrong until they have their own.
 
 **Left for later:** abilities of our own and combos, a swarm that makes you feel more powerful, large figures (tried in the
