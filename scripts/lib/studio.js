@@ -121,3 +121,17 @@ export function groupsOf(text) {
   }
   return numbers.map(number => groups.get(number));
 }
+
+// The parts of a piece of scenery that can come off, from the ground up: [{ side, parts }], where `side` is the name of the submodel.
+// It is an error if a brick is in none
+export function layersOf(text) {
+  const { main, models } = readModels(text);
+  const outside = flatten(models, main.filter(part => !models.has(part.file)));
+  if (outside.length > 0) throw new Error(`${outside.length} of its bricks, ${outside[0].file} for one, are in no submodel`);
+  const names = main.map(part => part.file.replace(/\.(ldr|mpd)$/, ""));
+  if (new Set(names).size < names.length) throw new Error("a submodel is there twice");
+  const wrong = names.find(name => !/^[a-z][a-z-]*$/.test(name));
+  if (wrong) throw new Error(`"${wrong}" is no name for a submodel: letters and hyphens, like roof-gold`);
+  // each from its own floor: what is under it may be gone, or higher
+  return main.map((part, index) => ({ side: names[index], parts: flatten(models, models.get(part.file)) }));
+}

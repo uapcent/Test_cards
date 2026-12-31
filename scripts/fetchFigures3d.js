@@ -19,6 +19,7 @@
 //   npm run minikits                      all of them again, from the lists it kept; or by name
 //   npm run canisters                     the canisters the packs throw out, from scripts/canister-builds/; by name, or
 //                                         a Stud.io file of one, as for a minikit
+//   npm run scenery                       what stands on the board of the arena, from scripts/scenery-builds/; the same way
 //
 // Whatever is already there is not asked for again, so a stopped run carries on. Delete a
 // file to fetch it anew.
@@ -31,7 +32,7 @@ import { cards } from "./lib/cards.js";
 import { DATA_DIR, ROOT } from "./lib/collection.js";
 import { correctionOf, isHead, isLegs, isTorso, numberOf, wholeNotes } from "./lib/corrections.js";
 import { itemsOf, withHints } from "./lib/items.js";
-import { groupsOf, hasMinifigure, partsOf, readBuild } from "./lib/studio.js";
+import { groupsOf, hasMinifigure, layersOf, partsOf, readBuild } from "./lib/studio.js";
 import { STYLES } from "../src/lib/three/weapons.js";
 
 const OUT = path.join(ROOT, "figures-3d");
@@ -266,14 +267,17 @@ if (options.includes("--items")) {
   process.exit(runPython("itemIcons.py", ...names).status ?? 1);
 }
 
-// ---------- minikits, and the canisters their pieces come in ----------
+// ---------- minikits, the canisters their pieces come in, and the scenery of the arena ----------
 
-if (options.includes("--minikits") || options.includes("--canisters")) {
-  // a canister is a model like a minikit, but in one piece
-  const one = options.includes("--canisters") ? "canister" : "minikit";
+const KINDS = { "--minikits": "minikit", "--canisters": "canister", "--scenery": "scenery" };
+const kind = options.find(option => option in KINDS);
+if (kind) {
+  // a canister is a model like a minikit, but in one piece, and scenery has as many as there are submodels
+  const one = KINDS[kind];
+  const several = kind.slice(2);
   const LISTS = path.join(ROOT, "scripts", `${one}-builds`);
   const wanted = options.filter(option => !option.startsWith("--"));
-  const inGroups = text => (one === "minikit" && groupsOf(text)) || [{ side: null, parts: partsOf(text) }];
+  const inGroups = text => (one === "scenery" ? layersOf(text) : (one === "minikit" && groupsOf(text)) || [{ side: null, parts: partsOf(text) }]);
   for (const [at, file] of wanted.entries()) {
     if (!/\.(io|ldr)$/i.test(file)) continue;
     const id = path.basename(file, path.extname(file)).toLowerCase();
@@ -293,7 +297,7 @@ if (options.includes("--minikits") || options.includes("--canisters")) {
   const all = fs.existsSync(LISTS) ? fs.readdirSync(LISTS).map(file => path.basename(file, ".ldr")) : [];
   const unknown = wanted.find(id => !all.includes(id));
   if (unknown || all.length === 0) {
-    console.error(unknown ? `There is no ${one} "${unknown}". Give its Stud.io file first.` : `There are no ${one}s yet. Give a Stud.io file.`);
+    console.error(unknown ? `There is no ${one} "${unknown}". Give its Stud.io file first.` : `There are no ${several} yet. Give a Stud.io file.`);
     process.exit(1);
   }
   const names = wanted.length > 0 ? [...new Set(wanted)] : all;
@@ -305,14 +309,16 @@ if (options.includes("--minikits") || options.includes("--canisters")) {
   }
   const bricks = Object.values(minikits).flatMap(kit => kit.groups.flatMap(group => group.parts));
   await findPrints(bricks);
-  console.log(`${names.length} ${one}${names.length === 1 ? "" : "s"}: models from ldraw.org`);
+  console.log(`${names.length} ${names.length === 1 ? one : several}: models from ldraw.org`);
   const absent = await fetchLDraw(bricks.map(part => part.file));
   if (absent.length > 0) console.log(`  not there: ${absent.join(", ")}`);
   await fetchColours();
   writeJson(path.join(OUT, `${one}-plan.json`), { colours, looks, minikits, all });
-  const { status } = runBuilder(`--${one}s`);
+  const { status } = runBuilder(kind);
   if (status !== 0) process.exit(status ?? 1);
-  const icons = runPython("itemIcons.py", `--${one}s`, ...names);
+  // scenery is never chosen from a list
+  if (one === "scenery") process.exit(0);
+  const icons = runPython("itemIcons.py", kind, ...names);
   const listed = (readYaml("minikits.yaml") ?? []).map(kit => kit.id);
   const unlisted = one === "minikit" ? names.filter(id => !listed.includes(id)) : [];
   if (unlisted.length > 0) console.log(`Not on the site yet: add ${unlisted.join(", ")} to data/minikits.yaml`);

@@ -5,6 +5,7 @@
   python scripts/buildFigures3d.py --items             what they hold, into items/, from held-plan.json
   python scripts/buildFigures3d.py --minikits          the minikits, into minikits/, from minikit-plan.json
   python scripts/buildFigures3d.py --canisters         the canisters, into canisters/, from canister-plan.json
+  python scripts/buildFigures3d.py --scenery           the scenery of the arena, into scenery/, from scenery-plan.json
 
 Run through `npm run figures-3d`, which fetches first. Each figure becomes one .glb file:
 a tree of named bones (torso, head, armR, handR, legR...) with loose parts such as hair as nodes of their own (head-1),
@@ -2042,7 +2043,7 @@ def build_items():
 
 def build_minikit(job):
     """A small model of bricks, as ten nodes: group-1 to group-10, in the order they are put on.
-    A canister is one of them, so all of it is group-1"""
+    A canister is one of them, so all of it is group-1. Scenery has a node for each submodel, by its name"""
     name, kit, plan, kind = job
     figure = Figure(plan, read_colours())
     # hoses are for figures
@@ -2056,12 +2057,13 @@ def build_minikit(job):
             corners = [np.sort(np.array(each[:2]) @ FLIP, axis=0) for each in bricks]
             groups = [(side, [bricks[at] for at in part]) for side, part in minikits.split(corners)]
         bones = {"minikit": (None, np.eye(4))}
-        for number, (_, bricks) in enumerate(groups, 1):
+        for number, (side, bricks) in enumerate(groups, 1):
+            node = side if kind == "scenery" else f"group-{number}"
             if not bricks:
                 raise ValueError(f"LDraw has no model of any brick in group {number}")
-            bones[f"group-{number}"] = ("minikit", np.eye(4))
+            bones[node] = ("minikit", np.eye(4))
             for _, _, file, colour, matrix, prints, _ in bricks:
-                figure.add(f"group-{number}", file, colour, matrix, prints=prints)
+                figure.add(node, file, colour, matrix, prints=prints)
         size = figure.write(os.path.join(OUT, kind), name, bones)
         about = {**({"sides": [side for side, _ in groups]} if kind == "minikits" else {}), "bricks": sum(len(bricks) for _, bricks in groups), "notes": figure.notes, "authors": sorted(figure.authors)}
         return name, about, {"split": split, "sizes": [len(bricks) for _, bricks in groups], "size": size}
@@ -2117,6 +2119,8 @@ def main():
         return build_minikits()
     if sys.argv[1:2] == ["--canisters"]:
         return build_minikits("canisters")
+    if sys.argv[1:2] == ["--scenery"]:
+        return build_minikits("scenery")
     with open(os.path.join(ROOT, "plan.json"), encoding="utf8") as f:
         plan = json.load(f)
     if sys.argv[1:2] == ["--textures"]:
