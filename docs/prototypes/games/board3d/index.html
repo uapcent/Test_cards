@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Not part of the site: a build only takes the index.html at the root. Run `npm run dev` and open
+     http://localhost:5173/Test_cards/docs/prototypes/games/board3d/index.html
+     What it is for: docs/tabletop-3d-proposal.md -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Tabletop, built from bricks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 55%,#4b5a72,#161b25 78%);overflow:hidden;font:700 13px/1.2 Inter,system-ui,sans-serif;color:#fff}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.at{position:absolute;top:0;left:0;pointer-events:none}
+.tag{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:4px 7px 5px;border-radius:5px;background:#1c5fb0;box-shadow:inset 0 -3px 0 #0003,inset 0 1px 0 #fff4}
+.enemy .tag{background:#b3261e}
+.life{display:flex;gap:3px;margin-top:4px}
+.life i{width:10px;height:10px;border-radius:50%;background:#ff5a4d;box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #0005,0 1px 1px #0006}
+.life i.gone{background:#0005;box-shadow:inset 0 1px 2px #0008}
+.enemy .life i:not(.gone){background:#ffd23f}
+</style></head><body>
+<canvas id="board" aria-label="A board of seven by seven squares built from bricks, with four minifigures against four. Drag to turn it."></canvas>
+<script type="module" src="./main.js"></script>
+</body></html>
