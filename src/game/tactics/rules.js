@@ -212,7 +212,7 @@ const DO = {
   rock(state, { square }, effect, { events }) {
     if (unitOn(state, square) || solidOn(state, square) || isChasm(state, square)) return;
     const rock = addUnit(state, "rock", "rock", square);
-    events.push({ type: "rock", square });
+    events.push({ type: "rock", unit: who(rock), square });
     settle(state, rock, events);
   }
 };

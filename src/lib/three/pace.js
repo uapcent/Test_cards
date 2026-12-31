@@ -12,7 +12,7 @@ const SETTLES = 0.4;
 const flies = ({ loaded, throwing }) => !!(loaded?.flying.length || throwing?.flying.length);
 
 // Whether somebody is in the middle of something that has to be seen well
-export const isBusy = ({ move, figure }) => !!move || flies(figure);
+export const isBusy = ({ move, going, figure }) => !!move || !!going || flies(figure);
 
 // Whether they may be left as they are now, if there is a reason to
 export const mayFreeze = (actor, seconds) => !isBusy(actor) && seconds > actor.until + SETTLES;

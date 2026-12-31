@@ -18,6 +18,7 @@ import { fireGuns, loadGuns, unloadGuns } from "./shots.js";
 import { forgetStretch, putAwayStretch } from "./stretch.js";
 import { putDown, takeUp, throwThings } from "./throws.js";
 import { liftVisors } from "./visors.js";
+import { SETTLES, along, runPose, settle, turnTowards } from "./walk.js";
 import { idleOf } from "./weapons.js";
 
 const GRAVITY = 14;
@@ -31,14 +32,17 @@ const VIEW_ANGLE = 32;
 //                   sees the same width, from further away as it were
 //   within          the element the view is set up for, if the canvas is larger: what reaches out of it is
 //                   seen around it. The canvas has to be placed from its corner
+//   floor           whether there is a floor that only shows shadows; without it whoever asks brings their own
 //   turns           whether the pointer turns the camera
+//   limits          how far that goes: { up: [the least and the most degrees above the ground], near, far, aside }, near and far
+//                   being how close it comes and aside how far what it looks at may be moved from the middle
 //   zoom            whether the pointer brings it closer too: the wheel towards where it points, and the
 //                   right button moves it. Only for a page that does not scroll
 //   calm            nothing moves by itself, for who asked for less motion
 //   rests           how long a figure stands still when it comes, in seconds
 //   saves           whether it draws only as often as it has to (see pace.js), and the figures stand still while the
 //                   animations are paused or something is scrolled. If not, it draws every time the screen does
-export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, within = canvas, turns = true, zoom = false, calm = false, rests = 0, saves = true }) {
+export function createStage(canvas, { camera: from, target, shadow = 12, wide = 1, within = canvas, floor: hasFloor = true, turns = true, limits = null, zoom = false, calm = false, rests = 0, saves = true }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -59,7 +63,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.45 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
-  scene.add(floor);
+  if (hasFloor) scene.add(floor);
 
   const camera = new THREE.PerspectiveCamera(VIEW_ANGLE, 1, 0.1, 120);
   camera.position.set(...from);
@@ -74,10 +78,18 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   // elsewhere the wheel is for scrolling the page
   controls.enableZoom = zoom;
   controls.zoomToCursor = zoom;
+  if (limits) {
+    const [low, high] = limits.up.map(up => THREE.MathUtils.degToRad(90 - up));
+    Object.assign(controls, { minPolarAngle: high, maxPolarAngle: low, minDistance: limits.near, maxDistance: limits.far, maxTargetRadius: limits.aside, screenSpacePanning: false });
+    controls.cursor.set(...target);
+  }
 
-  // actor: { figure, idle, since, seed, move, began, pose, last, hold, shows, until, lifted, power, turned, rested }, and `apply` and `moves` where the
-  // poses are put on it, or its moves are made, in another way, to compare
+  // actor: { figure, idle, since, seed, move, began, pose, last, hold, shows, until, lifted, power, turned, rested, going, facing, left }, and `apply` and `moves` where the
+  // poses are put on it, or its moves are made, in another way, to compare. `going` is the way it is on, `facing` where it turns
+  // to, and `left` how it stood when it got there
   const actors = new Set();
+  // how fast somebody turns round, in radians a second
+  const TURNS = 16;
   const falling = new Set();
   const listeners = new Set();
   let request = 0;
@@ -119,14 +131,14 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
   const stops = saves ? [animations.subscribe(wake), onScrolled(wake)] : [];
 
   // whether somebody stands as they are, for now
-  const isFrozen = (actor, now) => saves && mayFreeze(actor, seconds) && (calm || animations.get().paused || isScrolling() || now < actor.rested);
+  const isFrozen = (actor, now) => saves && mayFreeze(actor, seconds) && !isTurning(actor) && (calm || animations.get().paused || isScrolling() || now < actor.rested);
 
   function frame(now) {
     // it does not ask for the next one before it knows whether that is needed
     request = -1;
     const turning = controls.update();
     const all = [...actors];
-    const busy = !saves || turning || stirring || falling.size > 0 || all.some(isBusy);
+    const busy = !saves || turning || stirring || falling.size > 0 || all.some(actor => isBusy(actor) || isTurning(actor));
     const step = nextStep({ busy, alive: all.some(actor => !isFrozen(actor, now)), changed }, last === null ? Infinity : now - last);
     if (step === "sleep") last = null;
     try {
@@ -135,6 +147,30 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       // a listener may have ended all of this
       request = step === "sleep" || gone ? 0 : requestAnimationFrame(frame);
     }
+  }
+
+  const isTurning = ({ facing, figure }) => facing !== null && facing !== figure.root.rotation.y;
+
+  // Moves somebody on, and gives how it stands meanwhile, or null if it is where it should be
+  function travel(actor, delta) {
+    const { root, weapon } = actor.figure;
+    const { going } = actor;
+    if (going) {
+      going.age += delta;
+      const { place, far, facing } = along(going.points, Math.min(1, going.age / going.seconds), going.hop);
+      root.position.set(...place);
+      if (going.walks && facing !== null) actor.facing = facing;
+      if (going.age >= going.seconds) {
+        actor.going = null;
+        if (going.facing !== null) actor.facing = going.facing;
+        if (going.walks && actor.pose) actor.left = { pose: actor.pose, at: seconds };
+      } else if (going.walks) {
+        if (isTurning(actor)) root.rotation.y = turnTowards(root.rotation.y, actor.facing, TURNS * delta);
+        return settle(going.from, runPose(far, { armed: !!weapon }), going.age);
+      }
+    }
+    if (isTurning(actor)) root.rotation.y = turnTowards(root.rotation.y, actor.facing, TURNS * delta);
+    return null;
   }
 
   // longer than this since the last time, and the page was hidden, in milliseconds
@@ -160,7 +196,8 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       const still = calm || frozen;
       // only the figures are held: the camera, the light and what they shoot go on
       const posed = since => Math.max(0, heldAt(seconds, actor.move ? moving : atLeast(idling, actor.idle.fast)) - since);
-      const rest = actor.hold ?? (calm ? {} : actor.idle(posed(actor.since), actor.seed));
+      const goes = travel(actor, delta);
+      const rest = goes ?? actor.hold ?? (calm ? {} : actor.idle(posed(actor.since), actor.seed));
       let pose = rest;
       if (actor.move) {
         actor.began ??= seconds;
@@ -169,6 +206,10 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
         pose ??= rest;
       } else {
         actor.last = rest;
+      }
+      if (actor.left && !goes) {
+        if (seconds - actor.left.at >= SETTLES || actor.move) actor.left = null;
+        else pose = settle(actor.left.pose, pose, seconds - actor.left.at);
       }
       applyPose(actor.figure, pose, still ? 0 : delta);
       actor.pose = pose;
@@ -205,13 +246,27 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       piece.node.rotation.x += piece.spin.x * delta;
       piece.node.rotation.z += piece.spin.z * delta;
       const left = Math.min(1, (FALL_SECONDS - fall.age) / 0.35);
-      piece.node.scale.setScalar(Math.max(0.001, left));
+      piece.node.scale.setScalar(Math.max(0.001, left) * piece.size);
     }
     if (fall.age >= FALL_SECONDS) {
       for (const piece of fall.pieces) scene.remove(piece.node);
-      forgetHoses(fall.figure);
+      if (fall.figure) forgetHoses(fall.figure);
       falling.delete(fall);
     }
+  }
+
+  function fling(nodes, figure = null) {
+    const pieces = nodes.map(node => {
+      scene.attach(node);
+      return {
+        node,
+        // it may have been made smaller
+        size: node.scale.x,
+        speed: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 3, (Math.random() - 0.5) * 5),
+        spin: new THREE.Vector3((Math.random() - 0.5) * 14, 0, (Math.random() - 0.5) * 14)
+      };
+    });
+    falling.add({ age: 0, pieces, figure });
   }
 
   const stage = {
@@ -237,7 +292,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       igniteSabers(figure);
       loadGuns(figure);
       takeUp(figure);
-      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: -Infinity, lifted: 0, power: 0, turned: 0, rested: 0 };
+      const actor = { figure, idle: idleOf(figure), since: null, seed, move: null, began: null, last: null, hold: null, shows: null, until: -Infinity, lifted: 0, power: 0, turned: 0, rested: 0, going: null, facing: null, left: null };
       if (rests) {
         actor.rested = performance.now() + rests * 1000;
         setTimeout(wake, rests * 1000 + 20);
@@ -280,16 +335,36 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       // and one of bricks is a single bone, that comes apart in bricks
       const all = Object.values(bones).reverse();
       const nodes = all.length > 1 ? all : all.length ? [...all[0].children] : [body];
-      const pieces = nodes.map(node => {
-        scene.attach(node);
-        return {
-          node,
-          speed: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 3, (Math.random() - 0.5) * 5),
-          spin: new THREE.Vector3((Math.random() - 0.5) * 14, 0, (Math.random() - 0.5) * 14)
-        };
-      });
+      fling(nodes, actor.figure);
       scene.remove(root);
-      falling.add({ age: 0, pieces, figure: actor.figure });
+    },
+    // Loose things fly off and are gone, like the pieces of a figure
+    scatter(nodes) {
+      if (calm) return;
+      for (const node of nodes) scene.add(node);
+      fling(nodes);
+      wake();
+    },
+    // Somebody goes along `points`, [x, y, z] each, the first being where they are. At the end they turn to `facing`, if it
+    // is an angle. With `walks` their legs go, and without they are moved, as by a push
+    go(actor, points, { seconds: takes, walks = false, hop = 0, facing = null }) {
+      wake();
+      if (calm || takes <= 0) return stage.put(actor, points.at(-1), facing);
+      actor.going = { points, seconds: takes, walks, hop, facing, age: 0, from: actor.pose ?? {} };
+      if (walks) actor.move = null;
+    },
+    // or is there at once
+    put(actor, place, facing = null) {
+      Object.assign(actor, { going: null, left: null });
+      actor.figure.root.position.set(...place);
+      if (facing !== null) actor.figure.root.rotation.y = actor.facing = facing;
+      wake();
+    },
+    // or turns round where they are
+    face(actor, facing) {
+      actor.facing = facing;
+      if (calm) actor.figure.root.rotation.y = facing;
+      wake();
     },
     // After each time it is drawn, with the camera, the time and how much of it passed. One that moves something says so by
     // returning true, or it is not called again until something else changes
@@ -332,6 +407,7 @@ export function createStage(canvas, { camera: from, target, shadow = 12, wide = 
       cancelAnimationFrame(request);
       stops.forEach(stop => stop());
       for (const { figure } of [...actors, ...falling]) {
+        if (!figure) continue;
         forgetHoses(figure);
         forgetStretch(figure);
         douseJets(figure);
