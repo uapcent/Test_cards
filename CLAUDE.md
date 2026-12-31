@@ -27,6 +27,7 @@ On `#/figures-3d` you choose what each one holds, which decides how it fights, a
 There and in the details of each figure you mark what is wrong with its picture or its model; the marks
 are in `scripts/figure-marks.json`, and what was looked at and is right in `scripts/figure-checks.json`.
 After a change to the models, `#/compare-3d` shows every one that differs from what is live, before and after.
+`#/arena` is the test arena of the tactics game: one battle, to try its rules; see [docs/tactics-prototype.md](docs/tactics-prototype.md).
 `#/compare-speed` has what was made faster beside how it was; see [docs/ui-design.md](docs/ui-design.md#compare-speed-local-only).
 
 Image helpers:
@@ -59,8 +60,9 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot; `stretchy.yaml` who can stretch; `minikits.yaml` the models collected in ten pieces; `rarity.yaml` how rare each character is, for the cards and the battle game. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot; `stretchy.yaml` who can stretch; `minikits.yaml` the models collected in ten pieces; `rarity.yaml` how rare each character is, for the cards and the battle game; `tactics.yaml` the pieces, maps and numbers of the test arena. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`, `minikits/`), Play (Versus, `battle/`, `creator/`). |
+| `src/game/tactics/` | The rules of the tactics game, in plain JavaScript; its page is `src/pages/arena/`. |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
 | `src/data/collection.js` | Reads the YAML and builds the model every page uses. |
 | `assets/` | What the site serves: `minifigures_images/thumbnails/`, `.../cutouts/`, `theme_backgrounds/`, `full_arts/`, `set_images/`, `figures_3d/`. |
@@ -103,8 +105,8 @@ its cutout, never edited by hand itself.
 - [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
 - [docs/game-proposals.md](docs/game-proposals.md) — the battle game now proposed: rarity set by hand per character, roles, factions, and the tactics game to build; not built yet.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
-- [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, combos, missions, rarity, unlocking, the build plan and how Into the Breach works; not built yet.
-- [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing to build of that game: a one-battle test arena where each change to Into the Breach's rules is a switch; not built yet.
+- [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, missions, rarity, unlocking, the build plan and how Into the Breach works; only its test arena is built.
+- [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing built of that game: a test arena with six single battles that follow the rules of Into the Breach, where those come from, and as switches what departs from them; several battles in a row are not built.
 
 ## History in one paragraph
 

@@ -28,9 +28,10 @@ const PAGES = {
 };
 
 // Local tools for the owner, NOT part of the site: the card editor, the page that registers
-// new figures, the ones that check the collection, the sets, the rarities and the 3D figures.
-// They are added only when import.meta.env.DEV is true; Vite turns that into `false` in a build
-// and drops the dead branch, so they (and the YAML library they need) are never shipped.
+// new figures, the ones that check the collection, the sets, the rarities and the 3D figures,
+// and the test arena of the tactics game. They are added only when import.meta.env.DEV is true;
+// Vite turns that into `false` in a build and drops the dead branch, so they (and the YAML
+// library they need) are never shipped.
 const WORKSHOP = [];
 if (import.meta.env.DEV) {
   WORKSHOP.push(
@@ -41,7 +42,8 @@ if (import.meta.env.DEV) {
     { route: "rarity", label: "Rarity", Page: lazy(() => import("./pages/editor/rarity/RarityPage.jsx")) },
     { route: "figures-3d", label: "3D figures", Page: lazy(() => import("./pages/editor/figures3d/Figures3dPage.jsx")) },
     { route: "compare-3d", label: "Compare 3D", Page: lazy(() => import("./pages/editor/compare3d/ComparePage.jsx")) },
-    { route: "compare-speed", label: "Compare speed", Page: lazy(() => import("./pages/editor/speed/SpeedPage.jsx")) }
+    { route: "compare-speed", label: "Compare speed", Page: lazy(() => import("./pages/editor/speed/SpeedPage.jsx")) },
+    { route: "arena", label: "Arena", Page: lazy(() => import("./pages/arena/ArenaPage.jsx")) }
   );
 }
 

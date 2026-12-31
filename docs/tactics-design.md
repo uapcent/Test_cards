@@ -1,28 +1,44 @@
 # Tactics game: design and prototype plan
 
-Second draft, 30 December 2026. **Nothing is built yet.** It is a new game: the battle prototype and its documents are not
-its basis. For this computer only, never to be published or sold.
+Third draft, 30 December 2026. **Only its [test arena](tactics-prototype.md) is built: single battles, with the twelve
+figures and all the rules of one. The run around them is not.**
+It is a new game: the battle prototype and its documents are not its basis. For this computer only, never to be published or sold.
 
 ## The game in short
 
-A turn-based roguelike. You build a team from any figures, do missions in a city of bricks against enemies who show what
-they are about to do, and unlock figures for good. The first theme is Ninjago: the heroes come from anywhere, the enemies
-are the Skulkin skeletons.
+Into the Breach played with LEGO figures, as a turn-based roguelike. You build a team from any figures, defend a city of
+bricks against enemies who show what they are about to do, and unlock figures for good. The first theme is Ninjago: the
+heroes come from anywhere, the enemies are the Skulkin skeletons.
 
-1. **Choosing the team is half the game.** Each figure has a clear job. You see the enemies first, then you pick.
-2. **You feel powerful.** Many weak enemies, strong abilities, combos.
+1. **Copy Into the Breach first.** Strong figures against strong enemies, with its weapons, pilot rules and numbers.
+2. **Choosing the team is half the game.** You see the enemies first, then you pick.
 3. **No guessing.** Every enemy attack is shown, and nothing is rolled.
 4. **The city breaks.** Missions are rarely about killing everything.
 
-Not wanted: cover, chances to hit, cards that stand in for abilities, fixed teams.
+Not for now: abilities of our own, combos, swarms of weak enemies. Not wanted: cover, chances to hit, cards that stand in
+for abilities, fixed teams.
+
+### Where we differ
+
+These are the differences. Otherwise a battle is as in Into the Breach.
+
+| Difference | Why |
+| --- | --- |
+| A figure is a mech and its pilot in one | It is one minifigure (section 3) |
+| Pick three of your team before each battle, and recruit during the run | Choosing is the game |
+| A short run of about four battles and a boss, with no shop | Quicker to play through |
+| Some enemies lock on to a figure | So that moving is not always enough (section 4) |
+| Everything can be undone until you end the turn, and no building resists a hit by luck | No guessing |
+| More kinds of mission | Variety |
+| A collection of figures that stays, with rarity | Something to keep |
 
 ## 1. The core loop
 
 | Level | What you do | What you keep |
 | --- | --- | --- |
 | Turn | Read the enemy plans, use your figures, the enemies act | |
-| Battle | See the mission and its enemies, pick four figures, play about five turns | Studs |
-| Run | A map of battles that ends in a boss | For the run only: recruits, upgrades, health |
+| Battle | See the mission and its enemies, pick three figures, play about four turns | Studs, experience |
+| Run | A map of battles that ends in a boss | For the run only: recruits, upgrades, city health |
 | Collection | Unlock figures to start later runs with | **For good** |
 
 ### A run
@@ -30,105 +46,112 @@ Not wanted: cover, chances to hit, cards that stand in for abilities, fixed team
 1. The run shows its map: about four battles and then the boss, each with its mission, enemies and reward.
 2. Choose six figures from your collection to be the run's team.
 3. Where the map forks, choose which battle to fight.
-4. Before a battle, pick four of your team.
-5. After it, recruit one of three figures (eight at most in the team), or take an upgrade.
-6. Health carries over to the next battle. A figure that sits one out recovers.
-7. Beat the boss. The run ends early if the city's health reaches zero.
+4. Before a battle, pick three of your team.
+5. After it, recruit one of three figures (eight at most in the team) or take an upgrade: a better weapon, a second weapon or
+   city health.
+6. Figures are repaired between battles. The city is not: its health lasts the whole run, and at zero the run is lost.
+7. Beat the boss.
 
 Upgrades last for the run only, so that every run starts fair.
 
 ## 2. A battle
 
-An 8×8 board, four figures, and enemies that come up from marked tiles.
+An 8×8 board, three figures, about four turns, and enemies that come up from marked tiles.
 
-**A turn:** the enemies have moved and shown their attacks. Each of your figures moves and then does one thing: its
-**attack**, its **signature**, or **catch breath**. Then fire burns, the enemy attacks happen in their numbered order, new
-enemies come up, and all of them move and aim again.
+**A turn:** the enemies have moved and shown their attacks. Each of your figures moves and then either **attacks** or
+**repairs** (1 health back, which also gets rid of fire, acid and ice). Then fire burns, the enemy attacks happen in their
+numbered order, new enemies come up, and all of them move and aim again.
+
+**Statuses,** Into the Breach's: fire does 1 damage a turn; smoke stops a unit attacking or repairing, and cancels a shown
+attack; a frozen unit cannot move or attack, and the next hit only breaks the ice; a shield takes one hit; acid doubles the
+damage of weapons.
 
 - Anything can be undone until you end the turn.
 - An attack belongs to the attacker: push an enemy and its attack moves with it.
 - A push moves one tile. If something is in the way, both take 1 damage. A push off the board does nothing.
-- Water drowns whatever cannot fly or swim.
+- Water drowns an enemy; a figure survives in it but cannot attack. A chasm kills whatever cannot fly.
 - Attacks hit whoever is on the tile, friends too.
-- Each hit on a building takes 1 from the city's health, which the whole run shares.
-- A knocked-out figure falls into bricks. It misses the next battle and returns with half its health.
+- Each point of damage to a building takes 1 from the city's health.
+- Standing on a marked tile stops the arrival and costs 1 health.
+- A figure with no health left is a wreck that stays in the way. Healing it before the battle ends gets it up.
 
-**First guesses for the numbers, to be tuned:** figures have 4 to 8 health and move 3 to 6; enemies have 2 to 4 health;
-attacks do 1 or 2 damage; the city has 10.
+**Numbers,** Into the Breach's: figures have 2 or 3 health and move 3 or 4; enemies have 1 to 4 health and mostly do 1
+damage; the boss has 7; the city has 7 (not confirmed).
 
-## 3. What a figure can do
+## 3. A figure: mech and pilot in one
 
-| Part | What it is |
-| --- | --- |
-| Attack | Usable every turn |
-| Signature | The thing only this one does. Takes two turns to be ready again |
-| Passive | Always on |
+A figure has one weapon, taken from a mech, and one rule, taken from a pilot. In a run it can gain a second weapon, and up to
+two levels from experience. Joining the two changes four things:
 
-Each fits one line. If it needs a paragraph, it is cut.
-
-**Healing:** anyone can catch breath, giving up the action to get 1 health back. Healers give back more, to others, from
-further away. So a team can do without a healer, and is better with one.
-
-## 4. Combos
-
-Three marks can be left on an enemy, wet, frozen and on fire, and other figures use them. A frozen enemy cannot move, and its
-attack is cancelled.
-
-| First | Then | Result |
+| In Into the Breach | Joined, this happens | So |
 | --- | --- | --- |
-| Wet | Lightning | It jumps to every wet enemy touching |
-| Wet | Ice | The freeze spreads to every wet enemy touching |
-| Frozen | A push into something, or a hammer blow | Shatters: double damage |
-| On fire | A spin or a dash past | The fire spreads to the tiles around |
+| A wrecked mech costs you its pilot; the mech returns plain | Nothing would be lost, so figures would be thrown in front of buildings for free | A figure left wrecked returns without its rule, for the rest of the run |
+| You choose which pilot sits in which mech | A figure is always the same | Another look of a character is the same weapon with a different rule |
+| A pilot gains levels, and one survivor goes on to the next run | Levels belong to the figure | One surviving figure keeps its levels into the next run |
+| Weapons and pilots are many and apart | A weapon or rule is not a figure's own; the pair is | "Only this figure can do it" means a pair no other has. 39 mech weapons and about 20 pilots allow hundreds |
 
-Fire does 1 damage a turn to whoever stands in it, and water puts it out. Pushing an enemy into another enemy's attack is
-the combo every team can do. **Every figure has to be useful on its own**; a combo is a bonus, never a requirement.
+## 4. Why you cannot just step aside
+
+Attacks are aimed at squares and you move first, so on their own you could always walk out of them. Four things prevent it:
+
+- **Area attacks:** enemies that hit several squares.
+- **Terrain:** mountains, water, chasms and buildings limit where you can go.
+- **Holds** (Into the Breach's webs): a held figure cannot move.
+- **Lock-on,** which is ours: an enemy with it aims at the figure that damaged it last, not at a square, and its attack
+  follows that figure. Damage from another figure takes the lock over, so a sturdy one can draw it away. Killing or freezing
+  the enemy, or smoke, cancels the attack; pushing it does not shake it off. Until a figure has damaged it, it aims like the
+  rest.
+
+**Healing:** anyone can repair. Sensei Wu repairs those beside him when he moves, and the Dwarf Cleric makes every kill heal
+the team. Healers also save rules, by getting wrecks up before the battle ends.
 
 ## 5. The first twelve
 
-| Figure | Job | Health / move | Attack | Signature | Passive |
-| --- | --- | --- | --- | --- | --- |
-| Hulk (`sh0013`) | Tank | 8 / 3 | Smash: adjacent, 2, push | Thunderclap: pushes all four adjacent units | Bumps never hurt him |
-| Captain America (`sh0177`) | Protector | 7 / 3 | Shield throw: line, 1, push | Hold the line: he and adjacent allies ignore the next hit | Cannot be pushed |
-| Dwarf Cleric (`idea180`) | Healer and tank | 7 / 3 | Hammer: adjacent, 2 | Prayer: adjacent allies get 2 health back | Buildings alongside take no bump damage |
-| Sensei Wu (`njo0996`) | Healer | 5 / 3 | Staff: adjacent, 1, push | Tea: an ally within 3 gets 4 health back | Allies alongside get signatures back a turn sooner |
-| Nya (`njo0012`) | Sets up | 5 / 4 | Water jet: line, 1, push, wet | Wave: a row three wide is pushed and left wet | Swims |
-| Zane (`njo0018`) | Control | 5 / 3 | Shuriken: line, 1 | Ice blast: freezes an enemy within 4, and wet ones touching it | Freezes water to walk on |
-| Thor (`sh0734`) | Cashes in | 6 / 3 | Hammer throw: line, 2 | Lightning: 2 damage on a tile within 4 | Flies |
-| Kai (`njo0009`) | Damage | 5 / 3 | Fire sword: adjacent, 2, sets on fire | Spinjitzu: spins 3 tiles in a line, hitting everything beside | Stands in fire unharmed |
-| Legolas (`dim008`) | Ranged damage | 4 / 3 | Arrow: line, 2 | Volley: 1 damage to any three enemies | Arrows pass over allies and buildings |
-| The Flash (`sh0087`) | Speed | 4 / 6 | Punch: adjacent, 1, push | Blur: runs 6 tiles, hitting every enemy passed | Can move again after acting |
-| Obi-Wan (`sw1255`) | Control | 5 / 3 | Saber: adjacent, 2 | Force push: any unit within 3 moves 2, any way | Line shots at him bounce back |
-| Spider-Man (`sh0038`) | Control | 4 / 5 | Web line: pulls the first in a line to him, 1 | Slingshot: yanks two enemies into each other, 2 each | The first hit of a battle misses him |
+| Figure | Health / move | Weapon | Rule |
+| --- | --- | --- | --- |
+| Hulk (`sh0013`) | 3 / 3 | Titan Fist: adjacent, 2 damage, push | Takes 1 less damage (Abe Isamu) |
+| Captain America (`sh0177`) | 3 / 3 | Taurus Cannon, as his shield: first in a line, 1, push | Starts each battle shielded (Bethany Jones) |
+| Legolas (`dim008`) | 2 / 3 | Artemis Artillery, as arrows: lobbed, 1, pushes the four around | Shoots twice if he stays put (Silica) |
+| Thor (`sh0734`) | 3 / 3 | Electric Whip, as lightning: 2 to the target and all touching it | Flies (Prospero) |
+| Obi-Wan (`sw1255`) | 3 / 4 | Spartan Shield, as his saber: adjacent, 2, turns the target's attack around | Repairing also pushes those around (Harold Schmidt) |
+| Spider-Man (`sh0038`) | 3 / 3 | Grappling Hook, as web: pulls a unit to him, or him to something solid | Moves through enemies (Henry Kwan) |
+| The Flash (`sh0087`) | 2 / 4 | Aerial Bombs, as a dash: leaps over a unit, 1 damage, leaves smoke | Moves again after attacking (Archimedes) |
+| Kai (`njo0009`) | 3 / 3 | Flamethrower: sets on fire and pushes | Steps one tile after attacking (Chen Rong) |
+| Zane (`njo0018`) | 2 / 3 | Cryo-Launcher: freezes the target, and himself | Cannot be held, and can act in smoke (Camila Vera) |
+| Nya (`njo0012`) | 3 / 3 | Janus Cannon, as water jets: both ways along a line, 1, push | Hits harder after a kill (Morgan Lejeune) |
+| Sensei Wu (`njo0996`) | 3 / 4 | Vice Fist, as his staff: throws the target to his other side, 1 | Repairs those beside him after moving (Rosie Rivets) |
+| Dwarf Cleric (`idea180`) | 2 / 4 | Rock Accelerator: lobbed, 2, pushes the sides; on an empty tile leaves a rock | Kills heal the team (Viscera Nanobots, a squad passive) |
 
-- The Flash is the example of a job: reach the far goal and clip many weak enemies, and fall fast if caught.
-- Nya and Thor, or Nya, Zane and Hulk, are combos that cross themes.
-- Seven of these are Legendary, three Epic (Thor, Kai, Nya) and two Rare (Legolas, Dwarf Cleric): they were picked to be
-  recognised. In the finished game a new collection starts with Rares.
+- Health, move and weapon come from the same mech. The name in brackets is where the rule comes from.
+- Two pilots are left out, Isaac Jones and Adam: their rules need turn resets to be limited.
+- Seven of these figures are Legendary, three Epic (Thor, Kai, Nya) and two Rare (Legolas, Dwarf Cleric): they were picked to
+  be recognised. In the finished game a new collection starts with Rares.
 
 ## 6. Enemies: the Skulkin
 
-| Enemy | Health / move | What it shows | What it asks of you |
+| Enemy | Copies | Health / move | What it shows |
 | --- | --- | --- | --- |
-| Skeleton (`gen047`) | 2 / 3 | Hits an adjacent tile, 1 | Clear several at once |
-| Krazi (`njo0017`) | 2 / 3 | Throws along a line, 1 | Block the line or step out |
-| Frakjaw (`njo0244`) | 3 / 2 | Swings the flail: every tile around, 1 | Push it among its own side |
-| Nuckal (`njo0003`) | 4 / 4 | Charges in a line, 2, pushes | Put something in the way |
-| Bonezai (`njo0008`) | 3 / 3 | Chops a building, 2 | Look after the city |
-| Samukai (`njo0014`), boss | 14 / 3 | Two attacks a turn | Combine figures; freezing cancels only one attack |
+| Skeleton (`gen047`) | Scorpion | 3 / 3 | Adjacent, 1, and holds |
+| Chopov (`njo0005`) | Leaper | 1 / 4 | Adjacent, 3, and holds |
+| Krazi (`njo0017`) | Firefly | 3 / 2 | First in a line, 1 |
+| Nuckal (`njo0003`) | Beetle | 4 / 2 | Charges in a line, 1, pushes |
+| Frakjaw (`njo0244`) | Centipede | 3 / 2 | In a line, 1 to the target and both sides, with acid |
+| Wyplash (`njo0028`) | Crab | 3 / 3 | Lobbed, 1 on two squares |
+| Bonezai (`njo0008`) | Scarab, with lock-on | 2 / 3 | Lobbed, 1 |
+| Samukai (`njo0014`), boss | Scorpion Leader | 7 / 3 | Holds all around, then 2 and a push |
 
-About five or six are on the board at a time. They choose as in Into the Breach: score every tile they can reach and every
-target from it, and take one of the best.
+Four or five are on the board at a time. Stronger kinds come later, as in Into the Breach: about 2 more health and harder
+hits. They choose as its enemies do: score every tile they can reach and every target from it, and take one of the best.
 
 ## 7. Missions
 
 | Mission | Goal | Who shines |
 | --- | --- | --- |
-| Defend the village | Keep the buildings standing | Tanks, control |
-| The golden weapon | Carry it off before the skeletons do | Speed |
-| Rescue | Get the villagers off the board | Speed, protector |
-| Hold the gate | Survive the waves | Tanks, healers |
-| Destroy the camp | Break the tiles the enemies come from | Damage |
+| Defend the village | Keep the buildings standing | Pushers |
+| The golden weapon | Carry it off before the skeletons do | The fast |
+| Rescue | Get the villagers off the board | The fast, shields |
+| Hold the gate | Survive the waves | Armour, healers |
+| Destroy the camp | Break the tiles the enemies come from | Heavy hitters |
 | Boss | Beat Samukai | A balanced team |
 
 Each battle also has one bonus goal that pays studs. A failed goal costs city health and does not end the run.
@@ -137,73 +160,70 @@ Each battle also has one bonus goal that pays studs. A failed goal costs city he
 
 ### Rarity
 
-Rarity changes how unusual the abilities are, not how big the numbers are.
+Rarity changes how unusual the weapon and rule are, not how big the numbers are.
 
 | Rarity | What it has |
 | --- | --- |
-| Common (nameless kinds) | An attack only |
-| Rare | Simple signature and passive |
+| Common (nameless kinds) | A weapon and no rule |
+| Rare | A plain weapon and rule |
 | Epic | Ones that change the board |
 | Legendary | Ones that break a rule of the game |
 
 **The test:** a team of Rares can finish a run. If it cannot, rarity has turned into power.
 
 It is decided as now: `#/rarity` asks *Who would you rather pull?*, so it means how much you want the figure. Rank first and
-design the abilities to fit. Today 338 characters are in a tier, and 273 of them are still on the `to_sort` list.
-
-A character has one kit; another look of the same character can swap the passive.
+choose the weapon and rule to fit. Today 338 characters are in a tier, and 273 of them are still on the `to_sort` list.
 
 ### Unlocking
 
 - The collection is its own, apart from the pack album, whose odds can be changed. Figures you really own count for nothing.
-- Only figures with a written kit can appear. New ones are added a few at a time. While there are only twelve, all are open.
+- Only figures with a weapon and rule written can appear. New ones are added a few at a time. While there are only twelve,
+  all are open.
 - **Beating a run's boss:** keep one of the figures recruited in that run.
 - **Studs,** from every run, won or lost: buy a figure you choose, dearer the rarer.
-- **Packs,** once there are around 50 kits: bought with studs, at fixed odds, with the pack show that exists.
+- **Packs,** once there are around 50 figures: bought with studs, at fixed odds, with the pack show that exists.
 
 ## 9. Building it
 
-The first thing to build is the [test arena](tactics-prototype.md): one battle where each rule that differs from Into the
-Breach is a switch, kept or dropped after playing it. The rules above are proposals until then.
+The first thing to build is the [test arena](tactics-prototype.md): one battle that starts as the core of Into the Breach,
+where the rest is added as switches and kept or dropped after playing it. The rules above are proposals until then.
 
 - **Rules** in plain JavaScript in `src/game/tactics/`, with no React and no Three.js. The board is plain data; an action
   gives a new board and a list of what happened. A preview is the same code run on a copy.
-- **Data** in `data/tactics.yaml`: kits, enemies, maps.
+- **Data** in `data/tactics.yaml`: figures, enemies, maps.
 - **Tests** in `tests/tactics.test.js`, run by `npm test`.
 - **Page** `#/arena`, from `src/pages/arena/`, added only under `npm run dev` like the editor pages.
 
 | Step | What | Done when |
 | --- | --- | --- |
-| 1. The test arena ([its plan](tactics-prototype.md)) | One battle on a flat board, with our changes as switches | Each change is kept or dropped |
+| 1. The test arena ([its plan](tactics-prototype.md)) | One battle on a flat board | Each switch is kept or dropped |
 | 2. Choosing a team | The kept rules, all twelve, the enemy preview, the mission types | Different teams do well at different missions |
-| 3. The run | Map, recruits, health that carries over, Samukai | A whole run can be won and lost |
+| 3. The run | Map, recruits, city health, levels, Samukai | A whole run can be won and lost |
 | 4. The 3D board | Figures, attacks, blocks, falling apart | As easy to read as the flat one |
 | 5. The collection | Studs, unlocking, rarity | |
 
-**For the 3D board,** what exists: `createFigure` (`figures.js`), `add`, `play` and `breakApart` (`stage.js`), `attacksOf`,
-`guardOf`, `hitOf` and `landingOf` (`weapons.js`), and a `spinjitzu` move. New: tiles, clicking them, moving between them,
-attack markers, and effects for water, ice, lightning and fire. A figure attacks with the move of what it holds, so Nya's
-water jet looks like a dagger stroke until it has an effect of its own.
+**For the 3D board,** what exists: `createFigure` (`figures.js`), `add`, `play` and `breakApart` (`stage.js`), and `attacksOf`,
+`guardOf`, `hitOf` and `landingOf` (`weapons.js`). New: tiles, clicking them, moving between them, attack markers and effects
+for the weapons. A figure attacks with the move of what it holds, so several weapons will look wrong until they have their own.
 
-**Left for later:** mechs (there are no 3D mechs; they would be built in Stud.io), and smashed things dropping bricks to
-rebuild with.
+**Left for later:** abilities of our own and combos, a swarm that makes you feel more powerful, large figures (tried in the
+arena), mechs (there are no 3D ones; they would be built in Stud.io), and smashed things dropping bricks to rebuild with.
 
 ## 10. Risks
 
-- Four figures with three choices each may make turns slow. If so, play with three.
+- With six to eight in the team, a figure that lost its rule can stay at home, which makes losing one cheap.
+- Lock-on can make saving the city easy: damage the enemy and its attack leaves the building. Only some enemies have it.
 - One favourite team may win everything. Missions and enemies have to differ enough to prevent it.
 - With free undo and no dice, a turn can become a sum to solve. More enemies than you can stop keeps it a choice.
-- Combos may make lone abilities feel dull.
+- Weapons from different squads of Into the Breach were not made to work together. Mixing freely may leave weak teams.
 
 ## What is borrowed from where
 
-- **Into the Breach:** shown attacks, pushing, a city to protect. Not its scarcity.
+- **Into the Breach:** the battle, its weapons, pilot rules, enemies and numbers.
 - **Plants vs. Zombies:** [see the enemies, then choose](https://www.imore.com/plants-vs-zombies-top-ten-tips-and-tricks) from
   more than you can bring.
 - **Overwatch:** since 2024 [every hero heals a little](https://www.pcgamer.com/blizzard-reveals-a-new-era-of-overwatch-2-bigger-health-bars-self-healing-and-a-reworked-competitive-mode),
   and supports do it better.
-- **Genshin Impact:** few abilities per character, and [marks that react](https://icy-veins.com/genshin-impact/elements-and-elemental-reactions)
-  with each other: wet and lightning, wet and ice, shattering the frozen.
 
 ## Reference: how Into the Breach works
 
@@ -219,6 +239,8 @@ to kill everything: survive and the Vek leave.
   stops the arrival and costs 1 health.
 - **Buildings:** each point of damage takes 1 from the Power Grid, shared by the whole run; an empty grid loses it. A building
   has a 15% chance to shrug off a hit. Mechs are repaired between battles, the grid is not.
+- **Pilots:** each mech has one, with a rule of their own. A mech with no health left is a wreck and its pilot dies; it comes
+  back with a stand-in who has no rule. Pilots gain levels from kills, and one survivor goes back in time to a new run.
 - **The starting squad:** a puncher (3 health, 3 move, 2 damage and a push), a cannon (3, 3, 1 damage in a straight line and a
   push) and artillery (2, 3, lobs 1 damage and pushes the four tiles around).
 - **Enemies:** 1 to 4 health, mostly 1 damage, stronger kinds about 2 more health, island bosses 6 or 7. The
