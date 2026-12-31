@@ -45,6 +45,7 @@ npm test                    # the checks in tests/
 npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those
 npm run minikits            # builds the minikits into assets/figures_3d/minikits/, from Stud.io files with ten named submodels: -- <file>.io; without a file, all again
 npm run canisters           # builds the canisters the packs throw out into assets/figures_3d/canisters/, from the lists in scripts/canister-builds/; -- <file>.io for a new one
+npm run godot-export        # copies figures into the game Into the Brick, the ones its data/pilots.json names: -- <folder of the game>
 npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars, or a Stud.io file of one built from bricks; then lists their parts for the creator, -- --parts only that
 ```
 

@@ -1,8 +1,8 @@
 # Into the Brick: plan
 
 *Into the Brick* is a tactics game on a small board, made with Godot, for a computer. It is a project of its own, in a **private repository**. This
-site stays as it is and goes on making the figures; the game takes copies of them. Nothing here is built yet, but the risky parts were
-[tried](#what-was-tried) on 31 December 2026.
+site stays as it is and goes on making the figures; the game takes copies of them. **Phase 1 is built** (31 December 2026), all but the
+repository and its automatic checks. Its folder is `D:\Documents\ProjectesProgramming\into-the-brick`.
 
 It has two modes on the same rules:
 
@@ -26,7 +26,7 @@ game's files, lists or screens. That makes it a game of its own and not a copy, 
 | **Order** | Straight to the board. No port of the card battle |
 | **Where it runs** | On a computer, Windows first. Not in a browser |
 | **Engine** | Godot 4.7.2, the version tried. Fix the version for the whole project |
-| **Renderer** | Forward+, the better one, since no browser is needed. The figures were only seen in the simpler one so far |
+| **Renderer** | Forward+, the better one, since no browser is needed |
 | **Language** | GDScript: one tool to install, and rules this size do not need more |
 | **Models** | Used as they are, with a small import plugin |
 | **Name, repository** | *Into the Brick*, private |
@@ -90,18 +90,19 @@ This is the list to tick off. If a rule does not bring its decision, it is built
 | **Mason** | Lays a wall of one brick that stops shots, and can be pushed: it hits for 2 | Slow | The wall is what others are turned into |
 | **Tripwire** | Stretches a line between two tiles. Whoever crosses it stops there and takes 1 | Waits | Catches what is pushed past |
 
-**The pilots** are the ninja. Six elements, six abilities, and their many suits are looks:
+**The pilots** are a cast of our own, so that the game stands by itself:
 
 | Pilot | Draft |
 | --- | --- |
-| Kai | The tile he leaves catches fire |
-| Jay | Moves again after he acts, one tile |
-| Zane | Freezes water that he crosses |
-| Cole | Cannot be pushed |
-| Nya | Puts out the tiles beside her when she arrives |
-| Lloyd | Once a battle, acts twice |
+| Matchstick | The tile he leaves catches fire |
+| Pogo | Moves one more tile after acting |
+| Icebox | Freezes water that it crosses |
+| Anvil | Cannot be pushed |
+| Bucket | Puts out the tiles beside it when it arrives |
+| Windup | Once a battle, acts twice |
 
-Later ones come from the rest: Sensei Wu, Pixal, Dareth, Ronin, Faith.
+Any of them can look like a figure of the collection, the ninja too: `data/pilots.json` in the game has a `figure` for each, a BrickLink ID, and
+`npm run godot-export` brings the model. Without one, a plain pawn stands there.
 
 **The enemies** come up from piles of loose bricks. They are groups of the collection that have models, one or two for each region:
 
@@ -177,7 +178,8 @@ Lightsabers, thrusters, stretching, hoses, propellers and visors wait for the ch
 | Do they look right? | Only once the plugin turns the vertex colours on. **Otherwise everything but the prints is white, and there is no error** |
 | Are the joints there? | Yes, under the same names |
 
-Not tried: a real graphics card, Forward+, a whole board of figures, or any movement.
+Forward+ and a Windows build were tried since, without a graphics card and without starting the build on Windows. Not tried: a whole board of figures, or any
+movement.
 
 The plugin's importer. An `EditorPlugin` registers it in `_enter_tree` with `GLTFDocument.register_gltf_document_extension`:
 
@@ -229,7 +231,7 @@ Each ends with something that can be checked. **Phase 2 is the one that decides,
 
 | Phase | What | Done when |
 | --- | --- | --- |
-| **1. Ground** | The private repository, the plugin, `scripts/exportGodot.js` here, tests and a Windows build on every push | The six ninja stand on a floor in colour, from a clean checkout. A test fails if a model is white |
+| **1. Ground** | The plugin, `scripts/exportGodot.js` here, tests, a Windows build: **built**. Still to do: the private repository, and the tests on every push | Six pilots stand on a floor, with their figures in colour if they have one. A test fails if a model is white |
 | **2. Flat board** | Turn, announcing, pushing, power, marks for new enemies, taking back. Three grey mechs of the Toolbox, four kinds of enemy, three maps, no 3D | You played ten battles and want an eleventh. **If not, change it here and go no further** |
 | **3. All of the battle** | Every rule of [the list](#the-rules-and-what-each-one-makes-you-decide), a test for each. Enemies that choose well. An automatic player, to see which maps are too hard | The list is ticked off, and a battle replays the same from its commands |
 | **4. Figures and mechs** | The poses rewritten, walking (hops, like a toy that is moved), being pushed, falling apart. `npm run mechs`, and the first three | The joints are where they are on the site, compared by numbers in every stance and move. The three mechs walk and use their tools |
