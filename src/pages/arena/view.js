@@ -47,7 +47,7 @@ export function changesOf(events) {
   return changes;
 }
 
-// A square in words, for the keyboard and for who cannot see the board. `view` is what a board gets (see ArenaPage.jsx)
+// A square in words, for the keyboard and for who cannot see the board. `view` is what a board gets (see Battle.jsx)
 export function labelOf({ battle, threats, starts }, square) {
   const here = unitOn(battle, square);
   const building = buildingOn(battle, square);

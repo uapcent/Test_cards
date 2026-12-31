@@ -7,7 +7,7 @@ import { houseHigh } from "./scenery.js";
 import { createTable } from "./table.js";
 import "./board3d.css";
 
-// The board of the arena in 3D. It gets the same `view` as the flat one (see ArenaPage.jsx), and `beat`, what is happening just
+// The board of the arena in 3D. It gets the same `view` as the flat one (see Battle.jsx), and `beat`, what is happening just
 // now (see playback.js). The board itself is drawn by table.js; what is written on it is plain HTML that follows it.
 // The squares are also buttons nobody sees, for the keyboard and for who has the page read to them.
 export default function Board3D({ view, beat, onFail }) {

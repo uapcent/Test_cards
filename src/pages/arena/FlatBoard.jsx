@@ -3,7 +3,7 @@ import { unitOf } from "../../game/tactics/rules.js";
 import { Change, Icon, Pips, pictureOf } from "./parts.jsx";
 import { SQUARES, labelOf, statusesOf } from "./view.js";
 
-// The board of the arena, flat. What it gets as `view` is said in ArenaPage.jsx, and Board3D.jsx gets the same.
+// The board of the arena, flat. What it gets as `view` is said in Battle.jsx, and Board3D.jsx gets the same.
 
 // The way each enemy came since your last turn, while it is still where that took it, whom it holds and whom it is locked on to
 function Walks({ state }) {

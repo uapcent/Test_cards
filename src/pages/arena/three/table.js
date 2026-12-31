@@ -1,14 +1,14 @@
 // The arena in 3D: a stage with the board on it, and whoever stands there. It is told what to show and shows it; what may be
-// done is the page's business (ArenaPage.jsx), and what is seen one after another is playback.js's.
+// done is the page's business (Battle.jsx), and what is seen one after another is playback.js's.
 import * as THREE from "three";
 import looks from "../../../../data/tactics-looks.yaml";
 import config from "../../../../data/tactics.yaml";
 import { buildingOn, placesOf, unitOn, xOf, yOf } from "../../../game/tactics/board.js";
 import { SECONDS, TRAVELS, walkSeconds } from "../../../game/tactics/replay.js";
-import { PLATE, STUD, createBrickBox } from "../../../lib/three/bricks.js";
+import { STUD, createBrickBox } from "../../../lib/three/bricks.js";
 import { createFigure } from "../../../lib/three/figures.js";
 import { createStage } from "../../../lib/three/stage.js";
-import { attacksOf, cheerOf, guardOf, hitOf, landingOf } from "../../../lib/three/weapons.js";
+import { attacksOf, cheerOf, guardOf, hitOf } from "../../../lib/three/weapons.js";
 import { CAMERA } from "./camera.js";
 import { hear } from "../sounds.js";
 import { createEffects } from "./effects.js";
