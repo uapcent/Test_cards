@@ -220,7 +220,8 @@ enemies:
     start: [njo0008]
     more: [njo0008]
 
-# Each is a battle: { name, about, goals, hazard, boss, options, lines }
+# Each is a battle: { name, look, about, goals, hazard, boss, options, lines }
+#   look     its ground on the 3D board: grass, sand, snow or stone (src/pages/arena/three/scenery.js)
 #   goals    asset, kills, city, health, block, pod, ally, camp or boss (src/game/tactics/goals.js)
 #   hazard   what strikes by itself after the fire and before the enemies: lightning, bombs, tide, collapse or snow
 #   boss     who is there in place of the first enemy
@@ -232,6 +233,7 @@ enemies:
 maps:
   village:
     name: The village
+    look: grass
     about: Nothing but the enemies.
     goals: [kills, city]
     lines:
@@ -245,6 +247,7 @@ maps:
       - "..B..B.."
   woods:
     name: The golden weapon
+    look: grass
     about: Woods that burn when they are hit. The golden weapon comes down on the second turn.
     goals: [pod, health]
     lines:
@@ -258,6 +261,7 @@ maps:
       - ".B..B..."
   desert:
     name: The rescue
+    look: sand
     about: Sand that turns to smoke when it is hit, and lightning. The postman is out there.
     goals: [ally, asset]
     hazard: lightning
@@ -272,6 +276,7 @@ maps:
       - ".B..Bs.."
   shore:
     name: Hold the gate
+    look: sand
     about: The sea takes one more row each turn.
     goals: [block, city]
     hazard: tide
@@ -286,6 +291,7 @@ maps:
       - "~~.~~.~~"
   lake:
     name: The camp
+    look: snow
     about: A frozen lake, and snowstorms that freeze whoever is under them.
     goals: [camp, health]
     hazard: snow
@@ -302,6 +308,7 @@ maps:
       - ".B..B..."
   temple:
     name: Samukai
+    look: stone
     about: Lava and holes in the ground, and the leader of the skeletons.
     goals: [boss, kills]
     boss: njo0014

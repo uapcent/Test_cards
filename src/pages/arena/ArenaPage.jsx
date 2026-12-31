@@ -1,20 +1,30 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import config from "../../../data/tactics.yaml";
+import FigureCredits from "../../components/FigureCredits.jsx";
+import PauseButton from "../../components/PauseButton.jsx";
 import { Button } from "../../components/ui/ui.jsx";
-import { resolveImage } from "../../data/collection.js";
-import { SIZE, buildingOn, damageOf, enemiesOf, groundOn, holdersOf, inSmoke, inWater, landing, lockedOn, mountainOn, nameOf, unitOn, xOf, yOf } from "../../game/tactics/board.js";
-import { feltBy } from "../../game/tactics/effects.js";
+import { holdersOf, inSmoke, inWater, lockedOn, nameOf, unitOn } from "../../game/tactics/board.js";
 import { goalsOf } from "../../game/tactics/goals.js";
 import { describe } from "../../game/tactics/log.js";
 import {
   attack, begin, canRepair, canUndo, canUndoTurn, createBattle, endTurn, move, movesOf, place, preview, repair, startsOf, swap, targetsOf, undo, undoTurn, unitOf
 } from "../../game/tactics/rules.js";
+import { prefersReducedMotion } from "../../lib/hooks.js";
+import { createStore } from "../../lib/store.js";
+import { canDraw3D } from "../../lib/webgl.js";
+import FlatBoard from "./FlatBoard.jsx";
+import { Icon, Pips, pictureOf } from "./parts.jsx";
+import { usePlayback } from "./playback.js";
+import { STATUS, changesOf, statusesOf, threatsOf } from "./view.js";
 import "./arena.css";
 
-// The test arena of the tactics game: one battle on a flat board. Local only. It draws a state and asks the rules for the
-// next one; it knows no rule itself. What it is for is in docs/tactics-prototype.md.
+// The test arena of the tactics game: one battle, on a flat board or on one in 3D. Local only. It draws a state and asks the
+// rules for the next one; it knows no rule itself. What it is for is in docs/tactics-prototype.md.
 
-const SQUARES = Array.from({ length: SIZE * SIZE }, (_, square) => square);
+const Board3D = lazy(() => import("./three/Board3D.jsx"));
+// the flat one opens first, until the other is as quick to read (docs/arena-3d-proposal.md)
+const arenaBoard = createStore({ in3D: false }, { key: "arena-board" });
+
 const LAST_SEED = 99999;
 const newSeed = () => 1 + Math.floor(Math.random() * LAST_SEED);
 
@@ -33,137 +43,7 @@ function start(seed, chosen) {
   }
 }
 
-const pictureOf = kind => resolveImage(config.pieces[kind].picture ?? kind);
-
-const GROUNDS = {
-  water: "water: enemies drown, your figures cannot attack from it",
-  lava: "lava: like water, and it burns",
-  chasm: "a hole: whoever falls is gone",
-  forest: "forest: burns when it is hit",
-  sand: "sand: turns to smoke when it is hit",
-  ice: "ice: a hit cracks it, and another breaks it",
-  cracked: "cracked ice: the next hit breaks it"
-};
 const AURAS = { health: "The others have 1 more health while he lives", heal: "The others get 1 health back each turn while he lives", armor: "Attacks do 1 less to the others while he lives", explode: "The others explode when they are destroyed while he lives" };
-const STATUS = { fire: "on fire", acid: "in acid", frozen: "frozen", boosted: "stronger next time" };
-const statusesOf = unit => Object.keys(STATUS).filter(key => unit[key]);
-
-// What each enemy is about to do, for every square it damages: { id, order, way, square, path, amount }, the path being what
-// its line crosses. Nothing any more once the battle is over.
-const threatsOf = state =>
-  enemiesOf(state).flatMap(enemy => {
-    const hit = !state.result && enemy.plan && landing(state, enemy, enemy.plan);
-    if (!hit) return [];
-    return damageOf(state, enemy, enemy.plan).map(({ square, amount }) => {
-      const there = unitOn(state, square);
-      const path = square === hit.square ? hit.path : [];
-      return { id: enemy.id, order: enemy.plan.order, way: enemy.plan.way, square, path, amount: there ? feltBy(state, there, amount) : amount };
-    });
-  });
-
-// In words on the board: how it ends for a unit
-const END = { killed: "destroyed", drowned: "drowns", down: "knocked out", locked: "locks on", shielded: "shield breaks", armored: "no damage", fell: "falls", flipped: "turns around", thawed: "ice breaks", frozen: "frozen", burns: "on fire", acid: "acid", cancelled: "no attack" };
-
-// What an attack would do, by unit and by square, to draw it on the board
-function changesOf(events) {
-  const changes = { hurt: {}, to: {}, end: {} };
-  const add = (key, amount) => (changes.hurt[key] = (changes.hurt[key] ?? 0) + amount);
-  for (const event of events) {
-    if (event.type === "hurt") add(event.unit.id, event.amount);
-    if (event.type === "damaged") add(event.square, event.amount);
-    if (["cracked", "crumbled"].includes(event.type)) add(event.square, 1);
-    if (["pushed", "thrown", "pulled", "rushed"].includes(event.type)) changes.to[event.unit.id] = event.to;
-    if (event.type in END) changes.end[event.unit.id] = event.type;
-  }
-  return changes;
-}
-
-// The way each enemy came since your last turn, while it is still where that took it, whom it holds and whom it is locked on to
-function Walks({ state }) {
-  const at = square => [xOf(square) + 0.5, yOf(square) + 0.5];
-  const walks = enemiesOf(state).filter(({ path, squares }) => path?.length > 1 && path.at(-1) === squares[0]);
-  const between = (enemy, id) => [enemy, unitOf(state, id)].map(({ squares }) => at(squares[0]));
-  const holds = enemiesOf(state).flatMap(enemy => enemy.holds.map(id => between(enemy, id)));
-  const locks = enemiesOf(state).filter(enemy => enemy.plan?.at && landing(state, enemy, enemy.plan)).map(enemy => between(enemy, enemy.plan.at));
-  return (
-    <svg className="tac__walks" viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
-      <defs>
-        <marker id="tac-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0 0l6 3-6 3z" />
-        </marker>
-      </defs>
-      {walks.map(({ id, path }) => {
-        const points = path.map(at);
-        // it ends at the rim of the picture
-        const [[fromX, fromY], [x, y]] = points.slice(-2);
-        points[points.length - 1] = [x - (x - fromX) * 0.42, y - (y - fromY) * 0.42];
-        return (
-          <g key={id}>
-            <circle cx={points[0][0]} cy={points[0][1]} r="0.09" />
-            <polyline points={points.join(" ")} markerEnd="url(#tac-arrow)" />
-          </g>
-        );
-      })}
-      {/* from rim to rim */}
-      {holds.map(([[x, y], [toX, toY]]) => {
-        const [dx, dy] = [(toX - x) * 0.34, (toY - y) * 0.34];
-        return <path key={`${x} ${y}`} className="tac__hold" d={`M${x + dx} ${y + dy}L${toX - dx} ${toY - dy}`} />;
-      })}
-      {locks.map(([[x, y], [toX, toY]]) => {
-        const far = Math.hypot(toX - x, toY - y);
-        const [dx, dy] = [((toX - x) / far) * 0.4, ((toY - y) / far) * 0.4];
-        return (
-          <g key={`${x} ${y}`} className="tac__lock">
-            <path d={`M${x + dx} ${y + dy}L${toX - dx} ${toY - dy}`} />
-            <circle cx={toX} cy={toY} r="0.44" />
-            <path d={`M${toX - 0.5} ${toY}h.14M${toX + 0.5} ${toY}h-.14M${toX} ${toY - 0.5}v.14M${toX} ${toY + 0.5}v-.14`} />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-function Pips({ have, most }) {
-  return (
-    <span className="tac__pips" role="img" aria-label={`${have} of ${most} health`}>
-      {Array.from({ length: most }, (_, i) => <i key={i} className={i < have ? "is-full" : ""} />)}
-    </span>
-  );
-}
-
-// The ones there is no figure for
-const DRAWN = {
-  rock: <svg className="tac__drawn" viewBox="0 0 40 40"><path d="M6 32l4-15 10-9 11 6 4 18z" /><path className="is-dark" d="M20 8l-2 13 8 11h9l-4-18z" /></svg>,
-  camp: <svg className="tac__drawn tac__camp" viewBox="0 0 40 40"><path d="M4 34L20 7l16 27z" /><path className="is-dark" d="M20 16l7 18H13z" /><path d="M20 7V2l8 2.500-8 2.500" /></svg>
-};
-
-const ICONS = {
-  fire: "M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z",
-  smoke: "M6 18a4 4 0 0 1 0-8 5 5 0 0 1 9-3 4.500 4.500 0 0 1 4 11z",
-  acid: "M12 2c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z",
-  frozen: "M11 2h2v5l4-3 1 2-4 3 5 0v2h-5l4 3-1 2-4-3v5h-2v-5l-4 3-1-2 4-3H5V9h5L6 6l1-2 4 3z",
-  boosted: "M12 2l7 9h-4v10H9V11H5z",
-  pod: "M12 2l3 7 7 .500-5.500 4.500 2 7.500-6.500-4-6.500 4 2-7.500L2 9.500 9 9z",
-  strike: "M14 1L5 13h6l-2 10 10-13h-6z"
-};
-const Icon = ({ name }) => <svg className={`tac__icon tac__icon--${name}`} viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[name]} /></svg>;
-
-function Piece({ unit, order, selected, held, change, ghost }) {
-  const names = ["tac__piece", `tac__piece--${unit.side}`, unit.down && "is-down", unit.strong && "is-strong", unit.frozen && "is-frozen", unit.acted && "is-done", unit.shield && "is-shielded", held && "is-held", selected && "is-selected", ghost && "is-ghost"];
-  return (
-    <span className={names.filter(Boolean).join(" ")}>
-      {DRAWN[unit.kind] ?? <img src={pictureOf(unit.kind)} alt="" draggable="false" />}
-      {!ghost && statusesOf(unit).length > 0 && <span className="tac__statuses">{statusesOf(unit).map(key => <Icon key={key} name={key} />)}</span>}
-      {!ghost && <Pips have={unit.health} most={unit.most} />}
-      {order && <b className="tac__order">{order}</b>}
-      {!ghost && change && <Change {...change} />}
-    </span>
-  );
-}
-
-const Change = ({ hurt, end }) => (hurt || end ? <em className="tac__change">{[hurt && `−${hurt}`, END[end]].filter(Boolean).join(" ")}</em> : null);
-
 const statusOf = (state, unit) => {
   if (state.placing) return `On ${nameOf(unit.squares[0])}`;
   if (unit.down) return unit.squares.length > 0 ? "Knocked out" : "Gone";
@@ -202,6 +82,11 @@ export default function ArenaPage() {
   const [typed, setTyped] = useState(String(game.seed));
   const log = useRef(null);
   const { battle } = game;
+  const in3D = arenaBoard.use().in3D && canDraw3D();
+  // what happened is played on the 3D board; meanwhile `battle` is already how it ends
+  const playing = usePlayback(game.step ?? null, in3D && !prefersReducedMotion());
+  // the enemies' turn is to be seen before anything else is done
+  const busy = !!playing && game.step.waits;
 
   // with what was chosen before, but for `changed`
   const restart = (seed, changed) => {
@@ -219,7 +104,7 @@ export default function ArenaPage() {
 
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [game.log]);
+  }, [game.log, playing?.told]);
 
   const unit = battle && unitOf(battle, selected);
   const placing = !!battle?.placing;
@@ -240,7 +125,9 @@ export default function ArenaPage() {
     setAiming(!!battle && (chosen?.walked || chosen?.once) ? targetsOf(battle, id).length > 0 : false);
   };
 
-  const did = ({ state, events }) => setGame({ ...game, battle: state, log: [...game.log, ...events] });
+  // `plays` is false for what is taken back, and `waits` true for what has to be over before you go on
+  const did = ({ state, events }, { plays = true, waits = false } = {}) =>
+    setGame({ ...game, battle: state, log: [...game.log, ...events], step: plays ? { from: battle, to: state, events, waits } : null });
 
   // after an action the figure stays chosen if it has another, but not aiming: a double click would spend it
   const acted = done => {
@@ -251,16 +138,16 @@ export default function ArenaPage() {
 
   const act = {
     place(square) {
-      did(place(battle, selected, square));
+      did(place(battle, selected, square), { plays: false });
     },
     // the team is kept for the next battle
     swap(kind) {
       const done = swap(battle, selected, kind);
-      setGame({ ...game, battle: done.state, team: done.state.units.filter(({ side }) => side === "figure").map(other => other.kind) });
+      setGame({ ...game, battle: done.state, step: null, team: done.state.units.filter(({ side }) => side === "figure").map(other => other.kind) });
       setSelected(done.id);
     },
     begin() {
-      did(begin(battle));
+      did(begin(battle), { waits: true });
       choose(null);
     },
     move(square) {
@@ -276,22 +163,23 @@ export default function ArenaPage() {
     },
     undo() {
       const done = undo(battle);
-      did(done);
+      did(done, { plays: false });
       // whose step it was can do something else at once
       setSelected(done.events[0].unit.id);
       setAiming(done.events[0].step === "action" && targetsOf(done.state, done.events[0].unit.id).length > 0);
     },
     undoTurn() {
-      did(undoTurn(battle));
+      did(undoTurn(battle), { plays: false });
       choose(null);
     },
     endTurn() {
-      did(endTurn(battle));
+      did(endTurn(battle), { waits: true });
       choose(null);
     }
   };
 
   const click = square => {
+    if (busy) return playing.skip();
     const aim = aimAt(square);
     const there = unitOn(battle, square);
     if (aim) act.attack(aim);
@@ -304,6 +192,7 @@ export default function ArenaPage() {
 
   const keys = useRef(null);
   keys.current = key => {
+    if (busy) return key === "escape" && playing.skip();
     const figure = figures[Number(key) - 1];
     if (figure) choose(figure.id);
     else if (key === "a" && targets.length > 0) setAiming(!aiming);
@@ -374,131 +263,54 @@ export default function ArenaPage() {
   const changes = tried && changesOf(tried.events);
   // with a preview, the attacks are shown as they would be after it
   const threats = threatsOf(tried?.state ?? battle);
-  const changeOf = key => changes && { hurt: changes.hurt[key], end: changes.end[key] };
   const ghosts = changes ? Object.entries(changes.to).map(([id, square]) => ({ unit: unitOf(battle, id), square })) : [];
   const pointed = over === null || tried ? undefined : unitOn(battle, over);
 
+  // What both boards get:
+  //   battle     the state to show, and tried what it would be after the attack that is aimed
+  //   changes    what that would do, by unit and square (changesOf), and ghosts who would be where
+  //   threats    what the enemies are about to do (threatsOf)
+  //   moves, starts, targets    the squares to go to and to begin on, and what can be aimed at while `aiming`
+  //   selected   the id of the chosen figure, over the square the pointer is on
+  const view = { battle, tried, changes, ghosts, threats, moves, starts, targets, aim, aiming, selected, over, onClick: click, onOver: setOver };
+  // beside the board nothing is told before it is seen
+  const now = playing?.state ?? battle;
+  const told = playing ? game.log.slice(0, game.log.length - game.step.events.length + playing.told) : game.log;
+
   return (
     <main className="page page--screen tac">
-      <div className="tac__board" role="group" aria-label="Board" onMouseLeave={() => setOver(null)}>
-        {SQUARES.map(square => {
-          const here = unitOn(battle, square);
-          const building = buildingOn(battle, square);
-          const mountain = mountainOn(battle, square);
-          const held = !!here && holdersOf(battle, here).length > 0;
-          const hits = threats.filter(threat => threat.square === square);
-          const crossing = threats.filter(threat => threat.path.includes(square));
-          const marked = battle.marks.includes(square);
-          const ground = groundOn(battle, square);
-          const [burns, smoked, acid] = [battle.fire, battle.smoke, battle.acid].map(list => list.includes(square));
-          const strikes = !!battle.hazard?.squares.includes(square) && !battle.result;
-          const valued = battle.asset === square && !!building;
-          const names = [
-            "tac__square",
-            ground && `is-${ground}`,
-            burns && "is-burning",
-            acid && "is-acid",
-            smoked && "is-smoked",
-            strikes && "is-struck",
-            starts.includes(square) && "is-start",
-            moves.includes(square) && "is-move",
-            aiming && targets.some(target => target.square === square) && "is-target",
-            aiming && targets.some(target => target.path.includes(square)) && "is-path",
-            aim?.square === square && "is-aimed",
-            hits.length > 0 && "is-threatened"
-          ];
-          const label = [
-            nameOf(square),
-            here && [`${here.name}, ${here.health} health${here.shield ? " and a shield" : ""}`, ...statusesOf(here).map(key => STATUS[key])].join(", "),
-            held && "held",
-            here && lockedOn(battle, here).length > 0 && "locked on to",
-            building && `building, ${building.health} health${building.frozen ? ", frozen" : ""}${valued ? ", the marked one" : ""}`,
-            mountain && `mountain, stands ${mountain.health} more ${mountain.health === 1 ? "hit" : "hits"}`,
-            GROUNDS[ground],
-            burns && "burning",
-            smoked && "smoke",
-            acid && "acid",
-            strikes && `${battle.hazard.kind} will strike here`,
-            battle.pod === square && "the golden weapon",
-            marked && "an enemy comes up here",
-            starts.includes(square) && "a figure can start here",
-            ...hits.map(hit => `attack ${hit.order}, ${hit.amount} damage`)
-          ];
-          return (
-            <button
-              key={square}
-              type="button"
-              className={names.filter(Boolean).join(" ")}
-              aria-label={label.filter(Boolean).join(", ")}
-              onClick={() => click(square)}
-              onMouseEnter={() => setOver(square)}
-              onFocus={() => setOver(square)}
-            >
-              <small>{nameOf(square)}</small>
-              {marked && <span className="tac__mark" />}
-              {burns && <Icon name="fire" />}
-              {smoked && <Icon name="smoke" />}
-              {strikes && <span className="tac__strike"><Icon name={battle.hazard.kind === "snow" ? "frozen" : "strike"} /></span>}
-              {battle.pod === square && <Icon name="pod" />}
-              {crossing.map(({ id, way }) => <span key={id} className={`tac__line tac__line--${way}`} />)}
-              {building && (
-                <span className={`tac__building${building.frozen ? " is-frozen" : ""}${building.shield ? " is-shielded" : ""}${valued ? " is-asset" : ""}`}>
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <path d="M6 38V14l14-9 14 9v24z" />
-                    <path className="tac__windows" d="M12 18h5v5h-5zM23 18h5v5h-5zM12 27h5v5h-5zM23 27h5v11h-5z" />
-                  </svg>
-                  <Pips have={building.health} most={battle.options.building} />
-                  <Change {...changeOf(square)} />
-                </span>
-              )}
-              {mountain && (
-                <span className="tac__building tac__mountain">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <path d="M2 37L15 8l7 11 4-6 12 24z" />
-                    <path className="tac__snow" d="M15 8l5.300 8.300-3.300 3-2.500-3-4 1.500z" />
-                    {mountain.health < battle.options.mountain && <path className="tac__crack" d="M17 19l-3 6 5 4-3 8M26 20l2 7-4 4" />}
-                  </svg>
-                  <Pips have={mountain.health} most={battle.options.mountain} />
-                  <Change {...changeOf(square)} />
-                </span>
-              )}
-              {here && <Piece unit={here} held={held} order={battle.result ? null : here.plan?.order} selected={here.id === selected} change={changeOf(here.id)} />}
-              {ghosts.filter(ghost => ghost.square === square).map(ghost => <Piece key={ghost.unit.id} unit={ghost.unit} ghost />)}
-              {hits.length > 0 && (
-                <span className="tac__hits">
-                  {hits.map(hit => <span key={hit.id}><b>{hit.order}</b>−{hit.amount}</span>)}
-                </span>
-              )}
-            </button>
-          );
-        })}
-        {!battle.result && <Walks state={tried?.state ?? battle} />}
-      </div>
+      {in3D ? (
+        <Suspense fallback={<p className="tac__loading">Building the board…</p>}>
+          <Board3D view={{ ...view, battle: now }} beat={playing?.beat ?? null} onFail={() => arenaBoard.set({ in3D: false })} />
+        </Suspense>
+      ) : (
+        <FlatBoard view={view} />
+      )}
 
       <aside className="tac__side">
         <header className="tac__state">
-          <h1>{placing ? "Place your figures" : `Turn ${battle.turn} of ${battle.options.turns}`}</h1>
-          <p>City <Pips have={battle.city} most={battle.options.city} /> <b>{battle.city}</b></p>
+          <h1>{placing ? "Place your figures" : `Turn ${now.turn} of ${battle.options.turns}`}</h1>
+          <p>City <Pips have={now.city} most={battle.options.city} /> <b>{now.city}</b></p>
         </header>
 
         <ul className="tac__goals" aria-label="Goals">
-          {goalsOf(battle).map(({ goal, text, now }) => <li key={goal} className={`is-${now}`}><Icon name="pod" />{text}{now !== "open" && <span> ({now})</span>}</li>)}
+          {goalsOf(now).map(({ goal, text, now: stands }) => <li key={goal} className={`is-${stands}`}><Icon name="pod" />{text}{stands !== "open" && <span> ({stands})</span>}</li>)}
         </ul>
 
-        {battle.result ? (
-          <p className={`tac__result tac__result--${battle.result}`} role="status">
-            {describe({ type: battle.result })}
+        {now.result ? (
+          <p className={`tac__result tac__result--${now.result}`} role="status">
+            {describe({ type: now.result })}
           </p>
         ) : (
           <div className="tac__figures">
-            {figures.map((figure, i) => (
-              <button key={figure.id} type="button" aria-pressed={figure.id === selected} onClick={() => choose(figure.id)}>
+            {now.units.filter(({ side }) => side === "figure").map((figure, i) => (
+              <button key={figure.id} type="button" aria-pressed={figure.id === selected} disabled={busy} onClick={() => choose(figure.id)}>
                 <img src={pictureOf(figure.kind)} alt="" />
                 <span>
                   <strong><kbd>{i + 1}</kbd>{figure.name}</strong>
-                  <small>{statusOf(battle, figure)}</small>
-                  {!battle.result && lockedOn(battle, figure).length > 0 && (
-                    <small className="tac__locked">{lockedOn(battle, figure).map(({ name }) => name).join(" and ")} locked on: moving does not help</small>
+                  <small>{statusOf(now, figure)}</small>
+                  {!now.result && lockedOn(now, figure).length > 0 && (
+                    <small className="tac__locked">{lockedOn(now, figure).map(({ name }) => name).join(" and ")} locked on: moving does not help</small>
                   )}
                   {figure.rule && <small className="tac__rule">{figure.rule.about}</small>}
                 </span>
@@ -523,16 +335,16 @@ export default function ArenaPage() {
             <Button small primary onClick={act.begin}>Start</Button>
           </div>
         )}
-        {!placing && (!battle.result || undoable) && (
+        {!placing && (!now.result || undoable) && (
           <>
             <div className="tac__actions">
-              <Button small on={aiming} disabled={targets.length === 0} onClick={() => setAiming(!aiming)}><kbd>A</kbd>{unit?.side === "figure" ? unit.attack.name : "Attack"}</Button>
-              <Button small disabled={!repairable} onClick={act.repair}><kbd>R</kbd>Repair</Button>
-              <Button small disabled={!undoable} onClick={act.undo}><kbd>Z</kbd>{undoAll ? "Undo" : "Undo move"}</Button>
+              <Button small on={aiming} disabled={busy || targets.length === 0} onClick={() => setAiming(!aiming)}><kbd>A</kbd>{unit?.side === "figure" ? unit.attack.name : "Attack"}</Button>
+              <Button small disabled={busy || !repairable} onClick={act.repair}><kbd>R</kbd>Repair</Button>
+              <Button small disabled={busy || !undoable} onClick={act.undo}><kbd>Z</kbd>{undoAll ? "Undo" : "Undo move"}</Button>
             </div>
             <div className="tac__actions">
-              <Button small primary disabled={!!battle.result} onClick={act.endTurn}>End turn</Button>
-              <Button small disabled={!canUndoTurn(battle)} onClick={act.undoTurn}>Undo turn{!undoAll && ` (${Math.max(0, battle.options.undoTurns - battle.turnsUndone)})`}</Button>
+              {busy ? <Button small primary onClick={playing.skip}>Skip</Button> : <Button small primary disabled={!!battle.result} onClick={act.endTurn}>End turn</Button>}
+              <Button small disabled={busy || !canUndoTurn(battle)} onClick={act.undoTurn}>Undo turn{!undoAll && ` (${Math.max(0, battle.options.undoTurns - battle.turnsUndone)})`}</Button>
             </div>
           </>
         )}
@@ -556,11 +368,18 @@ export default function ArenaPage() {
           ) : placing ? (
             <p>{config.maps[game.map].about} Choose a figure and then one of the blue squares, or somebody else to go instead. The enemies are where you see them; when you start they move and aim, and then it is your turn.</p>
           ) : (
-            game.log.map((event, i) => (event.type === "turn" ? <h2 key={i}>{describe(event)}</h2> : <p key={i}>{describe(event)}</p>))
+            told.map((event, i) => (event.type === "turn" ? <h2 key={i}>{describe(event)}</h2> : <p key={i}>{describe(event)}</p>))
           )}
         </section>
         {switches}
         {seedForm}
+        {canDraw3D() && (
+          <div className="tac__actions">
+            <Button small on={in3D} onClick={() => arenaBoard.set({ in3D: !in3D })}>{in3D ? "Flat board" : "3D board"}</Button>
+            {in3D && <PauseButton />}
+          </div>
+        )}
+        {in3D && <FigureCredits />}
       </aside>
     </main>
   );
