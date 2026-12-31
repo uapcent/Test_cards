@@ -10,7 +10,7 @@ import "./board3d.css";
 // now (see playback.js). The board itself is drawn by table.js; what is written on it is plain HTML that follows it.
 // The squares are also buttons nobody sees, for the keyboard and for who has the page read to them.
 export default function Board3D({ view, beat, onFail }) {
-  const { battle, changes, threats, moves, starts, targets, aim, aiming, selected, over, onClick, onOver } = view;
+  const { battle, changes, threats, moves, starts, targets, aim, aiming, ghosts, selected, over, onClick, onOver } = view;
   const canvas = useRef(null);
   const overlay = useRef(null);
   const table = useRef(null);
@@ -49,7 +49,7 @@ export default function Board3D({ view, beat, onFail }) {
   useEffect(() => {
     const pushes = Object.entries(changes?.to ?? {}).map(([id, to]) => [battle.units.find(unit => unit.id === id)?.squares[0], to]).filter(([from]) => from !== undefined);
     // while something happens there is nothing to choose
-    const signs = beat ? {} : { threats, moves, starts, targets: aiming ? targets : [], aim, pushes, over };
+    const signs = beat ? {} : { threats, moves, starts, targets: aiming ? targets : [], aim, pushes, over, ghosts };
     table.current?.show(battle, { ...signs, beat, selected });
   });
 

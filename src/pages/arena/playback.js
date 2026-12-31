@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import looks from "../../../data/tactics-looks.yaml";
 import { beatsOf, replay } from "../../game/tactics/replay.js";
+import { timing } from "./three/looks.js";
 
 // Plays what happened one beat after another (see replay.js).
 //   step     { from, to, events }: the states before and after, and what happened between; null if there is nothing to play
@@ -12,7 +14,8 @@ export function usePlayback(step, on) {
     if (!step || !on) return [];
     let state = step.from;
     let told = 0;
-    return beatsOf(step.events, step.from, step.to).map(beat => {
+    const kindOf = id => [step.from, step.to].map(({ units }) => units.find(unit => unit.id === id)?.kind).find(Boolean);
+    return beatsOf(step.events, step.from, step.to, timing(looks, kindOf)).map(beat => {
       state = replay(state, beat.events, step.to);
       told += beat.events.length;
       return { state, beat, told };

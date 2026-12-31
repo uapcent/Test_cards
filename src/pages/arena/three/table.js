@@ -1,15 +1,19 @@
 // The arena in 3D: a stage with the board on it, and whoever stands there. It is told what to show and shows it; what may be
 // done is the page's business (ArenaPage.jsx), and what is seen one after another is playback.js's.
 import * as THREE from "three";
+import looks from "../../../../data/tactics-looks.yaml";
 import config from "../../../../data/tactics.yaml";
-import { xOf, yOf } from "../../../game/tactics/board.js";
+import { buildingOn, placesOf, unitOn, xOf, yOf } from "../../../game/tactics/board.js";
 import { SECONDS, TRAVELS, walkSeconds } from "../../../game/tactics/replay.js";
 import { PLATE, STUD, createBrickBox } from "../../../lib/three/bricks.js";
 import { createFigure } from "../../../lib/three/figures.js";
 import { createStage } from "../../../lib/three/stage.js";
 import { attacksOf, cheerOf, guardOf, hitOf, landingOf } from "../../../lib/three/weapons.js";
 import { CAMERA } from "./camera.js";
-import { DEBRIS, WIDE, footing, groundOf, isThing, lookOf, middleOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "./scenery.js";
+import { hear } from "../sounds.js";
+import { createEffects } from "./effects.js";
+import { POURS, STRIKES, WEB, farOf, flightOf, leavesAt, rushOf } from "./looks.js";
+import { BURSTS, DEBRIS, WIDE, flamesOf, footing, groundOf, isThing, lookOf as groundLook, middleOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "./scenery.js";
 
 const TURNS = { up: Math.PI, down: 0, left: -Math.PI / 2, right: Math.PI / 2 };
 // nobody is wider than their square: Hulk is a big figure, half as wide again
@@ -34,6 +38,7 @@ const near = ([ax, ay, az], [bx, by, bz]) => Math.hypot(bx - ax, by - ay, bz - a
 export function createTable(canvas, { overlay, calm, onOver, onPick }) {
   const stage = createStage(canvas, { ...CAMERA, shadow: 18, floor: false, zoom: true, calm });
   const box = createBrickBox();
+  const effects = createEffects(stage, box);
   const parts = {};
   // whoever is here, by id: { kind, actor, high, state, square, attacks, gone }
   const cast = new Map();
@@ -73,6 +78,8 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       const figure = await createFigure(config.pieces[unit.kind].picture ?? unit.kind, null);
       await stage.prepare(figure);
       if (member.gone) return;
+      // what is thrown here goes to a square: effects.js does that, and not the stage
+      figure.throwables = [];
       const size = new THREE.Box3().setFromObject(figure.root).getSize(new THREE.Vector3());
       const scale = Math.min(1, WIDEST / size.x);
       figure.root.scale.setScalar(scale);
@@ -99,6 +106,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
 
   // ---------- what happens ----------
 
+  const lookOf = member => looks[member?.kind] ?? {};
   const play = (member, move) => member?.actor && stage.play(member.actor, move(member.actor.figure));
   const go = (member, points, how) => {
     if (!member?.actor) return;
@@ -124,8 +132,10 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       go(member, path.slice(1).map(square => placeOn(after, square)), { seconds: walkSeconds(path), walks: true, facing: facing ? TURNS[facing] : null });
     },
     rushed: (event, member, after) => {
-      if (event.to === event.unit.square) return;
-      go(member, [placeOn(after, event.to)], { seconds: walkSeconds(Array(1 + Math.max(Math.abs(xOf(event.to) - xOf(event.unit.square)), Math.abs(yOf(event.to) - yOf(event.unit.square))))) * 0.8, walks: true });
+      const look = lookOf(member);
+      const seconds = rushOf(look, farOf(event.unit.square, event.to));
+      if (event.to !== event.unit.square) go(member, [placeOn(after, event.to)], { seconds, walks: true, hop: look.leaps ? 2.6 : 0 });
+      if (look.runs) effects.later(Math.max(0, seconds - leavesAt(look)), () => play(member, figure => look.move ?? attacksOf(figure)[0]));
     },
     pushed: (event, member, after) => go(member, [placeOn(after, event.to)], { seconds: SECONDS.pushed, hop: 0.25 }),
     pulled: (event, member, after) => go(member, [placeOn(after, event.to)], { seconds: SECONDS.pulled, hop: 0.2 }),
@@ -135,23 +145,86 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       const [here, there] = [placeOn(after, unit.square), placeOn(after, first.square)];
       go(member, [here.map((value, axis) => (axis === 1 ? value : value + (there[axis] - value) * 0.22)), here], { seconds: 0.24 });
     },
-    attack: ({ unit, square }, member) => {
+    attack: (event, member, after) => {
       if (!member?.actor) return;
+      const { unit, square } = event;
       if (square !== unit.square) stage.face(member.actor, angleTo(unit.square, square));
       const count = member.attacks++;
-      play(member, figure => attacksOf(figure)[count % attacksOf(figure).length]);
+      const look = lookOf(member);
+      if (look.runs || look.leaps) return;
+      play(member, figure => look.move ?? attacksOf(figure)[count % attacksOf(figure).length]);
+      sendOff(event, member, look, after);
     },
     hurt: (event, member) => play(member, hitOf),
     shielded: (event, member) => play(member, guardOf),
     armored: (event, member) => play(member, guardOf),
     repaired: (event, member) => play(member, cheerOf),
-    exploded: ({ unit }) => debris(unit.square, ["#ff8a2b", "#f2cd37", "#ff8a2b", "#f2cd37", "#ffffff", "#ff8a2b"]),
+    exploded: ({ unit }) => {
+      debris(unit.square, ["#ff8a2b", "#f2cd37", "#ff8a2b", "#f2cd37", "#ffffff", "#ff8a2b"]);
+      effects.flash(aimedAt(shown, unit.square), "#ff8a1f", { size: 6 });
+    },
+    struck: ({ kind }, member, after, paths, before) => {
+      const { hazard } = before ?? {};
+      if (hazard) effects.strike(kind, hazard.squares.map(square => new THREE.Vector3(middleOf(square)[0], 0, middleOf(square)[1])), STRIKES[kind], { colours: groundLook(after).board });
+    },
     stopped: (event, member) => play(member, hitOf),
     drowned: ({ unit }, member) => sink(unit, member),
     fell: ({ unit }, member) => sink(unit, member),
     won: () => cast.forEach((member, id) => shown.units.find(unit => unit.id === id)?.side === "figure" && play(member, cheerOf))
   };
   SHOWS.planned = SHOWS.moved;
+
+  // What an attack sends to the square it hits, or to all of them
+  function sendOff({ unit, square }, { actor, kind }, look, state) {
+    const leaves = leavesAt(look);
+    if (look.throws) effects.throwAt(actor, aimedAt(state, square), look, { leaves, takes: flightOf(look, farOf(unit.square, square)) });
+    if (look.pours) for (const spot of hitBy(state, unit, square)) effects.pour(actor, aimedAt(state, spot), look.pours, { leaves: leaves - 0.08, takes: POURS });
+    if (look.web) {
+      const target = cast.get(unitOn(state, square)?.id)?.actor;
+      const still = aimedAt(state, square);
+      const at = new THREE.Vector3();
+      effects.web(actor, () => (target ? target.figure.root.getWorldPosition(at).setY(1.8) : still), { leaves, takes: WEB, holds: SECONDS.pulled + 0.08 });
+    }
+    if (look.lightning) {
+      // out of the sky into what they hold, from there to the first, and on to whoever stands beside them
+      const above = effects.handOf(actor).setY(24);
+      effects.lightning(() => [above, effects.handOf(actor)], look.lightning, { after: Math.max(0, leaves - 0.2), seconds: 0.26 });
+      const spots = hitBy(state, unit, square);
+      spots.forEach((spot, i) => {
+        const from = i === 0 ? null : spots.slice(0, i).reduce((best, other) => (gap(other, spot) < gap(best, spot) ? other : best));
+        effects.lightning(() => [from === null ? effects.handOf(actor) : aimedAt(state, from), aimedAt(state, spot)], look.lightning, { after: leaves - 0.05 + i * 0.05 });
+        effects.flash(aimedAt(state, spot), look.lightning, { size: 3.5, after: leaves + i * 0.05 });
+      });
+    }
+  }
+  const gap = (a, b) => Math.abs(xOf(a) - xOf(b)) + Math.abs(yOf(a) - yOf(b));
+
+  // Every square an attack does something to but push, the one it aims at first
+  function hitBy(state, { id, square: own }, square) {
+    const unit = state.units.find(each => each.id === id);
+    const way = xOf(square) === xOf(own) ? (yOf(square) < yOf(own) ? "up" : "down") : xOf(square) < xOf(own) ? "left" : "right";
+    const all = unit.attack.effects.filter(effect => effect.do !== "push" && effect.to !== "self").flatMap(effect => placesOf(state, unit, effect, square, way));
+    return [...new Set([square, ...all.map(place => place.square)])];
+  }
+  // the middle of whoever or whatever is there
+  function aimedAt(state, square) {
+    const [x, z] = middleOf(square);
+    return new THREE.Vector3(x, unitOn(state, square) ? 1.6 : (buildingOn(state, square)?.health ?? 0.4) * 0.6, z);
+  }
+
+  const burstFor = type => ({ unit, square }, member) => {
+    const [x, z] = middleOf(square ?? unit.square);
+    const { x: atX, z: atZ } = member?.actor?.figure.root.position ?? { x, z };
+    effects.burst({ x: atX, y: member ? 1 : 0.2, z: atZ }, BURSTS[type]);
+  };
+  for (const type of Object.keys(BURSTS)) {
+    const also = SHOWS[type];
+    const bursts = burstFor(type);
+    SHOWS[type] = (event, member, ...rest) => {
+      also?.(event, member, ...rest);
+      if (event.unit || event.square !== undefined) bursts(event, member);
+    };
+  }
   for (const [type, colours] of Object.entries(DEBRIS)) SHOWS[type] = ({ square }) => debris(square, colours);
 
   // They go down where they are, and are taken away when that is over
@@ -162,18 +235,45 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
     member.sinks = true;
   }
 
+  // ---------- where they would be ----------
+
+  const clearPlastic = new THREE.MeshStandardMaterial({ color: "#dff0ff", roughness: 0.1, transparent: true, opacity: 0.55 });
+  let haunting = { key: "", nodes: [] };
+  // A figure in clear plastic, as it stands just now
+  function showGhosts(state, ghosts) {
+    const key = ghosts.map(({ unit, square }) => `${unit.id} ${square}`).join();
+    if (key === haunting.key) return;
+    haunting.nodes.forEach(node => node.removeFromParent());
+    haunting = { key, nodes: [] };
+    for (const { unit, square } of ghosts) {
+      const actor = cast.get(unit.id)?.actor;
+      if (!actor) continue;
+      const node = actor.figure.root.clone(true);
+      // only what is plastic: no glow, and no hose, which is drawn for the one it hangs on
+      node.traverse(each => {
+        if (each.isMesh && !each.material.isShaderMaterial) Object.assign(each, { material: clearPlastic, castShadow: false, receiveShadow: false });
+        else if (each.isMesh || each.isSprite) each.visible = false;
+      });
+      node.position.set(...placeOn(state, square));
+      stage.scene.add(node);
+      haunting.nodes.push(node);
+    }
+    stage.wake();
+  }
+
   // ---------- all of it ----------
 
   // Shows a state: whoever is new comes, whoever is gone falls apart, and the rest are where it says. With a `beat` what
   // happened on the way to it is played, and that brings them there
-  //   signs   as for signsOf, and `selected` the id of the chosen one
-  function show(state, { beat = null, selected = null, ...signs }) {
+  //   signs    as for signsOf, and `selected` the id of the chosen one
+  //   ghosts   [{ unit, square }]: who would be where after the attack that is aimed
+  function show(state, { beat = null, selected = null, ghosts = [], ...signs }) {
     const before = shown;
     shown = state;
     const begins = beat && beat !== beatShown;
     beatShown = beat;
     if (before?.setup !== state.setup) {
-      const { plain } = lookOf(state);
+      const { plain } = groundLook(state);
       stage.scene.background = new THREE.Color(plain);
       build("plain", plainOf(state));
     }
@@ -183,8 +283,11 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
 
     const travels = new Set(beat?.events.filter(({ type, unit, to }) => TRAVELS.has(type) && (type !== "planned" || beat.paths[unit.id]?.length > 1) && to !== undefined).map(({ unit }) => unit.id));
     build("stands", standsOf(state, { chosen: selected, away: travels }));
+    flamesOf(state, { away: travels }).forEach((bricks, lot) => build(`flames ${lot}`, bricks));
+    showGhosts(state, ghosts);
 
-    if (begins) for (const event of beat.events) SHOWS[event.type]?.(event, cast.get(event.unit?.id), state, beat.paths);
+    if (begins) hear(beat, id => lookOf(cast.get(id)), leavesAt);
+    if (begins) for (const event of beat.events) SHOWS[event.type]?.(event, cast.get(event.unit?.id), state, beat.paths, before);
 
     const arrives = new Set(beat?.events.filter(({ type }) => type === "arrived").map(({ unit }) => unit.id));
     const here = new Map(state.units.filter(unit => unit.squares.length > 0 && !unit.down && !isThing(unit)).map(unit => [unit.id, unit]));
@@ -241,7 +344,9 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       stage.turn(step);
     }
     follow();
-    return left !== 0;
+    // flames are never still, but nothing is drawn only for them
+    [0, 1].forEach(lot => parts[`flames ${lot}`]?.group.scale.set(1, 1 + 0.16 * Math.sin(seconds * 9 + lot * 2) + 0.08 * Math.sin(seconds * 23 + lot), 1));
+    return effects.step(calm ? 1 : delta) || left !== 0;
   });
 
   // ---------- the pointer ----------
@@ -311,6 +416,8 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       for (const member of cast.values()) member.gone = true;
       cast.clear();
       for (const { group } of Object.values(parts)) box.clear(group);
+      effects.dispose();
+      clearPlastic.dispose();
       box.dispose();
       stage.dispose();
     }

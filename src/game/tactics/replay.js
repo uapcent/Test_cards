@@ -129,8 +129,12 @@ function inOrder(events) {
   return all;
 }
 
-// [{ events, seconds, paths }], the paths being the squares that whoever goes somewhere by themselves walks over, by ID
-export function beatsOf(events, state, next) {
+// after these comes what they do
+const BLOWS = new Set(["attack", "struck", "rushed"]);
+
+// [{ events, seconds, paths }], the paths being the squares that whoever goes somewhere by themselves walks over, by ID.
+//   secondsOf   how long an event takes, or undefined for as long as here
+export function beatsOf(events, state, next, secondsOf = () => undefined) {
   const beats = [];
   let beat = null;
   // who went somewhere in this one: what happens to them there comes after
@@ -144,9 +148,9 @@ export function beatsOf(events, state, next) {
     const { type, unit } = event;
     const last = beat?.events.at(-1)?.type;
     const about = [unit, ...(type === "bumped" ? event.into : [])].map(each => each?.id);
-    if (!beat || (LEADS.has(type) && !TOLD_ONLY.has(last)) || last === "attack" || about.some(id => went.has(id))) begin();
+    if (!beat || (LEADS.has(type) && !TOLD_ONLY.has(last)) || BLOWS.has(last) || about.some(id => went.has(id))) begin();
     beat.events.push(event);
-    let seconds = TOLD_ONLY.has(type) ? 0 : (SECONDS[type] ?? OTHERS);
+    let seconds = TOLD_ONLY.has(type) ? 0 : (secondsOf(event) ?? SECONDS[type] ?? OTHERS);
     if (TRAVELS.has(type)) went.add(unit.id);
     if (type === "moved" || type === "planned") {
       const walker = (type === "moved" ? state : next).units.find(({ id }) => id === unit.id);

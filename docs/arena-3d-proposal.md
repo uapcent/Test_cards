@@ -1,6 +1,6 @@
 # The arena in 3D: proposal
 
-31 December 2026. **Part 1 is built,** but for its last step, which is to be judged by playing. A 3D board for the
+31 December 2026. **Built but for the scenery;** whether it reads as quickly as the flat board is to be judged by playing. A 3D board for the
 [test arena](tactics-prototype.md) of the [tactics game](tactics-design.md), made of LEGO as far as it goes. To see it, run
 `npm run dev`, open `#/arena` and choose *3D board* under the battle.
 
@@ -17,7 +17,7 @@ It began as a mock that stands still, `/Test_cards/docs/prototypes/games/arena3d
 | Who builds the scenery | Claude drafts part lists, the owner corrects them in Stud.io. Ground and signs are drawn in code |
 | Around the board | It looks like part of a place that goes on: a plain without studs, where nobody can go, and a camera that never sees its end |
 | The rest of this document | Agreed |
-| When | The board, the figures and the signs now. Effects and scenery once it is decided which rules stay |
+| When | The board, the figures and the signs first, then effects and sounds, while the rules go on changing. The scenery last |
 
 ## 1. The board is one you could build
 
@@ -91,7 +91,7 @@ ArenaPage (what is chosen, the buttons, the log)
   compared with the state. 1,886 were right. In 19 a body was pushed after it was destroyed, which only has to be drawn that way.
   In 20 a rock appeared: its event said where, but not which piece it is. Both are put right, and a test plays the battles again.
 - **After each step the board is set to the state,** so a mistake in an animation never lasts.
-- **Nobody waits.** What happens together is shown together: the end of a turn takes 3.8 seconds in the middle and 6.7 at most. A click or
+- **Nobody waits.** What happens together is shown together: the end of a turn takes 4.4 seconds in the middle and 7.9 at most. A click or
   *Skip* ends it, and does nothing else, so that you do not act by mistake. Your own actions can be clicked through. With less motion,
   everything is simply there.
 - **Clicking:** a figure or a house stands for its own square, and otherwise it is the one on the ground. The other way round, a click on
@@ -103,32 +103,40 @@ ArenaPage (what is chosen, the buttons, the log)
 | --- | --- |
 | A walk | Built, in `walk.js`. One does for all, Hulk and the skeletons too |
 | Going from one place to another | Built: `go`, `put` and `face` of the stage |
-| Hitting a target | Part 2. Bolts fly on out of sight, and what is thrown always goes 15 units. Here both have to end on a square |
+| Hitting a target | Bolts fly on out of sight, and what is thrown always goes 15 units. So the arena has its own, in `three/effects.js`, which end on a square |
 | Light without figures | Only for a moment while they load, so it stayed |
 
 ## 4. The weapons
 
-They attack with the move of what they hold, which is not always what the weapon does.
+**Built.** `data/tactics-looks.yaml` says for each piece which move it makes and what it sends. It is only about looks: the rules are in
+`data/tactics.yaml`, and either can change without the other. A piece that is not in it fights with the move of what it holds.
 
-| Today's move | Who | What is needed (part 2) |
-| --- | --- | --- |
-| Fits | Hulk, Obi-Wan, Skeleton, Chopov | Nothing |
-| Fits, but nothing lands | Legolas, Zane, Krazi | An arrow; shuriken that end on the square |
-| Hits, but should throw | Captain America, Dwarf Cleric, Wyplash, Bonezai | The shield, a rock and the axes fly. The shield comes back |
-| Hits, but should pour | Thor, Kai, Nya, Frakjaw | Lightning, flames, water and acid, of clear parts |
-| Stays, but should travel | The Flash, Nuckal, Sensei Wu, Spider-Man | A leap, a run, a throw over the shoulder, a web that pulls |
-| One blow, but hits four | Samukai | A spin with all his blades |
+![The shield flies, Frakjaw pours acid, Thor's lightning, and lightning strikes in the desert](prototypes/games/arena3d-weapons.webp)
 
-Until part 2 each uses today's move, and the bricks of whatever it hits jump. Lord Garmadon does not attack.
+| What is seen | Who |
+| --- | --- |
+| The blow itself | Hulk, Obi-Wan, Sensei Wu, Skeleton, Chopov |
+| Something flies to the square | Legolas an arrow, Dwarf Cleric a rock, Zane and Krazi a shuriken, Wyplash and Bonezai their axe |
+| It flies there and back | Captain America's shield |
+| Clear pieces pour out | Kai flames, Nya water both ways, Frakjaw acid |
+| Lightning | Thor: out of the sky into the hammer, and on through everybody who touches |
+| A line | Spider-Man's web, for as long as somebody is pulled |
+| They go there first | The Flash leaps over, Nuckal runs and hits at the end |
+| A spin | Samukai, with all four blades |
+
+Whoever is hit reacts when it arrives, not before: an attack takes longer the further it goes (`three/looks.js`).
+
+**What strikes by itself:** lightning comes from the sky, bombs fall, the sea comes in as a wave, the plates of the ground drop out one by one,
+and snow falls before it freezes.
 
 **States,** all real parts: fire is flame pieces around the stand, smoke a heap of white round bricks, acid clear green round plates,
-ice a block of clear bricks around the figure, a shield clear blue panels. Whoever is destroyed falls apart, as now. Whoever is
+ice a block of clear bricks around the figure, a shield clear blue panels. Flames flicker, and ice, shields and water splash apart in pieces.
+An enemy that is destroyed drops studs. Whoever is destroyed falls apart, as now. Whoever is
 knocked out lies in pieces on the stand, and is built again when healed.
 
 ## 5. The order
 
-**Part 1.** Steps 1 to 4 are done. Known already for step 5: with many side by side, the label of one hides the number of a square behind it,
-and in the preview nobody is shown where they would end, only the arrow.
+**Part 1.** Steps 1 to 4 are done. Known already for step 5: with many side by side, the label of one hides the number of a square behind it.
 
 | Step | What | Done when |
 | --- | --- | --- |
@@ -138,12 +146,17 @@ and in the preview nobody is shown where they would end, only the arrow.
 | 4 | Walking, pushes, blows, arrivals, falling apart | A whole battle can be played in 3D |
 | 5 | **Open:** play the same battle on both boards | **You see what an enemy will do as quickly as on the flat one.** If not, the signs change first |
 
-**Part 2, once the switches have a verdict:** the weapons, the states, what strikes by itself (lightning, sea, snow), and sounds, each only for what
-stayed. Then the scenery: about eight models of 6 by 6 studs, made like the [minikits](figures-3d.md#minikits), with each storey a
-submodel of its own so that it can come off. The mock's houses and mountains stand in until then.
+**Part 2** did not wait for a verdict on the switches, because the looks hang on what the rules report and not on the rules.
+
+| Step | What | |
+| --- | --- | --- |
+| 6 | The weapons, the states, what strikes by itself | Done |
+| 7 | Sounds, made in code like all others of the site (`src/pages/arena/sounds.js`). Only on the 3D board | Done |
+| 8 | In the preview, whoever would be moved is shown there in clear plastic | Done |
+| 9 | The scenery: about eight models of 6 by 6 studs, made like the [minikits](figures-3d.md#minikits), with each storey a submodel of its own so that it can come off. The mock's houses and mountains stand in until then | **Open** |
 
 **Tests** (`tests/arena3d.test.js`): the pieces moved by the events end where the state says; how long that takes; every piece has a model;
-every map can be built; the end of the plain is never seen.
+every map can be built; the end of the plain is never seen; every look and every sound is one that there is.
 
 ## 6. Decided by saying nothing
 

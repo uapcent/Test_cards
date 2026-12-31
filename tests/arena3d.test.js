@@ -8,10 +8,15 @@ import { attack, begin, canRepair, createBattle, endTurn, move, movesOf, repair,
 import { beatsOf, replay } from "../src/game/tactics/replay.js";
 import { CAMERA, NARROWEST } from "../src/pages/arena/three/camera.js";
 import { PLAIN, WIDE, groundOf, isThing, middleOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "../src/pages/arena/three/scenery.js";
+import { STRIKES, flightOf, leavesAt, rushOf, timing } from "../src/pages/arena/three/looks.js";
+import { heardOf, isSound } from "../src/pages/arena/sounds.js";
+import { MOVES } from "../src/lib/three/poses.js";
 import { along, turnTowards } from "../src/lib/three/walk.js";
 
 const root = path.join(import.meta.dirname, "..");
 const config = load(fs.readFileSync(path.join(root, "data/tactics.yaml"), "utf8"));
+const looks = load(fs.readFileSync(path.join(root, "data/tactics-looks.yaml"), "utf8"));
+const secondsOf = (from, state) => timing(looks, id => [...from.units, ...state.units].find(unit => unit.id === id)?.kind);
 
 // Battles played at random, on every map and with every figure: calls `onStep` with { name, from, state, events } for each thing done
 function playAll(seeds, onStep) {
@@ -61,7 +66,7 @@ test("what happened, played one beat after another, ends where the rules say", (
   let [steps, quiet] = [0, 0];
   playAll(20, ({ name, from, state, events }) => {
     steps += 1;
-    const end = beatsOf(events, from, state).reduce((now, beat) => replay(now, beat.events, state), from);
+    const end = beatsOf(events, from, state, secondsOf(from, state)).reduce((now, beat) => replay(now, beat.events, state), from);
     if (smolders(end) !== smolders(state)) quiet += 1;
     try {
       assert.deepEqual(seen(end), seen(state));
@@ -77,18 +82,19 @@ test("what happened, played one beat after another, ends where the rules say", (
 test("nothing that happened is left out, and the end of a turn does not take long", () => {
   const long = [];
   playAll(20, ({ name, from, state, events }) => {
-    const beats = beatsOf(events, from, state);
+    const beats = beatsOf(events, from, state, secondsOf(from, state));
     assert.equal(beats.flatMap(beat => beat.events).length, events.length);
     if (name.startsWith("end")) long.push(beats.reduce((sum, { seconds }) => sum + seconds, 0));
   });
   long.sort((a, b) => a - b);
   assert.ok(long[long.length >> 1] < 6, `${long[long.length >> 1].toFixed(1)} seconds in the middle`);
+  if (process.env.SAY) console.log(long[long.length >> 1], long.at(-1));
   assert.ok(long.at(-1) < 14, `${long.at(-1).toFixed(1)} seconds at most`);
 });
 
 test("what happens to somebody who is pushed is seen where they end up", () => {
   playAll(6, ({ name, from, state, events }) => {
-    for (const { events: beat } of beatsOf(events, from, state)) {
+    for (const { events: beat } of beatsOf(events, from, state, secondsOf(from, state))) {
       const went = new Set();
       for (const { type, unit, to } of beat) {
         assert.ok(!unit || !went.has(unit.id), `${name}: ${type} at the same time as going there`);
@@ -162,4 +168,36 @@ test("who walks starts and ends where they should, and faces the way they go", (
   // the short way round
   assert.ok(turnTowards(3, -3, 0.1) > 3);
   assert.equal(turnTowards(1, 1.05, 0.1), 1.05);
+});
+
+test("the looks of the attacks are of pieces and moves that there are", () => {
+  const known = { move: move => move in MOVES, throws: ["weapon", "arrow", "rock"], flies: ["flat", "lobbed", "returns"], pours: ["flame", "water", "acid"], lightning: colour => /^#[0-9a-f]{6}$/.test(colour), web: [true], runs: [true], leaps: [true] };
+  for (const [kind, look] of Object.entries(looks)) {
+    assert.ok(config.pieces[kind]?.attack, kind);
+    for (const [name, value] of Object.entries(look)) {
+      assert.ok(known[name], `${kind}: ${name}`);
+      assert.ok(Array.isArray(known[name]) ? known[name].includes(value) : known[name](value), `${kind}: ${name} ${value}`);
+    }
+    // it lets go of what it throws before the move is over, and what goes there first hits at the end
+    if (look.move) assert.ok(leavesAt(look) < MOVES[look.move].seconds, kind);
+    if (look.throws) for (let far = 1; far < 8; far++) assert.ok(flightOf(look, far) > 0.1 && flightOf(look, far) < 0.8, kind);
+    if (look.runs) assert.ok(rushOf(look, 0) >= leavesAt(look), kind);
+  }
+  for (const { hazard } of Object.values(config.maps)) assert.ok(!hazard || hazard in STRIKES, hazard);
+});
+
+test("whatever happens in a battle is heard as a sound that there is", () => {
+  const heard = new Set();
+  playAll(2, ({ from, state, events }) => {
+    const kindOf = id => [...from.units, ...state.units].find(unit => unit.id === id)?.kind;
+    for (const beat of beatsOf(events, from, state, secondsOf(from, state))) {
+      for (const [name, at] of heardOf(beat, id => looks[kindOf(id)] ?? {}, leavesAt)) {
+        assert.ok(isSound(name), name);
+        assert.ok(at >= 0 && at < 2, `${name} at ${at}`);
+        heard.add(name);
+      }
+    }
+  });
+  for (const name of ["hit", "breaks", "swing", "step"]) assert.ok(heard.has(name), name);
+  if (process.env.SAY) console.log([...heard].join(" "));
 });

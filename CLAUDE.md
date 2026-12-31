@@ -60,7 +60,7 @@ its cutout, never edited by hand itself.
 
 | Path | What |
 | --- | --- |
-| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot; `stretchy.yaml` who can stretch; `minikits.yaml` the models collected in ten pieces; `rarity.yaml` how rare each character is, for the cards and the battle game; `tactics.yaml` the pieces, maps and numbers of the test arena. |
+| `data/` | The collection, as YAML. `themes.yaml` lists the themes; one file per theme. `cards.yaml` is the trading-card layer on top; `sets.yaml` the sets, listing their figures by ID; `battle.yaml` the battle prototype's cards and decks; `personalities.yaml` how the 3D figures stand; `held-items.yaml` what they have in their hands; `faces.yaml` which face is in front, for heads with two; `shots.yaml` what their guns shoot; `stretchy.yaml` who can stretch; `minikits.yaml` the models collected in ten pieces; `rarity.yaml` how rare each character is, for the cards and the battle game; `tactics.yaml` the pieces, maps and numbers of the test arena, and `tactics-looks.yaml` how their attacks look in 3D. |
 | `src/pages/` | The pages, in three places: Collection (`collection/`, Sets), Packs (`packs/`, `minikits/`), Play (Versus, `battle/`, `creator/`). |
 | `src/game/tactics/` | The rules of the tactics game, in plain JavaScript; its page is `src/pages/arena/`. |
 | `src/components/` | Pieces shared between pages: `ui/` (button, header, filters, sheet), the top bar, the figure details, the token, the icons. |
@@ -107,7 +107,7 @@ its cutout, never edited by hand itself.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
 - [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, missions, rarity, unlocking, the build plan and how Into the Breach works; only its test arena is built.
 - [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing built of that game: a test arena with six single battles that follow the rules of Into the Breach, where those come from, and as switches what departs from them; several battles in a row are not built.
-- [docs/arena-3d-proposal.md](docs/arena-3d-proposal.md) — that arena on a 3D board built from bricks: what was decided, how it is built, what is left; the board and walking are built, weapon effects and scenery not.
+- [docs/arena-3d-proposal.md](docs/arena-3d-proposal.md) — that arena on a 3D board built from bricks: what was decided, how it is built, what is left; the board, walking, weapon effects and sounds are built, the scenery not.
 
 ## History in one paragraph
 

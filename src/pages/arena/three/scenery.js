@@ -149,7 +149,6 @@ export function thingsOf(state) {
   for (const each of state.mountains) mountain(onto(bricks, each.square), each);
   for (const [square, kind] of Object.entries(state.ground)) if (kind === "forest") trees(onto(bricks, Number(square)));
   for (const unit of state.units) if (THINGS[unit.kind] && unit.squares.length > 0) THINGS[unit.kind](onto(bricks, unit.squares[0]), unit);
-  for (const square of state.fire) for (const [x, z, high] of FLAMES) onto(bricks, square)(x, z, 0, [1.6, 1.6], high % 2 ? C.flame : C.aim, { ...CLEAR, high, shape: "cone" });
   for (const square of state.smoke) for (const [x, z, up, wide] of PUFFS) onto(bricks, square)(x, z, up, [wide, wide], up ? "#e8ecef" : "#b9bec4", { ...TILE, high: 2, shape: "round" });
   for (const square of state.acid) for (const [x, z] of POOL) onto(bricks, square)(x, z, 0, [1, 1], C.acid, { ...CLEAR, shape: "round" });
   if (state.pod !== null) {
@@ -160,6 +159,15 @@ export function thingsOf(state) {
   }
   return bricks;
 }
+
+// The flames on the ground and around who is on fire, in two lots that do not flicker together. `away` as in standsOf
+export const flamesOf = (state, { away = new Set() } = {}) => [0, 1].map(lot => {
+  const bricks = [];
+  const burn = (square, color, more) => FLAMES.forEach(([x, z, high], i) => i % 2 === lot && onto(bricks, square)(x, z, 0, [1.6, 1.6], high % 2 ? C.flame : color, { ...CLEAR, high: high + more, shape: "cone" }));
+  for (const square of state.fire) burn(square, C.aim, 0);
+  for (const { id, fire, down, squares } of state.units) if (fire && !down && squares.length > 0 && !away.has(id) && !state.fire.includes(squares[0])) burn(squares[0], C.flame, 1);
+  return bricks;
+});
 
 // ---------- the signs ----------
 
@@ -232,7 +240,6 @@ export function standsOf(state, { chosen = null, away = new Set() } = {}) {
     if (up === 0) put(0, 0, 0, [4, 4], colour);
     if (unit.frozen) block(put, 15, C.ice);
     else if (unit.shield) block(put, 4, C.move);
-    if (unit.fire) for (const [x, z, high] of FLAMES) put(x, z, up, [1.4, 1.4], C.flame, { ...CLEAR, high: high + 1, shape: "cone" });
     if (unit.acid) for (const [x, z] of POOL) put(x, z, up, [1, 1], C.acid, { ...CLEAR, shape: "round" });
   }
   return bricks;
@@ -250,6 +257,27 @@ const isDeep = (state, square) => ["water", "lava"].includes(state.ground[square
 // how high somebody's feet are on a square: on a stand, or up to the waist in water
 export const footing = (state, square) => (isDeep(state, square) ? -2 * PLATE - 0.55 : PLATE);
 export const isThing = unit => unit.kind in THINGS;
+
+// What flies up at an event, in small round plates: studs from an enemy, as in the LEGO games, and the pieces of what broke
+const STUDS = ["#e0a92b", "#c8ced3"];
+const some = (count, colours) => Array.from({ length: count }, (_, i) => colours[i % colours.length]);
+const clear = (count, color, high = 1) => Array.from({ length: count }, () => ({ size: [1, 1], high, color, look: "clear" }));
+export const BURSTS = {
+  hurt: some(2, ["#ffffff", C.aim]),
+  killed: some(8, STUDS),
+  down: some(4, ["#ffffff", C.aim]),
+  drowned: clear(5, C.water),
+  shielded: clear(7, C.move, 2),
+  thawed: clear(7, C.ice, 2),
+  covered: clear(7, C.ice, 2),
+  frozen: clear(5, C.ice),
+  soaked: clear(4, C.water),
+  iceBreaks: clear(6, C.ice),
+  iceCracks: clear(3, C.ice),
+  podTaken: some(10, [C.gold]),
+  podLost: some(6, [C.gold, C.dark]),
+  arrived: some(4, [C.brown, C.dark])
+};
 
 // The bricks that fly off when something is hit: what it is made of, a few of them
 export const DEBRIS = {
