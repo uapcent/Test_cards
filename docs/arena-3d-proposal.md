@@ -1,10 +1,10 @@
 # The arena in 3D: proposal
 
-31 December 2026. **Built but for the scenery;** whether it reads as quickly as the flat board is to be judged by playing. A 3D board for the
+31 December 2026. **Built;** whether it reads as quickly as the flat board is to be judged by playing. A 3D board for the
 [test arena](tactics-prototype.md) of the [tactics game](tactics-design.md), made of LEGO as far as it goes. To see it, run
 `npm run dev`, open `#/arena` and choose *3D board* under the battle.
 
-![Captain America is about to move in the village, and the Skulkin have shown their attacks](prototypes/games/arena3d-village.webp)
+![The village: the Skulkin have shown their attacks](prototypes/games/arena3d-village.webp)
 
 It began as a mock that stands still, `/Test_cards/docs/prototypes/games/arena3d/index.html`; what section 2 measures was measured on it.
 
@@ -41,7 +41,7 @@ moves aside by 9 at most, so its end is never in the picture. `tests/arena3d.tes
 
 ![The shore: the plain goes on, and the sea on the side of the tide](prototypes/games/arena3d-shore.webp)
 
-![In the mock: above, the frozen lake: one house has lost a storey. Below, the temple of Samukai](prototypes/games/arena3d-lake-temple.webp)
+![Above, the frozen lake with the camp of the skeletons. Below, the temple of Samukai](prototypes/games/arena3d-lake-temple.webp)
 
 **The signs** lie flat on the ground, so they hide nobody:
 
@@ -69,7 +69,8 @@ turned away half of the time.
 - **All 22 have a model,** the postman too. Only the camp, the rock and the golden weapon need one.
 - **It is light enough to try.** A whole picture is about 300,000 triangles in 166 to 264 drawing calls, shadows
   included. The studs were most of it: with fewer corners the empty board went from 500,000 to 202,000 and looks the same. How
-  fast that is on a real graphics card is **not measured**: the mock was made on a machine without one.
+  fast that is on a real graphics card is **not measured**: the mock was made on a machine without one. With the models of real
+  parts the woods, the fullest map, are 598,000 triangles in 167 calls. If that is slow, the pines and the studs in the houses go first.
 
 ## 3. How it is built
 
@@ -153,10 +154,10 @@ knocked out lies in pieces on the stand, and is built again when healed.
 | 6 | The weapons, the states, what strikes by itself | Done |
 | 7 | Sounds, made in code like all others of the site (`src/pages/arena/sounds.js`). Only on the 3D board | Done |
 | 8 | In the preview, whoever would be moved is shown there in clear plastic | Done |
-| 9 | The scenery: about eight models of 6 by 6 studs, made like the [minikits](figures-3d.md#minikits), with each storey a submodel of its own so that it can come off. The mock's houses and mountains stand in until then | **Open** |
+| 9 | The scenery: ten models of 6 by 6 studs, [made like the minikits](figures-3d.md#scenery-of-the-arena), with each storey a submodel of its own, so that it comes off when the house is hit | Drafted. **Open:** the owner corrects them in Stud.io |
 
 **Tests** (`tests/arena3d.test.js`): the pieces moved by the events end where the state says; how long that takes; every piece has a model;
-every map can be built; the end of the plain is never seen; every look and every sound is one that there is.
+every map can be built; the end of the plain is never seen; every look, sound and layer of a model is one that there is.
 
 ## 6. Decided by saying nothing
 

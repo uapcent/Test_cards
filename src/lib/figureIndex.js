@@ -37,6 +37,11 @@ let canisters = null;
 
 export const loadCanisterIndex = () => (canisters ??= loadPlain("canisters"));
 
+// And for what stands on the board of the arena, from the last `npm run scenery`
+let scenery = null;
+
+export const loadSceneryIndex = () => (scenery ??= loadPlain("scenery"));
+
 // After models were built again
 export function readFigureIndexAgain() {
   index = items = null;

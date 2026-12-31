@@ -46,6 +46,7 @@ npm test                    # the checks in tests/
 npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those
 npm run minikits            # builds the minikits into assets/figures_3d/minikits/, from Stud.io files with ten named submodels: -- <file>.io; without a file, all again
 npm run canisters           # builds the canisters the packs throw out into assets/figures_3d/canisters/, from the lists in scripts/canister-builds/; -- <file>.io for a new one
+npm run scenery             # builds what stands on the 3D board of the arena into assets/figures_3d/scenery/, from the lists in scripts/scenery-builds/; -- <file>.io for a corrected one
 npm run figures-3d          # builds the 3D figures of every card into assets/figures_3d/, from LDraw parts; -- --theme star-wars, or a Stud.io file of one built from bricks; then lists their parts for the creator, -- --parts only that
 ```
 
@@ -107,7 +108,7 @@ its cutout, never edited by hand itself.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
 - [docs/tactics-design.md](docs/tactics-design.md) — a new turn-based tactics roguelike, independent of the battle documents above: core loop, twelve figures, missions, rarity, unlocking, the build plan and how Into the Breach works; only its test arena is built.
 - [docs/tactics-prototype.md](docs/tactics-prototype.md) — the first thing built of that game: a test arena with six single battles that follow the rules of Into the Breach, where those come from, and as switches what departs from them; several battles in a row are not built.
-- [docs/arena-3d-proposal.md](docs/arena-3d-proposal.md) — that arena on a 3D board built from bricks: what was decided, how it is built, what is left; the board, walking, weapon effects and sounds are built, the scenery not.
+- [docs/arena-3d-proposal.md](docs/arena-3d-proposal.md) — that arena on a 3D board built from bricks: what was decided, how it is built, and what is left: judging it by playing.
 
 ## History in one paragraph
 

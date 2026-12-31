@@ -3,6 +3,7 @@ import { buildingOn, holdersOf, mountainOn, unitOn } from "../../../game/tactics
 import { prefersReducedMotion } from "../../../lib/hooks.js";
 import { Change, Icon, Pips } from "../parts.jsx";
 import { SQUARES, labelOf, statusesOf } from "../view.js";
+import { houseHigh } from "./scenery.js";
 import { createTable } from "./table.js";
 import "./board3d.css";
 
@@ -59,7 +60,7 @@ export default function Board3D({ view, beat, onFail }) {
   const things = beat ? [] : [...battle.buildings, ...battle.mountains].map(({ square }) => square).filter(square => changes?.hurt[square]);
   // in front of whoever is there, but in the middle of an empty square, or it is behind the label of the next one
   const isTaken = square => !!(unitOn(battle, square) ?? buildingOn(battle, square) ?? mountainOn(battle, square));
-  const heightOf = square => (buildingOn(battle, square)?.health ?? 2) * 0.8 + 0.3;
+  const heightOf = square => houseHigh(buildingOn(battle, square) ?? { health: 1 }) + 0.2;
 
   return (
     <div className="tac3" onMouseLeave={() => onOver(null)}>

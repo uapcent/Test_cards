@@ -202,8 +202,8 @@ where the rest is added as switches and kept or dropped after playing it. The ru
 | 4. The 3D board | Figures, attacks, blocks, falling apart | As easy to read as the flat one |
 | 5. The collection | Studs, unlocking, rarity | |
 
-**The 3D board** has [a document of its own](arena-3d-proposal.md). It is built in the test arena, but for the scenery: the board, walking,
-the signs, the weapons and the sounds. How an attack looks is in a file of its own, `data/tactics-looks.yaml`, so rules and looks can change apart.
+**The 3D board** has [a document of its own](arena-3d-proposal.md). It is built in the test arena: the board, walking, the signs,
+the weapons, the sounds and the scenery. How an attack looks is in a file of its own, `data/tactics-looks.yaml`, so rules and looks can change apart.
 
 **Left for later:** abilities of our own and combos, a swarm that makes you feel more powerful, large figures (tried in the
 arena), mechs (there are no 3D ones; they would be built in Stud.io), and smashed things dropping bricks to rebuild with.

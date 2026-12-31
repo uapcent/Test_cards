@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
 import { minikits } from "../data/minikits.js";
-import { loadCanisterIndex, loadFigureIndex, loadItemIndex, loadMinikitIndex } from "../lib/figureIndex.js";
+import { loadCanisterIndex, loadFigureIndex, loadItemIndex, loadMinikitIndex, loadSceneryIndex } from "../lib/figureIndex.js";
 import styles from "./figureCredits.module.css";
 
 // Who drew the parts of the 3D figures. Their licence (CC BY) asks for the authors, the
-// licence and what was changed, so this goes wherever the figures are shown.
-export default function FigureCredits() {
+// licence and what was changed, so this goes wherever the figures are shown. With `scenery` also of what stands around them in the arena.
+export default function FigureCredits({ scenery = false }) {
   const [authors, setAuthors] = useState([]);
   useEffect(() => {
     let left = false;
-    Promise.all([loadFigureIndex(), loadItemIndex(), ...(minikits.length > 0 ? [loadMinikitIndex(), loadCanisterIndex()] : [])]).then(
+    Promise.all([loadFigureIndex(), loadItemIndex(), ...(minikits.length > 0 ? [loadMinikitIndex(), loadCanisterIndex()] : []), ...(scenery ? [loadSceneryIndex()] : [])]).then(
       indexes => !left && setAuthors([...new Set(indexes.flatMap(index => Object.values(index).flatMap(({ authors }) => authors ?? [])))].sort())
     );
     return () => {
       left = true;
     };
-  }, []);
+  }, [scenery]);
   if (authors.length === 0) return null;
   return (
     <details className={styles.credits}>

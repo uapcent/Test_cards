@@ -89,7 +89,7 @@ export function plainOf(state) {
 // ---------- what stands on it ----------
 
 // A storey for each point of health, and a roof. The one you have to keep has a golden roof
-function house(put, { health, frozen, shield }, valued) {
+function house(put, { health }, valued) {
   for (let storey = 0; storey < health; storey++) {
     const up = storey * 4;
     const top = storey === health - 1;
@@ -100,7 +100,6 @@ function house(put, { health, frozen, shield }, valued) {
     }
     put(0, 0, up + 3, [4, 4], top ? (valued ? C.gold : C.roof) : C.light, { studs: top });
   }
-  if (frozen || shield) block(put, health * 4 + 1, frozen ? C.ice : C.move);
 }
 
 // Clear bricks around something: ice, or a shield
@@ -143,15 +142,52 @@ const FLAMES = [[-2, -2, 4], [2, -2, 3], [2, 2, 5], [-2, 2, 3], [0, -2.4, 2], [0
 const PUFFS = [[-2, -1.5, 0, 2], [2, -2, 0, 2], [1.8, 1.8, 0, 2], [-2, 2, 0, 1.6], [-1.6, -1.8, 2, 1.4], [2, 2, 2, 1.4], [0, 2.4, 0, 1.4]];
 const POOL = [[-2, 1], [-1, 2.3], [1, -2.2], [2.3, 0], [2, 2], [-2.3, -1], [0, 2.4], [-1, -2.2]];
 
-export function thingsOf(state) {
+// ---------- the same as models of real parts ----------
+
+// By the `look` of a map. The layers of each are the submodels of its list in scripts/scenery-builds/
+const HOUSES = { grass: "house", sand: "adobe", snow: "cabin", stone: "shrine" };
+const HILLS = { grass: "mountain", sand: "mesa", snow: "mountain", stone: "mountain" };
+// how high a storey of a house is, a layer of a mountain and one of the camp, in plates
+const STOREY = 4;
+const LAYER = 3;
+const ROOF = 4;
+export const houseHigh = ({ health }) => (health * STOREY + ROOF) * PLATE;
+
+// What stands on the board as models: { model, layer, square, up }, `up` in plates. For models.js
+export function modelsOf(state) {
+  const look = state.setup.map.look in HOUSES ? state.setup.map.look : "grass";
+  const pieces = [];
+  const put = (model, square, ...layers) => layers.forEach(([layer, up]) => pieces.push({ model, layer, square, up }));
+  for (const { square, health } of state.buildings) {
+    for (let storey = 0; storey < health; storey++) put(HOUSES[look], square, [storey ? "storey" : "ground", storey * STOREY]);
+    put(HOUSES[look], square, [state.asset === square ? "roof-gold" : "roof", health * STOREY]);
+  }
+  for (const { square, health } of state.mountains) put(HILLS[look], square, ["foot", 0], ...(health > 1 ? [["peak", LAYER]] : []));
+  for (const [square, kind] of Object.entries(state.ground)) if (kind === "forest") put("trees", Number(square), ["whole", 0]);
+  for (const { kind, squares: [square], health } of state.units) {
+    if (square === undefined) continue;
+    if (kind === "rock") put("rock", square, ["whole", 0]);
+    if (kind === "camp") put("camp", square, ...["foot", "middle", "top"].slice(0, Math.max(1, health)).map((layer, index) => [layer, index * LAYER]));
+  }
+  if (state.pod !== null) put("golden-weapon", state.pod, ["whole", 0]);
+  return pieces;
+}
+
+// What stands on the board, drawn in code.
+//   built   the squares where a model stands: there it is only what lies around it or on top
+export function thingsOf(state, built = new Set()) {
   const bricks = [];
-  for (const each of state.buildings) house(onto(bricks, each.square), each, state.asset === each.square);
-  for (const each of state.mountains) mountain(onto(bricks, each.square), each);
-  for (const [square, kind] of Object.entries(state.ground)) if (kind === "forest") trees(onto(bricks, Number(square)));
-  for (const unit of state.units) if (THINGS[unit.kind] && unit.squares.length > 0) THINGS[unit.kind](onto(bricks, unit.squares[0]), unit);
+  for (const each of state.buildings) {
+    const put = onto(bricks, each.square);
+    if (!built.has(each.square)) house(put, each, state.asset === each.square);
+    if (each.frozen || each.shield) block(put, each.health * STOREY + ROOF, each.frozen ? C.ice : C.move);
+  }
+  for (const each of state.mountains) if (!built.has(each.square)) mountain(onto(bricks, each.square), each);
+  for (const [square, kind] of Object.entries(state.ground)) if (kind === "forest" && !built.has(Number(square))) trees(onto(bricks, Number(square)));
+  for (const unit of state.units) if (THINGS[unit.kind] && unit.squares.length > 0 && !built.has(unit.squares[0])) THINGS[unit.kind](onto(bricks, unit.squares[0]), unit);
   for (const square of state.smoke) for (const [x, z, up, wide] of PUFFS) onto(bricks, square)(x, z, up, [wide, wide], up ? "#e8ecef" : "#b9bec4", { ...TILE, high: 2, shape: "round" });
   for (const square of state.acid) for (const [x, z] of POOL) onto(bricks, square)(x, z, 0, [1, 1], C.acid, { ...CLEAR, shape: "round" });
-  if (state.pod !== null) {
+  if (state.pod !== null && !built.has(state.pod)) {
     const put = onto(bricks, state.pod);
     put(0, 0, 0, [2, 2], C.dark, { high: 2 });
     put(0, 0, 2, [1, 1], C.gold, { high: 6, shape: "cone", look: "plastic" });

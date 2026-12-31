@@ -379,7 +379,7 @@ export default function ArenaPage() {
             {in3D && <PauseButton />}
           </div>
         )}
-        {in3D && <FigureCredits />}
+        {in3D && <FigureCredits scenery />}
       </aside>
     </main>
   );

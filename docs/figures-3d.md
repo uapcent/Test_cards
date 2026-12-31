@@ -606,6 +606,28 @@ Then name it as the `canister` of a pack in `data/cards.yaml`. `src/lib/three/ca
 Two of their parts are ours, in `scripts/figures3d-parts/`: `3941bat.dat`, the round brick with the bat on it, and `3835mast.dat`, LDraw's
 axe with a shorter handle, which is the mast of the ship in the bottle. The ship is at 58% of its size, or it would not fit in there.
 
+## Scenery of the arena
+
+What stands on the [3D board of the arena](arena-3d-proposal.md) is a model of real parts too: `npm run scenery -- <file>.io` makes it, in
+`assets/figures_3d/scenery/`, and keeps its list of parts in `scripts/scenery-builds/`. Without a file it builds all of those again.
+Those there now were drafted as lists, without Stud.io. To correct one, open its `.ldr` in Stud.io and give the file back.
+
+- **It fits on 6 by 6 studs,** with its front to the front. Leave a stud free around a house: the signs lie there.
+- **Each layer is a submodel,** which starts at its own floor. The board puts them on top of each other and takes them off as they break.
+  Their names are in letters and hyphens, and a brick in none of them is refused.
+
+| Model | Its submodels | Height of each |
+| --- | --- | --- |
+| `house`, `adobe`, `cabin`, `shrine`: the houses on grass, sand, snow and stone | `ground`, `storey` for every health above the first, `roof`, and `roof-gold` for the one to protect | 4 plates |
+| `mountain`, and `mesa` on sand | `foot`, `peak` until the first hit | 3 plates |
+| `camp` | `foot`, `middle`, `top`: one for each health | 3 plates |
+| `trees`, `rock`, `golden-weapon` | `whole` | |
+
+`src/pages/arena/three/models.js` draws them, and which stands where is `modelsOf` in `scenery.js`. Until a model has loaded, bricks drawn in
+code stand in for it. A build leaves them out, like the arena.
+
+Where the network needs a proxy, Node asks for the parts through it only with `NODE_USE_ENV_PROXY=1`.
+
 ## What is not right yet
 
 [figures-3d-gaps.md](figures-3d-gaps.md) lists every figure that lacks a piece, has another one

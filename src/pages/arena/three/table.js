@@ -12,8 +12,9 @@ import { attacksOf, cheerOf, guardOf, hitOf, landingOf } from "../../../lib/thre
 import { CAMERA } from "./camera.js";
 import { hear } from "../sounds.js";
 import { createEffects } from "./effects.js";
+import { createModels } from "./models.js";
 import { POURS, STRIKES, WEB, farOf, flightOf, leavesAt, rushOf } from "./looks.js";
-import { BURSTS, DEBRIS, WIDE, flamesOf, footing, groundOf, isThing, lookOf as groundLook, middleOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "./scenery.js";
+import { BURSTS, DEBRIS, WIDE, flamesOf, footing, groundOf, houseHigh, isThing, lookOf as groundLook, middleOf, modelsOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "./scenery.js";
 
 const TURNS = { up: Math.PI, down: 0, left: -Math.PI / 2, right: Math.PI / 2 };
 // nobody is wider than their square: Hulk is a big figure, half as wide again
@@ -39,6 +40,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
   const stage = createStage(canvas, { ...CAMERA, shadow: 18, floor: false, zoom: true, calm });
   const box = createBrickBox();
   const effects = createEffects(stage, box);
+  const models = createModels(stage.scene, () => shown && showThings(shown));
   const parts = {};
   // whoever is here, by id: { kind, actor, high, state, square, attacks, gone }
   const cast = new Map();
@@ -261,6 +263,14 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
     stage.wake();
   }
 
+  // ---------- what stands on it ----------
+
+  function showThings(state) {
+    const pieces = modelsOf(state).filter(({ model }) => models.has(model));
+    if (models.show(pieces)) stage.wake();
+    build("things", thingsOf(state, new Set(pieces.map(({ square }) => square))));
+  }
+
   // ---------- all of it ----------
 
   // Shows a state: whoever is new comes, whoever is gone falls apart, and the rest are where it says. With a `beat` what
@@ -278,7 +288,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       build("plain", plainOf(state));
     }
     build("ground", groundOf(state));
-    build("things", thingsOf(state));
+    showThings(state);
     build("signs", signsOf(state, signs));
 
     const travels = new Set(beat?.events.filter(({ type, unit, to }) => TRAVELS.has(type) && (type !== "planned" || beat.paths[unit.id]?.length > 1) && to !== undefined).map(({ unit }) => unit.id));
@@ -368,7 +378,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       if (hit && hit.distanceTo(ray.ray.origin) < closest) [best, closest] = [square, hit.distanceTo(ray.ray.origin)];
     };
     for (const { square, high } of cast.values()) tries(square, 0.65, high);
-    for (const { square, health } of shown.buildings) tries(square, 1, health * 4 * PLATE);
+    for (const each of shown.buildings) tries(each.square, 1, houseHigh(each));
     for (const { square, health } of shown.mountains) tries(square, 0.9, health > 1 ? 1.4 : 0.8);
     if (best !== null) return best;
     return ray.ray.intersectPlane(ground, point) ? squareUnder(point.x, point.z) : null;
@@ -417,6 +427,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
       cast.clear();
       for (const { group } of Object.values(parts)) box.clear(group);
       effects.dispose();
+      models.dispose();
       clearPlastic.dispose();
       box.dispose();
       stage.dispose();

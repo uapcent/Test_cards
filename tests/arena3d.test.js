@@ -7,9 +7,10 @@ import * as THREE from "three";
 import { attack, begin, canRepair, createBattle, endTurn, move, movesOf, repair, targetsOf } from "../src/game/tactics/rules.js";
 import { beatsOf, replay } from "../src/game/tactics/replay.js";
 import { CAMERA, NARROWEST } from "../src/pages/arena/three/camera.js";
-import { PLAIN, WIDE, groundOf, isThing, middleOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "../src/pages/arena/three/scenery.js";
+import { PLAIN, WIDE, groundOf, houseHigh, isThing, middleOf, modelsOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "../src/pages/arena/three/scenery.js";
 import { STRIKES, flightOf, leavesAt, rushOf, timing } from "../src/pages/arena/three/looks.js";
 import { heardOf, isSound } from "../src/pages/arena/sounds.js";
+import { layersOf } from "../scripts/lib/studio.js";
 import { MOVES } from "../src/lib/three/poses.js";
 import { along, turnTowards } from "../src/lib/three/walk.js";
 
@@ -200,4 +201,47 @@ test("whatever happens in a battle is heard as a sound that there is", () => {
   });
   for (const name of ["hit", "breaks", "swing", "step"]) assert.ok(heard.has(name), name);
   if (process.env.SAY) console.log([...heard].join(" "));
+});
+
+test("whatever stands on the board has a model with the layers it needs, as high as the board thinks", () => {
+  const folder = path.join(root, "assets/figures_3d/scenery");
+  const index = JSON.parse(fs.readFileSync(path.join(folder, "index.json"), "utf8"));
+  const lists = fs.readdirSync(path.join(root, "scripts/scenery-builds")).map(file => path.basename(file, ".ldr"));
+  assert.deepEqual(Object.keys(index).sort(), lists.sort(), "npm run scenery");
+  const layers = new Map(
+    lists.map(name => {
+      assert.deepEqual(index[name].notes, [], `${name}: LDraw has all of its parts`);
+      const file = fs.readFileSync(path.join(folder, `${name}.glb`));
+      const { nodes } = JSON.parse(file.toString("utf8", 20, 20 + file.readUInt32LE(12)));
+      assert.deepEqual(nodes[0].children.map(at => nodes[at].name), layersOf(fs.readFileSync(path.join(root, `scripts/scenery-builds/${name}.ldr`), "utf8")).map(({ side }) => side), name);
+      return [name, nodes[0].children.map(at => nodes[at].name)];
+    })
+  );
+  const used = new Set();
+  playAll(2, ({ state }) => {
+    for (const { model, layer, square, up } of modelsOf(state)) {
+      assert.ok(layers.get(model)?.includes(layer), `${model} ${layer}`);
+      assert.ok(square >= 0 && square < 64 && up >= 0);
+      used.add(model);
+    }
+    const built = new Set(modelsOf(state).map(({ square }) => square));
+    for (const each of state.buildings) assert.ok(built.has(each.square) && houseHigh(each) < 4);
+    // with all of the models there, only what lies about is left to draw
+    assert.ok(thingsOf(state, built).length <= thingsOf(state).length);
+  });
+  // the Dwarf Cleric leaves one where he hits nobody, which chance may not bring
+  const empty = begin(createBattle(config, 1, { map: "village" })).state;
+  const [rock] = modelsOf({ ...empty, buildings: [], mountains: [], ground: {}, units: [{ kind: "rock", squares: [9], health: 1 }] });
+  assert.ok(layers.get(rock.model).includes(rock.layer));
+  used.add(rock.model);
+  assert.deepEqual(lists.filter(name => !used.has(name)), [], "never seen");
+});
+
+test("a list of scenery says what is wrong with it", () => {
+  const part = "1 16 0 0 0 1 0 0 0 1 0 0 0 1";
+  const list = (...main) => [`0 FILE hut.ldr`, ...main.map(name => `${part} ${name}`), "0 NOFILE", "0 FILE ground.ldr", `${part} 3003.dat`, "0 NOFILE", "0 FILE Roof 2.ldr", `${part} 3003.dat`, "0 NOFILE"].join("\n");
+  assert.equal(layersOf(list("ground.ldr"))[0].side, "ground");
+  assert.throws(() => layersOf(list("ground.ldr", "3005.dat")), /in no submodel/);
+  assert.throws(() => layersOf(list("ground.ldr", "ground.ldr")), /twice/);
+  assert.throws(() => layersOf(list("Roof 2.ldr")), /no name/);
 });
