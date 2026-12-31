@@ -144,6 +144,8 @@ Everyone else is a **guest star**: no faction, so no squad power, but a role, ab
 
 ## 3. The game: Tabletop
 
+It becomes the second mode of *Into the Brick*, in Godot: see [godot-migration.md](godot-migration.md).
+
 *A handful of toys on a small board, against an enemy that tells you what it will do.*
 
 ![Qui-Gon pushes an Uruk-hai along Zane's ice, through Rex's line of fire](prototypes/games/tabletop.webp)
