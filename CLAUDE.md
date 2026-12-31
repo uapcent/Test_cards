@@ -102,6 +102,7 @@ its cutout, never edited by hand itself.
 - [docs/open-items.md](docs/open-items.md) — known issues and what was planned next.
 - [docs/battle-game.md](docs/battle-game.md) — design for a turn-based battle game on top of the collection; not built yet.
 - [docs/game-proposals.md](docs/game-proposals.md) — the battle game now proposed: rarity set by hand per character, roles, factions, and the tactics game to build; not built yet.
+- [docs/godot-migration.md](docs/godot-migration.md) — the plan to move the battle prototype to Godot, as a project of its own; what was tried, and the phases.
 - [docs/game-roster.yaml](docs/game-roster.yaml) — the role and abilities of its 335 characters; a draft to correct by hand, read by nothing yet. Their rarity and looks are in `data/rarity.yaml`.
 
 ## History in one paragraph
