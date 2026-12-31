@@ -433,6 +433,9 @@ test("Spider-Man pulls who can be pulled to him, and himself to what cannot", ()
   assert.throws(() => hit(state, spider, "up"), "it is right beside him");
   const near = scene([[SPIDERMAN, "A1"], [SKELETON, "D1"]]);
   assert.deepEqual(targetsOf(near.state, near.ids[0]).map(({ way }) => way), ["right"], "there has to be something");
+  unitOf(state, skeleton).plan = { way: "up", far: 1, order: 1 };
+  const webbed = hit(state, spider, "right").state;
+  assert.deepEqual([unitOf(webbed, skeleton).plan, unitOf(webbed, spider).shield], [null, true], "who he pulls cannot attack, and he has a shield");
 });
 
 test("The Flash leaps over a square, which takes 1 and is left in smoke, and that cancels an attack", () => {
@@ -445,7 +448,11 @@ test("The Flash leaps over a square, which takes 1 and is left in smoke, and tha
   assert.equal(unitOf(after, skeleton).plan, null);
   assert.ok(types(events).includes("cancelled"));
   assert.throws(() => hit(state, flash, "down", 2), "somebody is where it would land");
-  assert.throws(() => hit(state, flash, "right", 3));
+  assert.throws(() => hit(state, flash, "right", 5), "too far");
+  const { state: row, ids: [runs, ...under] } = scene([[FLASH, "A4"], [SKELETON, "B4"], [SKELETON, "C4"], [KRAZI, "D4"]]);
+  const passed = hit(row, runs, "right", 4).state;
+  assert.deepEqual([where(passed, runs), ...under.map(id => unitOf(passed, id).health)], ["E4", 2, 2, 2], "all he passes");
+  assert.deepEqual([...passed.smoke].sort((a, b) => a - b), ["B4", "C4", "D4"].map(on));
 });
 
 test("Kai sets on fire and pushes, and hurts only who was burning", () => {
@@ -486,7 +493,10 @@ test("Nya shoots both ways", () => {
 test("Sensei Wu throws to his other side, where there has to be room", () => {
   const { state, ids: [wu, skeleton] } = scene([[WU, "D4"], [SKELETON, "E4"]], { buildings: ["D5"] });
   const after = hit(state, wu, "right").state;
-  assert.deepEqual([where(after, skeleton), unitOf(after, skeleton).health], ["C4", 2]);
+  assert.deepEqual([where(after, skeleton), unitOf(after, skeleton).health], ["B4", 1], "thrown to C4, and pushed on from there");
+  assert.equal(after.city, state.city, "a building beside him is not pushed");
+  const { state: ring, ids: [master, , other] } = scene([[WU, "D4"], [SKELETON, "E4"], [SKELETON, "D3"]]);
+  assert.equal(where(hit(ring, master, "right").state, other), "D2", "and whoever else is beside him");
   state.ground[on("C4")] = "water";
   assert.equal(unitOf(hit(state, wu, "right").state, skeleton), undefined, "into the water");
   state.mountains = [{ square: on("C4"), health: 2 }];
@@ -680,8 +690,8 @@ test("Doctor Strange changes places, only where he can stand, and has a new shie
 test("Iron Man's beam goes through everybody up to a building, and he gets up once a battle", () => {
   const { state, ids: [iron, first, second, behind] } = scene([["sh0565", "A4"], [SKELETON, "C4"], [SKELETON, "E4"], [SKELETON, "G4"]], { rules: true, buildings: ["F4"] });
   const after = hit(state, iron, "right").state;
-  assert.deepEqual([first, second, behind].map(id => unitOf(after, id).health), [2, 2, 3]);
-  assert.equal(after.city, state.city - 1);
+  assert.deepEqual([first, second, behind].map(id => unitOf(after, id).health), [1, 1, 3]);
+  assert.equal(after.city, state.city, "which takes nothing");
   const { state: beaten, ids: [hulk, falls] } = scene([[HULK, "C4"], ["sh0565", "D4"]], { rules: true });
   const once = hit(beaten, hulk, "right");
   assert.deepEqual([unitOf(once.state, falls).health, unitOf(once.state, falls).down, once.state.tally.down], [1, false, 0]);

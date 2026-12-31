@@ -42,7 +42,7 @@ npm run full-arts           # assets/full_arts/*.png -> trimmed WebP; originals 
 npm run set-images          # BrickLink set pictures -> assets/set_images/, skips existing; -- --limit 3
 npm run card-stats          # fetches BrickLink lots/sets/year into data/card-stats.yaml (slow, resumable)
 npm run battle-sim          # plays the battle prototype's fights many times, prints win rates
-npm run tactics-sim         # plays whole runs of the tactics game by itself, prints win rates, where they are lost and how long the collection takes (about a minute)
+npm run tactics-sim         # plays whole runs of the tactics game by itself, prints win rates, where they are lost and how long the collection takes (about a minute); -- figures measures each figure instead
 npm test                    # the checks in tests/
 npm run lint                # finds likely mistakes in the code; this and the tests have to pass before anything is published
 npm run held-items          # builds what the 3D figures hold into assets/figures_3d/items/; who holds what is data/held-items.yaml; also draws their icons, -- --icons only those

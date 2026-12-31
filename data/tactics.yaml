@@ -38,15 +38,17 @@ switches:
 #                      line through everybody, up to a building or mountain) or all (no aim: it is for who is around)
 #            needs     someone (to hit), throw (someone, and a free square behind the owner), hook (something that is not
 #                      right beside it) or room (its owner could stand there); without that it cannot be aimed there
-#            effects   in order, a list of { do, to, amount, only, unless }
+#            effects   in order, a list of { do, to, amount, only, unless, spares }
 #              do      damage (with its amount), push, pull (a push towards the owner), fire, smoke, acid, freeze, shield, flip
 #                      (turns an enemy's attack around), throw (to behind the owner), hook (pulls it, or the owner to it),
-#                      swap (the two change places) or rock (leaves one)
+#                      swap (the two change places), tie (an enemy does not attack this turn) or rock (leaves one)
 #              to      target (if nothing is said), behind (the one after it), sides (the two beside it), around (its four,
-#                      outwards), self, back (behind the owner), under (what a leap goes over), along (what a beam goes through), chain (all who touch one
-#                      another) or opposite (a line the other way)
+#                      outwards), self, back (behind the owner), ring (the owner's own four, outwards), under (what a leap goes
+#                      over), along (what a beam goes through), chain (all who touch one another) or opposite (a line the other
+#                      way)
 #              only    empty or burning: just when nobody and nothing is there, or whoever is there was on fire
 #              unless  empty
+#              spares  buildings: they take nothing from it
 #            holds     with the option holds, a figure it aims at cannot move until one of the two is moved or it is gone;
 #                      true, or `around` for all beside it
 #            locks     true: with the option lock, once a figure hurts it the attack is for that figure, wherever it goes
@@ -98,16 +100,16 @@ pieces:
     name: Spider-Man
     health: 3
     move: 3
-    attack: { name: Grappling Hook, about: "Pulls the first unit in a line to him, or himself to a wall", shape: line, needs: hook, effects: [{ do: hook }] }
+    attack: { name: Grappling Hook, about: "Gives him a shield, and pulls the first unit in a line to him, which takes 1 damage and cannot attack this turn, or himself to a wall", shape: line, needs: hook, effects: [{ do: shield, to: self }, { do: tie }, { do: damage, amount: 1, spares: buildings }, { do: hook }] }
     rule: { does: through, about: Moves through enemies }
-    better: { about: "Gives him a shield, and pulls the first unit in a line to him, or himself to a wall", effects: [{ do: shield, to: self }, { do: hook }] }
+    better: { about: "Gives him a shield, and pulls the first unit in a line to him, which takes 2 damage and cannot attack this turn, or himself to a wall", effects: [{ do: shield, to: self }, { do: tie }, { do: damage, amount: 2, spares: buildings }, { do: hook }] }
   sh0087:
     name: The Flash
     health: 2
     move: 4
-    attack: { name: Aerial Bombs, about: "Leaps two squares; what is under him takes 1 damage and is left in smoke", shape: leap, min: 2, max: 2, effects: [{ do: damage, amount: 1, to: under }, { do: smoke, to: under }] }
+    attack: { name: Aerial Bombs, about: "Leaps two to four squares; all that is under him takes 1 damage and is left in smoke", shape: leap, min: 2, max: 4, effects: [{ do: damage, amount: 1, to: under }, { do: smoke, to: under }] }
     rule: { does: again, about: Moves again after acting }
-    better: { about: "Leaps two squares; what is under him takes 2 damage and is left in smoke", effects: [{ do: damage, amount: 2, to: under }, { do: smoke, to: under }] }
+    better: { about: "Leaps two to four squares; all that is under him takes 2 damage and is left in smoke", effects: [{ do: damage, amount: 2, to: under }, { do: smoke, to: under }] }
   njo0009:
     name: Kai
     health: 3
@@ -133,9 +135,9 @@ pieces:
     name: Sensei Wu
     health: 3
     move: 4
-    attack: { name: Vice Fist, about: "Throws whoever is beside him to his other side, with 1 damage", shape: adjacent, needs: throw, effects: [{ do: throw }, { do: damage, amount: 1, to: back }] }
+    attack: { name: Vice Fist, about: "Throws whoever is beside him to his other side, with 2 damage, and then pushes away the four around him", shape: adjacent, needs: throw, effects: [{ do: throw }, { do: damage, amount: 2, to: back }, { do: push, to: ring }] }
     rule: { does: nurse, about: Those beside him after he moves get 1 health back }
-    better: { about: "Throws whoever is beside him to his other side, with 2 damage", effects: [{ do: throw }, { do: damage, amount: 2, to: back }] }
+    better: { about: "Throws whoever is beside him to his other side, with 3 damage, and then pushes away the four around him", effects: [{ do: throw }, { do: damage, amount: 3, to: back }, { do: push, to: ring }] }
   idea180:
     name: Dwarf Cleric
     health: 2
@@ -221,9 +223,9 @@ pieces:
     name: Iron Man
     health: 2
     move: 3
-    attack: { name: Burst Beam, about: "1 damage to everything along a line, up to the first building or mountain", shape: beam, effects: [{ do: damage, amount: 1, to: along }] }
+    attack: { name: Burst Beam, about: "2 damage to everybody along a line, up to the first building or mountain; buildings take nothing", shape: beam, effects: [{ do: damage, amount: 2, to: along, spares: buildings }] }
     rule: { does: rises, about: "Once a battle, gets up at once with 1 health when he is knocked out" }
-    better: { about: "2 damage to everything along a line, up to the first building or mountain", effects: [{ do: damage, amount: 2, to: along }] }
+    better: { about: "3 damage to everybody along a line, up to the first building or mountain; buildings take nothing", effects: [{ do: damage, amount: 3, to: along, spares: buildings }] }
   # ---------- the enemies ----------
   gen047:
     name: Skeleton

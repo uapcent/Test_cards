@@ -1,5 +1,5 @@
-import { OPPOSITE, aimsOf, enemiesOf, figuresOf, flies, hasRule, holdersOf, inWater, isAble, isChasm, landing, pick, placesOf, reach, solidOn, squareAt, step, unitOn, who } from "./board.js";
-import { acidify, auraOf, bumpOf, bury, freeze, heal, hurt, hurtUnit, ignite, place as putOn, push, settle, shield, smoke, standing } from "./effects.js";
+import { OPPOSITE, aimsOf, buildingOn, enemiesOf, figuresOf, flies, hasRule, holdersOf, inWater, isAble, isChasm, landing, pick, placesOf, reach, solidOn, squareAt, step, unitOn, who } from "./board.js";
+import { acidify, auraOf, bumpOf, bury, cancel, freeze, heal, hurt, hurtUnit, ignite, place as putOn, push, settle, shield, smoke, standing } from "./effects.js";
 import { planEnemies } from "./enemies.js";
 import { setGoals } from "./goals.js";
 import { markHazard, strikeHazard } from "./hazards.js";
@@ -215,6 +215,11 @@ const DO = {
   acid: (state, { square }, effect, { events }) => acidify(state, square, events),
   freeze: (state, { square }, effect, { events }) => freeze(state, square, events),
   shield: (state, { square }, effect, { events }) => shield(state, square, events),
+  // whatever it was about to do
+  tie(state, { square }, effect, { events }) {
+    const target = unitOn(state, square);
+    if (target && !target.dead) cancel(state, target, events);
+  },
   // only what it was about to do; one that is locked on does not aim any way
   flip(state, { square }, effect, { events }) {
     const target = unitOn(state, square);
@@ -286,7 +291,10 @@ function strike(state, unit, aim, events) {
     if (effect.only === "burning" && !burning) continue;
     const does = DO[effect.do];
     if (!does) throw new Error(`No such effect: ${effect.do}`);
-    for (const spot of places) does(state, spot, effect, { unit, events, extra: effect.do === "damage" ? extra : 0 });
+    for (const spot of places) {
+      if (effect.spares === "buildings" && buildingOn(state, spot.square)) continue;
+      does(state, spot, effect, { unit, events, extra: effect.do === "damage" ? extra : 0 });
+    }
   }
   bury(state, events, unit);
 }

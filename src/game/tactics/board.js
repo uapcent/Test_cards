@@ -173,6 +173,7 @@ export function placesOf(state, unit, effect, square, way) {
     back: () => around(own, [OPPOSITE[way]]),
     sides: () => around(square, WAYS.filter(out => (WAY[out][0] === 0) !== (WAY[way][0] === 0))),
     around: () => around(square, WAYS),
+    ring: () => around(own, WAYS),
     self: () => [{ square: own, way }],
     // what a leap went over
     under: () => ahead(unit, way).slice(0, ahead(unit, way).indexOf(square)).map(under => ({ square: under, way })),

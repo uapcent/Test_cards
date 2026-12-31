@@ -174,7 +174,8 @@ are built. Still open:
 - **Play it.** Nobody has yet: which switches stay, whether the 3D board reads as quickly as the flat one, and whether a run is fun.
 - **Two bonuses are hardly ever met** by the player that plays by itself: stopping 3 arrivals (6%) and destroying 7 enemies (15 to 30%).
   If that is so for people too, ask for 2 and 5.
-- **Legendaries may be too weak:** the player that plays by itself wins 16% of its runs with only them, and 64% with only Rares.
+- **Rares may be too strong:** the player that plays by itself wins 64% of its runs with only them, and about 33% with only
+  Legendaries or with the first twelve.
 - **Next:** more figures, a few at a time, and a second weapon. Packs once there are around 50.
 
 ## Figures that stretch

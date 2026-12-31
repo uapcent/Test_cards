@@ -138,12 +138,12 @@ the team. Healers also save rules, by getting wrecks up before the battle ends.
 | Legolas (`dim008`) | 2 / 3 | Artemis Artillery, as arrows: lobbed, 1, pushes the four around | Shoots twice if he stays put (Silica) |
 | Thor (`sh0734`) | 3 / 3 | Electric Whip, as lightning: 2 to the target and all touching it | Flies (Prospero) |
 | Obi-Wan (`sw1255`) | 3 / 4 | Spartan Shield, as his saber: adjacent, 2, turns the target's attack around | Repairing also pushes those around (Harold Schmidt) |
-| Spider-Man (`sh0038`) | 3 / 3 | Grappling Hook, as web: pulls a unit to him, or him to something solid | Moves through enemies (Henry Kwan) |
-| The Flash (`sh0087`) | 2 / 4 | Aerial Bombs, as a dash: leaps over a unit, 1 damage, leaves smoke | Moves again after attacking (Archimedes) |
+| Spider-Man (`sh0038`) | 3 / 3 | Grappling Hook, as web: pulls a unit to him, or him to something solid. Ours: 1 damage, the unit cannot attack that turn, and he gets a shield | Moves through enemies (Henry Kwan) |
+| The Flash (`sh0087`) | 2 / 4 | Aerial Bombs, as a dash: leaps over units, 1 damage, leaves smoke. Ours: up to four squares, not two | Moves again after attacking (Archimedes) |
 | Kai (`njo0009`) | 3 / 3 | Flamethrower: sets on fire and pushes | Steps one tile after attacking (Chen Rong) |
 | Zane (`njo0018`) | 2 / 3 | Cryo-Launcher: freezes the target, and himself | Cannot be held, and can act in smoke (Camila Vera) |
 | Nya (`njo0012`) | 3 / 3 | Janus Cannon, as water jets: both ways along a line, 1, push | Hits harder after a kill (Morgan Lejeune) |
-| Sensei Wu (`njo0996`) | 3 / 4 | Vice Fist, as his staff: throws the target to his other side, 1 | Repairs those beside him after moving (Rosie Rivets) |
+| Sensei Wu (`njo0996`) | 3 / 4 | Vice Fist, as his staff: throws the target to his other side. Ours: 2 damage, not 1, and then pushes the four around him | Repairs those beside him after moving (Rosie Rivets) |
 | Dwarf Cleric (`idea180`) | 2 / 4 | Rock Accelerator: lobbed, 2, pushes the sides; on an empty tile leaves a rock | Kills heal the team (Viscera Nanobots, a squad passive) |
 
 - Health, move and weapon come from the same mech. The name in brackets is where the rule comes from.
@@ -235,16 +235,22 @@ in `data/tactics.yaml`, and the page in `src/pages/arena/collection/`. It is kep
 | Poison Ivy | Rare | Acid and a push along a line | 1 health back each turn |
 | Scarlet Witch | Epic | Pulls from afar | Enemies take 1 more from being pushed into things |
 | Doctor Strange | Epic | Changes places with whoever is one or two squares away | A new shield each turn |
-| Iron Man | Legendary | 1 damage to everybody along a line | Gets up once a battle |
+| Iron Man | Legendary | 2 damage to everybody along a line, but none to buildings | Gets up once a battle |
 
 The weapons are named after those of Into the Breach that they copy. Unlike those of the first twelve, their numbers are from
 memory and not checked against the game.
 
 **What `npm run tactics-sim` says of it,** with 25 runs each:
 
-- **The test above is met.** A team of only Rares wins 64% of its runs, the first twelve 28% and only Legendaries 16%. So rarity is
-  not power, but the other way round: the Legendaries may be too weak, at least for a player that thinks one turn ahead.
-- **It takes** 1.3 runs to unlock somebody, 4.5 for half of them and 10 for all, at that player's pace.
+- **The test above is met.** A team of only Rares wins 64% of its runs. Rarity is not power: over 160 runs each, the first twelve
+  win 32% and only Legendaries 33%.
+- **It takes** about 1 run to unlock somebody, 4 for half of them and 8 for all, at that player's pace.
+
+**Four Legendaries were made stronger** (31 December 2026), since teams of only them won 15%. `npm run tactics-sim -- figures`,
+where everybody fights the same battles beside the same others, showed that it was not all of them: Iron Man, Sensei Wu, The Flash
+and Spider-Man came last or nearly so, while Zane, Hulk, Captain America and Obi-Wan did as well as anybody. Each of the four got
+something nobody else can do, and no damage above the 2 that others have. With 32 battles for each figure, what that command
+says is rough: a number after it, as in `-- figures 3`, plays more.
 
 **Left out:** packs, until there are around 50 figures.
 

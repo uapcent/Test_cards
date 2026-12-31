@@ -14,8 +14,8 @@ export function letGo(state, unit, events) {
   for (const other of held) if (holdersOf(state, other).length === 0) events.push({ type: "freed", unit: who(other) });
 }
 
-// Smoke, ice and water do away with what it was about to do, even if it gets out of them before its turn
-function cancel(state, unit, events) {
+// Smoke, ice, water and webs do away with what it was about to do, even if it gets out of them before its turn
+export function cancel(state, unit, events) {
   if (unit.side !== "enemy") return;
   letGo(state, unit, events);
   if (!unit.plan) return;
