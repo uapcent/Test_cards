@@ -9,7 +9,8 @@ import { markHazard, strikeHazard } from "./hazards.js";
 //
 // A state is plain data:
 //   options    what can be changed about the rules, from data/tactics.yaml
-//   setup      the pieces, the enemies there can be and the map, from the same file
+//   setup      the pieces, the enemies there can be and the map, from the same file; and in a run the roster (see run.js), which
+//              says by kind what your figures have become: { plain (its rule is lost), better (its weapon is), health, move }
 //   seed, rng  the seed it began with, and how far along it is
 //   placing    true until begin(): your figures can still be put on other squares of `zone`, or changed for others
 //   turn, city, result    result is null, "won" or "lost"
@@ -20,7 +21,7 @@ import { markHazard, strikeHazard } from "./hazards.js";
 //   buildings, mountains    { square, health, shield, frozen }; of a mountain, how many more hits it stands
 //   goals, tally, asset, pod, podTaken, podLost    see goals.js
 //   units      { id, kind, name, side, health, most, move, attack, squares, rule (with the option rules), flies, leaps, fixed
-//              (cannot be pushed), aura (what it does for the other enemies), fire, acid, frozen, shield, boosted, and:
+//              (cannot be pushed), kills, aura (what it does for the other enemies), fire, acid, frozen, shield, boosted, and:
 //                for a figure, walked { from, to } once it has moved, once (acted and can do it again), acted, bonus (how far
 //                it can still go after acting), down (knocked out; with no squares if it fell);
 //                for an enemy, plan { way, far, order, at (the id of the figure it is locked on to) }, lock (the same id,
@@ -50,10 +51,12 @@ export function addUnit(state, name, side, square) {
   if (!piece) throw new Error(`No such piece: ${name}`);
   const strong = name !== kind ? piece.strong : null;
   if (name !== kind && !strong) throw new Error(`No stronger one of: ${kind}`);
-  const rule = (state.options.rules && piece.rule) || null;
+  const mine = (side === "figure" && state.setup.roster?.[kind]) || {};
+  const rule = (state.options.rules && !mine.plain && piece.rule) || null;
   if (rule && !RULES.includes(rule.does)) throw new Error(`No such rule: ${rule.does}`);
-  const attack = piece.attack && strong ? { ...piece.attack, effects: piece.attack.effects.map(effect => (effect.do === "damage" ? { ...effect, amount: strong.damage } : effect)) } : piece.attack ?? null;
-  const health = strong?.health ?? piece.health;
+  const weapon = mine.better && piece.better ? { ...piece.attack, ...piece.better } : piece.attack ?? null;
+  const attack = weapon && strong ? { ...weapon, effects: weapon.effects.map(effect => (effect.do === "damage" ? { ...effect, amount: strong.damage } : effect)) } : weapon;
+  const health = (strong?.health ?? piece.health) + (mine.health ?? 0);
   const unit = {
     id: `unit-${state.nextId++}`,
     kind,
@@ -62,7 +65,7 @@ export function addUnit(state, name, side, square) {
     strong: !!strong,
     health,
     most: health,
-    move: piece.move ?? 0,
+    move: (piece.move ?? 0) + (mine.move ?? 0),
     attack,
     squares: [square],
     rule,
@@ -70,6 +73,7 @@ export function addUnit(state, name, side, square) {
     leaps: !!piece.leaps,
     fixed: !!piece.fixed,
     boss: !!piece.boss, // too big to drown
+    kills: 0,
     aura: piece.auras ? pick(state, piece.auras) : null,
     fire: false,
     acid: false,
@@ -111,23 +115,30 @@ function readMap(lines) {
   return found;
 }
 
-// config is data/tactics.yaml; options go over those of the map, and those over the ones in it. The enemies are there but do
-// nothing until begin().
-export function createBattle(config, seed, options = {}) {
-  const name = options.map ?? config.options.map;
-  const about = config.maps[name];
-  if (!about) throw new Error(`No such map: ${name}`);
-  const map = readMap(about.lines);
-  const all = { ...config.options, ...about.options, ...options };
-  const [first, also] = [all.enemies, all.also].map(group => {
+// What a battle needs of the file and never changes: worked out from its options, so that a saved one does without it
+function setupOf(config, options) {
+  const map = config.maps[options.map];
+  if (!map) throw new Error(`No such map: ${options.map}`);
+  const [first, also] = [options.enemies, options.also].map(group => {
     if (group && !config.enemies[group]) throw new Error(`No such enemies: ${group}`);
     return config.enemies[group] ?? { start: [], more: [] };
   });
   // those who join take the place of the last ones, so that there are as many
   const enemies = { start: [...first.start.slice(0, Math.max(0, first.start.length - also.start.length)), ...also.start], more: [...first.more, ...also.more] };
+  return { pieces: config.pieces, enemies, map, roster: options.roster ?? null };
+}
+
+// config is data/tactics.yaml; options go over those of the map, and those over the ones in it. The enemies are there but do
+// nothing until begin(). Besides those of the file, options can have the `team` (three kinds) and a `roster`.
+export function createBattle(config, seed, options = {}) {
+  const name = options.map ?? config.options.map;
+  const all = { ...config.options, ...config.maps[name]?.options, ...options, map: name };
+  const setup = setupOf(config, all);
+  const { map: about, enemies } = setup;
+  const map = readMap(about.lines);
   const state = {
     options: all,
-    setup: { pieces: config.pieces, enemies, map: about },
+    setup,
     seed,
     rng: seed,
     nextId: 1,
@@ -172,6 +183,15 @@ export function createBattle(config, seed, options = {}) {
   }
   setGoals(state, about.goals ?? []);
   return state;
+}
+
+// A battle as it can be written down: how it was when this turn began, without what is in the file and what could be taken
+// back. One that is over, and cannot be taken back, stays over.
+export const saved = state => ({ ...(state.result && !state.before ? state : state.turnStart ?? state), setup: null, turnStart: null, before: null, last: null });
+
+export function restored(config, battle) {
+  const state = { ...battle, setup: setupOf(config, battle.options) };
+  return state.placing ? state : { ...state, turnStart: copy(state) };
 }
 
 // ---------- an attack ----------
@@ -269,7 +289,7 @@ export function place(state, id, square) {
 // Another figure in the place of that one
 export function swap(state, id, kind) {
   const unit = unitOf(state, id);
-  if (!state.placing || unit?.side !== "figure" || figuresOf(state).some(other => other.kind === kind)) refuse("swap");
+  if (!state.placing || unit?.side !== "figure" || (state.setup.roster && !state.setup.roster[kind]) || figuresOf(state).some(other => other.kind === kind)) refuse("swap");
   const next = copy(state);
   const at = next.units.findIndex(other => other.id === id);
   next.units[at] = addUnit(next, kind, "figure", unit.squares[0]);

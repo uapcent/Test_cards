@@ -10,6 +10,7 @@ import {
   addUnit, attack, begin, canRepair, canUndo, canUndoTurn, createBattle, endTurn, move, movesOf, place, preview, repair, startsOf, swap, targetsOf, undo,
   undoTurn, unitOf
 } from "../src/game/tactics/rules.js";
+import { playBattle as playOne } from "../scripts/lib/tacticsPlayer.js";
 
 const config = load(fs.readFileSync(path.join(import.meta.dirname, "../data/tactics.yaml"), "utf8"));
 const [HULK, CAPTAIN, LEGOLAS] = ["sh0013", "sh0177", "dim008"];
@@ -1042,47 +1043,9 @@ test("the city falls when its health is gone, at once, and nothing more can be d
   assert.ok(!canUndoTurn(lost));
 });
 
-// Someone to play whole battles: every figure tries every place and every attack from it, and takes the one that leaves
-// the enemies least to do. With `idle` it only ends its turns.
-function playBattle(seed, { idle, core = true, ...others } = {}) {
-  const options = core ? { ...CORE, ...others } : others;
-  const first = begin(createBattle(config, seed, options));
-  let { state } = first;
-  const all = [...first.events];
-  const threat = now => {
-    const hits = enemiesOf(now).filter(({ plan }) => plan).flatMap(enemy => damageOf(now, enemy, enemy.plan));
-    const planned = hits.reduce((sum, { square, amount }) => {
-      const building = now.buildings.find(other => other.square === square);
-      const target = unitOn(now, square);
-      return sum + (building ? 3 * Math.min(amount, building.health) : target?.side === "figure" ? Math.min(amount, target.health) : 0);
-    }, 0);
-    return planned - now.city * 3 + enemiesOf(now).reduce((sum, { health }) => sum + health, 0) * 0.3;
-  };
-  const did = ({ state: next, events }) => {
-    all.push(...events);
-    state = next;
-    checkBoard(state);
-  };
-  while (!state.result) {
-    // twice each, for those who can act twice
-    for (const { id } of idle ? [] : state.units.filter(({ side }) => side === "figure").flatMap(unit => [unit, unit])) {
-      if (state.result) break;
-      let best = { worth: threat(state) };
-      for (const to of [null, ...movesOf(state, id)]) {
-        const there = to === null ? state : move(state, id, to).state;
-        for (const aim of targetsOf(there, id)) {
-          const worth = threat(preview(there, id, aim).state);
-          if (worth < best.worth) best = { worth, to, aim };
-        }
-      }
-      if (!best.aim) continue;
-      if (best.to !== null) did(move(state, id, best.to));
-      did(attack(state, id, best.aim));
-    }
-    if (!state.result) did(endTurn(state));
-  }
-  return { state, events: all };
-}
+// A whole battle, played by scripts/lib/tacticsPlayer.js
+const playBattle = (seed, { idle, core = true, ...others } = {}) =>
+  playOne(createBattle(config, seed, core ? { ...CORE, ...others } : others), { idle, onStep: checkBoard });
 
 // What has to be true at any moment
 function checkBoard(state) {

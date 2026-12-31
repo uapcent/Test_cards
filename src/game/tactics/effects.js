@@ -55,7 +55,9 @@ export function die(state, unit, events, by, type = "killed", how = null) {
   letGo(state, unit, events);
   if (unit.side !== "enemy") return;
   state.tally.kills += 1;
-  if (by?.side !== "figure" || by.down) return;
+  if (by?.side !== "figure") return;
+  by.kills += 1;
+  if (by.down) return;
   if (hasRule(by, "boost") && !by.boosted) {
     by.boosted = true;
     events.push({ type: "boosted", unit: who(by) });

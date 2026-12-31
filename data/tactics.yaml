@@ -51,6 +51,7 @@ switches:
 #            locks     true: with the option lock, once a figure hurts it the attack is for that figure, wherever it goes
 #   rule     does      armor, shield, twice, flies, shove, through, again, sidestep, free, boost, nurse or leech
 #            about     what it does, in words, for the page, as with an attack
+#   better             what its attack becomes when its weapon is improved in a run: its new `about` and `effects`
 #   flies, leaps (when it moves), fixed (cannot be pushed), boss (cannot drown)
 #   auras    it has one of these, by chance, for all the other enemies: health, heal, armor or explode
 #   strong   its stronger kind, written with a + in the lists of enemies: { health, damage }
@@ -62,72 +63,84 @@ pieces:
     move: 3
     attack: { name: Titan Fist, about: "2 damage and a push, right beside", shape: adjacent, effects: [{ do: damage, amount: 2 }, { do: push }] }
     rule: { does: armor, about: Attacks do 1 less damage to him }
+    better: { about: "3 damage and a push, right beside", effects: [{ do: damage, amount: 3 }, { do: push }] }
   sh0177:
     name: Captain America
     health: 3
     move: 3
     attack: { name: Taurus Cannon, about: "1 damage and a push, along a line", shape: line, effects: [{ do: damage, amount: 1 }, { do: push }] }
     rule: { does: shield, about: Starts with a shield that takes the first damage }
+    better: { about: "2 damage and a push, along a line", effects: [{ do: damage, amount: 2 }, { do: push }] }
   dim008:
     name: Legolas
     health: 2
     move: 3
     attack: { name: Artemis Artillery, about: "1 damage from afar, and pushes the four around", shape: lobbed, min: 2, effects: [{ do: damage, amount: 1 }, { do: push, to: around }] }
     rule: { does: twice, about: Acts twice if he does not move }
+    better: { about: "2 damage from afar, and pushes the four around", effects: [{ do: damage, amount: 2 }, { do: push, to: around }] }
   sh0734:
     name: Thor
     health: 3
     move: 3
     attack: { name: Electric Whip, about: "2 damage to one beside him and to all who touch it, friends too", shape: adjacent, needs: someone, effects: [{ do: damage, amount: 2, to: chain }] }
     rule: { does: flies, about: "Flies: over anything, and over water and holes he can stay" }
+    better: { about: "3 damage to one beside him and to all who touch it, friends too", effects: [{ do: damage, amount: 3, to: chain }] }
   sw1255:
     name: Obi-Wan
     health: 3
     move: 4
     attack: { name: Spartan Shield, about: "2 damage, and turns around where it was going to attack", shape: adjacent, effects: [{ do: damage, amount: 2 }, { do: flip }] }
     rule: { does: shove, about: Repairing also pushes the four around him }
+    better: { about: "3 damage, and turns around where it was going to attack", effects: [{ do: damage, amount: 3 }, { do: flip }] }
   sh0038:
     name: Spider-Man
     health: 3
     move: 3
     attack: { name: Grappling Hook, about: "Pulls the first unit in a line to him, or himself to a wall", shape: line, needs: hook, effects: [{ do: hook }] }
     rule: { does: through, about: Moves through enemies }
+    better: { about: "Gives him a shield, and pulls the first unit in a line to him, or himself to a wall", effects: [{ do: shield, to: self }, { do: hook }] }
   sh0087:
     name: The Flash
     health: 2
     move: 4
     attack: { name: Aerial Bombs, about: "Leaps two squares; what is under him takes 1 damage and is left in smoke", shape: leap, min: 2, max: 2, effects: [{ do: damage, amount: 1, to: under }, { do: smoke, to: under }] }
     rule: { does: again, about: Moves again after acting }
+    better: { about: "Leaps two squares; what is under him takes 2 damage and is left in smoke", effects: [{ do: damage, amount: 2, to: under }, { do: smoke, to: under }] }
   njo0009:
     name: Kai
     health: 3
     move: 3
     attack: { name: Flamethrower, about: "Sets on fire and pushes, right beside; 2 damage to who was burning", shape: adjacent, effects: [{ do: damage, amount: 2, only: burning }, { do: fire }, { do: push }] }
     rule: { does: sidestep, about: Moves one square after acting }
+    better: { about: "1 damage, sets on fire and pushes, right beside; 3 damage to who was burning", effects: [{ do: damage, amount: 1 }, { do: damage, amount: 2, only: burning }, { do: fire }, { do: push }] }
   njo0018:
     name: Zane
     health: 2
     move: 3
     attack: { name: Cryo-Launcher, about: "Freezes something from afar, and himself", shape: lobbed, min: 2, effects: [{ do: freeze }, { do: freeze, to: self }] }
     rule: { does: free, about: "Cannot be held, and acts in smoke" }
+    better: { about: "Freezes something from afar, and no longer himself", effects: [{ do: freeze }] }
   njo0012:
     name: Nya
     health: 3
     move: 3
     attack: { name: Janus Cannon, about: "1 damage and a push, both ways along a line", shape: line, effects: [{ do: damage, amount: 1 }, { do: push }, { do: damage, amount: 1, to: opposite }, { do: push, to: opposite }] }
     rule: { does: boost, about: "After destroying an enemy, her next action is 1 stronger" }
+    better: { about: "2 damage and a push, both ways along a line", effects: [{ do: damage, amount: 2 }, { do: push }, { do: damage, amount: 2, to: opposite }, { do: push, to: opposite }] }
   njo0996:
     name: Sensei Wu
     health: 3
     move: 4
     attack: { name: Vice Fist, about: "Throws whoever is beside him to his other side, with 1 damage", shape: adjacent, needs: throw, effects: [{ do: throw }, { do: damage, amount: 1, to: back }] }
     rule: { does: nurse, about: Those beside him after he moves get 1 health back }
+    better: { about: "Throws whoever is beside him to his other side, with 2 damage", effects: [{ do: throw }, { do: damage, amount: 2, to: back }] }
   idea180:
     name: Dwarf Cleric
     health: 2
     move: 4
     attack: { name: Rock Accelerator, about: "2 damage from afar, or a rock where there is nobody; pushes the two beside it", shape: lobbed, min: 2, effects: [{ do: damage, amount: 2, unless: empty }, { do: rock, only: empty }, { do: push, to: sides }] }
     rule: { does: leech, about: A figure that destroys an enemy with its attack gets 1 health back }
+    better: { about: "3 damage from afar, or a rock where there is nobody; pushes the two beside it", effects: [{ do: damage, amount: 3, unless: empty }, { do: rock, only: empty }, { do: push, to: sides }] }
   # ---------- the enemies ----------
   gen047:
     name: Skeleton
@@ -220,9 +233,43 @@ enemies:
     start: [njo0008]
     more: [njo0008]
 
+# A run (src/game/tactics/run.js): battles one after another, with the same city and the same team, up to the boss.
+#   switches  which of `switches` it is played with
+#   city      its health at the start, which is also the most it can have
+#   team      how many figures you choose at the start, `most` how many you can have, `pick` how many go to a battle
+#   steps     one after another: at each you choose one of so many `battles`, drawn from `maps`, or from `from` if it has that.
+#             A map comes up once in a run. `options` go over those of the map
+#   boss      the map at the end. Its first goal has to be met to win the run
+#   failed    what the city loses when the first goal of a battle, its mission, is not met. It never falls because of that
+#   prize     what the city gets back when the second one, the bonus, is met
+#   recruits  how many figures you can choose from after a battle, and `mend` what the city gets if you choose that instead
+#   levels    what a figure gets, for the rest of the run, once it has destroyed so many enemies
+#   studs     what is earned by winning a battle, by its second goal, the bonus, and by beating the boss
+run:
+  switches: [undo-everything, no-chance, lock-on]
+  city: 7
+  team: 6
+  most: 8
+  pick: 3
+  steps:
+    - { battles: 1, from: [village, woods, desert], options: { most: 4 } }
+    - { battles: 2, options: { most: 4 } }
+    - { battles: 2, options: { enemies: led } }
+    - { battles: 2, options: { enemies: led } }
+  maps: [village, woods, desert, shore, lake, airfield, monastery]
+  boss: temple
+  failed: 1
+  prize: 1
+  recruits: 3
+  mend: 2
+  levels:
+    - { kills: 3, health: 1 }
+    - { kills: 7, move: 1 }
+  studs: { battle: 100, bonus: 100, boss: 500 }
+
 # Each is a battle: { name, look, about, goals, hazard, boss, options, lines }
 #   look     its ground on the 3D board: grass, sand, snow or stone (src/pages/arena/three/scenery.js)
-#   goals    asset, kills, city, health, block, pod, ally, camp or boss (src/game/tactics/goals.js)
+#   goals    the mission and then the bonus, which are not the same in a run: asset, kills, city, health, block, pod, ally, camp or boss (src/game/tactics/goals.js)
 #   hazard   what strikes by itself after the fire and before the enemies: lightning, bombs, tide, collapse or snow
 #   boss     who is there in place of the first enemy
 #   options  go over the ones at the top
@@ -235,7 +282,7 @@ maps:
     name: The village
     look: grass
     about: Nothing but the enemies.
-    goals: [kills, city]
+    goals: [city, kills]
     lines:
       - "ee.ee.ee"
       - ".e.ee.e."
@@ -278,7 +325,7 @@ maps:
     name: Hold the gate
     look: sand
     about: The sea takes one more row each turn.
-    goals: [block, city]
+    goals: [city, block]
     hazard: tide
     lines:
       - ".eeMee.."
@@ -306,6 +353,36 @@ maps:
       - "..Bo3i.."
       - "ii.M.Bi."
       - ".B..B..."
+  airfield:
+    name: The airfield
+    look: grass
+    about: Bombs that spare only the buildings. The marked one is the tower.
+    goals: [asset, kills]
+    hazard: bombs
+    lines:
+      - "ee.ee.ee"
+      - ".eMe.e.."
+      - "....M..."
+      - ".Bo.oB.."
+      - "..1ooo.B"
+      - "MB.2o3.."
+      - "...oB..M"
+      - ".B....B."
+  monastery:
+    name: The monastery
+    look: stone
+    about: The mountain gives way, one more column each turn from the right.
+    goals: [city, health]
+    hazard: collapse
+    lines:
+      - "e.ee.e.."
+      - ".ee.e..."
+      - "M...M..."
+      - ".Bo.oB.."
+      - "B.1oo.M."
+      - ".oB2oB.."
+      - "...3o..."
+      - ".B..BM.."
   temple:
     name: Samukai
     look: stone
