@@ -13,14 +13,20 @@ const EXPLODES = new Set(["dynamite"]);
 // The things in its hands that can be thrown: [{ side, name, node, size, middle, flat }]
 //   inHands   as in figures.js: [{ side, name, use, node }]
 export function throwablesOf(inHands) {
-  return inHands.filter(({ use }) => use === "throw").map(({ side, name, node }) => {
-    const box = boxOf(node);
-    const size = box.getSize(new THREE.Vector3());
-    const thinnest = Math.min(size.x, size.y, size.z);
-    // it spins about the way it is thin, like a plate
-    const flat = new THREE.Vector3(...[size.x, size.y, size.z].map(each => (each === thinnest ? 1 : 0)));
-    return { side, name, node, middle: box.getCenter(new THREE.Vector3()), flat };
-  });
+  return inHands.filter(({ use }) => use === "throw").map(looseOf);
+}
+
+// The same of anything in a hand
+export function looseOf({ side, name, node }) {
+  const box = boxOf(node);
+  const size = box.getSize(new THREE.Vector3());
+  const thinnest = Math.min(size.x, size.y, size.z);
+  // it spins about the way it is thin, like a plate
+  const flat = new THREE.Vector3(...[size.x, size.y, size.z].map(each => (each === thinnest ? 1 : 0)));
+  const middle = box.getCenter(new THREE.Vector3());
+  // the side away from the hand is its front, and goes up: the star of a shield, not its handle
+  if (middle.dot(flat) < 0) flat.negate();
+  return { side, name, node, size: node.scale.clone(), middle, flat };
 }
 
 // around it, as seen from itself
@@ -91,21 +97,27 @@ const FIRE = new THREE.Color("#ff8a1f");
 const place = new THREE.Vector3();
 const heading = new THREE.Quaternion();
 const spin = new THREE.Quaternion();
-const middleOf = ({ node, middle }, into) => into.copy(middle).applyMatrix4(node.matrixWorld);
+export const middleOf = ({ node, middle }, into) => into.copy(middle).applyMatrix4(node.matrixWorld);
 
-function letGo(thing, { root }, { flies, leaves, again }, count, seconds) {
+// A copy of a thing in a hand that is in none: what turns about its middle, and as large. With `lies` it is flat, like a plate
+export function loosen(thing, lies) {
   const model = thing.node.clone(true);
   model.visible = true;
   model.scale.copy(thing.size);
   model.quaternion.identity();
   model.position.copy(thing.middle).multiply(thing.size).negate();
-  // around its middle, and lying flat unless it goes end over end
   const holder = new THREE.Group();
   const level = new THREE.Group();
-  if (flies !== "lobbed") level.quaternion.setFromUnitVectors(thing.flat, UP);
+  if (lies) level.quaternion.setFromUnitVectors(thing.flat, UP);
   level.add(model);
   holder.add(level);
   thing.node.parent.getWorldScale(holder.scale);
+  return holder;
+}
+
+function letGo(thing, { root }, { flies, leaves, again }, count, seconds) {
+  // it lies flat unless it goes end over end
+  const holder = loosen(thing, flies !== "lobbed");
   const from = middleOf(thing, new THREE.Vector3());
   const explodes = EXPLODES.has(thing.name);
   const flash = explodes ? [glow(FIRE), glow(paler(FIRE, 0.75))] : [];

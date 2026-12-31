@@ -28,7 +28,7 @@ const pictures = new THREE.TextureLoader();
 const models = new Map();
 
 // Every figure stands on y = 0 with its face to +z. A figure is
-//   { root, body, bones, rest, joints, height, personality, weapon, idle, hoses, skull, mask, faces, visors, propellers, jets, palms, sabers, guns, throwables, stretchy }
+//   { root, body, bones, rest, joints, height, personality, weapon, idle, hoses, skull, mask, faces, visors, propellers, jets, palms, sabers, guns, throwables, inHands, stretchy }
 // where root is where it stands, body is what the poses move as a whole, from its feet, and
 // bones are its joints by name. A flat one has no bones. What else is known of its joints is in joints.js. The weapon is as in weapons.js,
 // and idle says whether it stands with that ("weapon") or in its own way ("personality").
@@ -214,6 +214,7 @@ function bringToLife(scene, held, { id, personality, idle, floor, faces, stretch
   figure.sabers = sabersOf(inHands);
   figure.guns = gunsOf(inHands, item => shotOf(id, item));
   figure.throwables = throwablesOf(inHands);
+  figure.inHands = inHands;
   if (stretches && handR) makeStretchy(figure, stretches);
   // a skeleton's hands are part of its arms, and something built from bricks has neither
   figure.personality = personality ?? (figure.stretchy ? "elastic" : handR || !armR ? "calm" : "rickety");

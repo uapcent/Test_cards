@@ -90,11 +90,11 @@ export function createBrickBox() {
       group?.traverse(node => node.isInstancedMesh && node.dispose());
     },
     // One brick by itself, to fly off
-    single({ size = [1, 1], high = 3, color, look = "plastic" }) {
+    single({ size = [1, 1], high = 3, color, look = "plastic", shape = "box" }) {
       const key = `${look} ${color}`;
       if (!singles.has(key)) singles.set(key, Object.assign(looks[look].clone(), { color: new THREE.Color(color) }));
-      const mesh = new THREE.Mesh(shapeOf("box", size, high), singles.get(key));
-      mesh.castShadow = true;
+      const mesh = new THREE.Mesh(shapeOf(shape, size, high), singles.get(key));
+      mesh.castShadow = look !== "clear";
       return mesh;
     },
     dispose() {

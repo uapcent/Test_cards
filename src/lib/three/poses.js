@@ -220,6 +220,8 @@ export const MOVES = {
   spinjitzu: { seconds: 1.05, steps: [[0.14, "coiled", { turn: -60 }], [0.52, "cyclone", { z: 1.5, y: 0.14, turn: 1080 }], [0.62, "unwound", { z: 1.5, turn: 1080 }], [0.78, "unwound", { z: 1.5, turn: 1080 }]] },
   // spinjitzu on the spot, to show off
   twirl: { seconds: 1.5, steps: [[0.12, "coiled", { turn: -60 }], [0.46, "cyclone", { y: 0.6, turn: 1080, lean: 0 }], [0.58, "crane", { turn: 1080 }], [0.86, "crane", { turn: 1080 }]] },
+  // the same where they stand, and what they hold hits all around
+  spin: { seconds: 0.95, steps: [[0.14, "coiled", { turn: -60 }], [0.5, "cyclone", { y: 0.1, turn: 720 }], [0.62, "unwound", { turn: 720 }], [0.78, "unwound", { turn: 720 }]] },
   hit: { seconds: 0.8, steps: [[0.16, "hurt", { z: -0.4, y: 0.16 }], [0.34, "staggers", { z: -0.5 }], [0.6, "reels", { z: -0.35 }]] },
   guard: { seconds: 0.75, steps: [[0.17, "guard"], [0.32, "jolted", { z: -0.25 }], [0.66, "guard", { z: -0.25 }]] },
   cheer: { seconds: 1.55, steps: [[0.1, "ducked"], [0.26, "leaps", { y: 0.9 }], [0.36, "landed"], [0.48, "whoops", { y: 0.2 }], [0.6, "whoopsToo", { y: 0.2 }], [0.72, "cheer"], [0.86, "cheer"]] },

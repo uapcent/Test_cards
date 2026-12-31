@@ -295,6 +295,9 @@ function snap({ at = 0, gain = 0.2, pitch = 1300 } = {}) {
   tone({ freq: pitch * 0.16, glideTo: pitch * 0.09, at, length: 0.06, gain: gain * 0.7, attack: 0.001 });
 }
 
+// What sounds are made of, for those made elsewhere. Only after audio() gave something
+export const voices = { tone, noise, thud, crinkle, bell, snap };
+
 // One sound per meaning, the same on every page
 const UI = {
   // moving over a figure: barely there
