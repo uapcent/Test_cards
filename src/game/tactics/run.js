@@ -14,9 +14,12 @@ import { createBattle } from "./rules.js";
 //   map        one step after another, each a list of battles to choose from: { map, seed, options }; the last is the boss
 //   at, way    the step it is at, and which battle was chosen at each so far
 //   city, studs
-//   team       { kind, kills, plain (it was left knocked out, and its rule is lost), better (its weapon is) }
+//   team       those you set out with and then those who joined: { kind, kills, plain (it was left knocked out, and its rule,
+//              if it has one, is lost), better (its weapon is) }
 //   last       the kinds that went to the last battle
+//   open       the kinds that were in the collection when it set out (collection.js)
 //   recruits   the kinds that can join now
+//   kept       the one that was kept for the collection once it was won
 //   battles    how each one went: { map, won, mission, bonus, city: [before, after], lost, grew } (the last two, kinds)
 
 const VERSION = 1;
@@ -35,7 +38,7 @@ const LAST_SEED = 99999;
 
 export function createRun(config, seed) {
   const { steps, maps, boss, city } = config.run;
-  const run = { version: VERSION, seed, rng: seed, phase: "team", map: [], at: 0, way: [], city, studs: 0, team: [], last: [], recruits: [], battles: [] };
+  const run = { version: VERSION, seed, rng: seed, phase: "team", map: [], at: 0, way: [], city, studs: 0, team: [], open: config.figures, last: [], recruits: [], battles: [], kept: null };
   const battle = (map, options = {}) => ({ map, options, seed: 1 + Math.floor(roll(run) * LAST_SEED) });
   let left = maps;
   for (const { battles, from = maps, options } of steps) {
@@ -58,10 +61,11 @@ export const canGoOn = (config, run) =>
 
 const newMember = kind => ({ kind, kills: 0, plain: false, better: false });
 
-export function chooseTeam(config, run, kinds) {
-  const known = new Set(kinds.filter(kind => config.figures.includes(kind)));
+// Of those that are `open`
+export function chooseTeam(config, run, kinds, open = config.figures) {
+  const known = new Set(kinds.filter(kind => open.includes(kind)));
   if (run.phase !== "team" || kinds.length !== config.run.team || known.size !== kinds.length) refuse("that team");
-  return { ...run, phase: "map", team: kinds.map(newMember) };
+  return { ...run, phase: "map", team: kinds.map(newMember), open };
 }
 
 // ---------- a battle ----------
@@ -108,10 +112,18 @@ export function battleOf(config, run) {
   return createBattle(config, battleAt(run).seed, { ...optionsOf(config, battleAt(run)), team, roster, city: run.city });
 }
 
+// Who could join: one who is not in the collection yet, if there is anybody left, and the rest by chance
+function drawRecruits(config, run) {
+  const others = config.figures.filter(kind => !run.team.some(member => member.kind === kind));
+  // a run saved before there was a collection does not say
+  const first = draw(run, others.filter(kind => !(run.open ?? config.figures).includes(kind)), 1);
+  return [...first, ...draw(run, others.filter(kind => !first.includes(kind)), config.run.recruits - first.length)];
+}
+
 // It is over: what it cost, what was learned, and who could join
 export function finish(config, run, battle) {
   if (run.phase !== "battle" || !battle.result) refuse("finish");
-  const { failed, prize, recruits, most, studs } = config.run;
+  const { failed, prize, most, studs } = config.run;
   const survived = battle.result === "won";
   const [mission, bonus] = goalsOf(battle).map(({ now }) => survived && now === "done");
   const boss = isBoss(run);
@@ -120,7 +132,7 @@ export function finish(config, run, battle) {
   const went = new Map(battle.units.filter(({ side }) => side === "figure").map(unit => [unit.kind, unit]));
   const team = run.team.map(member => {
     const unit = went.get(member.kind);
-    return unit ? { ...member, kills: member.kills + unit.kills, plain: member.plain || unit.down } : member;
+    return unit ? { ...member, kills: member.kills + unit.kills, plain: member.plain || (unit.down && !!config.pieces[member.kind].rule) } : member;
   });
   const changed = is => team.filter((member, i) => is(member, run.team[i])).map(({ kind }) => kind);
   const next = {
@@ -143,8 +155,7 @@ export function finish(config, run, battle) {
       }
     ]
   };
-  const others = config.figures.filter(kind => !team.some(member => member.kind === kind));
-  if (next.phase === "reward" && team.length < most) next.recruits = draw(next, others, recruits);
+  if (next.phase === "reward" && team.length < most) next.recruits = drawRecruits(config, next);
   return next;
 }
 

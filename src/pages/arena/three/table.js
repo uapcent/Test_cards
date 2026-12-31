@@ -13,7 +13,7 @@ import { CAMERA } from "./camera.js";
 import { hear } from "../sounds.js";
 import { createEffects } from "./effects.js";
 import { createModels } from "./models.js";
-import { POURS, STRIKES, WEB, farOf, flightOf, leavesAt, rushOf } from "./looks.js";
+import { BEAM, POURS, STRIKES, WEB, farOf, flightOf, leavesAt, rushOf } from "./looks.js";
 import { BURSTS, DEBRIS, WIDE, flamesOf, footing, groundOf, houseHigh, isThing, lookOf as groundLook, middleOf, modelsOf, plainOf, signsOf, squareUnder, standsOf, thingsOf } from "./scenery.js";
 
 const TURNS = { up: Math.PI, down: 0, left: -Math.PI / 2, right: Math.PI / 2 };
@@ -142,6 +142,10 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
     pushed: (event, member, after) => go(member, [placeOn(after, event.to)], { seconds: SECONDS.pushed, hop: 0.25 }),
     pulled: (event, member, after) => go(member, [placeOn(after, event.to)], { seconds: SECONDS.pulled, hop: 0.2 }),
     thrown: (event, member, after) => go(member, [placeOn(after, event.to)], { seconds: SECONDS.thrown, hop: 2 }),
+    swapped: (event, member, after) => {
+      effects.flash(aimedAt(after, event.to), "#ff8a1f", { size: 5, seconds: SECONDS.swapped });
+      go(member, [placeOn(after, event.to)], { seconds: SECONDS.swapped, hop: event.unit.side === "figure" ? 0.3 : 2 });
+    },
     bumped: ({ unit, into: [first] }, member, after) => {
       if (!first || !member?.actor) return;
       const [here, there] = [placeOn(after, unit.square), placeOn(after, first.square)];
@@ -181,6 +185,7 @@ export function createTable(canvas, { overlay, calm, onOver, onPick }) {
     const leaves = leavesAt(look);
     if (look.throws) effects.throwAt(actor, aimedAt(state, square), look, { leaves, takes: flightOf(look, farOf(unit.square, square)) });
     if (look.pours) for (const spot of hitBy(state, unit, square)) effects.pour(actor, aimedAt(state, spot), look.pours, { leaves: leaves - 0.08, takes: POURS });
+    if (look.beam) effects.beam(actor, aimedAt(state, square), look.beam, { leaves, takes: BEAM });
     if (look.web) {
       const target = cast.get(unitOn(state, square)?.id)?.actor;
       const still = aimedAt(state, square);

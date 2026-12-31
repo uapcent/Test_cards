@@ -74,6 +74,14 @@ button.trun__card:disabled { opacity: 0.45; cursor: default; }
 .trun__rewards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; gap: 16px; }
 .trun__rewards section { display: grid; gap: 8px; }
 
+.trun__end small { display: block; color: var(--muted); font: 400 var(--t-2) / 1.4 var(--body); }
+
+/* ---------- the collection ---------- */
+.trun__tier, .trun__new { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--tier); border-radius: 999px; color: var(--tier); font: 600 var(--t-1) / 1.4 var(--body); white-space: nowrap; }
+.trun__new { border-color: var(--move); color: var(--move); }
+.trun__sale { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.trun__sale .trun__bar { justify-content: flex-end; color: var(--muted); font-size: var(--t-2); }
+
 @media (max-width: 820px) {
   .trun__map { grid-auto-flow: row; }
   .trun__step { flex-flow: row wrap; }

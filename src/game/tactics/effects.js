@@ -35,6 +35,9 @@ function lockOn(state, unit, figure, events) {
 
 // ---------- damage ----------
 
+// Your figures with a rule that helps the others, while they are not knocked out
+export const standing = (state, does) => state.units.filter(unit => unit.side === "figure" && !unit.down && hasRule(unit, does));
+
 const auraOf = (state, does) => enemiesOf(state).find(unit => unit.aura === does);
 const isArmored = (state, unit) => hasRule(unit, "armor") || (unit.side === "enemy" && unit.aura !== "armor" && !!auraOf(state, "armor"));
 
@@ -45,6 +48,11 @@ export const feltBy = (state, unit, amount) => (unit.acid ? amount * 2 : isArmor
 export function die(state, unit, events, by, type = "killed", how = null) {
   unit.health = 0;
   if (unit.side === "figure") {
+    if (type === "killed" && hasRule(unit, "rises") && !unit.rose) {
+      Object.assign(unit, { rose: true, health: 1 });
+      events.push({ type: "risen", unit: who(unit), amount: 1 });
+      return;
+    }
     Object.assign(unit, { down: true, fire: false, boosted: false });
     state.tally.down += 1;
     events.push({ type: type === "killed" ? "down" : type, unit: who(unit) });
@@ -66,9 +74,14 @@ export function die(state, unit, events, by, type = "killed", how = null) {
   if (how === "attack" && state.units.some(other => other.side === "figure" && hasRule(other, "leech"))) heal(state, by, 1, events);
 }
 
-// `how` is "attack", or anything else for what armour and acid have no say in
+// `how` is "attack", or else armour and acid have no say in it: "push" (into something, by an arrival or by an explosion),
+// "fire" or "storm"
 export function hurtUnit(state, unit, amount, events, by = null, how = "push") {
   if (unit.down || unit.dead || amount <= 0) return;
+  if (how === "push" && hasRule(unit, "sturdy")) {
+    events.push({ type: "armored", unit: who(unit) });
+    return;
+  }
   if (unit.shield) {
     unit.shield = false;
     events.push({ type: "shielded", unit: who(unit) });
@@ -140,10 +153,7 @@ export function hurt(state, square, amount, events, by) {
   const ground = groundOn(state, square);
   // whoever is on it burns too, unless this same attack takes it away from there (see bury)
   if (ground === "forest") ignite(state, square, events, false);
-  if (ground === "sand") {
-    delete state.ground[square];
-    smoke(state, square, events);
-  }
+  if (ground === "sand") smoke(state, square, events);
   if (ground === "ice") {
     state.ground[square] = "cracked";
     events.push({ type: "iceCracks", square });
@@ -205,6 +215,8 @@ function choke(state, unit, events) {
 }
 
 export function smoke(state, square, events) {
+  // the sand is in the air now, and does not come again
+  if (groundOn(state, square) === "sand") delete state.ground[square];
   state.fire = drop(state.fire, square);
   if (!state.smoke.includes(square)) {
     state.smoke.push(square);
@@ -252,6 +264,9 @@ export function shield(state, square, events) {
 }
 
 // ---------- where a unit ends up ----------
+
+// What it costs to be pushed into something, or to stand where somebody comes up
+export const bumpOf = (state, unit) => (unit.side === "enemy" && standing(state, "force").length > 0 ? 2 : 1);
 
 const losePod = (state, events) => {
   events.push({ type: "podLost", square: state.pod });
@@ -320,9 +335,9 @@ export function push(state, square, way, events, by) {
   const inTheWay = [...new Set(to.map(next => unitOn(state, next) ?? solidOn(state, next)))].filter(thing => thing && thing !== unit);
   if (inTheWay.length > 0) {
     events.push({ type: "bumped", unit: who(unit), into: inTheWay.map(thing => (thing.squares ? who(thing) : { square: thing.square, mountain: state.mountains.includes(thing) })) });
-    hurtUnit(state, unit, 1, events, by);
+    hurtUnit(state, unit, bumpOf(state, unit), events, by);
     for (const thing of inTheWay) {
-      if (thing.squares) hurtUnit(state, thing, 1, events, by);
+      if (thing.squares) hurtUnit(state, thing, bumpOf(state, thing), events, by);
       else if (state.mountains.includes(thing)) hurtMountain(state, thing, events);
       else hurtBuilding(state, thing, 1, events);
     }

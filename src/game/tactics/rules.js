@@ -1,5 +1,5 @@
 import { OPPOSITE, aimsOf, enemiesOf, figuresOf, flies, hasRule, holdersOf, inWater, isAble, isChasm, landing, pick, placesOf, reach, solidOn, squareAt, step, unitOn, who } from "./board.js";
-import { acidify, auraOf, bury, freeze, heal, hurt, hurtUnit, ignite, place as putOn, push, settle, shield, smoke } from "./effects.js";
+import { acidify, auraOf, bumpOf, bury, freeze, heal, hurt, hurtUnit, ignite, place as putOn, push, settle, shield, smoke, standing } from "./effects.js";
 import { planEnemies } from "./enemies.js";
 import { setGoals } from "./goals.js";
 import { markHazard, strikeHazard } from "./hazards.js";
@@ -23,7 +23,7 @@ import { markHazard, strikeHazard } from "./hazards.js";
 //   units      { id, kind, name, side, health, most, move, attack, squares, rule (with the option rules), flies, leaps, fixed
 //              (cannot be pushed), kills, aura (what it does for the other enemies), fire, acid, frozen, shield, boosted, and:
 //                for a figure, walked { from, to } once it has moved, once (acted and can do it again), acted, bonus (how far
-//                it can still go after acting), down (knocked out; with no squares if it fell);
+//                it can still go after acting), down (knocked out; with no squares if it fell), rose (it has got up by its rule);
 //                for an enemy, plan { way, far, order, at (the id of the figure it is locked on to) }, lock (the same id,
 //                from one turn to the next), holds (the ids of the figures it keeps from moving), aimed (the square it
 //                aimed at last) and path (the squares it last walked over) }
@@ -31,18 +31,26 @@ import { markHazard, strikeHazard } from "./hazards.js";
 //   turnStart, turnsUndone    the state this turn began with, and how many turns were taken back
 //   before, last    the state before the last thing you did, or null if that cannot be taken back; and what it was
 
-// Those that never change are not copied
-const copy = state => ({
-  ...structuredClone({ ...state, setup: null, turnStart: null, before: null }),
-  setup: state.setup,
-  turnStart: state.turnStart,
-  before: state.before
-});
+// What never changes is not copied: what a battle was made of, the states before this one, and the weapon and rule of a unit.
+// Written out because it is done for everything that is tried, and structuredClone takes several times as long
+const SAME = new Set(["setup", "options", "turnStart", "before", "attack", "rule"]);
+function copy(value) {
+  if (value === null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map(copy);
+  const made = {};
+  for (const key of Object.keys(value)) made[key] = SAME.has(key) ? value[key] : copy(value[key]);
+  return made;
+}
 // The copy that something you do is done to. Moves can be taken back until somebody acts; everything, with undoAll.
 const after = (state, id, what) => ({ ...copy(state), before: what === "move" || state.options.undoAll ? state : null, last: { id, step: what } });
 
-// What the rule of a piece can be: what each does is where hasRule asks for it, except these two
-const RULES = ["armor", "shield", "twice", "flies", "shove", "through", "again", "sidestep", "free", "boost", "nurse", "leech"];
+// What the rule of a piece can be: what each does is where hasRule or standing asks for it
+const RULES = [
+  "armor", "shield", "twice", "flies", "shove", "through", "again", "sidestep", "free", "boost", "nurse", "leech",
+  "firm", "sprint", "storm", "sturdy", "regrows", "force", "ward", "rises"
+];
+// how much further somebody with "sprint" goes on the first turn
+const SPRINT = 3;
 
 // A kind with a + is the stronger one
 export function addUnit(state, name, side, square) {
@@ -71,20 +79,21 @@ export function addUnit(state, name, side, square) {
     rule,
     flies: !!piece.flies,
     leaps: !!piece.leaps,
-    fixed: !!piece.fixed,
+    fixed: !!piece.fixed || rule?.does === "firm",
     boss: !!piece.boss, // too big to drown
     kills: 0,
     aura: piece.auras ? pick(state, piece.auras) : null,
     fire: false,
     acid: false,
     frozen: false,
-    shield: rule?.does === "shield",
+    shield: ["shield", "ward"].includes(rule?.does),
     boosted: false,
     walked: null,
     once: false,
     acted: false,
     bonus: 0,
     down: false,
+    rose: false,
     plan: null,
     lock: null,
     holds: [],
@@ -199,6 +208,8 @@ export function restored(config, battle) {
 const DO = {
   damage: (state, { square }, effect, { unit, events, extra }) => hurt(state, square, effect.amount + extra, events, unit),
   push: (state, { square, way }, effect, { unit, events }) => push(state, square, way, events, unit),
+  // the other way: towards who attacks
+  pull: (state, { square, way }, effect, { unit, events }) => push(state, square, OPPOSITE[way], events, unit),
   fire: (state, { square }, effect, { events }) => ignite(state, square, events),
   smoke: (state, { square }, effect, { events }) => smoke(state, square, events),
   acid: (state, { square }, effect, { events }) => acidify(state, square, events),
@@ -227,6 +238,18 @@ const DO = {
     const [who1, to] = comes ? [target, step(unit.squares[0], way)] : [unit, step(square, OPPOSITE[way])];
     events.push({ type: "pulled", unit: who(who1), to });
     putOn(state, who1, [to], events, unit);
+  },
+  // who attacks goes there, and whoever is there to where it was
+  swap(state, { square }, effect, { unit, events }) {
+    const [own] = unit.squares;
+    const target = unitOn(state, square);
+    events.push({ type: "swapped", unit: who(unit), to: square });
+    if (target) events.push({ type: "swapped", unit: who(target), to: own });
+    // both are there before anything acts on either
+    unit.squares = [square];
+    if (target) target.squares = [own];
+    putOn(state, unit, [square], events, unit);
+    if (target) putOn(state, target, [own], events, unit);
   },
   // on a square with nobody; it stays there, in the way
   rock(state, { square }, effect, { events }) {
@@ -342,7 +365,8 @@ function spend(unit) {
 export const movesOf = (state, id) => {
   const unit = unitOf(state, id);
   if (!isIn(state, unit) || unit.frozen || holdersOf(state, unit).length > 0) return [];
-  const far = unit.acted ? unit.bonus : unit.walked || unit.once ? 0 : unit.move;
+  const further = hasRule(unit, "sprint") && state.turn === 1 ? SPRINT : 0;
+  const far = unit.acted ? unit.bonus : unit.walked || unit.once ? 0 : unit.move + further;
   return reach(state, unit, far).map(squares => squares[0]);
 };
 
@@ -439,7 +463,7 @@ function arrive(state, events) {
       state.marks.push(square);
       state.tally.stopped += 1;
       events.push({ type: "stopped", unit: who(above) });
-      hurtUnit(state, above, 1, events);
+      hurtUnit(state, above, bumpOf(state, above), events);
     } else if (!solidOn(state, square) && !["water", "lava", "chasm"].includes(state.ground[square])) {
       const unit = addUnit(state, pick(state, state.setup.enemies.more), "enemy", square);
       events.push({ type: "arrived", unit: who(unit) });
@@ -449,7 +473,7 @@ function arrive(state, events) {
   bury(state, events);
 }
 
-// In the order of the game: what holds lets go, fire burns, what strikes by itself does, the enemies attack in their order,
+// In the order of the game: what holds lets go, fire burns, smoke hurts if there is a storm, what strikes by itself does, the enemies attack in their order,
 // new ones come up, and all move and aim again
 export function endTurn(state) {
   if (state.placing || state.result) refuse("end the turn");
@@ -458,6 +482,8 @@ export function endTurn(state) {
   for (const enemy of enemiesOf(next)) enemy.holds = [];
 
   for (const unit of [...next.units]) if (unit.fire) hurtUnit(next, unit, 1, events, null, "fire");
+  const [storm] = standing(next, "storm");
+  if (storm) for (const enemy of enemiesOf(next)) if (enemy.squares.some(square => next.smoke.includes(square))) hurtUnit(next, enemy, 1, events, storm, "storm");
   if (auraOf(next, "heal")) for (const enemy of enemiesOf(next)) if (enemy.health < enemy.most && enemy.aura !== "heal") heal(next, enemy, 1, events);
   bury(next, events);
   strikeHazard(next, events);
@@ -479,6 +505,8 @@ export function endTurn(state) {
   arrive(next, events);
   next.turn += 1;
   for (const unit of next.units) Object.assign(unit, { walked: null, once: false, acted: false, bonus: 0 });
+  for (const unit of standing(next, "regrows")) heal(next, unit, 1, events);
+  for (const unit of standing(next, "ward")) if (unit.squares.length > 0) shield(next, unit.squares[0], events);
   return startTurn(next, events);
 }
 

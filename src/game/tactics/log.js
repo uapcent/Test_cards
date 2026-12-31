@@ -64,6 +64,7 @@ const WORDS = {
   flipped: ({ unit }) => `${at(unit)} turns around, and its attack with it`,
   thrown: ({ unit, to }) => `${unit.name} is thrown from ${nameOf(unit.square)} to ${nameOf(to)}`,
   pulled: ({ unit, to }) => `${unit.name} is pulled from ${nameOf(unit.square)} to ${nameOf(to)}`,
+  swapped: ({ unit, to }) => `${unit.name} goes from ${nameOf(unit.square)} to ${nameOf(to)} at once`,
   rushed: ({ unit, to }) => `${unit.name} goes from ${nameOf(unit.square)} to ${nameOf(to)}`,
   rock: ({ square }) => `A rock is left at ${nameOf(square)}`,
   exploded: ({ unit }) => `${at(unit)} explodes`,

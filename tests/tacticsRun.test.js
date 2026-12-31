@@ -7,11 +7,13 @@ import { LIKES, playBattle, playRun } from "../scripts/lib/tacticsPlayer.js";
 import { figuresOf } from "../src/game/tactics/board.js";
 import { goalsOf } from "../src/game/tactics/goals.js";
 import { begin, createBattle, endTurn, move, movesOf, restored, saved, swap } from "../src/game/tactics/rules.js";
+import { NEW, buy, collect, isOpen, keep, keepable, lockedIn, openIn, priceOf, tierIn } from "../src/game/tactics/collection.js";
 import { battleAt, battleOf, canGoOn, chooseTeam, createRun, enter, finish, isBoss, isOver, levelOf, optionsOf, rewardsOf, take } from "../src/game/tactics/run.js";
 
 const config = load(fs.readFileSync(path.join(import.meta.dirname, "../data/tactics.yaml"), "utf8"));
 const SEEDS = Array.from({ length: 60 }, (_, i) => i + 1);
 const [HULK, CAPTAIN, LEGOLAS, THOR] = ["sh0013", "sh0177", "dim008", "sh0734"];
+const rarity = load(fs.readFileSync(path.join(import.meta.dirname, "../data/rarity.yaml"), "utf8"));
 const SIX = config.figures.slice(0, config.run.team);
 
 // A run that is at its first battle, and that battle as it ended: `change` gets the state, and is given what to put over it
@@ -165,6 +167,69 @@ test("nobody joins a full team, no weapon gets better twice, and a whole city is
   const rewards = rewardsOf(config, { ...next, city: config.run.city });
   assert.ok(rewards.every(({ better }) => better && better !== HULK));
   assert.equal(rewards.length, config.run.most - 1);
+});
+
+// ---------- the collection ----------
+
+const LOCKED = lockedIn(config, NEW);
+const OPEN = openIn(config, NEW);
+
+test("every figure has a rarity with a price, and only the common ones have no rule", () => {
+  assert.ok(OPEN.length >= config.run.team && LOCKED.length > 0);
+  assert.deepEqual([...config.collection.open].sort(), [...OPEN].sort(), "all of them are figures");
+  const { common, rare, epic, legendary } = config.collection.prices;
+  assert.ok(0 < common && common < rare && rare < epic && epic < legendary);
+  for (const kind of config.figures) {
+    assert.ok(priceOf(config, rarity, kind) > 0, kind);
+    assert.equal(tierIn(rarity, kind) === "common", !config.pieces[kind].rule, `${kind}: a common one has no rule, and the others do`);
+  }
+  assert.throws(() => priceOf(config, rarity, "nobody"), /no price for nobody/);
+});
+
+test("a run sets out with those of the collection, and one who is not in it can join after each battle", () => {
+  const run = createRun(config, 1);
+  assert.throws(() => chooseTeam(config, run, [...OPEN.slice(1, config.run.team), LOCKED[0]], OPEN));
+  for (const seed of SEEDS.slice(0, 20)) {
+    const there = enter(chooseTeam(config, createRun(config, seed), SIX, OPEN), 0);
+    const { recruits } = finish(config, there, ended(there));
+    assert.ok(recruits.some(kind => LOCKED.includes(kind)));
+    assert.equal(new Set(recruits).size, config.run.recruits);
+  }
+  // one that was saved before there was a collection
+  const { open, ...old } = atBattle();
+  assert.ok(open && finish(config, old, ended(old)).recruits.length === config.run.recruits);
+});
+
+test("studs are yours however the run went, and buy a figure once", () => {
+  const [cheap] = [...LOCKED].sort((a, b) => priceOf(config, rarity, a) - priceOf(config, rarity, b));
+  const price = priceOf(config, rarity, cheap);
+  const poor = collect(NEW, { phase: "lost", studs: price - 1 });
+  assert.deepEqual(poor, { studs: price - 1, figures: [], runs: 1, won: 0 });
+  assert.throws(() => buy(config, rarity, poor, cheap));
+  const rich = collect(poor, { phase: "won", studs: price });
+  assert.deepEqual([rich.runs, rich.won], [2, 1]);
+  const after = buy(config, rarity, rich, cheap);
+  assert.deepEqual([after.studs, isOpen(config, after, cheap), isOpen(config, rich, cheap)], [price - 1, true, false]);
+  assert.throws(() => buy(config, rarity, { ...after, studs: 9999 }, cheap), "it is yours already");
+  assert.throws(() => buy(config, rarity, { ...after, studs: 9999 }, OPEN[0]));
+});
+
+test("of a run that is won one who joined on the way can be kept, if they are not yours yet", () => {
+  const team = [...SIX, LOCKED[0], LOCKED[1], OPEN.at(-1)].map(kind => ({ kind }));
+  const run = { phase: "won", team, kept: null };
+  assert.deepEqual(keepable(config, NEW, run), [LOCKED[0], LOCKED[1]]);
+  assert.deepEqual(keepable(config, NEW, { ...run, phase: "lost" }), []);
+  assert.throws(() => keep(config, NEW, run, OPEN.at(-1)));
+  const kept = keep(config, NEW, run, LOCKED[1]);
+  assert.ok(isOpen(config, kept.collection, LOCKED[1]));
+  assert.deepEqual(keepable(config, kept.collection, kept.run), [], "only one");
+});
+
+test("whoever has no rule loses nothing by being knocked out", () => {
+  const plain = config.figures.find(kind => !config.pieces[kind].rule);
+  const run = enter(chooseTeam(config, createRun(config, 1), [plain, ...SIX.slice(1)]), 0);
+  const next = finish(config, run, ended(run, ({ units }) => ({ units: units.map(unit => (unit.kind === plain ? { ...unit, down: true } : unit)) })));
+  assert.deepEqual([next.team[0].plain, next.battles[0].lost], [false, []]);
 });
 
 // ---------- writing it down ----------

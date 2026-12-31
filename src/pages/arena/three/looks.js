@@ -16,6 +16,7 @@ export const rushOf = (look, far) => (look.leaps ? 0.44 : far === 0 && !look.run
 
 export const POURS = 0.26;
 export const WEB = 0.14;
+export const BEAM = 0.08;
 // from when it is told that it strikes until what it strikes is hit
 export const STRIKES = { lightning: 0.18, bombs: 0.45, tide: 0.5, collapse: 0.12, snow: 0.55 };
 
@@ -32,6 +33,7 @@ export const timing = (looks, kindOf) => event => {
   if (look.runs || look.leaps) return 0.02;
   if (look.throws) return leavesAt(look) + flightOf(look, farOf(event.unit.square, event.square));
   if (look.pours) return leavesAt(look) + POURS * 0.7;
+  if (look.beam) return leavesAt(look) + BEAM;
   if (look.web) return leavesAt(look) + WEB;
   return leavesAt(look);
 };

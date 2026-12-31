@@ -41,7 +41,7 @@ export function changesOf(events) {
     if (event.type === "hurt") add(event.unit.id, event.amount);
     if (event.type === "damaged") add(event.square, event.amount);
     if (["cracked", "crumbled"].includes(event.type)) add(event.square, 1);
-    if (["pushed", "thrown", "pulled", "rushed"].includes(event.type)) changes.to[event.unit.id] = event.to;
+    if (["pushed", "thrown", "pulled", "swapped", "rushed"].includes(event.type)) changes.to[event.unit.id] = event.to;
     if (event.type in END) changes.end[event.unit.id] = event.type;
   }
   return changes;

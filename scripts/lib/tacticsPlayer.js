@@ -102,11 +102,11 @@ export const LIKES = {
   city: rewards => rewards.find(({ mend }) => mend >= 2) ?? rewards.find(({ better }) => better)
 };
 
-// Plays a whole run. The team, and which battles it chooses, change with the seed. Gives the run as it ended.
-export function playRun(config, seed, { likes = "weapons", careful = true } = {}) {
-  const { figures } = config;
-  const team = Array.from({ length: config.run.team }, (_, i) => figures[(seed * 5 + i) % figures.length]);
-  let run = chooseTeam(config, createRun(config, seed), team);
+// Plays a whole run, begun with some of the `open` figures. The team, and which battles it chooses, change with the seed. Gives
+// the run as it ended.
+export function playRun(config, seed, { likes = "weapons", careful = true, open = config.collection.open } = {}) {
+  const team = Array.from({ length: config.run.team }, (_, i) => open[(seed * 5 + i) % open.length]);
+  let run = chooseTeam(config, createRun(config, seed), team, open);
   while (!isOver(run)) {
     run = enter(run, seed % run.map[run.at].length);
     // whoever still has its rule goes, the better weapons first, and then who went to the last one

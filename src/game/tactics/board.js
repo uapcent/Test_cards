@@ -105,9 +105,9 @@ function explore(state, unit, far = unit.move) {
 
 export const reach = (state, unit, far) => explore(state, unit, far).found;
 
-// The squares it walks over to get to one of those, both ends included
+// The squares it walks over to get to one of those, both ends included. However far: it may have gone further than it can now
 export function pathTo(state, unit, square) {
-  const { last } = explore(state, unit);
+  const { last } = explore(state, unit, SIZE * SIZE);
   const path = [];
   for (let at = square; at !== null; at = last.get(at)) path.unshift(at);
   return path;
@@ -139,6 +139,11 @@ export function landing(state, unit, { way, far, at }) {
   if (row.length === 0) return null;
   if (shape === "adjacent") return { square: row[0], path: [] };
   if (shape === "lobbed" || shape === "leap") return far <= row.length ? { square: row[far - 1], path: [] } : null;
+  if (shape === "beam") {
+    const wall = row.findIndex(square => solidOn(state, square));
+    const last = wall < 0 ? row.length - 1 : wall;
+    return { square: row[last], path: row.slice(0, last) };
+  }
   if (shape !== "line" && shape !== "charge") throw new Error(`No such shape of attack: ${shape}`);
   // the unit itself is never in its own way: an enemy tries out squares it has not moved to
   const first = row.findIndex(square => isBlocked(state, unit, square) || (shape === "charge" && !bears(state, unit, [square])));
@@ -172,6 +177,8 @@ export function placesOf(state, unit, effect, square, way) {
     // what a leap went over
     under: () => ahead(unit, way).slice(0, ahead(unit, way).indexOf(square)).map(under => ({ square: under, way })),
     chain: () => chainFrom(state, unit, square).map(next => ({ square: next, way })),
+    // all that a beam goes through, and where it ends
+    along: () => ahead(unit, way).slice(0, ahead(unit, way).indexOf(square) + 1).map(next => ({ square: next, way })),
     // the same line, the other way
     opposite: () => {
       const other = landing(state, unit, { way: OPPOSITE[way], far: 1 });
@@ -190,6 +197,7 @@ function isPossible(state, unit, aim, { square, path }) {
   if (shape === "leap") return !isBlocked(state, unit, square) && bears(state, unit, [square]);
   if (needs === "throw") return !!target && back !== null && !isBlocked(state, unit, back);
   if (needs === "someone") return !!target;
+  if (needs === "room") return !target?.fixed && bears(state, unit, [square]);
   if (needs === "hook") return path.length > 0 && isBlocked(state, unit, square);
   return true;
 }

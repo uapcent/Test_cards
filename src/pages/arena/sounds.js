@@ -28,6 +28,10 @@ const SOUNDS = {
     for (let i = 0; i < 4; i++) noise({ at: at + i * 0.09, length: 0.08, from: 900, to: 2000, gain: 0.07, q: 1.5 });
   },
   web: at => noise({ at, length: 0.16, from: 5200, to: 1300, gain: 0.12, q: 1.6 }),
+  beam: at => {
+    tone({ at, freq: 880, glideTo: 240, length: 0.34, gain: 0.09, type: "sawtooth" });
+    noise({ at, length: 0.3, from: 3000, to: 900, gain: 0.08, q: 1.2 });
+  },
   flame: at => {
     noise({ at, length: 0.5, from: 320, to: 1000, gain: 0.2, type: "lowpass" });
     crinkle({ at, count: 12, span: 0.5, gain: 0.05, low: 1200, high: 4200 });
@@ -80,6 +84,7 @@ const HEARD = {
   down: "breaks",
   bumped: "bump",
   thrown: "swing",
+  swapped: "web",
   drowned: "water",
   soaked: "water",
   fell: "swing",
@@ -126,6 +131,7 @@ export function heardOf({ events, paths }, lookOf, leavesAt) {
       if (look.runs || look.leaps) continue;
       if (look.lightning) hear("lightning", at - 0.05);
       else if (look.pours) hear(look.pours, at - 0.08);
+      else if (look.beam) hear("beam", at);
       else if (look.web) hear("web", at);
       else if (look.throws) hear(look.throws === "arrow" ? "bow" : "spins", at);
       else hear("swing", Math.max(0, at - 0.12));

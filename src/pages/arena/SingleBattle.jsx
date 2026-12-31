@@ -4,7 +4,7 @@ import { Button } from "../../components/ui/ui.jsx";
 import { createBattle } from "../../game/tactics/rules.js";
 import Battle from "./Battle.jsx";
 
-// One battle by itself, on any map and with any of the twelve, for trying the rules: each switch is ticked, played and then
+// One battle by itself, on any map and with any of the figures, yours or not, for trying the rules: each switch is ticked, played and then
 // kept or dropped (docs/tactics-prototype.md)
 
 const LAST_SEED = 99999;

@@ -1,12 +1,16 @@
 import { useState } from "react";
 import config from "../../../../data/tactics.yaml";
 import { Button } from "../../../components/ui/ui.jsx";
+import { lockedIn, openIn } from "../../../game/tactics/collection.js";
+import { tacticsCollection } from "../collection/store.js";
 import FigureCard from "./FigureCard.jsx";
 
-// Who goes on the run. All twelve are open; choosing among those you have unlocked comes with the collection.
-export default function TeamChoice({ onChoose, onNew }) {
+// Who goes on the run, of those in your collection
+export default function TeamChoice({ onChoose, onNew, toCollection }) {
   const [chosen, setChosen] = useState([]);
   const { team } = config.run;
+  const collection = tacticsCollection.use();
+  const [open, locked] = [openIn(config, collection), lockedIn(config, collection)];
   const full = chosen.length === team;
   const toggle = kind => setChosen(chosen.includes(kind) ? chosen.filter(other => other !== kind) : [...chosen, kind]);
   return (
@@ -17,7 +21,7 @@ export default function TeamChoice({ onChoose, onNew }) {
         <Button small onClick={onNew}>Other battles</Button>
       </div>
       <div className="trun__cards">
-        {config.figures.map(kind => {
+        {open.map(kind => {
           const on = chosen.includes(kind);
           return (
             <button key={kind} type="button" className="trun__card" aria-pressed={on} disabled={full && !on} onClick={() => toggle(kind)}>
@@ -26,6 +30,7 @@ export default function TeamChoice({ onChoose, onNew }) {
           );
         })}
       </div>
+      {locked.length > 0 && <p className="trun__bar trun__note">{locked.length} more to unlock, for studs or by winning a run with them. {toCollection}</p>}
     </section>
   );
 }

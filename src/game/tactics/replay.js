@@ -18,6 +18,7 @@ const OF_UNIT = {
   pushed: to,
   thrown: to,
   pulled: to,
+  swapped: to,
   rushed: to,
   // what it aims at is only known at the end, and nothing hurts it any more until then. Garmadon may lend it health meanwhile
   planned: (event, next) => unit => {
@@ -28,7 +29,8 @@ const OF_UNIT = {
   attack: () => unit => ({ boosted: false, ...(unit.side === "enemy" && { plan: null, holds: [] }) }),
   hurt: ({ amount }) => ({ health }) => ({ health: Math.max(0, health - amount) }),
   healed: ({ amount }) => ({ health }) => ({ health: health + amount, fire: false, acid: false, frozen: false }),
-  risen: ({ amount }) => ({ health }) => ({ health: health + amount, fire: false, acid: false, frozen: false, down: false }),
+  // from nothing, whatever knocked them out
+  risen: ({ amount }) => () => ({ health: amount, fire: false, acid: false, frozen: false, down: false }),
   shielded: () => () => ({ shield: false }),
   shieldUp: () => () => ({ shield: true }),
   frozen: () => () => ({ frozen: true, fire: false }),
@@ -107,10 +109,10 @@ export function replay(state, events, next) {
 
 const A_SQUARE = 0.15;
 // how long it takes until the next thing may happen, in seconds. A blow lands after 0.3, as MOVES in poses.js says
-export const SECONDS = { attack: 0.3, pushed: 0.26, thrown: 0.42, pulled: 0.3, arrived: 0.5, repaired: 0.25, hurt: 0.4, killed: 0.5, down: 0.6, drowned: 0.6, fell: 0.6, damaged: 0.45, collapsed: 0.55, cracked: 0.35, crumbled: 0.45, exploded: 0.35, struck: 0.35, stopped: 0.3, healed: 0.45, frozen: 0.35, won: 0.5, lost: 0.5 };
+export const SECONDS = { attack: 0.3, pushed: 0.26, thrown: 0.42, pulled: 0.3, swapped: 0.4, arrived: 0.5, repaired: 0.25, hurt: 0.4, killed: 0.5, down: 0.6, drowned: 0.6, fell: 0.6, damaged: 0.45, collapsed: 0.55, cracked: 0.35, crumbled: 0.45, exploded: 0.35, struck: 0.35, stopped: 0.3, healed: 0.45, frozen: 0.35, won: 0.5, lost: 0.5 };
 const OTHERS = 0.12;
 const TOLD_ONLY = new Set(["turn", "hazard", "undone", "turnUndone"]);
-export const TRAVELS = new Set(["moved", "planned", "pushed", "thrown", "pulled", "rushed"]);
+export const TRAVELS = new Set(["moved", "planned", "pushed", "thrown", "pulled", "swapped", "rushed"]);
 // these begin something new
 const LEADS = new Set(["attack", "moved", "planned", "arrived", "stopped", "struck", "repaired", "exploded", "won", "lost"]);
 const ENDS = new Set(["killed", "drowned"]);

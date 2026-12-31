@@ -576,6 +576,120 @@ test("with the Dwarf Cleric about, whoever destroys an enemy with an attack gets
 
 // ---------- fire, smoke, acid, ice ----------
 
+// ---------- those to unlock ----------
+
+test("the Clone Trooper pushes the four around what he hits, and the Combat Robot the four around itself, without damage", () => {
+  const { state, ids: [, hitOne, beside1] } = scene([["sw0442", "A4"], [SKELETON, "D4"], [SKELETON, "D3"]]);
+  const after = hit(state, state.units[0].id, "right").state;
+  assert.deepEqual([unitOf(after, hitOne).squares[0], unitOf(after, beside1).squares[0]], [on("D4"), on("D2")]);
+  assert.deepEqual([hitOne, beside1].map(id => unitOf(after, id).health), [3, 3]);
+  const { state: around, ids: [robot, left, right] } = scene([["sh0166", "D4"], [SKELETON, "C4"], [SKELETON, "E4"]]);
+  const aims = targetsOf(around, robot);
+  assert.deepEqual(aims.map(({ square }) => square), [on("D4")], "it is aimed at its own square");
+  const pushed = attack(around, robot, aims[0]).state;
+  assert.deepEqual([left, right].map(id => unitOf(pushed, id).squares[0]), [on("B4"), on("F4")]);
+});
+
+test("the spear goes through two and pushes the second, and the sword hits three and pushes them apart", () => {
+  const { state, ids: [guard, near, far] } = scene([["lor156", "C4"], [SKELETON, "D4"], [SKELETON, "E4"]]);
+  const speared = hit(state, guard, "right").state;
+  assert.deepEqual([near, far].map(id => [unitOf(speared, id).health, unitOf(speared, id).squares[0]]), [[1, on("D4")], [1, on("F4")]]);
+  const { state: three, ids: [pawn, ...others] } = scene([["cas513", "C4"], [SKELETON, "D3"], [SKELETON, "D4"], [SKELETON, "D5"]]);
+  const cut = hit(three, pawn, "right").state;
+  assert.deepEqual(others.map(id => [unitOf(cut, id).health, unitOf(cut, id).squares[0]]), [[2, on("D2")], [2, on("E4")], [2, on("D6")]]);
+});
+
+test("Gimli cannot be moved by anybody, his own blow too, until he loses his rule", () => {
+  const { state, ids: [gimli, skeleton, beside1] } = scene([["dim007", "C4"], [SKELETON, "D4"], [SKELETON, "D3"]], { rules: true });
+  const after = hit(state, gimli, "right").state;
+  assert.deepEqual([gimli, skeleton, beside1].map(id => unitOf(after, id).squares[0]), [on("C4"), on("D4"), on("D2")]);
+  assert.equal(unitOf(after, skeleton).health, 1);
+  const { state: plain, ids: [other] } = scene([["dim007", "C4"], [SKELETON, "D4"]]);
+  assert.equal(unitOf(hit(plain, other, "right").state, other).squares[0], on("B4"));
+  const { state: thrown, ids: [wu] } = scene([["njo0996", "C4"], ["dim007", "D4"]], { rules: true });
+  assert.equal(unitOf(hit(thrown, wu, "right").state, unitOn(thrown, on("D4")).id).squares[0], on("D4"));
+});
+
+test("Hawkeye sets on fire from afar, and goes further on the first turn only", () => {
+  const { state, ids: [hawkeye, skeleton] } = scene([["sh0034", "A1"], [SKELETON, "H8"]], { rules: true });
+  const far = now => Math.max(...movesOf(now, hawkeye).map(square => distance(on("A1"), square)));
+  assert.equal(far(state), 6);
+  const there = move(state, hawkeye, on("G1"));
+  assert.equal(there.events[0].to, on("G1"));
+  assert.equal(far(endTurn(state).state), 3);
+  const shot = hit({ ...state, units: state.units.map(unit => (unit.id === skeleton ? { ...unit, squares: [on("D1")] } : unit)) }, hawkeye, "right", 3).state;
+  assert.ok(unitOf(shot, skeleton).fire);
+});
+
+test("Storm's smoke stops an attack, and with her about it hurts the enemies in it", () => {
+  const { state, ids: [storm, skeleton, hulk] } = scene([["colmar23", "A4"], [SKELETON, "D4"], [HULK, "D8"]], { rules: true });
+  unitOf(state, skeleton).plan = { way: "down", far: 1, order: 1 };
+  const smoked = hit(state, storm, "right", 3).state;
+  assert.equal(unitOf(smoked, skeleton).plan, null);
+  assert.equal(unitOf(endTurn(smoked).state, skeleton).health, 2);
+  assert.equal(unitOf(endTurn(smoked).state, hulk).health, 3);
+  unitOf(smoked, storm).down = true;
+  assert.equal(unitOf(endTurn(smoked).state, skeleton).health, 3, "not once she is knocked out");
+});
+
+test("She-Hulk leaps, hits all around where she lands, and is hurt by attacks only", () => {
+  const { state, ids: [hulk, skeleton, next] } = scene([["colmar17", "A4"], [SKELETON, "D4"], [SKELETON, "E4"]], { rules: true });
+  const after = hit(state, hulk, "right", 2).state;
+  assert.deepEqual([hulk, skeleton].map(id => unitOf(after, id).squares[0]), [on("C4"), on("D4")]);
+  assert.deepEqual([hulk, skeleton, next].map(id => unitOf(after, id).health), [3, 1, 2], "1 from her and 1 from being pushed into the other");
+  const { state: pushed, ids: [captain, she] } = scene([[CAPTAIN, "A4"], ["colmar17", "D4"]], { rules: true, buildings: ["E4"] });
+  const bumped = hit(pushed, captain, "right");
+  assert.equal(unitOf(bumped.state, she).health, 2, "the attack, and not the building");
+  assert.ok(types(bumped.events).includes("armored"));
+});
+
+test("Poison Ivy covers in acid along a line, and gets 1 back each turn", () => {
+  const { state, ids: [ivy, skeleton] } = scene([["sh0327", "A4"], [SKELETON, "D4"]], { rules: true });
+  const after = hit(state, ivy, "right").state;
+  assert.deepEqual([unitOf(after, skeleton).acid, unitOf(after, skeleton).health, unitOf(after, skeleton).squares[0]], [true, 3, on("E4")]);
+  unitOf(state, ivy).health = 1;
+  state.units = state.units.filter(({ id }) => id === ivy);
+  assert.equal(unitOf(endTurn(state).state, ivy).health, 2);
+});
+
+test("the Scarlet Witch pulls from afar, and with her about a push into something costs an enemy 2", () => {
+  const { state, ids: [witch, skeleton] } = scene([["sh0897", "A4"], [SKELETON, "D4"]], { rules: true });
+  assert.equal(unitOf(hit(state, witch, "right", 3).state, skeleton).squares[0], on("C4"));
+  const { state: wall, ids: [pulls, pulled, captain] } = scene([["sh0897", "A4"], [SKELETON, "D4"], [CAPTAIN, "C4"]], { rules: true });
+  unitOf(wall, captain).shield = false;
+  const after = hit(wall, pulls, "right", 3).state;
+  assert.deepEqual([pulled, captain].map(id => unitOf(after, id).health), [1, 2], "and one of yours 1");
+});
+
+test("Doctor Strange changes places, only where he can stand, and has a new shield each turn", () => {
+  const { state, ids: [strange, skeleton] } = scene([["sh0802", "C4"], [SKELETON, "D4"]], { rules: true, buildings: ["C5"], ground: { chasm: ["C3"] } });
+  const after = hit(state, strange, "right");
+  assert.deepEqual([strange, skeleton].map(id => unitOf(after.state, id).squares[0]), [on("D4"), on("C4")]);
+  assert.deepEqual(types(after.events), ["attack", "swapped", "swapped"]);
+  assert.equal(unitOf(hit(state, strange, "right", 2).state, strange).squares[0], on("E4"), "also where there is nobody");
+  assert.deepEqual(targetsOf(state, strange).map(({ square }) => nameOf(square)).sort(), ["A4", "B4", "C2", "C6", "D4", "E4"].sort());
+  // whoever stood on dry land is in the water now
+  const { state: wet, ids: [wades, drowns] } = scene([["sh0802", "C4"], [SKELETON, "D4"]], { rules: true, water: ["C4"] });
+  assert.equal(targetsOf(wet, wades).length, 0, "but not from the water");
+  assert.ok(unitOf(wet, drowns));
+  unitOf(state, strange).shield = false;
+  state.units = state.units.filter(({ id }) => id === strange);
+  assert.equal(unitOf(endTurn(state).state, strange).shield, true);
+});
+
+test("Iron Man's beam goes through everybody up to a building, and he gets up once a battle", () => {
+  const { state, ids: [iron, first, second, behind] } = scene([["sh0565", "A4"], [SKELETON, "C4"], [SKELETON, "E4"], [SKELETON, "G4"]], { rules: true, buildings: ["F4"] });
+  const after = hit(state, iron, "right").state;
+  assert.deepEqual([first, second, behind].map(id => unitOf(after, id).health), [2, 2, 3]);
+  assert.equal(after.city, state.city - 1);
+  const { state: beaten, ids: [hulk, falls] } = scene([[HULK, "C4"], ["sh0565", "D4"]], { rules: true });
+  const once = hit(beaten, hulk, "right");
+  assert.deepEqual([unitOf(once.state, falls).health, unitOf(once.state, falls).down, once.state.tally.down], [1, false, 0]);
+  const again = structuredClone(once.state);
+  Object.assign(unitOf(again, hulk), { acted: false, squares: [on("D4")] });
+  assert.equal(unitOf(hit(again, hulk, "right").state, falls).down, true);
+});
+
 test("fire takes 1 before the enemies attack, whatever the armor, until it is repaired or put out by water", () => {
   const { state, ids: [hulk, skeleton] } = scene([[HULK, "D4"], [SKELETON, "D5"]], RULES);
   for (const unit of state.units) unit.fire = true;
@@ -777,7 +891,7 @@ test("what strikes by itself is shown first, and spares the buildings", () => {
   }
 });
 
-test("a figure can be changed for another of the twelve before the battle, not for one that is there", () => {
+test("a figure can be changed for another before the battle, not for one that is there", () => {
   const start = createBattle(config, 7);
   const { state, id } = swap(start, start.units[1].id, THOR);
   assert.deepEqual([state.units[1].kind, state.units[1].id, state.units[1].squares], [THOR, id, start.units[1].squares]);
@@ -1075,8 +1189,8 @@ test("whole battles are played to the end: doing nothing mostly loses, playing m
 test("every map is played to the end, with every figure and every switch", () => {
   const all = config.figures;
   for (const [i, map] of Object.keys(config.maps).entries()) {
-    for (let seed = 1; seed <= 4; seed++) {
-      // so that all twelve come up in each map
+    for (let seed = 1; seed <= Math.ceil(all.length / 3); seed++) {
+      // so that everybody comes up in each map
       const team = [0, 1, 2].map(n => all[((seed - 1) * 3 + n + i) % all.length]);
       const switched = Object.values(config.switches)[(seed + i) % Object.keys(config.switches).length].options;
       for (const options of [{}, switched]) {

@@ -1,10 +1,13 @@
 import config from "../../../../data/tactics.yaml";
+import { isOpen } from "../../../game/tactics/collection.js";
 import { rewardsOf } from "../../../game/tactics/run.js";
+import { tacticsCollection } from "../collection/store.js";
 import { pictureOf } from "../parts.jsx";
 import FigureCard from "./FigureCard.jsx";
 
 // What there is to take after a battle, of which you take one
 export default function RewardChoice({ run, onTake }) {
+  const collection = tacticsCollection.use();
   const rewards = rewardsOf(config, run);
   const [joining, weapons] = [rewards.filter(({ recruit }) => recruit), rewards.filter(({ better }) => better)];
   const repairs = rewards.find(({ mend }) => mend);
@@ -13,7 +16,7 @@ export default function RewardChoice({ run, onTake }) {
       {joining.length > 0 && (
         <section>
           <h2>Somebody joins</h2>
-          {joining.map(reward => <button key={reward.recruit} type="button" className="trun__card" onClick={() => onTake(reward)}><FigureCard kind={reward.recruit} /></button>)}
+          {joining.map(reward => <button key={reward.recruit} type="button" className="trun__card" onClick={() => onTake(reward)}><FigureCard kind={reward.recruit} isNew={!isOpen(config, collection, reward.recruit)} /></button>)}
         </section>
       )}
       {weapons.length > 0 && (

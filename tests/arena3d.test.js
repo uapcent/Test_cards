@@ -172,7 +172,7 @@ test("who walks starts and ends where they should, and faces the way they go", (
 });
 
 test("the looks of the attacks are of pieces and moves that there are", () => {
-  const known = { move: move => move in MOVES, throws: ["weapon", "arrow", "rock"], flies: ["flat", "lobbed", "returns"], pours: ["flame", "water", "acid"], lightning: colour => /^#[0-9a-f]{6}$/.test(colour), web: [true], runs: [true], leaps: [true] };
+  const known = { move: move => move in MOVES, throws: ["weapon", "arrow", "rock"], flies: ["flat", "lobbed", "returns"], pours: ["flame", "water", "acid"], lightning: colour => /^#[0-9a-f]{6}$/.test(colour), beam: colour => /^#[0-9a-f]{6}$/.test(colour), web: [true], runs: [true], leaps: [true] };
   for (const [kind, look] of Object.entries(looks)) {
     assert.ok(config.pieces[kind]?.attack, kind);
     for (const [name, value] of Object.entries(look)) {

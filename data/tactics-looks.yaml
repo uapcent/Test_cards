@@ -7,6 +7,7 @@
 #   flies      how: flat, lobbed (in an arc over everything) or returns (flat, and back into the hand)
 #   pours      flame, water or acid, from the weapon to every square it hits
 #   lightning  its colour: from the weapon to whoever is hit first, and on from one to the next
+#   beam       its colour: one line of light from the weapon to where the attack ends
 #   web        true: a line that stays for as long as somebody is pulled along it
 #   runs       true: they are there before they hit. For attacks that go somewhere
 #   leaps      true: the same, but through the air
@@ -23,6 +24,19 @@ njo0018: { move: throw, throws: weapon, flies: lobbed } # Zane
 njo0012: { move: stab, pours: water } # Nya
 njo0996: { move: sweep } # Sensei Wu
 idea180: { move: smash, throws: rock, flies: lobbed } # Dwarf Cleric
+
+# those to unlock
+lor156: { move: stab } # Guard of Gondor
+cas513: { move: sweep } # Pawn
+sh0166: { move: spin } # Combat Robot
+dim007: { move: smash } # Gimli
+sh0034: { move: loose, throws: arrow, flies: lobbed } # Hawkeye
+colmar23: { move: cast, lightning: "#cfe4ff" } # Storm
+colmar17: { leaps: true } # She-Hulk
+sh0327: { move: cast, pours: acid } # Poison Ivy
+sh0897: { move: cast, beam: "#ff3b30" } # Scarlet Witch
+sh0802: { move: cast } # Doctor Strange
+sh0565: { move: cast, beam: "#8fe6ff" } # Iron Man
 
 # theirs
 njo0017: { move: volley, throws: weapon, flies: flat } # Krazi

@@ -223,6 +223,22 @@ export function createEffects(stage, box) {
     }, () => bolts.forEach(forget), after);
   }
 
+  // One straight line of light from a hand, that grows for `takes` seconds and then fades
+  function beam(actor, to, colour, { leaves, takes }) {
+    let bolt = null;
+    const seconds = takes + 0.3;
+    run(seconds, t => {
+      const from = handOf(actor);
+      const long = from.distanceTo(to) * Math.min(1, (t * seconds) / takes);
+      if (bolt) forget(bolt);
+      bolt = show(streak({ colour: new THREE.Color(colour), from: 0, to: Math.max(0.1, long), reach: 0.7, white: 0.12 }));
+      bolt.position.copy(from);
+      bolt.quaternion.setFromUnitVectors(UP, to.clone().sub(from).normalize());
+      bolt.material.uniforms.power.value = 1 - t * t;
+    }, () => forget(bolt), leaves);
+    flash(to, colour, { size: 3.5, after: leaves + takes });
+  }
+
   // A thread from a hand to something that may move, which `end` gives
   function web(actor, end, { leaves, takes, holds }) {
     const thread = new THREE.Mesh(shapes.thread, looks.white);
@@ -325,6 +341,7 @@ export function createEffects(stage, box) {
     throwAt,
     pour,
     lightning,
+    beam,
     web,
     handOf,
     strike: (kind, spots, takes, about) => STRIKE[kind]?.(spots, takes, about),

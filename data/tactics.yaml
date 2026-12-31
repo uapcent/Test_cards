@@ -34,29 +34,31 @@ switches:
 # Who can be on the board, by BrickLink ID, which is also their picture (`rock` and `camp` are drawn). Weapons, rules and
 # numbers copy Into the Breach; docs/tactics-prototype.md says which is which.
 #   attack   shape     adjacent, line (the first thing in the way), lobbed (over everything, `min` to `max` squares away),
-#                      charge (a line that takes its owner along), leap (over what is between, onto a free square) or all
-#                      (no aim: it is for who is around)
-#            needs     someone (to hit), throw (someone, and a free square behind the owner) or hook (something that is not
-#                      right beside it); without that it cannot be aimed there
+#                      charge (a line that takes its owner along), leap (over what is between, onto a free square), beam (a
+#                      line through everybody, up to a building or mountain) or all (no aim: it is for who is around)
+#            needs     someone (to hit), throw (someone, and a free square behind the owner), hook (something that is not
+#                      right beside it) or room (its owner could stand there); without that it cannot be aimed there
 #            effects   in order, a list of { do, to, amount, only, unless }
-#              do      damage (with its amount), push, fire, smoke, acid, freeze, shield, flip (turns an enemy's attack
-#                      around), throw (to behind the owner), hook (pulls it, or the owner to it) or rock (leaves one)
+#              do      damage (with its amount), push, pull (a push towards the owner), fire, smoke, acid, freeze, shield, flip
+#                      (turns an enemy's attack around), throw (to behind the owner), hook (pulls it, or the owner to it),
+#                      swap (the two change places) or rock (leaves one)
 #              to      target (if nothing is said), behind (the one after it), sides (the two beside it), around (its four,
-#                      outwards), self, back (behind the owner), under (what a leap goes over), chain (all who touch one
+#                      outwards), self, back (behind the owner), under (what a leap goes over), along (what a beam goes through), chain (all who touch one
 #                      another) or opposite (a line the other way)
 #              only    empty or burning: just when nobody and nothing is there, or whoever is there was on fire
 #              unless  empty
 #            holds     with the option holds, a figure it aims at cannot move until one of the two is moved or it is gone;
 #                      true, or `around` for all beside it
 #            locks     true: with the option lock, once a figure hurts it the attack is for that figure, wherever it goes
-#   rule     does      armor, shield, twice, flies, shove, through, again, sidestep, free, boost, nurse or leech
+#   rule     does      armor, shield, twice, flies, shove, through, again, sidestep, free, boost, nurse, leech, firm, sprint, storm,
+#                      sturdy, regrows, force, ward or rises. The common ones (data/rarity.yaml) have none
 #            about     what it does, in words, for the page, as with an attack
 #   better             what its attack becomes when its weapon is improved in a run: its new `about` and `effects`
 #   flies, leaps (when it moves), fixed (cannot be pushed), boss (cannot drown)
 #   auras    it has one of these, by chance, for all the other enemies: health, heal, armor or explode
 #   strong   its stronger kind, written with a + in the lists of enemies: { health, damage }
 pieces:
-  # ---------- the twelve ----------
+  # ---------- those open from the beginning ----------
   sh0013:
     name: Hulk
     health: 3
@@ -141,6 +143,87 @@ pieces:
     attack: { name: Rock Accelerator, about: "2 damage from afar, or a rock where there is nobody; pushes the two beside it", shape: lobbed, min: 2, effects: [{ do: damage, amount: 2, unless: empty }, { do: rock, only: empty }, { do: push, to: sides }] }
     rule: { does: leech, about: A figure that destroys an enemy with its attack gets 1 health back }
     better: { about: "3 damage from afar, or a rock where there is nobody; pushes the two beside it", effects: [{ do: damage, amount: 3, unless: empty }, { do: rock, only: empty }, { do: push, to: sides }] }
+  # ---------- those to unlock ----------
+  sw0442:
+    name: Clone Trooper
+    health: 3
+    move: 3
+    attack: { name: Defensive Shrapnel, about: "Pushes the four around the first thing in a line, with no damage", shape: line, effects: [{ do: push, to: around }] }
+    better: { about: "1 damage to the first thing in a line, and pushes the four around it", effects: [{ do: damage, amount: 1 }, { do: push, to: around }] }
+  lor156:
+    name: Guard of Gondor
+    health: 3
+    move: 3
+    attack: { name: Prime Spear, about: "2 damage to the two squares in front, and pushes the second", shape: adjacent, effects: [{ do: damage, amount: 2 }, { do: damage, amount: 2, to: behind }, { do: push, to: behind }] }
+    better: { about: "3 damage to the two squares in front, and pushes the second", effects: [{ do: damage, amount: 3 }, { do: damage, amount: 3, to: behind }, { do: push, to: behind }] }
+  cas513:
+    name: Pawn
+    health: 3
+    move: 4
+    attack: { name: Titanite Blade, about: "1 damage to the three in front, and pushes them apart", shape: adjacent, effects: [{ do: damage, amount: 1 }, { do: damage, amount: 1, to: sides }, { do: push, to: sides }, { do: push }] }
+    better: { about: "2 damage to the three in front, and pushes them apart", effects: [{ do: damage, amount: 2 }, { do: damage, amount: 2, to: sides }, { do: push, to: sides }, { do: push }] }
+  sh0166:
+    name: Combat Robot
+    health: 3
+    move: 4
+    attack: { name: Repulse, about: "Pushes the four around it, with no damage", shape: all, effects: [{ do: push, to: around }] }
+    better: { about: "Gives itself a shield, and pushes the four around it", effects: [{ do: shield, to: self }, { do: push, to: around }] }
+  dim007:
+    name: Gimli
+    health: 3
+    move: 3
+    attack: { name: Ground Smash, about: "2 damage right beside, and pushes the four around it, himself too", shape: adjacent, effects: [{ do: damage, amount: 2 }, { do: push, to: around }] }
+    rule: { does: firm, about: "Cannot be pushed, pulled or thrown" }
+    better: { about: "3 damage right beside, and pushes the four around it, himself too", effects: [{ do: damage, amount: 3 }, { do: push, to: around }] }
+  sh0034:
+    name: Hawkeye
+    health: 2
+    move: 3
+    attack: { name: Vulcan Artillery, about: "Sets on fire from afar, and pushes the four around", shape: lobbed, min: 2, effects: [{ do: fire }, { do: push, to: around }] }
+    rule: { does: sprint, about: Moves 3 further on the first turn }
+    better: { about: "1 damage from afar, sets on fire and pushes the four around", effects: [{ do: damage, amount: 1 }, { do: fire }, { do: push, to: around }] }
+  colmar23:
+    name: Storm
+    health: 2
+    move: 3
+    attack: { name: Smoke Mortar, about: "Leaves smoke from afar, which stops an attack, and pushes the two beside it", shape: lobbed, min: 2, effects: [{ do: smoke }, { do: push, to: sides }] }
+    rule: { does: storm, about: Enemies in smoke take 1 damage each turn }
+    better: { about: "1 damage from afar, leaves smoke and pushes the two beside it", effects: [{ do: damage, amount: 1 }, { do: smoke }, { do: push, to: sides }] }
+  colmar17:
+    name: She-Hulk
+    health: 3
+    move: 3
+    attack: { name: Hydraulic Legs, about: "Leaps two or three squares; 1 damage to the four around where she lands, and pushes them", shape: leap, min: 2, max: 3, effects: [{ do: damage, amount: 1, to: around }, { do: push, to: around }] }
+    rule: { does: sturdy, about: "Takes nothing from being pushed into things, stopping an arrival or an explosion" }
+    better: { about: "Leaps two or three squares; 2 damage to the four around where she lands, and pushes them", effects: [{ do: damage, amount: 2, to: around }, { do: push, to: around }] }
+  sh0327:
+    name: Poison Ivy
+    health: 3
+    move: 3
+    attack: { name: Acid Projector, about: "Acid and a push along a line: attacks do double to who is covered in it", shape: line, effects: [{ do: acid }, { do: push }] }
+    rule: { does: regrows, about: Gets 1 health back each turn }
+    better: { about: "1 damage, acid and a push along a line: attacks do double to who is covered in it", effects: [{ do: damage, amount: 1 }, { do: acid }, { do: push }] }
+  sh0897:
+    name: Scarlet Witch
+    health: 3
+    move: 3
+    attack: { name: Gravity Well, about: "Pulls from afar, one square towards her", shape: lobbed, min: 2, effects: [{ do: pull }] }
+    rule: { does: force, about: Enemies take 1 more from being pushed into things }
+    better: { about: "1 damage from afar, and pulls one square towards her", effects: [{ do: damage, amount: 1 }, { do: pull }] }
+  sh0802:
+    name: Doctor Strange
+    health: 2
+    move: 3
+    attack: { name: Teleporter, about: "Goes to a square one or two away, and whoever is there to where he was", shape: lobbed, min: 1, max: 2, needs: room, effects: [{ do: swap }] }
+    rule: { does: ward, about: Has a new shield each turn }
+    better: { about: "1 damage to whoever is one or two squares away, and changes places with them", effects: [{ do: damage, amount: 1, unless: empty }, { do: swap }] }
+  sh0565:
+    name: Iron Man
+    health: 2
+    move: 3
+    attack: { name: Burst Beam, about: "1 damage to everything along a line, up to the first building or mountain", shape: beam, effects: [{ do: damage, amount: 1, to: along }] }
+    rule: { does: rises, about: "Once a battle, gets up at once with 1 health when he is knocked out" }
+    better: { about: "2 damage to everything along a line, up to the first building or mountain", effects: [{ do: damage, amount: 2, to: along }] }
   # ---------- the enemies ----------
   gen047:
     name: Skeleton
@@ -213,7 +296,17 @@ pieces:
 # Your figures: the first is on the 1 of the map until you put it somewhere else, the second on the 2... The page changes any
 # of them for another of `figures`.
 team: [sh0013, sh0177, dim008]
-figures: [sh0013, sh0177, dim008, sh0734, sw1255, sh0038, sh0087, njo0009, njo0018, njo0012, njo0996, idea180]
+figures: [
+  sh0013, sh0177, dim008, sh0734, sw1255, sh0038, sh0087, njo0009, njo0018, njo0012, njo0996, idea180,
+  sw0442, lor156, cas513, sh0166, dim007, sh0034, colmar23, colmar17, sh0327, sh0897, sh0802, sh0565]
+
+# The collection (src/game/tactics/collection.js): with whom a run can be begun. The rest of `figures` join in a run, and one of
+# them can be kept by winning it, or are bought. How rare each is, is in data/rarity.yaml
+#   open     who is there from the beginning
+#   prices   in studs, by rarity
+collection:
+  open: [sh0013, sh0177, dim008, sh0734, sw1255, sh0038, sh0087, njo0009, njo0018, njo0012, njo0996, idea180]
+  prices: { common: 400, rare: 800, epic: 1300, legendary: 2000 }
 
 # In groups, of which the option `enemies` says which
 #   start    those who are there from the beginning
@@ -242,7 +335,7 @@ enemies:
 #   boss      the map at the end. Its first goal has to be met to win the run
 #   failed    what the city loses when the first goal of a battle, its mission, is not met. It never falls because of that
 #   prize     what the city gets back when the second one, the bonus, is met
-#   recruits  how many figures you can choose from after a battle, and `mend` what the city gets if you choose that instead
+#   recruits  how many figures you can choose from after a battle, one of them not yet in your collection, and `mend` what the city gets if you choose that instead
 #   levels    what a figure gets, for the rest of the run, once it has destroyed so many enemies
 #   studs     what is earned by winning a battle, by its second goal, the bonus, and by beating the boss
 run:
