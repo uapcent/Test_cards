@@ -202,9 +202,10 @@ where the rest is added as switches and kept or dropped after playing it. The ru
 | 4. The 3D board | Figures, attacks, blocks, falling apart | As easy to read as the flat one |
 | 5. The collection | Studs, unlocking, rarity | |
 
-**For the 3D board,** what exists: `createFigure` (`figures.js`), `add`, `play` and `breakApart` (`stage.js`), and `attacksOf`,
-`guardOf`, `hitOf` and `landingOf` (`weapons.js`). New: tiles, clicking them, moving between them, attack markers and effects
-for the weapons. A figure attacks with the move of what it holds, so several weapons will look wrong until they have their own.
+**The 3D board** has [a proposal](arena-3d-proposal.md), whose first part comes before step 2. What exists: `createFigure`
+(`figures.js`), `add`, `play` and `breakApart` (`stage.js`), and `attacksOf`, `guardOf`, `hitOf` and `landingOf` (`weapons.js`).
+New: tiles, clicking them, moving between them, attack markers and effects for the weapons. A figure attacks with the move of
+what it holds, so several weapons will look wrong until they have their own.
 
 **Left for later:** abilities of our own and combos, a swarm that makes you feel more powerful, large figures (tried in the
 arena), mechs (there are no 3D ones; they would be built in Stud.io), and smashed things dropping bricks to rebuild with.
