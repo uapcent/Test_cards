@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 994 figures with a card, 681 have a complete 3D model, 208 have one with something missing or
+Of the 994 figures with a card, 684 have a complete 3D model, 205 have one with something missing or
 replaced, and 105 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
@@ -10,7 +10,7 @@ replaced, and 105 have none and keep their picture. A figure can be in more than
 | [No model](#no-model) | 105 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 19 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 6 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 176 | A new LDraw part |
+| [Another piece in its place](#another-piece-in-its-place) | 173 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 21 | A usable photo, or a new LDraw part |
 | [Marked by hand](#marked-by-hand) | 28 | Correcting it |
 
@@ -309,8 +309,6 @@ put right.
 | [15307pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15307pb01) | Dark Brown Head, Modified SW Wookiee, Chewbacca with Medium Nougat Face Fur and Teeth | Older Wookiee head (`30483.dat`) | Chewbacca sw0532 |
 | [74662](https://www.bricklink.com/v2/catalog/catalogitem.page?P=74662) | Dark Red Armor Pauldron Cloth, Double | Hard shoulder piece instead of cloth (`61190b.dat`) | Clone ARC Trooper Hammer sw0377 |
 | [98099pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98099pb01) | White Headgear Helmet SW ARC Clone Trooper with Dark Red and Dark Bluish Gray | Clone trooper helmet (`11217.dat`) | Clone ARC Trooper Hammer sw0377 |
-| [92742pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92742pb03) | White Headgear Helmet SW ARF Trooper with Rancor Battalion | Scout trooper helmet (`30369.dat`) | Clone ARF Trooper sw0378 |
-| [92742pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92742pb01) | White Headgear Helmet SW ARF Trooper with Lightning Squadron | Scout trooper helmet (`30369.dat`) | Clone ARF Trooper Razor sw0297 |
 | [15311pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15311pb01) | Olive Green Headgear Helmet SW Elite Corps Trooper with Camouflage | Clone trooper helmet without its print (`11217.dat`) | Clone Scout Trooper sw0518 |
 | [2019pb06](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2019pb06) | White Headgear Helmet SW Clone Trooper (Phase 2) with Holes with Black Visor and Orange… | The same helmet without holes (`11217.dat`) | Clone Trooper, 501st Legion, 332nd Company (Phase 2) sw1278 |
 | [2019pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2019pb01) | White Headgear Helmet SW Clone Trooper (Phase 2) with Holes with Black Visor and Dark Ta… | The same helmet without holes (`11217.dat`) | Commander Cody sw1233 |
@@ -333,7 +331,6 @@ put right.
 | [24076pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=24076pb03) | Light Bluish Gray Headgear Head Cover, Costume Shark Head, Tail and Fin with Black Eyes… | Shark without its eyes and white teeth (`24076.dat`) | Viktor Krum hp414 |
 | [112401pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=112401pb01) | Orange Hair Combo, Pirate Hat with Bandana with Molded Flexible Rubber Dark Azure Hair w… | Other pirate hat without the blue hair (`2528ap31.dat`) | Buggy the Clown op004 |
 | [7369](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7369) | Black Hair Short and Tousled with Bangs and Center Part | Other short curly hair (`80911.dat`) | Luffy op003 |
-| [112400pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=112400pb02) | Bright Light Orange Hair Combo, Hat with Hair, Straw Hat with Molded Dark Red Band and B… | Other straw hat (`8107.dat`) | Luffy op016 |
 | [7370](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7370) | Orange Hair Female Mid-Length Wavy with Bangs | Other wavy hair with bangs (`1879.dat`) | Nami op005 |
 | [7372](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7372) | Bright Light Yellow Hair Mid-Length Tousled with Bangs and Parted on Right | Other tousled hair with a side part (`25409.dat`) | Sanji op014 |
 | [112428pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=112428pb01) | Coral Hair Combo, Bandana with Molded Dark Brown Short Dreadlocks | Other bandana without the dreadlocks (`2543.dat`) | Usopp op015 |
