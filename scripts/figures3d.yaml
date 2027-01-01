@@ -268,7 +268,7 @@ parts:
   "95747pb02": { file: 92761.dat }
   "19888": { file: 50231c01.dat }
   "21777": { file: 6093a.dat, standIn: other ponytail }
-  "106632": { skip: the cloth poncho has no LDraw model }
+  "106632": { on: torso, raise: 2.5 }     # drawn by us
   "92762pb01": { file: 30171b.dat, standIn: cap instead of the captain's hat }
   "4364pb03": { on: head }     # drawn by us, with its stripes and its crown
   "15311pb01": { file: 11217.dat, standIn: clone trooper helmet without its print }
@@ -344,7 +344,7 @@ parts:
   "79786": { file: 20551c01.dat, standIn: cloth cape instead of the billowing one }
   "104771": { file: 50231c01.dat, standIn: plain cape }
   "104848": { on: hips }     # drawn by us, as it hangs
-  "113920": { skip: the cloth serape has no LDraw model }
+  "113920": { on: torso, raise: 1.7 }     # drawn by us
   "116330": { file: 50231c02.dat, colour: Trans-Red, standIn: plain cape }
   "10908pb04": { file: 10908p04.dat, move: [0, -9, -5] }
   "10908pb05": { file: 10908p02.dat, move: [0, -9, -5] }

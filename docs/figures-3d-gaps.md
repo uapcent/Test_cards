@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 994 figures with a card, 703 have a complete 3D model, 187 have one with something missing or
+Of the 994 figures with a card, 704 have a complete 3D model, 186 have one with something missing or
 replaced, and 104 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
 | [No model](#no-model) | 104 | A new LDraw part, or a part list |
-| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 14 | A new LDraw part |
+| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 12 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 160 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 19 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 25 | Correcting it |
+| [Marked by hand](#marked-by-hand) | 24 | Correcting it |
 
 ## When there is a solution
 
@@ -49,7 +49,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | Obi-Wan Kenobi | sw1424 | Star Wars | – |  | arm printing |
 | Princess Leia | sw1389 | Star Wars | – |  | fix neck clipping or remove back piece.
 Add custom hair |
-| Qui-Gon Jinn | sw1334b | Star Wars | – |  | generate a poncho |
 | R5-D8 / R5-D4 | sw0373 | Star Wars | Texture wrong |  | body texture is really bad |
 | Wicket | sw1435 | Star Wars | Texture out of place |  | texture is not on correct place |
 | Wolfpack Beastmaster | col450 | Medieval | Wrong part |  | left arm has a 	
@@ -175,7 +174,6 @@ These figures are shown without the piece.
 
 | Figure | BrickLink | Theme | Missing | Parts |
 | --- | --- | --- | --- | --- |
-| Patrick O'Hara / Web-Slinger | colspi12 | Marvel | Bright Light Blue Cape Cloth, Serape Pointed with Spider and Web on Sand Blue Background | [113920](https://www.bricklink.com/v2/catalog/catalogitem.page?P=113920) |
 | Ultron | sh1009 | Marvel | Flat Silver Armor Neck | [19305](https://www.bricklink.com/v2/catalog/catalogitem.page?P=19305) |
 | Alfred Pennyworth | sh0313 | DC Comics | Dark Blue Tuxedo Tails Cloth | [26697](https://www.bricklink.com/v2/catalog/catalogitem.page?P=26697) |
 | Blue Beetle | sh0278 | DC Comics | Blue Neck Collar Insect with Black Dot | [25886pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25886pb01) |
@@ -184,7 +182,6 @@ These figures are shown without the piece.
 | Lord Garmadon | njo0078 | Ninjago | Black Visor Chin Guard Elaborate with Silver Fangs | [11691pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11691pb01) |
 | Nya | njo0398 | Ninjago | Dark Bluish Gray Skirt Cloth with Armor Plates | [36731](https://www.bricklink.com/v2/catalog/catalogitem.page?P=36731) |
 | Nya | njo0776 | Ninjago | Pearl Gold Weapon Hook with Double Blades, Handle Barbs | [86125e](https://www.bricklink.com/v2/catalog/catalogitem.page?P=86125e) |
-| Qui-Gon Jinn | sw1334b | Star Wars | Dark Tan Poncho Cloth with Rounded Edges, Symmetric | [106632](https://www.bricklink.com/v2/catalog/catalogitem.page?P=106632) |
 | Swamp Creature | mof014 | Monster Fighters | Green Headgear Head Cover, Swamp Creature with Eye Holes, Fins and Spikes | [10227](https://www.bricklink.com/v2/catalog/catalogitem.page?P=10227) |
 | Elf Bard | coldnd09 | Dungeons & Dragons | Magenta Scarf Short Wrapped | [34685](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34685) |
 | Gnome Fighter | idea182 | Dungeons & Dragons | Flat Silver Armor Large Round Shoulder Pad Right with Back Stud | [65435](https://www.bricklink.com/v2/catalog/catalogitem.page?P=65435) |

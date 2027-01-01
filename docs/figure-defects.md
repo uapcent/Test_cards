@@ -3,15 +3,15 @@
 Reviewed on 28 December 2026: all 719 figures with a card. Every 3D model was compared with its picture from
 the front, and every cutout was looked at on magenta. **270 figures had at least one defect**; a figure can be in more
 than one category. Backs, moves and the thumbnails were not reviewed. 46 cutouts, 11 skirts, three capes,
-one face, the breathing regulator, two of Ninjago's shoulder pads, the skeletons' ribs, the skull armour of Chopov, Nuckal and Wyplash, Falcon's wings, two ninja wraps, the helmet of Gondor, Samukai's armour and skull and the nine helmets and four hats you marked, the coats of the Monster Hunter and Scarlet Witch, Poison Ivy's skirt and hair, the hair of Arwen and Elrond and his sash, the seven colours you marked, the helmets of the two ARF troopers and Luffy's straw hat, and the ten figures whose part ldraw.org has by now (King Kahuka, the Female Islander, Viktor Krum, Percy Weasley, Chop'rai, two of Iron Man and three astronauts), and the cowl of both Catwomen, General Vex's helmet and armour, Nova's helmet and Leia's as Boushh, were corrected afterwards, and the hobbits' feet turned out to be
-right, which leaves 164.
+one face, the breathing regulator, two of Ninjago's shoulder pads, the skeletons' ribs, the skull armour of Chopov, Nuckal and Wyplash, Falcon's wings, the ponchos of Web-Slinger and Qui-Gon, two ninja wraps, the helmet of Gondor, Samukai's armour and skull and the nine helmets and four hats you marked, the coats of the Monster Hunter and Scarlet Witch, Poison Ivy's skirt and hair, the hair of Arwen and Elrond and his sash, the seven colours you marked, the helmets of the two ARF troopers and Luffy's straw hat, and the ten figures whose part ldraw.org has by now (King Kahuka, the Female Islander, Viktor Krum, Percy Weasley, Chop'rai, two of Iron Man and three astronauts), and the cowl of both Catwomen, General Vex's helmet and armour, Nova's helmet and Leia's as Boushh, were corrected afterwards, and the hobbits' feet turned out to be
+right, which leaves 162.
 
 Each category has up to three sources: **marked** by hand in `scripts/figure-marks.json`, **new** in this review, and
 **known** from the build. The parts behind the known ones are in [figures-3d-gaps.md](figures-3d-gaps.md).
 
 | Category | Marked | New | Known from the build | What solves it |
 | --- | --- | --- | --- | --- |
-| [1. A piece is missing](#1-a-piece-is-missing) | 4 | – | 13 | Place a part, or draw it |
+| [1. A piece is missing](#1-a-piece-is-missing) | 3 | – | 11 | Place a part, or draw it |
 | [2. A piece has the wrong shape](#2-a-piece-has-the-wrong-shape) | 5 | – | 97 | A new LDraw part, or draw it |
 | [3. A print is wrong](#3-a-print-is-wrong) | 9 | – | 11 | Correct the texture |
 | [4. A colour is wrong](#4-a-colour-is-wrong) | – | – | – | A line in `scripts/figures3d.yaml`, or the texture |
@@ -35,10 +35,9 @@ Each category has up to three sources: **marked** by hand in `scripts/figure-mar
 | Robot T. rex `col473` | The tail |
 | Hawkman `sh0154` | The wings on the back |
 | Iron Man `sh0229` | The two repulsors on the back piece |
-| Qui-Gon Jinn `sw1334b` | The poncho |
 
 **Known**
-- LDraw lacks the piece: Patrick O'Hara / Web-Slinger `colspi12`, Ultron `sh1009`, Blue Beetle `sh0278`, Alfred Pennyworth `sh0313`, Qui-Gon Jinn `sw1334b`, Swamp Creature `mof014`, Elf Bard `coldnd09`, Gnome Fighter `idea182`, Robot T. rex `col473`.
+- LDraw lacks the piece: Ultron `sh1009`, Blue Beetle `sh0278`, Alfred Pennyworth `sh0313`, Swamp Creature `mof014`, Elf Bard `coldnd09`, Gnome Fighter `idea182`, Robot T. rex `col473`.
 - Nobody has placed the piece yet: Iron Man `sh0213`, Flash - Jay Garrick `colsh15`, Clone ARC Trooper Hammer `sw0377`, Ann Lee `mof002`.
 
 ## 2. A piece has the wrong shape

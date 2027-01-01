@@ -182,6 +182,8 @@ def author(name):
 
 # the colours that shine like a mirror, once read_colours has been there
 CHROME = set()
+# the colours of cloth, which does not shine at all
+CLOTH = set()
 
 
 def read_colours():
@@ -202,6 +204,15 @@ def read_colours():
                         rgb[0] += 1 / 255
                         colours[int(m[1])] = (*rgb, 1.0)
                     CHROME.add(tuple(np.round(rgb, 4)))
+    # LDraw's cloth has the number of its colour plus 20000, and not every colour has one. Told by its value too, so a hair's
+    # breadth from the plastic one
+    for number, (r, g, b, alpha) in list(colours.items()):
+        if number < 1000 and alpha == 1 and number not in (16, 24):
+            shade = (r, g, b + (1 if b < 0.5 else -1) / 255)
+            colours[20000 + number] = (*shade, 1.0)
+            CLOTH.add(tuple(np.round(shade, 4)))
+    taken = {tuple(np.round(colour[:3], 4)) for number, colour in colours.items() if number < 20000}
+    CLOTH.difference_update(taken)
     return colours
 
 
@@ -1133,7 +1144,7 @@ def brick_top(corners):
 
 # ---------- writing a .glb ----------
 # what is not plain plastic: a mirror, or metal paint, which is what "metallic" in a figure's notes gives
-SHINES = {"chrome": {"metallicFactor": 1, "roughnessFactor": 0.18}, "metal": {"metallicFactor": 0.85, "roughnessFactor": 0.32}}
+SHINES = {"chrome": {"metallicFactor": 1, "roughnessFactor": 0.18}, "metal": {"metallicFactor": 0.85, "roughnessFactor": 0.32}, "cloth": {"metallicFactor": 0, "roughnessFactor": 0.95}}
 
 
 class Glb:
@@ -1862,8 +1873,8 @@ class Figure:
         if plain:
             corners, normals, colours = (np.concatenate(column) for column in zip(*plain))
             shades, which = np.unique(np.round(colours[:, :3], 4), axis=0, return_inverse=True)
-            kinds = [None, "chrome", "metal"]
-            shiny = np.array([1 if tuple(shade) in CHROME else 2 if tuple(shade) in self.metal else 0 for shade in shades])[which.ravel()]
+            kinds = [None, "chrome", "metal", "cloth"]
+            shiny = np.array([1 if tuple(shade) in CHROME else 2 if tuple(shade) in self.metal else 3 if tuple(shade) in CLOTH else 0 for shade in shades])[which.ravel()]
             for alpha, kind in np.unique(np.stack([colours[:, 3], shiny], 1), axis=0):
                 on = (colours[:, 3] == alpha) & (shiny == kind)
                 primitives.append(glb.primitive(corners[on], normals[on], linear(colours[on, :3]), alpha=float(alpha), shine=kinds[int(kind)]))
