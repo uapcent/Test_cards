@@ -252,9 +252,7 @@ parts:
   "86124": { file: 12618.dat, standIn: other spiked shoulder armour }
   "18961pb01": { file: 12618.dat, standIn: other spiked shoulder armour }
   "5501": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
-  "41158pb01": { file: 15437.dat, standIn: other shoulder armour }
   "5983": { file: 30175.dat, standIn: samurai helmet instead of the dragon }
-  "41153pb01": { file: 30175.dat, standIn: samurai helmet without the crystals }
   "30410": { file: 92756.dat, standIn: other hair pulled back }
   "75867": { file: 36806.dat, standIn: other long straight hair }
   "34045": { on: hips, fromPicture: { figure: njo0354, corners: [[125, 491], [401, 492], [406, 698], [121, 691]] } }     # drawn by us
@@ -310,7 +308,6 @@ parts:
   "29453": { file: 99464c01.dat }
   "11599": { file: 10183.dat, standIn: other insect wings }
   "25886pb01": { skip: the insect collar has no LDraw model }
-  "27326pb01": { skip: LDraw lacks Catwoman's cowl }           # the owner would rather have none than Batman's
   "28778": { on: head }     # drawn by us, as the cowl it hangs from
   "27145": { file: 27145.dat, move: [0, 32, 0] }
   "26697": { skip: LDraw has the cloth tails flat only }
@@ -354,6 +351,9 @@ parts:
   "10908pb08": { file: 10908.dat, fromPicture: { figure: sh0213, box: [172, 32, 326, 219] }, move: [0, -9, -5] }
   "3626pb1618": { fromPicture: { figure: sh0282, box: [84, 7, 186, 121] } }
   "3626pb1698": { fromPicture: { figure: sh0308, box: [103, 31, 195, 130], within: [104, 64, 174, 107], plain: true, back: 1 } }
+  "3626pb1763": { straight: true }     # Catwoman's faces, turned straight, are in source_images/figures_3d/
+  "3626pb2532": { straight: true }
+  "3626pb2423": { fromPicture: { figure: njo0523, box: [139, 121, 303, 297], within: [141, 193, 301, 297], plain: true } }     # the photo is from the side
   "3626pb0767": { photoBottom: 161 }
   "98154pb04": { file: 98154.dat, fromPicture: { figure: njo0777, box: [155, 7, 222, 194], within: [155, 7, 222, 126], plain: true } }
   "3626pb1583": { fromPicture: { figure: njo0192, box: [106, 30, 196, 127], within: [109, 62, 193, 116], plain: true, back: 1, backAbove: 15 } }
@@ -369,7 +369,6 @@ parts:
   "25266pb01": { skip: the wings have no LDraw model }
   "3756pb01": { file: 30381.dat, standIn: other hood }
   "7317pb01": { file: 23187.dat, standIn: other wavy hair }
-  "11620pb01": { file: 49556.dat, standIn: other mask }
   # the Hulk is five parts, all drawn from the ground up
   "10121c01pb01":
     file: 10128p02.dat
@@ -499,6 +498,7 @@ parts:
   "970c90pb07": { boots: Red }
   "970c00pb0090": { straight: true }
   "970c00pb0589": { straight: true }
+  "970c00pb0988": { straight: true }
   "970c03pb28": { straight: true }
   "970c00pb1719": { straight: true }
   "973pb1924c01": { photoCorners: [[[86, 71], [186, 71], [205.5, 184.5], [66, 184.5]], [[337.5, 69], [437.5, 69], [457, 180], [318, 180]]] }
@@ -559,7 +559,7 @@ parts:
   "69560pb01": { file: 98385.dat, standIn: other spiked hair }
   "15705": { file: 98385.dat, standIn: other spiked hair }
   "25750pb01": { file: 61183.dat, standIn: other tousled hair without the top knot and the headband }
-  "98118pb01": { file: 2446.dat, colour: Reddish Brown, standIn: plain helmet and visor, also: [{ file: 2447b.dat, colour: Black, move: [0, 6.5, 0] }] }
+  "98118pb01": { colour: "#8C5A1C" }     # drawn by us; BrickLink calls it Medium Nougat, but it is more orange, as in the owner's photos
   "5753pb01": { file: 6093a.dat, standIn: other ponytail }
   "13768": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }
   "7369": { file: 80911.dat, standIn: other short curly hair }
@@ -638,6 +638,7 @@ parts:
   "79687": { file: 30608.dat, standIn: other flat hair }
 figures:
   # Garmadon has a second torso, with two more arms, on top of the first: his head and his cape go up with it
+  njo0523: { parts: { "41158pb01": { turn: [0, 180, 0] } } }     # he wears Zane's armour back to front: the large crystal is over his left shoulder
   njo0310: { raise: 24, parts: { "34809": { move: [0, -24, 0] } } }
   njo0111: { metallic: [Flat Silver] }
   col460: { metallic: [Pearl Gold] }     # his mechanical arm
@@ -986,4 +987,4 @@ figures:
     raise: 3
   sh0261: { parts: { "18674": { skip: it holds the wings, unseen: true } } }
   # Leia's binoculars hang on her back
-  sw0407: { parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
+  sw0407: { raise: 3, parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }

@@ -3,17 +3,17 @@
 Reviewed on 28 December 2026: all 719 figures with a card. Every 3D model was compared with its picture from
 the front, and every cutout was looked at on magenta. **270 figures had at least one defect**; a figure can be in more
 than one category. Backs, moves and the thumbnails were not reviewed. 46 cutouts, 11 skirts, three capes,
-one face, the breathing regulator, two of Ninjago's shoulder pads, the skeletons' ribs, two ninja wraps, the helmet of Gondor, Samukai's armour and skull and the nine helmets and four hats you marked, the coats of the Monster Hunter and Scarlet Witch, Poison Ivy's skirt and hair, the hair of Arwen and Elrond and his sash, the seven colours you marked, the helmets of the two ARF troopers and Luffy's straw hat, and the ten figures whose part ldraw.org has by now (King Kahuka, the Female Islander, Viktor Krum, Percy Weasley, Chop'rai, two of Iron Man and three astronauts), were corrected afterwards, and the hobbits' feet turned out to be
-right, which leaves 173.
+one face, the breathing regulator, two of Ninjago's shoulder pads, the skeletons' ribs, two ninja wraps, the helmet of Gondor, Samukai's armour and skull and the nine helmets and four hats you marked, the coats of the Monster Hunter and Scarlet Witch, Poison Ivy's skirt and hair, the hair of Arwen and Elrond and his sash, the seven colours you marked, the helmets of the two ARF troopers and Luffy's straw hat, and the ten figures whose part ldraw.org has by now (King Kahuka, the Female Islander, Viktor Krum, Percy Weasley, Chop'rai, two of Iron Man and three astronauts), and the cowl of both Catwomen, General Vex's helmet and armour, Nova's helmet and Leia's as Boushh, were corrected afterwards, and the hobbits' feet turned out to be
+right, which leaves 168.
 
 Each category has up to three sources: **marked** by hand in `scripts/figure-marks.json`, **new** in this review, and
 **known** from the build. The parts behind the known ones are in [figures-3d-gaps.md](figures-3d-gaps.md).
 
 | Category | Marked | New | Known from the build | What solves it |
 | --- | --- | --- | --- | --- |
-| [1. A piece is missing](#1-a-piece-is-missing) | 5 | – | 16 | Place a part, or draw it |
-| [2. A piece has the wrong shape](#2-a-piece-has-the-wrong-shape) | 5 | – | 103 | A new LDraw part, or draw it |
-| [3. A print is wrong](#3-a-print-is-wrong) | 10 | – | 11 | Correct the texture |
+| [1. A piece is missing](#1-a-piece-is-missing) | 5 | – | 14 | Place a part, or draw it |
+| [2. A piece has the wrong shape](#2-a-piece-has-the-wrong-shape) | 5 | – | 100 | A new LDraw part, or draw it |
+| [3. A print is wrong](#3-a-print-is-wrong) | 9 | – | 11 | Correct the texture |
 | [4. A colour is wrong](#4-a-colour-is-wrong) | – | – | – | A line in `scripts/figures3d.yaml`, or the texture |
 | [5. A piece is out of place](#5-a-piece-is-out-of-place) | 5 | 2 | – | Move it in `scripts/figures3d.yaml` |
 | [6. What it holds and how it moves](#6-what-it-holds-and-how-it-moves) | 6 | – | – | Items and animations |
@@ -39,7 +39,7 @@ Each category has up to three sources: **marked** by hand in `scripts/figure-mar
 | Qui-Gon Jinn `sw1334b` | The poncho |
 
 **Known**
-- LDraw lacks the piece: Falcon `sh0261`, Patrick O'Hara / Web-Slinger `colspi12`, Ultron `sh1009`, Blue Beetle `sh0278`, Catwoman `sh0330`, Catwoman `sh0595`, Alfred Pennyworth `sh0313`, Qui-Gon Jinn `sw1334b`, Swamp Creature `mof014`, Elf Bard `coldnd09`, Gnome Fighter `idea182`, Robot T. rex `col473`.
+- LDraw lacks the piece: Falcon `sh0261`, Patrick O'Hara / Web-Slinger `colspi12`, Ultron `sh1009`, Blue Beetle `sh0278`, Alfred Pennyworth `sh0313`, Qui-Gon Jinn `sw1334b`, Swamp Creature `mof014`, Elf Bard `coldnd09`, Gnome Fighter `idea182`, Robot T. rex `col473`.
 - Nobody has placed the piece yet: Iron Man `sh0213`, Flash - Jay Garrick `colsh15`, Clone ARC Trooper Hammer `sw0377`, Ann Lee `mof002`.
 
 ## 2. A piece has the wrong shape
@@ -54,13 +54,13 @@ Each category has up to three sources: **marked** by hand in `scripts/figure-mar
 | Spider-Man 2099 - Miguel O'Hara `colspi05` | Cape |
 | Princess Leia `sw1389` | Hair |
 
-**Known**: 108 figures have a similar piece in place of the real one.
+**Known**: 105 figures have a similar piece in place of the real one.
 
 | Kind of piece | Figures | Which, besides the marked ones |
 | --- | --- | --- |
-| Helmets, hats, hoods and masks | 26 | Iron Man `sh0823`, Moon Knight `colmar14`, War Machine `sh0819`, Nova `sh0051`, Ultron Sentry `sh0165`, Green Goblin `sh0695`, Batman `sh0151`, Batman `sh0146`, Hawkgirl `sh0461`, Captain Cold `sh0148`, Kai `njo0492`, General Vex `njo0523`, Wolf Mask Claw Warrior `njo0851`, Spectral Dragonian Scout `njo0983`, Captain Panaka `sw0321`, Commander Cody `sw1233`, Han Solo `sw0709`, Princess Leia `sw0407`, Clone Scout Trooper `sw0518`, Clone ARC Trooper Hammer `sw0377`, Clone Trooper, 501st Legion, 332nd Company (Phase 2) `sw1278`, Vampire Knight `col426`, Halfling Druid `coldnd05`, Wiley Fusebot `tlm014`, Spacewalking Astronaut `col436`, Ice Planet Explorer `col444` |
+| Helmets, hats, hoods and masks | 23 | Iron Man `sh0823`, Moon Knight `colmar14`, War Machine `sh0819`, Ultron Sentry `sh0165`, Green Goblin `sh0695`, Batman `sh0151`, Batman `sh0146`, Hawkgirl `sh0461`, Captain Cold `sh0148`, Kai `njo0492`, Wolf Mask Claw Warrior `njo0851`, Spectral Dragonian Scout `njo0983`, Captain Panaka `sw0321`, Commander Cody `sw1233`, Han Solo `sw0709`, Clone Scout Trooper `sw0518`, Clone ARC Trooper Hammer `sw0377`, Clone Trooper, 501st Legion, 332nd Company (Phase 2) `sw1278`, Vampire Knight `col426`, Halfling Druid `coldnd05`, Wiley Fusebot `tlm014`, Spacewalking Astronaut `col436`, Ice Planet Explorer `col444` |
 | Hair and beards | 58 | Thor `sh0734`, Storm `colmar23`, Spider-Gwen - Gwen Stacy `colspi04`, Pavitr Prabhakar / Spider-Man India `colspi06`, Commissioner Gordon `coltlbm07`, Kai `njo0360`, Kai `njo1008`, Lloyd `njo0853`, Kai ZX `njo1015`, Harumi `njo1023`, Young Acronix `njo1018`, Qui-Gon Jinn `sw1404`, Rey `sw0677`, Aragorn `lor163`, Gandalf `lor063`, Saruman the White `lor074`, Galadriel `lor103`, King of Gondor Statue `lor157`, Minerva McGonagall `hp274`, Madam Pince `hp355`, Sybill Trelawney `hp332`, Aurora Sinistra `hp310`, Horace Slughorn `hp230`, Argus Filch `hp621`, Argus Filch `hp353`, Blaise Zabini `hp410`, Luna Lovegood `hp403`, Susan Bones `hp406`, Bill Weasley `hp510`, Yaxley `hp357`, Madam Malkin `hp506`, Witch `hp502`, Grey Lady `hp601`, Grey Lady `hp411`, Moaning Myrtle `hp618`, Moaning Myrtle `hp372`, Griphook `hp318`, Griphook `hp445`, Bogrod `hp455`, Luffy `op003`, Nami `op005`, Sanji `op014`, Usopp `op015`, Buggy the Clown `op004`, Ann Lee `mof002`, Elf Bard `coldnd09`, Gith Warlock `coldnd02`, Tiefling Sorcerer `coldnd03`, Elf Wizard `idea181`, Vitruvius `tlm021`, Orion `col447`, Mysterious Ronin `col483` |
-| Armour and shoulder pads | 13 | Iron Man `sh0213`, Chopov (Skulkin) `njo0005`, Nuckal `njo0003`, Wyplash `njo0028`, General Vex `njo0523`, Drix `njo0924`, Dragonian Scout `njo0926`, Spectral Dragonian Scout `njo0983`, Samurai X (Nya) `njo1002`, Captain Rex `sw0450`, Clone ARC Trooper Hammer `sw0377`, Mysterious Ronin `col483` |
+| Armour and shoulder pads | 12 | Iron Man `sh0213`, Chopov (Skulkin) `njo0005`, Nuckal `njo0003`, Wyplash `njo0028`, Drix `njo0924`, Dragonian Scout `njo0926`, Spectral Dragonian Scout `njo0983`, Samurai X (Nya) `njo1002`, Captain Rex `sw0450`, Clone ARC Trooper Hammer `sw0377`, Mysterious Ronin `col483` |
 | Bodies, legs and heads | 2 | Chewbacca `sw0532` |
 | Capes | 6 | Dr Strange `sh0802`, Storm `colmar23`, Superman `sh1055`, Szass Tam `coldnd11`, Film Noir Detective `col424` |
 | Other | 2 | Blue Beetle `sh0278`, The Penguin `sh0314` |
@@ -77,7 +77,6 @@ Each category has up to three sources: **marked** by hand in `scripts/figure-mar
 | Vitruvius `tlm092` | The cape's print is missing |
 | Magneto `sh0031` | Torso out of place |
 | Vision `sh0303` | Face out of place |
-| Catwoman `sh0330` | Face out of place |
 | Wicket `sw1435` | Face and hood out of place |
 | R5-D8 / R5-D4 `sw0373` | The body's print is bad: a dark strip of the photo is on it |
 | Aquaman `colsh03` | The face's print is poor |
