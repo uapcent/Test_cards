@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 994 figures with a card, 684 have a complete 3D model, 205 have one with something missing or
-replaced, and 105 have none and keep their picture. A figure can be in more than one list.
+Of the 994 figures with a card, 693 have a complete 3D model, 197 have one with something missing or
+replaced, and 104 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
-| [No model](#no-model) | 105 | A new LDraw part, or a part list |
-| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 19 | A new LDraw part |
-| [A piece nobody has placed](#a-piece-nobody-has-placed) | 6 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 173 | A new LDraw part |
-| [A piece without its print](#a-piece-without-its-print) | 21 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 28 | Correcting it |
+| [No model](#no-model) | 104 | A new LDraw part, or a part list |
+| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 17 | A new LDraw part |
+| [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
+| [Another piece in its place](#another-piece-in-its-place) | 167 | A new LDraw part |
+| [A piece without its print](#a-piece-without-its-print) | 20 | A usable photo, or a new LDraw part |
+| [Marked by hand](#marked-by-hand) | 27 | Correcting it |
 
 ## When there is a solution
 
@@ -33,7 +33,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 | --- | --- | --- | --- | --- | --- |
 | Falcon | sh0261 | Marvel | – |  | missing wings |
 | Iron Man | sh0229 | Marvel | Part out of place |  | needs to repulsors attached to the back piece |
-| Iron Man | sh0232 | Marvel | – |  | needs the custom pieces |
 | Magneto | sh0031 | Marvel | Texture out of place |  | torso misaligned |
 | Spider-Man 2099 - Miguel O'Hara | colspi05 | Marvel | – |  | needs custom cape |
 | Vision | sh0303 | Marvel | Texture wrong |  | face texture misaligned |
@@ -94,7 +93,6 @@ Can cape feel like fabric instead of plastic? |
 | Bansha | njo0174 | Ninjago | LDraw lacks the hood |
 | Bytar | njo0062 | Ninjago | LDraw lacks the head |
 | Chief Mammatus | njo0677 | Ninjago | LDraw lacks the head |
-| Chop'rai | njo0113 | Ninjago | LDraw lacks the head |
 | Cole | njo0579 | Ninjago | LDraw lacks the mask of the hood |
 | Cole | njo0606 | Ninjago | LDraw lacks the hood with the visor |
 | Cole | njo0700 | Ninjago | LDraw lacks the diving helmet |
@@ -195,8 +193,6 @@ These figures are shown without the piece.
 | Swamp Creature | mof014 | Monster Fighters | Green Headgear Head Cover, Swamp Creature with Eye Holes, Fins and Spikes | [10227](https://www.bricklink.com/v2/catalog/catalogitem.page?P=10227) |
 | Elf Bard | coldnd09 | Dungeons & Dragons | Magenta Scarf Short Wrapped | [34685](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34685) |
 | Gnome Fighter | idea182 | Dungeons & Dragons | Flat Silver Armor Large Round Shoulder Pad Right with Back Stud | [65435](https://www.bricklink.com/v2/catalog/catalogitem.page?P=65435) |
-| Female Islander | pi066 | Lego City | White Plume Feathered Headdress | [6029b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=6029b) |
-| King Kahuka | pi068 | Lego City | White Plume Feathered Headdress | [6029b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=6029b) |
 | Robot T. rex | col473 | Lego City | White Costume Tail Dinosaur with Black Armor Plate Scales | [79973pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=79973pb03) |
 
 ## A piece nobody has placed
@@ -207,7 +203,6 @@ does not say where they go, so each one has to be placed by hand (`on`, `move` a
 | Figure | BrickLink | Theme | Missing | Parts |
 | --- | --- | --- | --- | --- |
 | Iron Man | sh0213 | Marvel | The small armour tiles have nothing to sit on | [4085d](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4085d), [54200](https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200), [98138pb035](https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138pb035) |
-| Iron Man | sh0232 | Marvel | The armour tile has nothing to sit on | [3070pb094](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070pb094), [3069pb0443](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3069pb0443) |
 | Flash - Jay Garrick | colsh15 | DC Comics | The lightning bolts behind the back | [27256](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27256) |
 | Jay | njo0079 | Ninjago | The swords that are the wings of his jet pack | [30173b](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30173b) |
 | Clone ARC Trooper Hammer | sw0377 | Star Wars | The gear on his back | [4073](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073), [3070](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3070), [2540](https://www.bricklink.com/v2/catalog/catalogitem.page?P=2540) |
@@ -232,7 +227,6 @@ put right.
 | [30410](https://www.bricklink.com/v2/catalog/catalogitem.page?P=30410) | Black Hair Pulled Back | Other hair pulled back (`92756.dat`) | Young Acronix njo1018, Qui-Gon Jinn sw1334b, Qui-Gon Jinn sw1404 |
 | [68498pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=68498pb01) | White Hair Short, Swept Back with Molded Light Nougat Elf / Goblin / Orc Ears | Other hair with pointed ears (`93230.dat`) | Bogrod hp455, Griphook hp318, Griphook hp445 |
 | [68520](https://www.bricklink.com/v2/catalog/catalogitem.page?P=68520) | Black Hair Female Long with Bangs and Front Pigtails - Flexible Rubber | Long hair with bangs instead of the pigtails (`17346.dat`) | Moaning Myrtle hp372, Moaning Myrtle hp618, Susan Bones hp406 |
-| [23318](https://www.bricklink.com/v2/catalog/catalogitem.page?P=23318) | Chrome Blue Visor Large | Smaller visor (`2447b.dat`) | Doc lom016, Launch Command splc001, LOM Assistant lom014 |
 | [11599](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11599) | Trans-Brown Wings Insect Lenticular with Neck Bracket | Other insect wings (`10183.dat`) | Beetle sh0053, Blue Beetle sh0278 |
 | [80429](https://www.bricklink.com/v2/catalog/catalogitem.page?P=80429) | Pearl Dark Gray Headgear Helmet Space with Open Face and Large Top Hinge, with Straight… | Older Iron Man helmet (`10907.dat`) | Iron Man sh0823, War Machine sh0819 |
 | [34316](https://www.bricklink.com/v2/catalog/catalogitem.page?P=34316) | Dark Tan Hair Long, Parted in Front | Other long hair (`36806.dat`) | Thor sh0734, Aquaman colsh03 |
@@ -256,8 +250,6 @@ put right.
 | [79786](https://www.bricklink.com/v2/catalog/catalogitem.page?P=79786) | Red Cape Flexible Rubber, Billowing with High Rounded Collar (Cloak of Levitation) | Cloth cape instead of the billowing one (`20551c01.dat`) | Dr Strange sh0802 |
 | [18984pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18984pb04) | Dark Purple Headgear Hat, Elf Drooping with Molded Bright Green Pointed Ears | Other drooping hat with ears in one colour (`13787.dat`) | Green Goblin sh0695 |
 | [15339](https://www.bricklink.com/v2/catalog/catalogitem.page?P=15339) | Sand Green Armor Breastplate with Shoulder Pads and Front Stud | Other shoulder pads (`8035.dat`) | Iron Man sh0213 |
-| [11097pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11097pb01) | Flat Silver Armor Shoulder Pads with Front Stud and 2 Back Studs with Dark Red | Other shoulder pads (`8035.dat`) | Iron Man sh0232 |
-| [28631pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=28631pb08) | Flat Silver Headgear Helmet Armor Plates and Ear Protectors with Silver Face, Dark Tan R… | Iron Man helmet without the plates (`10907.dat`) | Iron Man sh0565 |
 | [80430pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=80430pb03) | Pearl Dark Gray Visor Top Hinge Large with Dark Bluish Gray Face Shield, Bright Light Bl… | Older Iron Man visor (`10908.dat`) | Iron Man sh0823 |
 | [3756pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=3756pb01) | White Headgear Wrap / Hood Thick Bandages, Pointed at Forehead with Light Bluish Gray Cr… | Other hood (`30381.dat`) | Moon Knight colmar14 |
 | [11620pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=11620pb01) | Yellow Headgear Helmet with Eye Holes and Open Mouth with Red Star | Other mask (`49556.dat`) | Nova sh0051 |
@@ -272,6 +264,7 @@ put right.
 | [27323pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27323pb01) | Dark Bluish Gray Hair Short Combed Sideways Part Left Thick with Light Bluish Gray Temples | Other short hair (`99930.dat`) | Commissioner Gordon coltlbm07 |
 | [5725](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5725) | Red Cape Flexible Rubber, Billowing | Cloth cape instead of the billowing one (`50231c02.dat`) | Superman sh1055 |
 | [27325](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27325) | White Neck Collar Fur, Smooth | Other fur collar (`26066.dat`) | The Penguin sh0314 |
+| [18961pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18961pb01) | Tan Armor Shoulder Pads with 3 Spikes and Spine with Dark Red Pads | Other spiked shoulder armour (`12618.dat`) | Chop'rai njo0113 |
 | [93056pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93056pb01) | Black Armor Breastplate with Shoulder Spikes Dark Bluish Gray and Red Cracked Skull in C… | Other spiked shoulder armour (`12618.dat`) | Chopov (Skulkin) njo0005 |
 | [25750pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25750pb01) | Black Hair Mid-Length Tousled, Top Knot Bun with Molded Dark Brown Headband and Hair Tie | Other tousled hair without the top knot and the headband (`61183.dat`) | Cole njo0323 |
 | [40925pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb08) | Black Headgear Ninjago Wrap Type 4 with Molded Orange Headband and Printed Black Ninjago… | Newer ninja wrap without its letter (`4910.dat`) | Cole njo0532 |
@@ -326,9 +319,7 @@ put right.
 | [7054](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7054) | Dark Bluish Gray Hair Female Long Wavy with Parted Bangs Swept Back, Smooth Top with Pin… | Other long hair (`95225.dat`) | Grey Lady hp601 |
 | [27323](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27323) | Dark Bluish Gray Hair Combed Sideways with Short Sideburns | Other hair combed sideways (`99930.dat`) | Horace Slughorn hp230 |
 | [73213pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=73213pb01) | Dark Tan Hair Combo, Hair with Hat, Short with Molded Black Floppy Witch Hat | Other witch hat with longer hair (`20606p01.dat`) | Minerva McGonagall hp274 |
-| [36060](https://www.bricklink.com/v2/catalog/catalogitem.page?P=36060) | Dark Orange Hair Coiled and Short | Other coiled hair (`80911.dat`) | Percy Weasley hp375 |
 | [38115pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=38115pb01) | Medium Nougat Hair Female, Bushy and Mid-Length with Molded Dark Orange Headband and Pri… | Other bushy hair without the headband (`20595.dat`) | Sybill Trelawney hp332 |
-| [24076pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=24076pb03) | Light Bluish Gray Headgear Head Cover, Costume Shark Head, Tail and Fin with Black Eyes… | Shark without its eyes and white teeth (`24076.dat`) | Viktor Krum hp414 |
 | [112401pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=112401pb01) | Orange Hair Combo, Pirate Hat with Bandana with Molded Flexible Rubber Dark Azure Hair w… | Other pirate hat without the blue hair (`2528ap31.dat`) | Buggy the Clown op004 |
 | [7369](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7369) | Black Hair Short and Tousled with Bangs and Center Part | Other short curly hair (`80911.dat`) | Luffy op003 |
 | [7370](https://www.bricklink.com/v2/catalog/catalogitem.page?P=7370) | Orange Hair Female Mid-Length Wavy with Bangs | Other wavy hair with bangs (`1879.dat`) | Nami op005 |
@@ -367,7 +358,6 @@ put right.
 | [970c00pb0988](https://www.bricklink.com/v2/catalog/catalogitem.page?P=970c00pb0988) | White Hips and Legs with Silver Belt, Trim, Toes and Medium Azure Icicles | No usable photo of its print, so it is plain | Zane njo0522 |
 | [92743pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92743pb02) | Tan Head, Modified SW Gungan Flat Eyes with Nougat Top and Dark Brown Mask | No usable photo of its print, so it is plain | Gungan Soldier sw0302 |
 | [92743pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=92743pb01) | Tan Head, Modified SW Gungan Flat Eyes with Nougat Top | No usable photo of its print, so it is plain | Jar Jar Binks sw0301 |
-| [24076pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=24076pb03) | Light Bluish Gray Headgear Head Cover, Costume Shark Head, Tail and Fin with Black Eyes… | LDraw has it without this print only | Viktor Krum hp414 |
 | [522px1](https://www.bricklink.com/v2/catalog/catalogitem.page?P=522px1) | Black Cape Cloth, Standard - Starched Fabric - 4.0cm Height with Light Gray Stars and Co… | LDraw has it without this print only | Vincent Crabbe hp027 |
 | [78643pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=78643pb08) | Blue Armor Breastplate with Shoulder Pads and 2 Back Studs with Lines and Rivets, Orange… | No usable photo of its print, so it is plain | Ice Planet Explorer col444 |
 | [93219pb06](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93219pb06) | Black Headgear Cap - Short Curved Bill with Seams and Button on Top with Yellow Badge wi… | No usable photo of its print, so it is plain | Robo SWAT - Cap tlm100 |

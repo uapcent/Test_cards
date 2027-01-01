@@ -135,6 +135,7 @@ looks:
 visors:
   "2447": { hinge: [6.5, 0], opens: 60 }
   "2447b": { hinge: [0, 0], opens: 60 }
+  "71016": { hinge: [0, 0], opens: 60 }
   "89159": { hinge: [9.5, -3], opens: 60 }
   "10908": { hinge: [1, 3.5], opens: 100 }   # Iron Man's: at the top
 
@@ -384,7 +385,7 @@ parts:
   "10127": { skip: *hulk, unseen: true }
   "43093": { skip: *hulk, unseen: true }
   # LEGO city and the LEGO movie
-  "6029b": { skip: the feathers have no LDraw model that fits }
+  "6029b": { file: 87696.dat, on: head, move: [0, -19, 2] }     # its pin goes in the clip of the mask
   "5108": { file: 80911.dat, colour: "#2328A0", standIn: other curly hair }
   "15442": { file: 10052.dat, standIn: other beard }
   "41162": { file: 98132.dat, standIn: other shoulder armour with two scabbards }
@@ -461,7 +462,7 @@ parts:
   "41879": { file: 41879b.dat, on: hips }
   "41879pb032": { file: 41879b.dat }
   "41879pb033": { file: 41879b.dat }
-  "24076pb03": { file: 24076.dat, plainShape: true, standIn: shark without its eyes and white teeth }
+  "24076pb03": { file: 24076p01.dat }     # LDraw has it under the number of another shark, in the same print
   # Hagrid: the arms of a half giant, and hands in their wrists
   "3777937783c01":
     { file: 37783.dat, on: armR, turn: [0, 0, -9.77], move: [-4.27, 1.33, 0], also: [
@@ -553,10 +554,6 @@ parts:
   "10908pb10": { file: 10908p03.dat, move: [0, -9, -5] }
   "80429": { file: 10907.dat, standIn: older Iron Man helmet }
   "80430pb03": { file: 10908.dat, photo: 80430pb03, straight: true, move: [0, -9, -5], standIn: older Iron Man visor }
-  "28631pb08": { file: 10907.dat, standIn: Iron Man helmet without the plates, also: [{ file: 10908p03.dat, move: [0, -9, -5] }] }
-  "11097pb01": { file: 8035.dat, standIn: other shoulder pads }
-  "3070pb094": { skip: the armour tile has nothing to sit on }
-  "3069pb0443": { skip: the armour tile has nothing to sit on }
   # hair, hats and heads
   "18987": { file: 55704.dat, standIn: other Batman cowl }
   "69560pb01": { file: 98385.dat, standIn: other spiked hair }
@@ -567,7 +564,7 @@ parts:
   "13768": { file: 36806.dat, standIn: other long hair and beard, also: [{ file: 10052.dat, move: [0, 24, 0] }] }
   "7369": { file: 80911.dat, standIn: other short curly hair }
   "77194pb03": { file: 77194.dat, photo: 77194pb03, mirrored: true, move: [0, 24, 0] }
-  "23318": { file: 2447b.dat, move: [0, 6.5, 0], standIn: smaller visor }
+  "23318": { file: 71016.dat, move: [0, 6.5, 0] }
   # Darth Vader's jaw and the fireman's hose go around the neck, and Lloyd's scarf over the mouth
   "19917": { file: 19917.dat, move: [0, 24, 0] }
   "6158": { file: 6158.dat, move: [0, 24, 0] }
@@ -636,7 +633,6 @@ parts:
   "68520": { file: 17346.dat, standIn: long hair with bangs instead of the pigtails }
   "95226": { file: 21268.dat, standIn: other hair swept back }
   "38115pb01": { file: 20595.dat, standIn: other bushy hair without the headband }
-  "36060": { file: 80911.dat, standIn: other coiled hair }
   "7054": { file: 95225.dat, standIn: other long hair }
   "27323": { file: 99930.dat, standIn: other hair combed sideways }
   "79687": { file: 30608.dat, standIn: other flat hair }
@@ -665,7 +661,6 @@ figures:
   # snake people whose head LDraw lacks: without it they are nobody
   njo0062: { flat: LDraw lacks the head }
   njo0063: { flat: LDraw lacks the head }
-  njo0113: { flat: LDraw lacks the head }
   # Ninjago, whose headgear LDraw lacks
   njo0040: { flat: LDraw lacks the head }
   njo0049: { flat: LDraw lacks the head }
@@ -888,7 +883,13 @@ figures:
   sw0911: { flat: LDraw lacks the tall head }
   # Iron Man's thrusters are the training dummy's round brick
   sh0229: { feet: { part: "3062", file: 3062b.dat }, parts: { "98138": { on: legR, move: [-10, 52, 0], also: [{ file: 98138.dat, on: legL, move: [10, 52, 0] }] } } }
-  sh0232: { feet: { part: "3062", file: 3062b.dat } }
+  # the tiles are on the studs of his armour: one in front, two behind
+  sh0232:
+    feet: { part: "3062", file: 3062b.dat }
+    parts:
+      "3070pb094": { file: 3070b.dat, on: torso, turn: [90, 0, 0], move: [0, 10, -21], print: 3070pb094 }
+      "3069pb0443": { file: 3069b.dat, on: torso, turn: [90, 180, 0], move: [0, 10, 21], print: 3069pb0443 }
+  pi066: { parts: { "6029b": { move: [0, -14.3, 0] } } }     # the clip is lower on her hair than on the mask
   pi148: { parts: { "64647": { on: head, move: [8, -10, 10] } } }
   tlm048: { parts: { "59230": { on: armR, move: [0, 0, 0], also: [{ file: 59230.dat, on: armL }] } } }
   # Spacewalking Astronaut: what is on his backpack is from a .io file
