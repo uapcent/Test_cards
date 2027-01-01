@@ -232,6 +232,8 @@ def collect(name, colour, matrix, out, palette, flipped=False, depth=0):
             continue
         code = int(fields[1], 0) if fields[1].isdigit() or fields[1].startswith("0x") else 16
         own = colour if code in (16, 24) else palette.get(code, colour)
+        if code >> 24 == 2:  # LDraw's way to give an exact colour: 0x2RRGGBB
+            own = (*(((code >> shift) & 255) / 255 for shift in (16, 8, 0)), 1.0)
         if kind == "1":
             values = [float(v) for v in fields[2:14]]
             inner = placed(values[:3], values[3:])

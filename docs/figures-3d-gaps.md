@@ -2,17 +2,17 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 994 figures with a card, 702 have a complete 3D model, 188 have one with something missing or
+Of the 994 figures with a card, 703 have a complete 3D model, 187 have one with something missing or
 replaced, and 104 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
 | --- | --- | --- |
 | [No model](#no-model) | 104 | A new LDraw part, or a part list |
-| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 15 | A new LDraw part |
+| [A piece LDraw lacks](#a-piece-ldraw-lacks) | 14 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
 | [Another piece in its place](#another-piece-in-its-place) | 160 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 19 | A usable photo, or a new LDraw part |
-| [Marked by hand](#marked-by-hand) | 26 | Correcting it |
+| [Marked by hand](#marked-by-hand) | 25 | Correcting it |
 
 ## When there is a solution
 
@@ -31,7 +31,6 @@ Marked by hand in the details of a figure or on `#/figures-3d` (only under `npm 
 
 | Figure | BrickLink | Theme | Wrong | Should hold | Note |
 | --- | --- | --- | --- | --- | --- |
-| Falcon | sh0261 | Marvel | – |  | missing wings |
 | Iron Man | sh0229 | Marvel | Part out of place |  | needs to repulsors attached to the back piece |
 | Magneto | sh0031 | Marvel | Texture out of place |  | torso misaligned |
 | Spider-Man 2099 - Miguel O'Hara | colspi05 | Marvel | – |  | needs custom cape |
@@ -176,7 +175,6 @@ These figures are shown without the piece.
 
 | Figure | BrickLink | Theme | Missing | Parts |
 | --- | --- | --- | --- | --- |
-| Falcon | sh0261 | Marvel | Light Bluish Gray Wings Mechanical Extended with Neck Bracket and 4 Back Studs with Dark… | [25266pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25266pb01) |
 | Patrick O'Hara / Web-Slinger | colspi12 | Marvel | Bright Light Blue Cape Cloth, Serape Pointed with Spider and Web on Sand Blue Background | [113920](https://www.bricklink.com/v2/catalog/catalogitem.page?P=113920) |
 | Ultron | sh1009 | Marvel | Flat Silver Armor Neck | [19305](https://www.bricklink.com/v2/catalog/catalogitem.page?P=19305) |
 | Alfred Pennyworth | sh0313 | DC Comics | Dark Blue Tuxedo Tails Cloth | [26697](https://www.bricklink.com/v2/catalog/catalogitem.page?P=26697) |

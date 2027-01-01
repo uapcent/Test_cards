@@ -366,7 +366,7 @@ parts:
   "3626pb3959": { fromPicture: { figure: op001, box: [221, 47, 371, 208], within: [242, 100, 347, 198], plain: true, back: 2 } }
   "3626pb1696": { fromPicture: { figure: sh0313, box: [101, 24, 189, 122], within: [102, 46, 188, 111], plain: true } }
   "80430pb04": { file: 10908.dat, fromPicture: { figure: sh0819, box: [168, 32, 373, 270] }, move: [0, -9, -5], standIn: older Iron Man visor }
-  "25266pb01": { skip: the wings have no LDraw model }
+  "25266pb01": { on: torso, raise: 4 }     # drawn by us
   "3756pb01": { file: 30381.dat, standIn: other hood }
   "7317pb01": { file: 23187.dat, standIn: other wavy hair }
   # the Hulk is five parts, all drawn from the ground up
@@ -985,6 +985,6 @@ figures:
     limbs:
       arms: { on: torso, move: [20, 80, 8.75] }
     raise: 3
-  sh0261: { parts: { "18674": { skip: it holds the wings, unseen: true } } }
+  sh0261: { parts: { "18674": { on: torso, turn: [-90, 0, 0], move: [0, 20, 22] } } }
   # Leia's binoculars hang on her back
   sw0407: { raise: 3, parts: { "3024": { turn: [-90, 0, 0], move: [0, 14, 25] }, "30162": { turn: [90, 0, 0], move: [0, 14, 31] } } }
