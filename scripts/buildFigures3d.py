@@ -30,6 +30,7 @@ from scipy import ndimage, optimize
 import holding
 import hoses
 import minikits
+import weaves
 from models import model_names, remove_model, write_model
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures-3d")
@@ -1144,7 +1145,7 @@ def brick_top(corners):
 
 # ---------- writing a .glb ----------
 # what is not plain plastic: a mirror, or metal paint, which is what "metallic" in a figure's notes gives
-SHINES = {"chrome": {"metallicFactor": 1, "roughnessFactor": 0.18}, "metal": {"metallicFactor": 0.85, "roughnessFactor": 0.32}, "cloth": {"metallicFactor": 0, "roughnessFactor": 0.95}}
+SHINES = {"chrome": {"metallicFactor": 1, "roughnessFactor": 0.18}, "metal": {"metallicFactor": 0.85, "roughnessFactor": 0.32}, "cloth": {"metallicFactor": 0, "roughnessFactor": 0.95}, "woven": {"metallicFactor": 0, "roughnessFactor": 1}}
 
 
 class Glb:
@@ -1191,7 +1192,24 @@ class Glb:
         self.json["accessors"].append(entry)
         return len(self.json["accessors"]) - 1
 
-    def material(self, alpha=1.0, texture=None, shine=None):
+    def picture(self, pixels, sampler, quality):
+        """Adds a picture; what it gives is the number of its texture"""
+        picture = io.BytesIO()
+        Image.fromarray((pixels * 255).round().astype("uint8")).save(picture, "WEBP", quality=quality, method=6)
+        self.json.setdefault("images", []).append({"bufferView": self.view(picture.getvalue()), "mimeType": "image/webp"})
+        samplers = self.json.setdefault("samplers", [])
+        if sampler not in samplers:
+            samplers.append(sampler)
+        self.json.setdefault("textures", []).append(
+            {"sampler": samplers.index(sampler), "extensions": {"EXT_texture_webp": {"source": len(self.json["images"]) - 1}}}
+        )
+        for list_name in ("extensionsUsed", "extensionsRequired"):
+            if "EXT_texture_webp" not in self.json[list_name]:
+                self.json[list_name].append("EXT_texture_webp")
+        return {"index": len(self.json["textures"]) - 1}
+
+    def material(self, alpha=1.0, texture=None, shine=None, facing=None):
+        """`facing` is the normal map of a cloth, whose pictures repeat"""
         key = (round(alpha, 2), id(texture) if texture is not None else None, shine)
         if key not in self.materials:
             entry = {"pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.35}, "doubleSided": True}
@@ -1201,17 +1219,11 @@ class Glb:
                 entry["alphaMode"] = "BLEND"
                 entry["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, max(0.45, alpha)]
             if texture is not None:
-                picture = io.BytesIO()
-                Image.fromarray((texture * 255).round().astype("uint8")).save(picture, "WEBP", quality=90, method=6)
-                self.json.setdefault("images", []).append({"bufferView": self.view(picture.getvalue()), "mimeType": "image/webp"})
-                self.json.setdefault("samplers", [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}])
-                self.json.setdefault("textures", []).append(
-                    {"sampler": 0, "extensions": {"EXT_texture_webp": {"source": len(self.json["images"]) - 1}}}
-                )
-                for list_name in ("extensionsUsed", "extensionsRequired"):
-                    if "EXT_texture_webp" not in self.json[list_name]:
-                        self.json[list_name].append("EXT_texture_webp")
-                entry["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(self.json["textures"]) - 1}
+                wrap = 33071 if facing is None else 10497
+                sampler = {"magFilter": 9729, "minFilter": 9987, "wrapS": wrap, "wrapT": wrap}
+                entry["pbrMetallicRoughness"]["baseColorTexture"] = self.picture(texture, sampler, 90)
+                if facing is not None:
+                    entry["normalTexture"] = self.picture(facing, sampler, 85)
             self.json["materials"].append(entry)
             # the texture is kept, or its id could be given to another
             self.materials[key] = (len(self.json["materials"]) - 1, texture)
@@ -1284,6 +1296,8 @@ class Figure:
         self.triangles = 0
         # the colours that are metal on this figure, and the prints on parts of those colours
         self.metal, self.metal_prints = set(), []
+        # the normal map of each cloth, by the id of its picture
+        self.woven = {}
         # every side of a part that has or could have a print: name, part, side, picture
         self.sheets = []
 
@@ -1330,7 +1344,7 @@ class Figure:
         """Whether this file is a propeller, whatever its print"""
         return re.sub(r"(p\w+)?\.dat$", "", file) in self.plan.get("propellers", [])
 
-    def add(self, bone, file, colour, matrix=None, prints=None, loose=False, below=None, inside=None, visor=None):
+    def add(self, bone, file, colour, matrix=None, prints=None, loose=False, below=None, inside=None, visor=None, weave=None):
         corners, colours, missing = self.load(file, colour)
         if missing:
             self.notes.append({"part": file, "name": file, "kind": "missing", "text": f"files not on ldraw.org: {', '.join(sorted(missing))}"})
@@ -1366,6 +1380,16 @@ class Figure:
         elif prints:
             shot_of, places = print_part(corners @ prints.get("turned", np.eye(3)).T, prints["kind"], prints["shots"], prints["cameras"], prints.get("offset", 0))
             textures = prints["textures"]
+        elif weave:
+            loose_hairs, standing, of = weaves.hairs(weave, corners)
+            corners, normals, colours = (np.concatenate(pair) for pair in ((corners, loose_hairs), (normals, standing), (colours, colours[of])))
+            places = weaves.laid(corners, normals)
+            shades, shot_of = np.unique(np.round(colours[:, :3], 3), axis=0, return_inverse=True)
+            shot_of = shot_of.ravel()
+            for shade in shades:
+                texture, facing = weaves.weave(weave, tuple(shade.tolist()))
+                self.woven[id(texture)] = facing
+                textures.append(texture)
         if tuple(np.round(colour[:3], 4)) in self.metal:
             self.metal_prints += textures
         # what turns by itself: about which point, and what the site has to know of it
@@ -1688,7 +1712,7 @@ class Figure:
         bone = fix.get("on") or ("hips" if skirt or short else "head" if on_head else "torso")
         for place in fix.get("at", [[0, 0, 0]]):
             # one that is moulded on its helmet is in `also`, and stays shut
-            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, visor=self.visor(files[0]) if bone == "head" and not fix.get("stays") else None, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"))
+            self.add(bone, files[0], colour, move(*place) @ matrix, prints, loose, visor=self.visor(files[0]) if bone == "head" and not fix.get("stays") else None, below=(SHORT_BOOT, boot) if boot is not None else None, inside=fix.get("inside"), weave=fix.get("weave"))
         for extra in fix.get("also", []):
             self.add(extra.get("on", bone), extra["file"], self.named_colour(extra.get("colour", ""), colour), placing(extra), loose=loose)
         return None
@@ -1867,7 +1891,9 @@ class Figure:
             for index, texture in enumerate(textures):
                 on = shot_of == index
                 if on.any():
-                    primitives.append(glb.primitive(corners[on], normals[on], uv=places[on], texture=texture, shine="metal" if any(texture is each for each in self.metal_prints) else None))
+                    facing = self.woven.get(id(texture))
+                    shine = "woven" if facing is not None else "metal" if any(texture is each for each in self.metal_prints) else None
+                    primitives.append(glb.primitive(corners[on], normals[on], uv=places[on], texture=texture, shine=shine, facing=facing))
             on = shot_of < 0
             plain.append((corners[on], normals[on], colours[on]))
         if plain:

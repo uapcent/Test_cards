@@ -52,8 +52,7 @@ Add custom hair |
 | R5-D8 / R5-D4 | sw0373 | Star Wars | Texture wrong |  | body texture is really bad |
 | Wicket | sw1435 | Star Wars | Texture out of place |  | texture is not on correct place |
 | Wolfpack Beastmaster | col450 | Medieval | Wrong part |  | left arm has a 	
-3846pb077.
-Can cape feel like fabric instead of plastic? |
+3846pb077. |
 | Blacktron Mutant | col448 | Lego City | – |  | figure needs a special right arm that has two hands. |
 | Robot T. rex | col473 | Lego City | – |  | missing tail. |
 | Steampunk Inventor | col460 | Lego City | – |  | needs a custom brick built weapon. Ask for it. |

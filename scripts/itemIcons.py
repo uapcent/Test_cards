@@ -185,6 +185,9 @@ def draw(corners, colours, places, which, pictures, view=None, size=SIZE, hides=
         if which[i] >= 0:
             sheet = pictures[which[i]]
             u, v = (share[inside] @ places[i]).T
+            if places[i].min() < -0.5 or places[i].max() > 1.5:
+                # cloth, whose picture repeats
+                u, v = u % 1, v % 1
             height, width = sheet.shape[:2]
             colour = colour * sheet[np.clip((v * height).astype(int), 0, height - 1), np.clip((u * width).astype(int), 0, width - 1)]
         colour = np.clip(colour * shade[i] + 0.04, 0, 1)

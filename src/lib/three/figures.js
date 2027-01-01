@@ -89,6 +89,7 @@ function forget(scene) {
   scene.traverse(({ geometry, material }) => {
     geometry?.dispose();
     material?.map?.dispose();
+    material?.normalMap?.dispose();
     material?.dispose();
   });
 }

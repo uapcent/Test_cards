@@ -160,6 +160,7 @@ propellers: ["15790", "30332"]
 #   stays    true: a visor that does not open or shut, because it is up on the real one
 #   raise    how far the head goes up, for what lies around the neck. The one of the figure goes before it
 #   also     more LDraw files for the same part: file, colour (a name from above), on, turn, move
+#   weave    for a cloth that is not smooth: wool, or knit (scripts/weaves.py)
 #   inside   a corner of it in another colour, as glasses in one piece with the hair: colour, and the box
 #            it is in, from and to, in the units of LDraw's file
 #            Or what is below a line on both sides, like white temples: under, the points of that line as
@@ -268,7 +269,8 @@ parts:
   "95747pb02": { file: 92761.dat }
   "19888": { file: 50231c01.dat }
   "21777": { file: 6093a.dat, standIn: other ponytail }
-  "106632": { on: torso, raise: 2.5 }     # drawn by us
+  "106632": { on: torso, raise: 2.5, weave: wool }     # drawn by us
+  "110631": { weave: knit }     # drawn by us
   "92762pb01": { file: 30171b.dat, standIn: cap instead of the captain's hat }
   "4364pb03": { on: head }     # drawn by us, with its stripes and its crown
   "15311pb01": { file: 11217.dat, standIn: clone trooper helmet without its print }
