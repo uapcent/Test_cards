@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/listFigureGaps.js. Do not edit it here: correct scripts/figures3d.yaml instead. -->
 
-Of the 994 figures with a card, 699 have a complete 3D model, 191 have one with something missing or
+Of the 994 figures with a card, 702 have a complete 3D model, 188 have one with something missing or
 replaced, and 104 have none and keep their picture. A figure can be in more than one list.
 
 | | Figures | What would solve it |
@@ -10,7 +10,7 @@ replaced, and 104 have none and keep their picture. A figure can be in more than
 | [No model](#no-model) | 104 | A new LDraw part, or a part list |
 | [A piece LDraw lacks](#a-piece-ldraw-lacks) | 15 | A new LDraw part |
 | [A piece nobody has placed](#a-piece-nobody-has-placed) | 5 | Working out where it goes |
-| [Another piece in its place](#another-piece-in-its-place) | 163 | A new LDraw part |
+| [Another piece in its place](#another-piece-in-its-place) | 160 | A new LDraw part |
 | [A piece without its print](#a-piece-without-its-print) | 19 | A usable photo, or a new LDraw part |
 | [Marked by hand](#marked-by-hand) | 26 | Correcting it |
 
@@ -259,7 +259,6 @@ put right.
 | [5725](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5725) | Red Cape Flexible Rubber, Billowing | Cloth cape instead of the billowing one (`50231c02.dat`) | Superman sh1055 |
 | [27325](https://www.bricklink.com/v2/catalog/catalogitem.page?P=27325) | White Neck Collar Fur, Smooth | Other fur collar (`26066.dat`) | The Penguin sh0314 |
 | [18961pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=18961pb01) | Tan Armor Shoulder Pads with 3 Spikes and Spine with Dark Red Pads | Other spiked shoulder armour (`12618.dat`) | Chop'rai njo0113 |
-| [93056pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93056pb01) | Black Armor Breastplate with Shoulder Spikes Dark Bluish Gray and Red Cracked Skull in C… | Other spiked shoulder armour (`12618.dat`) | Chopov (Skulkin) njo0005 |
 | [25750pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25750pb01) | Black Hair Mid-Length Tousled, Top Knot Bun with Molded Dark Brown Headband and Hair Tie | Other tousled hair without the top knot and the headband (`61183.dat`) | Cole njo0323 |
 | [40925pb08](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb08) | Black Headgear Ninjago Wrap Type 4 with Molded Orange Headband and Printed Black Ninjago… | Newer ninja wrap without its letter (`4910.dat`) | Cole njo0532 |
 | [25750pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=25750pb04) | Black Hair Mid-Length Tousled, Top Knot Bun with Molded Orange Headband and Hair Tie | Other tousled hair without the top knot and the headband (`61183.dat`) | Cole njo0678 |
@@ -281,13 +280,11 @@ put right.
 | [69562pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=69562pb01) | Tan Hair Swept Back Tousled with Molded Green Bandana Headband | The same hair without its headband (`61183.dat`) | Lloyd njo0682 |
 | [40925pb25](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb25) | Green Headgear Ninjago Wrap Type 4 with Molded Dark Green Headband and Printed White Nin… | Newer ninja wrap without its letter (`4910.dat`) | Lloyd njo0767 |
 | [5990pb04](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb04) | Dark Green Headgear Ninjago Wrap Type 10 with Molded Bright Green Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Lloyd njo0928 |
-| [93056pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93056pb02) | Black Armor Breastplate with Shoulder Spikes Blue and Red Cracked Skull in Circle | Other spiked shoulder armour (`12618.dat`) | Nuckal njo0003 |
 | [40925pb11](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb11) | Pearl Dark Gray Headgear Ninjago Wrap Type 4 with Molded Dark Azure Headband and Printed… | Newer ninja wrap without its letter (`4910.dat`) | Nya njo0547 |
 | [76917pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=76917pb02) | Satin Trans-Light Blue Hair Female with Ponytail with Molded Dark Blue Bandana Headband | Other hair with a ponytail and without the headband (`25405.dat`) | Nya njo0705 |
 | [5990pb03](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5990pb03) | Pearl Dark Gray Headgear Ninjago Wrap Type 10 with Molded Dark Azure Armor, Wraps and Knot | Ninja wrap without the armour (`4910.dat`) | Nya njo0932 |
 | [5983](https://www.bricklink.com/v2/catalog/catalogitem.page?P=5983) | Pearl Dark Gray Headgear Helmet Dragon Upper Jaw with Bar Holes | Samurai helmet instead of the dragon (`30175.dat`) | Spectral Dragonian Scout njo0983 |
 | [4919pb01](https://www.bricklink.com/v2/catalog/catalogitem.page?P=4919pb01) | Dark Blue Headgear Mask Wolf with Knot on Back with Molded Dark Azure Eyes, Teeth, and H… | Ninja wrap instead of the wolf mask (`24496.dat`) | Wolf Mask Claw Warrior njo0851 |
-| [93057pb02](https://www.bricklink.com/v2/catalog/catalogitem.page?P=93057pb02) | Black Armor Breastplate with Shoulder Spikes White Up and Ninjago Cracked Red Skull | Other spiked shoulder armour (`12618.dat`) | Wyplash njo0028 |
 | [40925pb09](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb09) | White Headgear Ninjago Wrap Type 4 with Molded Light Bluish Gray Headband and Printed Da… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0537 |
 | [40925pb22](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb22) | Pearl Gold Headgear Ninjago Wrap Type 4 with Molded White Headband and Printed Gold Ninj… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0760 |
 | [40925pb30](https://www.bricklink.com/v2/catalog/catalogitem.page?P=40925pb30) | White Headgear Ninjago Wrap Type 4 with Molded Medium Azure Headband and Printed White N… | Newer ninja wrap without its letter (`4910.dat`) | Zane njo0763 |
